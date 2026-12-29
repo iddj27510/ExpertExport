@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="bfac5f72-d53c-4dab-8529-e6e7a56f269c" name="iddj2@WORKSTATION-A1 2026-12-23 22:28:16" runUser="WORKSTATION-A1\iddj2" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-23T22:28:16.6990890+01:00" queuing="2026-12-23T22:28:16.6990892+01:00" start="2026-12-23T22:28:14.9566763+01:00" finish="2026-12-23T22:28:18.9257430+01:00" />
+  <TestSettings name="default" id="1c01bf20-df6f-41be-b2be-e1760b3a3308">
+    <Deployment runDeploymentRoot="iddj2_WORKSTATION-A1_2026-12-23_22_28_16" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="985e12fa-e71e-4551-9159-17a3d7028938" testId="cbfe2f78-e4ad-e023-bf3e-c8b84cdd2dbf" testName="InventorExport.UI.Tests.MainWindowUiAutomationTests.MainWindowExposesKeyControlsWithoutInventor" computerName="WORKSTATION-A1" duration="00:00:00.4287145" startTime="2026-12-23T22:28:18.7066438+01:00" endTime="2026-12-23T22:28:18.7066444+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="985e12fa-e71e-4551-9159-17a3d7028938" />
+    <UnitTestResult executionId="c368b6fc-ae34-45d8-9b58-2b63c8c46e78" testId="84f6c8e5-76cd-4786-a1fe-324b538aa401" testName="InventorExport.UI.Tests.MainWindowUiAutomationTests.MainWindowDoesNotExposeResizeTestControl" computerName="WORKSTATION-A1" duration="00:00:00.4464050" startTime="2026-12-23T22:28:18.2776871+01:00" endTime="2026-12-23T22:28:18.2776874+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c368b6fc-ae34-45d8-9b58-2b63c8c46e78" />
+    <UnitTestResult executionId="5031118c-8636-4836-8546-c810dcae6d83" testId="beaf183a-461d-8fd1-48e3-6d45dc9d7917" testName="InventorExport.UI.Tests.MainWindowUiAutomationTests.OutputFolderCanBeChangedThroughUiAutomation" computerName="WORKSTATION-A1" duration="00:00:00.8654252" startTime="2026-12-23T22:28:16.1467022+01:00" endTime="2026-12-23T22:28:16.1467111+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5031118c-8636-4836-8546-c810dcae6d83" />
+    <UnitTestResult executionId="b766942e-6a1b-4b4e-9bb1-4832cf65c5bf" testId="8d43c943-e031-fb4d-43e9-61d088fd4ceb" testName="InventorExport.UI.Tests.MainWindowUiAutomationTests.RefreshButtonInvokesTheInjectedCollector" computerName="WORKSTATION-A1" duration="00:00:01.2543785" startTime="2026-12-23T22:28:17.4008112+01:00" endTime="2026-12-23T22:28:17.4008114+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b766942e-6a1b-4b4e-9bb1-4832cf65c5bf" />
+    <UnitTestResult executionId="47a4af7a-f83b-4d91-9c27-325bc19af2be" testId="ee08d535-9295-7a99-0169-bd310d0e71ed" testName="InventorExport.UI.Tests.MainWindowUiAutomationTests.TelemetryDefaultsToEssentialAnonymousAndCanBeDisabled" computerName="WORKSTATION-A1" duration="00:00:00.4302540" startTime="2026-12-23T22:28:17.8311937+01:00" endTime="2026-12-23T22:28:17.8311939+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="47a4af7a-f83b-4d91-9c27-325bc19af2be" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="InventorExport.UI.Tests.MainWindowUiAutomationTests.TelemetryDefaultsToEssentialAnonymousAndCanBeDisabled" storage="d:\projects\autodesk\add-in\expertexport\tests\inventorexport.ui.tests\bin\release\net8.0-windows\inventorexport.ui.tests.dll" id="ee08d535-9295-7a99-0169-bd310d0e71ed">
+      <Execution id="47a4af7a-f83b-4d91-9c27-325bc19af2be" />
+      <TestMethod codeBase="D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.UI.Tests\bin\Release\net8.0-windows\InventorExport.UI.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="InventorExport.UI.Tests.MainWindowUiAutomationTests" name="TelemetryDefaultsToEssentialAnonymousAndCanBeDisabled" />
+    </UnitTest>
+    <UnitTest name="InventorExport.UI.Tests.MainWindowUiAutomationTests.MainWindowExposesKeyControlsWithoutInventor" storage="d:\projects\autodesk\add-in\expertexport\tests\inventorexport.ui.tests\bin\release\net8.0-windows\inventorexport.ui.tests.dll" id="cbfe2f78-e4ad-e023-bf3e-c8b84cdd2dbf">
+      <Execution id="985e12fa-e71e-4551-9159-17a3d7028938" />
+      <TestMethod codeBase="D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.UI.Tests\bin\Release\net8.0-windows\InventorExport.UI.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="InventorExport.UI.Tests.MainWindowUiAutomationTests" name="MainWindowExposesKeyControlsWithoutInventor" />
+    </UnitTest>
+    <UnitTest name="InventorExport.UI.Tests.MainWindowUiAutomationTests.RefreshButtonInvokesTheInjectedCollector" storage="d:\projects\autodesk\add-in\expertexport\tests\inventorexport.ui.tests\bin\release\net8.0-windows\inventorexport.ui.tests.dll" id="8d43c943-e031-fb4d-43e9-61d088fd4ceb">
+      <Execution id="b766942e-6a1b-4b4e-9bb1-4832cf65c5bf" />
+      <TestMethod codeBase="D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.UI.Tests\bin\Release\net8.0-windows\InventorExport.UI.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="InventorExport.UI.Tests.MainWindowUiAutomationTests" name="RefreshButtonInvokesTheInjectedCollector" />
+    </UnitTest>
+    <UnitTest name="InventorExport.UI.Tests.MainWindowUiAutomationTests.MainWindowDoesNotExposeResizeTestControl" storage="d:\projects\autodesk\add-in\expertexport\tests\inventorexport.ui.tests\bin\release\net8.0-windows\inventorexport.ui.tests.dll" id="84f6c8e5-76cd-4786-a1fe-324b538aa401">
+      <Execution id="c368b6fc-ae34-45d8-9b58-2b63c8c46e78" />
+      <TestMethod codeBase="D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.UI.Tests\bin\Release\net8.0-windows\InventorExport.UI.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="InventorExport.UI.Tests.MainWindowUiAutomationTests" name="MainWindowDoesNotExposeResizeTestControl" />
+    </UnitTest>
+    <UnitTest name="InventorExport.UI.Tests.MainWindowUiAutomationTests.OutputFolderCanBeChangedThroughUiAutomation" storage="d:\projects\autodesk\add-in\expertexport\tests\inventorexport.ui.tests\bin\release\net8.0-windows\inventorexport.ui.tests.dll" id="beaf183a-461d-8fd1-48e3-6d45dc9d7917">
+      <Execution id="5031118c-8636-4836-8546-c810dcae6d83" />
+      <TestMethod codeBase="D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.UI.Tests\bin\Release\net8.0-windows\InventorExport.UI.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="InventorExport.UI.Tests.MainWindowUiAutomationTests" name="OutputFolderCanBeChangedThroughUiAutomation" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="cbfe2f78-e4ad-e023-bf3e-c8b84cdd2dbf" executionId="985e12fa-e71e-4551-9159-17a3d7028938" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="84f6c8e5-76cd-4786-a1fe-324b538aa401" executionId="c368b6fc-ae34-45d8-9b58-2b63c8c46e78" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="beaf183a-461d-8fd1-48e3-6d45dc9d7917" executionId="5031118c-8636-4836-8546-c810dcae6d83" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8d43c943-e031-fb4d-43e9-61d088fd4ceb" executionId="b766942e-6a1b-4b4e-9bb1-4832cf65c5bf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ee08d535-9295-7a99-0169-bd310d0e71ed" executionId="47a4af7a-f83b-4d91-9c27-325bc19af2be" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="5" executed="5" passed="5" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.34)&#xD;
+[xUnit.net 00:00:00.04]   Discovering: InventorExport.UI.Tests&#xD;
+[xUnit.net 00:00:00.07]   Discovered:  InventorExport.UI.Tests&#xD;
+[xUnit.net 00:00:00.07]   Starting:    InventorExport.UI.Tests&#xD;
+[xUnit.net 00:00:03.52]   Finished:    InventorExport.UI.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

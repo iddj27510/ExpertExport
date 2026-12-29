@@ -1,0 +1,62 @@
+EXPERT EXPORT - SMART INSTALLER CONTRACT TESTS
+Timestamp: 2026-12-23T22:02:26.1890203+01:00
+
+VERSION_CONSISTENCY=PASS | marker=0.8.13 expected=0.8.13
+INNO_PER_USER_PER_MACHINE=PASS | commandline dialog
+INNO_PREVIOUS_PRIVILEGES=PASS | UsePreviousPrivileges=yes
+INNO_PREVIOUS_APP_DIR=PASS | UsePreviousAppDir=yes
+INNO_REGISTRY_DETECTION=PASS | HKLM64 + HKCU64
+INNO_FILE_DETECTION=PASS | folder + marker + DLL
+INNO_VERSION_COMPARE=PASS | numeric four-part comparison
+INNO_UPDATE=PASS | older -> update
+INNO_REPAIR=PASS | same -> repair
+INNO_DOWNGRADE_GUARD=PASS | newer -> guarded downgrade
+INNO_SILENT=PASS | /VERYSILENT behavior
+INNO_SCOPE_MISMATCH=PASS | stops duplicate scope installs
+INNO_BACKUP_OUTSIDE_SCAN_ROOT=PASS | backups outside ApplicationPlugins
+INNO_ARP_ICON=PASS | Apps & Features icon
+INNO_SIGNING=PASS | named sign tool + signed uninstaller
+INNO_VERSION_MARKER_FILES=PASS | one marker per Inventor year
+INNO_APP_ID_ISOLATION=PASS | custom registry key is AppId-specific
+INNO_APPID_PREPROCESSOR_USAGE=PASS | AppId uses the raw preprocessor value in Setup, Registry and Pascal code
+INNO_RAW_UNINSTALL_KEY=PASS | installer detection and smoke test use the raw AppId uninstall key
+INNO_TEST_MODE=PASS | isolated lifecycle testing
+INNO_PREINSTALL_HELPER_PRESENT=PASS | D:\projects\Autodesk\Add-in\ExpertExport\installer\ExpertExport-RemovePreviousVersions.ps1
+INNO_PREINSTALL_HELPER_EMBEDDED=PASS | helper extracted to {tmp}
+INNO_PREINSTALL_CLEANUP_MANDATORY=PASS | ssPreInstall aborts on failure
+INNO_PREINSTALL_REMOVE_ALL=PASS | production removes every previous installation
+INNO_PREINSTALL_TEST_APPID_FILTER=PASS | test mode is isolated to the test AppId
+INNO_PREINSTALL_HELPER_REGISTRY_VIEWS=PASS | HKLM/HKCU x64/x86
+INNO_PREINSTALL_HELPER_VERSION_SELECTION=PASS | newest selected by numeric version
+INNO_PREINSTALL_HELPER_VERIFY=PASS | post-uninstall verification and residual cleanup
+INNO_PREINSTALL_HELPER_NO_INTERACTIVE=PASS | no Read-Host or pause
+INNO_TEST_MODE_PAYLOAD=PASS | test mode installs the complete 2022-2027 payload matrix
+INNO_SILENT_SCOPE_DIRECTORY=PASS | interactive default respects /DIR and silent scope uses Inno defaults
+INNO_NO_HASH_AT_CODE_LINE_START=PASS | Pascal hash constants do not start a code line
+INNO_PASCAL_PREPROCESSOR_VALUES=PASS | Pascal code uses ISPP string values instead of bare define identifiers
+INNO_NO_EARLY_APP_CONSTANT=PASS | DetectInstall does not expand {app} before initialization
+INNO_VERSION_FILE_ANSISTRING=PASS | LoadStringFromFile receives an AnsiString buffer
+INNO_FINDFIRST_API=PASS | FindFirst uses the Inno 6 two-argument API and Windows directory attribute
+WIX_XML=PASS | well-formed
+WIX_SAME_VERSION_UPGRADE=PASS | AllowSameVersionUpgrades=yes
+WIX_DOWNGRADE_GUARD=PASS | DowngradeErrorMessage
+WIX_ARP_ICON=PASS | ARPPRODUCTICON
+ICON_PRESENT=PASS | D:\projects\Autodesk\Add-in\ExpertExport\installer\assets\ExpertExport.ico
+EXE_BUILD_SIGNS=PASS | ISCC named sign tool forwards SignTool parameters via $p
+EXE_BUILD_QUOTED_DEFINES=PASS | Inno /D values are raw strings
+EXE_BUILD_DEV_CERT_PASSWORD=PASS | development certificate password is forwarded
+MSI_BUILD_SIGNS=PASS | MSI signing + verification
+REAL_CERT_INFRASTRUCTURE=PASS | environment password + PFX parameter
+SIGNING_SECRETS_IGNORED=PASS | PFX and metadata ignored
+POWERSHELL_PARSE_build_installer=PASS | 0 syntax errors
+POWERSHELL_PARSE_build_msi=PASS | 0 syntax errors
+POWERSHELL_PARSE_New-DevCertificate=PASS | 0 syntax errors
+POWERSHELL_PARSE_Trust-DevCertificate=PASS | 0 syntax errors
+POWERSHELL_PARSE_Invoke-SignTool=PASS | 0 syntax errors
+POWERSHELL_PARSE_installer_contract_tests=PASS | 0 syntax errors
+POWERSHELL_PARSE_installer_smoke_test=PASS | 0 syntax errors
+POWERSHELL_PARSE_ExpertExport-RemovePreviousVersions=PASS | 0 syntax errors
+
+RESULT: PASS
+PASSED: 55
+FAILED: 0

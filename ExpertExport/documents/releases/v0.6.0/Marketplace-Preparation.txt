@@ -1,0 +1,50 @@
+EXPERT EXPORT v0.6.0 - MARKETPLACE PREPARATION
+Date: 2026-12-16
+Status: PREPARED, NOT SUBMITTED
+Public site: https://iddj27510.github.io/ExpertExport-Public/
+EULA: https://iddj27510.github.io/ExpertExport-Public/eula.html
+Privacy: https://iddj27510.github.io/ExpertExport-Public/privacy.html
+Support: https://iddj27510.github.io/ExpertExport-Public/support.html
+Release notes: https://iddj27510.github.io/ExpertExport-Public/release-notes.html
+
+Created/updated
+- Marketplace readiness audit
+- Free-only listing and metadata
+- Release notes and support/troubleshooting
+- Media plan and submission checklist
+- v1.0.0 roadmap
+- Consolidated release report
+- Evidence archive index
+- EULA and Privacy Policy updated to v0.6.0
+- Publisher legal decisions v0.6.0
+
+Blocking gates
+- Legal approval and effective dates: CLOSED 2026-12-16
+- Anonymous public legal URL verification
+- Final screenshots and icon
+- Required unsigned-installer listing disclosure (acceptance confirmed by Autodesk request 36147)
+- Live Publisher Center field review
+
+No Autodesk submission was made. No new tag was created. Published assets were not changed.
+
+MARKETPLACE MEDIA CAPTURE V0.6.0
+STATUS: CAPTURED / AUTOMATED REVIEW PASS / HUMAN VISUAL REVIEW PASS
+EVIDENCE: D:\www\ExpertExport-MarketplaceMedia-v06-20261215-213452
+ZIP: D:\www\ExpertExport-MarketplaceMedia-v06-20261215-213452.zip
+ZIP_SHA256: 46A30B0DDF9950513AEF8A280DADE71E928BA5F6C9F50F826A2AB9F4A69C52DD
+REVIEW: D:\www\ExpertExport-MarketplaceMedia-v06-20261215-213452\Media-Review.md
+NO_AUTODESK_SUBMISSION: TRUE
+
+<!-- SUBMISSION_BUNDLE_PREP_V06 -->
+MARKETPLACE SUBMISSION BUNDLE V0.6.0
+STATUS: READY FOR LIVE PUBLISHER CENTER REVIEW; NOT SUBMITTED
+PREPARED: 2026-12-16
+BUNDLE: D:\www\ExpertExport-SubmissionBundle-v06-20261215-224406.zip
+BUNDLE_SHA256: 8FF9ADEB2F6AD32A56A0F2D5B79D908863E449867D01544B0454476AC0525714
+SOURCE_HEAD: a4b00ed3c74acde580dbb9236ecb73d9ed8b9813
+PUBLIC_LEGAL_COMMIT: b3858d91f1e378844f90071d2835bd769a06eb39
+LEGAL: FINAL / PUBLIC / EFFECTIVE 2026-12-16
+MEDIA: PASS
+UNSIGNED_INSTALLER: ACCEPTED / DISCLOSURE INCLUDED
+DOCS_GATE: PASS
+OPEN: Publisher Settings, live Publisher Center form review, manual submission, confirmation ID<!-- /SUBMISSION_BUNDLE_PREP_V06 -->

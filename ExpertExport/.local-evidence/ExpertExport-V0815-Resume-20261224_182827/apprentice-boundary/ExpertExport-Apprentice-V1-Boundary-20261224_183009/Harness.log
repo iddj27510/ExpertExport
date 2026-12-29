@@ -1,0 +1,14 @@
+APPRENTICE_REGISTERED=False
+APPRENTICE_STATUS=NOT_INSTALLED
+APPRENTICE_VERSION=DISABLED
+APPRENTICE_PROBE=DISABLED
+APPRENTICE_ERROR=Apprentice COM is disabled in Expert Export V1.
+APPRENTICE_GUIDANCE=Inventor Apprentice Server is not used by Expert Export V1. Full Inventor is used for sheet-metal unfold and DXF export. No Apprentice COM component is loaded in the Inventor add-in process.
+APPRENTICE_COM_NOT_AVAILABLE=PASS | NOT_INSTALLED
+APPRENTICE_PROBE_DISABLED=PASS | DISABLED
+APPRENTICE_VERSION_DISABLED=PASS | DISABLED
+APPRENTICE_ERROR_EXPLICIT=PASS | Apprentice COM is disabled in Expert Export V1.
+APPRENTICE_GUIDANCE_V1=PASS | Inventor Apprentice Server is not used by Expert Export V1. Full Inventor is used for sheet-metal unfold and DXF export. No Apprentice COM component is loaded in the Inventor add-in process.
+APPRENTICE_REPORT_DISABLED=PASS | ApprenticeServer=NOT_INSTALLED | ApprenticeServerProgId=Inventor.ApprenticeServerAddIn | ApprenticeServerVersion=DISABLED | ApprenticeServerProbe=DISABLED | ApprenticeServerFeatureCount=UNKNOWN | ApprenticeServerSurfaceBodyCount=UNKNOWN | ApprenticeServerError=Apprentice COM is disabled in Expert Export V1. | ApprenticeServerRole=Optional read-only diagnostics; full Inventor remains required for unfold and DXF export. | ApprenticeServerInstall=Open About > Apprentice Server > Install / repair assistant for official Autodesk download, Authenticode verification, UAC installation, registration and installation-status verification. Autodesk Access or Inventor installation media > Modify/Install Components remains an alternative. Component wording varies by Inventor version and licence. Expert Export V1 keeps Apprentice COM runtime probing disabled. | ApprenticeServerPrivacy=Read-only local COM inspection; no document content is uploaded.
+APPRENTICE_NO_FEATURE_COUNTS=PASS | features=UNKNOWN bodies=UNKNOWN
+HARNESS_RESULT=PASS

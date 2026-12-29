@@ -1,0 +1,5 @@
+ M "documents/Expert Export.txt"
+ M documents/ExpertExport-Status.txt
+ M documents/engineering/Apprentice-Server-Assistant-20261223.md
+ M documents/testing/Runtime-Test-Status.txt
+?? scripts/verification/apprentice_assistant_ui_smoke.ps1

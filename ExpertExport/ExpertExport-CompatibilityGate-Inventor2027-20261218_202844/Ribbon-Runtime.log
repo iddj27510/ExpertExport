@@ -1,0 +1,260 @@
+RIBBON_ZeroDoc=PASS | ZeroDoc
+TAB_ZeroDoc=PASS | ExpertExportTab
+TAB_STANDARD_ZeroDoc=PASS | Contextual=False
+TAB_KEYTIP_ZeroDoc=PASS | KeyTip=X
+PANEL_ZeroDoc_Export=PASS | ExpertExport_ExportPanel_ZeroDoc | actual=ExpertExport_ExportPanel_ZeroDoc,ExpertExport_HelpPanel_ZeroDoc,ExpertExport_FeedbackPanel_ZeroDoc
+PANEL_ZeroDoc_Help=PASS | ExpertExport_HelpPanel_ZeroDoc | actual=ExpertExport_ExportPanel_ZeroDoc,ExpertExport_HelpPanel_ZeroDoc,ExpertExport_FeedbackPanel_ZeroDoc
+PANEL_ZeroDoc_Feedback=PASS | ExpertExport_FeedbackPanel_ZeroDoc | actual=ExpertExport_ExportPanel_ZeroDoc,ExpertExport_HelpPanel_ZeroDoc,ExpertExport_FeedbackPanel_ZeroDoc
+QUICK_EXPORT_VISIBILITY_ZeroDoc=PASS | expected=False
+DEFINITION_ZeroDoc_ExpertExport_RunBtn=PASS | ExpertExport_RunBtn
+ICON_ZeroDoc_ExpertExport_RunBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_ZeroDoc_ExpertExport_RunBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+O
+TOOLTIP_ZeroDoc_ExpertExport_RunBtn=PASS | ToolTipText=Open Expert Export settings and batch export workspace. (Ctrl+Alt+Shift+O).
+DEFINITION_ZeroDoc_ExpertExport_HelpBtn=PASS | ExpertExport_HelpBtn
+ICON_ZeroDoc_ExpertExport_HelpBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_ZeroDoc_ExpertExport_HelpBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+H
+TOOLTIP_ZeroDoc_ExpertExport_HelpBtn=PASS | ToolTipText=Open Expert Export documentation and keyboard shortcuts. (Ctrl+Alt+Shift+H).
+DEFINITION_ZeroDoc_ExpertExport_SupportBtn=PASS | ExpertExport_SupportBtn
+ICON_ZeroDoc_ExpertExport_SupportBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_ZeroDoc_ExpertExport_SupportBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+S
+TOOLTIP_ZeroDoc_ExpertExport_SupportBtn=PASS | ToolTipText=Create a local support bundle for diagnostics. (Ctrl+Alt+Shift+S).
+DEFINITION_ZeroDoc_ExpertExport_FeedbackBtn=PASS | ExpertExport_FeedbackBtn
+ICON_ZeroDoc_ExpertExport_FeedbackBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_ZeroDoc_ExpertExport_FeedbackBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+F
+TOOLTIP_ZeroDoc_ExpertExport_FeedbackBtn=PASS | ToolTipText=Send bugs, suggestions, praise or feature requests with optional screenshots. (Ctrl+Alt+Shift+F).
+RIBBON_Part=PASS | Part
+TAB_Part=PASS | ExpertExportTab
+TAB_STANDARD_Part=PASS | Contextual=False
+TAB_KEYTIP_Part=PASS | KeyTip=X
+PANEL_Part_Export=PASS | ExpertExport_ExportPanel_Part | actual=ExpertExport_ExportPanel_Part,ExpertExport_HelpPanel_Part,ExpertExport_FeedbackPanel_Part
+PANEL_Part_Help=PASS | ExpertExport_HelpPanel_Part | actual=ExpertExport_ExportPanel_Part,ExpertExport_HelpPanel_Part,ExpertExport_FeedbackPanel_Part
+PANEL_Part_Feedback=PASS | ExpertExport_FeedbackPanel_Part | actual=ExpertExport_ExportPanel_Part,ExpertExport_HelpPanel_Part,ExpertExport_FeedbackPanel_Part
+QUICK_EXPORT_VISIBILITY_Part=PASS | expected=True
+QUICK_EXPORT_KEYTIP_Part=PASS | KeyTip=Q
+QUICK_EXPORT_LARGE_ICON_Part=PASS | UseLargeIcon=True
+DEFINITION_Part_ExpertExport_RunBtn=PASS | ExpertExport_RunBtn
+ICON_Part_ExpertExport_RunBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Part_ExpertExport_RunBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+O
+TOOLTIP_Part_ExpertExport_RunBtn=PASS | ToolTipText=Open Expert Export settings and batch export workspace. (Ctrl+Alt+Shift+O).
+DEFINITION_Part_ExpertExport_HelpBtn=PASS | ExpertExport_HelpBtn
+ICON_Part_ExpertExport_HelpBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Part_ExpertExport_HelpBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+H
+TOOLTIP_Part_ExpertExport_HelpBtn=PASS | ToolTipText=Open Expert Export documentation and keyboard shortcuts. (Ctrl+Alt+Shift+H).
+DEFINITION_Part_ExpertExport_SupportBtn=PASS | ExpertExport_SupportBtn
+ICON_Part_ExpertExport_SupportBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Part_ExpertExport_SupportBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+S
+TOOLTIP_Part_ExpertExport_SupportBtn=PASS | ToolTipText=Create a local support bundle for diagnostics. (Ctrl+Alt+Shift+S).
+DEFINITION_Part_ExpertExport_FeedbackBtn=PASS | ExpertExport_FeedbackBtn
+ICON_Part_ExpertExport_FeedbackBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Part_ExpertExport_FeedbackBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+F
+TOOLTIP_Part_ExpertExport_FeedbackBtn=PASS | ToolTipText=Send bugs, suggestions, praise or feature requests with optional screenshots. (Ctrl+Alt+Shift+F).
+DEFINITION_Part_ExpertExport_QuickExportBtn=PASS | ExpertExport_QuickExportBtn
+ICON_Part_ExpertExport_QuickExportBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Part_ExpertExport_QuickExportBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+E
+TOOLTIP_Part_ExpertExport_QuickExportBtn=PASS | ToolTipText=Export the active part by using the saved Expert Export settings. (Ctrl+Alt+Shift+E).
+RIBBON_Assembly=PASS | Assembly
+TAB_Assembly=PASS | ExpertExportTab
+TAB_STANDARD_Assembly=PASS | Contextual=False
+TAB_KEYTIP_Assembly=PASS | KeyTip=X
+PANEL_Assembly_Export=PASS | ExpertExport_ExportPanel_Assembly | actual=ExpertExport_ExportPanel_Assembly,ExpertExport_HelpPanel_Assembly,ExpertExport_FeedbackPanel_Assembly
+PANEL_Assembly_Help=PASS | ExpertExport_HelpPanel_Assembly | actual=ExpertExport_ExportPanel_Assembly,ExpertExport_HelpPanel_Assembly,ExpertExport_FeedbackPanel_Assembly
+PANEL_Assembly_Feedback=PASS | ExpertExport_FeedbackPanel_Assembly | actual=ExpertExport_ExportPanel_Assembly,ExpertExport_HelpPanel_Assembly,ExpertExport_FeedbackPanel_Assembly
+QUICK_EXPORT_VISIBILITY_Assembly=PASS | expected=True
+QUICK_EXPORT_KEYTIP_Assembly=PASS | KeyTip=Q
+QUICK_EXPORT_LARGE_ICON_Assembly=PASS | UseLargeIcon=True
+DEFINITION_Assembly_ExpertExport_RunBtn=PASS | ExpertExport_RunBtn
+ICON_Assembly_ExpertExport_RunBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Assembly_ExpertExport_RunBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+O
+TOOLTIP_Assembly_ExpertExport_RunBtn=PASS | ToolTipText=Open Expert Export settings and batch export workspace. (Ctrl+Alt+Shift+O).
+DEFINITION_Assembly_ExpertExport_HelpBtn=PASS | ExpertExport_HelpBtn
+ICON_Assembly_ExpertExport_HelpBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Assembly_ExpertExport_HelpBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+H
+TOOLTIP_Assembly_ExpertExport_HelpBtn=PASS | ToolTipText=Open Expert Export documentation and keyboard shortcuts. (Ctrl+Alt+Shift+H).
+DEFINITION_Assembly_ExpertExport_SupportBtn=PASS | ExpertExport_SupportBtn
+ICON_Assembly_ExpertExport_SupportBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Assembly_ExpertExport_SupportBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+S
+TOOLTIP_Assembly_ExpertExport_SupportBtn=PASS | ToolTipText=Create a local support bundle for diagnostics. (Ctrl+Alt+Shift+S).
+DEFINITION_Assembly_ExpertExport_FeedbackBtn=PASS | ExpertExport_FeedbackBtn
+ICON_Assembly_ExpertExport_FeedbackBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Assembly_ExpertExport_FeedbackBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+F
+TOOLTIP_Assembly_ExpertExport_FeedbackBtn=PASS | ToolTipText=Send bugs, suggestions, praise or feature requests with optional screenshots. (Ctrl+Alt+Shift+F).
+DEFINITION_Assembly_ExpertExport_QuickExportBtn=PASS | ExpertExport_QuickExportBtn
+ICON_Assembly_ExpertExport_QuickExportBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Assembly_ExpertExport_QuickExportBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+E
+TOOLTIP_Assembly_ExpertExport_QuickExportBtn=PASS | ToolTipText=Export the active part by using the saved Expert Export settings. (Ctrl+Alt+Shift+E).
+RIBBON_Drawing=PASS | Drawing
+TAB_Drawing=PASS | ExpertExportTab
+TAB_STANDARD_Drawing=PASS | Contextual=False
+TAB_KEYTIP_Drawing=PASS | KeyTip=X
+PANEL_Drawing_Export=PASS | ExpertExport_ExportPanel_Drawing | actual=ExpertExport_ExportPanel_Drawing,ExpertExport_HelpPanel_Drawing,ExpertExport_FeedbackPanel_Drawing
+PANEL_Drawing_Help=PASS | ExpertExport_HelpPanel_Drawing | actual=ExpertExport_ExportPanel_Drawing,ExpertExport_HelpPanel_Drawing,ExpertExport_FeedbackPanel_Drawing
+PANEL_Drawing_Feedback=PASS | ExpertExport_FeedbackPanel_Drawing | actual=ExpertExport_ExportPanel_Drawing,ExpertExport_HelpPanel_Drawing,ExpertExport_FeedbackPanel_Drawing
+QUICK_EXPORT_VISIBILITY_Drawing=PASS | expected=True
+QUICK_EXPORT_KEYTIP_Drawing=PASS | KeyTip=Q
+QUICK_EXPORT_LARGE_ICON_Drawing=PASS | UseLargeIcon=True
+DEFINITION_Drawing_ExpertExport_RunBtn=PASS | ExpertExport_RunBtn
+ICON_Drawing_ExpertExport_RunBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Drawing_ExpertExport_RunBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+O
+TOOLTIP_Drawing_ExpertExport_RunBtn=PASS | ToolTipText=Open Expert Export settings and batch export workspace. (Ctrl+Alt+Shift+O).
+DEFINITION_Drawing_ExpertExport_HelpBtn=PASS | ExpertExport_HelpBtn
+ICON_Drawing_ExpertExport_HelpBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Drawing_ExpertExport_HelpBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+H
+TOOLTIP_Drawing_ExpertExport_HelpBtn=PASS | ToolTipText=Open Expert Export documentation and keyboard shortcuts. (Ctrl+Alt+Shift+H).
+DEFINITION_Drawing_ExpertExport_SupportBtn=PASS | ExpertExport_SupportBtn
+ICON_Drawing_ExpertExport_SupportBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Drawing_ExpertExport_SupportBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+S
+TOOLTIP_Drawing_ExpertExport_SupportBtn=PASS | ToolTipText=Create a local support bundle for diagnostics. (Ctrl+Alt+Shift+S).
+DEFINITION_Drawing_ExpertExport_FeedbackBtn=PASS | ExpertExport_FeedbackBtn
+ICON_Drawing_ExpertExport_FeedbackBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Drawing_ExpertExport_FeedbackBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+F
+TOOLTIP_Drawing_ExpertExport_FeedbackBtn=PASS | ToolTipText=Send bugs, suggestions, praise or feature requests with optional screenshots. (Ctrl+Alt+Shift+F).
+DEFINITION_Drawing_ExpertExport_QuickExportBtn=PASS | ExpertExport_QuickExportBtn
+ICON_Drawing_ExpertExport_QuickExportBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Drawing_ExpertExport_QuickExportBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+E
+TOOLTIP_Drawing_ExpertExport_QuickExportBtn=PASS | ToolTipText=Export the active part by using the saved Expert Export settings. (Ctrl+Alt+Shift+E).
+OPEN_Standard.idw=PASS | C:\Users\Public\Documents\Autodesk\Inventor 2027\Templates\en-US\Standard.idw
+OPEN_Standard.iam=PASS | C:\Users\Public\Documents\Autodesk\Inventor 2027\Templates\en-US\Standard.iam
+OPEN_Standard.ipt=PASS | C:\Users\Public\Documents\Autodesk\Inventor 2027\Templates\en-US\Standard.ipt
+UIA_TAB_VISIBLE=PASS | ExpertExportTab
+UIA_TAB_INVOKE=PASS
+UIA_BUTTON_ExpertExport_QuickExportBtn=PASS | Quick Export
+UIA_BUTTON_ExpertExport_RunBtn=PASS | Expert Export
+UIA_BUTTON_ExpertExport_HelpBtn=PASS | Help
+UIA_BUTTON_ExpertExport_SupportBtn=PASS | Support
+UIA_BUTTON_ExpertExport_FeedbackBtn=PASS | Feedback
+ACTIVATE_LOG=PASS | 18.12.2026 20:33:50 +01:00 | Activate: PASS v0.8.6; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+EXPERT EXPORT - PHASE 15 INVENTOR RIBBON RUNTIME VERIFICATION
+Timestamp: 2026-12-18T19:33:27.9152859Z
+Repository: D:\projects\Autodesk\Add-in\ExpertExport
+Evidence: D:\www\ExpertExport-Phase15-RibbonRuntime-20261218-203327-910
+INVENTOR_STARTED_BY_SCRIPT=False | existing=3
+RIBBON_ZeroDoc=PASS | ZeroDoc
+TAB_ZeroDoc=PASS | ExpertExportTab
+TAB_STANDARD_ZeroDoc=PASS | Contextual=False
+TAB_KEYTIP_ZeroDoc=PASS | KeyTip=X
+PANEL_ZeroDoc_Export=PASS | ExpertExport_ExportPanel_ZeroDoc | actual=ExpertExport_ExportPanel_ZeroDoc,ExpertExport_HelpPanel_ZeroDoc,ExpertExport_FeedbackPanel_ZeroDoc
+PANEL_ZeroDoc_Help=PASS | ExpertExport_HelpPanel_ZeroDoc | actual=ExpertExport_ExportPanel_ZeroDoc,ExpertExport_HelpPanel_ZeroDoc,ExpertExport_FeedbackPanel_ZeroDoc
+PANEL_ZeroDoc_Feedback=PASS | ExpertExport_FeedbackPanel_ZeroDoc | actual=ExpertExport_ExportPanel_ZeroDoc,ExpertExport_HelpPanel_ZeroDoc,ExpertExport_FeedbackPanel_ZeroDoc
+QUICK_EXPORT_VISIBILITY_ZeroDoc=PASS | expected=False
+DEFINITION_ZeroDoc_ExpertExport_RunBtn=PASS | ExpertExport_RunBtn
+ICON_ZeroDoc_ExpertExport_RunBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_ZeroDoc_ExpertExport_RunBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+O
+TOOLTIP_ZeroDoc_ExpertExport_RunBtn=PASS | ToolTipText=Open Expert Export settings and batch export workspace. (Ctrl+Alt+Shift+O).
+DEFINITION_ZeroDoc_ExpertExport_HelpBtn=PASS | ExpertExport_HelpBtn
+ICON_ZeroDoc_ExpertExport_HelpBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_ZeroDoc_ExpertExport_HelpBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+H
+TOOLTIP_ZeroDoc_ExpertExport_HelpBtn=PASS | ToolTipText=Open Expert Export documentation and keyboard shortcuts. (Ctrl+Alt+Shift+H).
+DEFINITION_ZeroDoc_ExpertExport_SupportBtn=PASS | ExpertExport_SupportBtn
+ICON_ZeroDoc_ExpertExport_SupportBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_ZeroDoc_ExpertExport_SupportBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+S
+TOOLTIP_ZeroDoc_ExpertExport_SupportBtn=PASS | ToolTipText=Create a local support bundle for diagnostics. (Ctrl+Alt+Shift+S).
+DEFINITION_ZeroDoc_ExpertExport_FeedbackBtn=PASS | ExpertExport_FeedbackBtn
+ICON_ZeroDoc_ExpertExport_FeedbackBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_ZeroDoc_ExpertExport_FeedbackBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+F
+TOOLTIP_ZeroDoc_ExpertExport_FeedbackBtn=PASS | ToolTipText=Send bugs, suggestions, praise or feature requests with optional screenshots. (Ctrl+Alt+Shift+F).
+RIBBON_Part=PASS | Part
+TAB_Part=PASS | ExpertExportTab
+TAB_STANDARD_Part=PASS | Contextual=False
+TAB_KEYTIP_Part=PASS | KeyTip=X
+PANEL_Part_Export=PASS | ExpertExport_ExportPanel_Part | actual=ExpertExport_ExportPanel_Part,ExpertExport_HelpPanel_Part,ExpertExport_FeedbackPanel_Part
+PANEL_Part_Help=PASS | ExpertExport_HelpPanel_Part | actual=ExpertExport_ExportPanel_Part,ExpertExport_HelpPanel_Part,ExpertExport_FeedbackPanel_Part
+PANEL_Part_Feedback=PASS | ExpertExport_FeedbackPanel_Part | actual=ExpertExport_ExportPanel_Part,ExpertExport_HelpPanel_Part,ExpertExport_FeedbackPanel_Part
+QUICK_EXPORT_VISIBILITY_Part=PASS | expected=True
+QUICK_EXPORT_KEYTIP_Part=PASS | KeyTip=Q
+QUICK_EXPORT_LARGE_ICON_Part=PASS | UseLargeIcon=True
+DEFINITION_Part_ExpertExport_RunBtn=PASS | ExpertExport_RunBtn
+ICON_Part_ExpertExport_RunBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Part_ExpertExport_RunBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+O
+TOOLTIP_Part_ExpertExport_RunBtn=PASS | ToolTipText=Open Expert Export settings and batch export workspace. (Ctrl+Alt+Shift+O).
+DEFINITION_Part_ExpertExport_HelpBtn=PASS | ExpertExport_HelpBtn
+ICON_Part_ExpertExport_HelpBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Part_ExpertExport_HelpBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+H
+TOOLTIP_Part_ExpertExport_HelpBtn=PASS | ToolTipText=Open Expert Export documentation and keyboard shortcuts. (Ctrl+Alt+Shift+H).
+DEFINITION_Part_ExpertExport_SupportBtn=PASS | ExpertExport_SupportBtn
+ICON_Part_ExpertExport_SupportBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Part_ExpertExport_SupportBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+S
+TOOLTIP_Part_ExpertExport_SupportBtn=PASS | ToolTipText=Create a local support bundle for diagnostics. (Ctrl+Alt+Shift+S).
+DEFINITION_Part_ExpertExport_FeedbackBtn=PASS | ExpertExport_FeedbackBtn
+ICON_Part_ExpertExport_FeedbackBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Part_ExpertExport_FeedbackBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+F
+TOOLTIP_Part_ExpertExport_FeedbackBtn=PASS | ToolTipText=Send bugs, suggestions, praise or feature requests with optional screenshots. (Ctrl+Alt+Shift+F).
+DEFINITION_Part_ExpertExport_QuickExportBtn=PASS | ExpertExport_QuickExportBtn
+ICON_Part_ExpertExport_QuickExportBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Part_ExpertExport_QuickExportBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+E
+TOOLTIP_Part_ExpertExport_QuickExportBtn=PASS | ToolTipText=Export the active part by using the saved Expert Export settings. (Ctrl+Alt+Shift+E).
+RIBBON_Assembly=PASS | Assembly
+TAB_Assembly=PASS | ExpertExportTab
+TAB_STANDARD_Assembly=PASS | Contextual=False
+TAB_KEYTIP_Assembly=PASS | KeyTip=X
+PANEL_Assembly_Export=PASS | ExpertExport_ExportPanel_Assembly | actual=ExpertExport_ExportPanel_Assembly,ExpertExport_HelpPanel_Assembly,ExpertExport_FeedbackPanel_Assembly
+PANEL_Assembly_Help=PASS | ExpertExport_HelpPanel_Assembly | actual=ExpertExport_ExportPanel_Assembly,ExpertExport_HelpPanel_Assembly,ExpertExport_FeedbackPanel_Assembly
+PANEL_Assembly_Feedback=PASS | ExpertExport_FeedbackPanel_Assembly | actual=ExpertExport_ExportPanel_Assembly,ExpertExport_HelpPanel_Assembly,ExpertExport_FeedbackPanel_Assembly
+QUICK_EXPORT_VISIBILITY_Assembly=PASS | expected=True
+QUICK_EXPORT_KEYTIP_Assembly=PASS | KeyTip=Q
+QUICK_EXPORT_LARGE_ICON_Assembly=PASS | UseLargeIcon=True
+DEFINITION_Assembly_ExpertExport_RunBtn=PASS | ExpertExport_RunBtn
+ICON_Assembly_ExpertExport_RunBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Assembly_ExpertExport_RunBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+O
+TOOLTIP_Assembly_ExpertExport_RunBtn=PASS | ToolTipText=Open Expert Export settings and batch export workspace. (Ctrl+Alt+Shift+O).
+DEFINITION_Assembly_ExpertExport_HelpBtn=PASS | ExpertExport_HelpBtn
+ICON_Assembly_ExpertExport_HelpBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Assembly_ExpertExport_HelpBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+H
+TOOLTIP_Assembly_ExpertExport_HelpBtn=PASS | ToolTipText=Open Expert Export documentation and keyboard shortcuts. (Ctrl+Alt+Shift+H).
+DEFINITION_Assembly_ExpertExport_SupportBtn=PASS | ExpertExport_SupportBtn
+ICON_Assembly_ExpertExport_SupportBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Assembly_ExpertExport_SupportBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+S
+TOOLTIP_Assembly_ExpertExport_SupportBtn=PASS | ToolTipText=Create a local support bundle for diagnostics. (Ctrl+Alt+Shift+S).
+DEFINITION_Assembly_ExpertExport_FeedbackBtn=PASS | ExpertExport_FeedbackBtn
+ICON_Assembly_ExpertExport_FeedbackBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Assembly_ExpertExport_FeedbackBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+F
+TOOLTIP_Assembly_ExpertExport_FeedbackBtn=PASS | ToolTipText=Send bugs, suggestions, praise or feature requests with optional screenshots. (Ctrl+Alt+Shift+F).
+DEFINITION_Assembly_ExpertExport_QuickExportBtn=PASS | ExpertExport_QuickExportBtn
+ICON_Assembly_ExpertExport_QuickExportBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Assembly_ExpertExport_QuickExportBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+E
+TOOLTIP_Assembly_ExpertExport_QuickExportBtn=PASS | ToolTipText=Export the active part by using the saved Expert Export settings. (Ctrl+Alt+Shift+E).
+RIBBON_Drawing=PASS | Drawing
+TAB_Drawing=PASS | ExpertExportTab
+TAB_STANDARD_Drawing=PASS | Contextual=False
+TAB_KEYTIP_Drawing=PASS | KeyTip=X
+PANEL_Drawing_Export=PASS | ExpertExport_ExportPanel_Drawing | actual=ExpertExport_ExportPanel_Drawing,ExpertExport_HelpPanel_Drawing,ExpertExport_FeedbackPanel_Drawing
+PANEL_Drawing_Help=PASS | ExpertExport_HelpPanel_Drawing | actual=ExpertExport_ExportPanel_Drawing,ExpertExport_HelpPanel_Drawing,ExpertExport_FeedbackPanel_Drawing
+PANEL_Drawing_Feedback=PASS | ExpertExport_FeedbackPanel_Drawing | actual=ExpertExport_ExportPanel_Drawing,ExpertExport_HelpPanel_Drawing,ExpertExport_FeedbackPanel_Drawing
+QUICK_EXPORT_VISIBILITY_Drawing=PASS | expected=True
+QUICK_EXPORT_KEYTIP_Drawing=PASS | KeyTip=Q
+QUICK_EXPORT_LARGE_ICON_Drawing=PASS | UseLargeIcon=True
+DEFINITION_Drawing_ExpertExport_RunBtn=PASS | ExpertExport_RunBtn
+ICON_Drawing_ExpertExport_RunBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Drawing_ExpertExport_RunBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+O
+TOOLTIP_Drawing_ExpertExport_RunBtn=PASS | ToolTipText=Open Expert Export settings and batch export workspace. (Ctrl+Alt+Shift+O).
+DEFINITION_Drawing_ExpertExport_HelpBtn=PASS | ExpertExport_HelpBtn
+ICON_Drawing_ExpertExport_HelpBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Drawing_ExpertExport_HelpBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+H
+TOOLTIP_Drawing_ExpertExport_HelpBtn=PASS | ToolTipText=Open Expert Export documentation and keyboard shortcuts. (Ctrl+Alt+Shift+H).
+DEFINITION_Drawing_ExpertExport_SupportBtn=PASS | ExpertExport_SupportBtn
+ICON_Drawing_ExpertExport_SupportBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Drawing_ExpertExport_SupportBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+S
+TOOLTIP_Drawing_ExpertExport_SupportBtn=PASS | ToolTipText=Create a local support bundle for diagnostics. (Ctrl+Alt+Shift+S).
+DEFINITION_Drawing_ExpertExport_FeedbackBtn=PASS | ExpertExport_FeedbackBtn
+ICON_Drawing_ExpertExport_FeedbackBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Drawing_ExpertExport_FeedbackBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+F
+TOOLTIP_Drawing_ExpertExport_FeedbackBtn=PASS | ToolTipText=Send bugs, suggestions, praise or feature requests with optional screenshots. (Ctrl+Alt+Shift+F).
+DEFINITION_Drawing_ExpertExport_QuickExportBtn=PASS | ExpertExport_QuickExportBtn
+ICON_Drawing_ExpertExport_QuickExportBtn=PASS | readbackPass=10 errors=0 externalStandard=False externalLarge=False
+SHORTCUT_Drawing_ExpertExport_QuickExportBtn=PASS | OverrideShortcut=Alt+Ctrl+Shift+E
+TOOLTIP_Drawing_ExpertExport_QuickExportBtn=PASS | ToolTipText=Export the active part by using the saved Expert Export settings. (Ctrl+Alt+Shift+E).
+OPEN_Standard.idw=PASS | C:\Users\Public\Documents\Autodesk\Inventor 2027\Templates\en-US\Standard.idw
+OPEN_Standard.iam=PASS | C:\Users\Public\Documents\Autodesk\Inventor 2027\Templates\en-US\Standard.iam
+OPEN_Standard.ipt=PASS | C:\Users\Public\Documents\Autodesk\Inventor 2027\Templates\en-US\Standard.ipt
+UIA_TAB_VISIBLE=PASS | ExpertExportTab
+UIA_TAB_INVOKE=PASS
+UIA_BUTTON_ExpertExport_QuickExportBtn=PASS | Quick Export
+UIA_BUTTON_ExpertExport_RunBtn=PASS | Expert Export
+UIA_BUTTON_ExpertExport_HelpBtn=PASS | Help
+UIA_BUTTON_ExpertExport_SupportBtn=PASS | Support
+UIA_BUTTON_ExpertExport_FeedbackBtn=PASS | Feedback
+ACTIVATE_LOG=PASS | 18.12.2026 20:33:50 +01:00 | Activate: PASS v0.8.6; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+
+RESULT: PASS
+EVIDENCE: D:\www\ExpertExport-Phase15-RibbonRuntime-20261218-203327-910
+UTC: 2026-12-18T19:35:46.8105655Z
+CLIPBOARD: PASS

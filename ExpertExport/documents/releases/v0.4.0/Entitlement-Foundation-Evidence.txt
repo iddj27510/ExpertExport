@@ -1,0 +1,35 @@
+EXPERT EXPORT - V0.4.0 ENTITLEMENT FOUNDATION EVIDENCE
+Updated: 2026-12-15
+Status: IMPLEMENTED; UNIT AND BUILD VERIFIED; RUNTIME NOT RUN
+Source HEAD: f1876f71477b03073ea46281c7bf2560afa17415
+
+IMPLEMENTED
+- Edition enum: Free and Pro.
+- Feature enum for current Free and planned Pro capabilities.
+- Deterministic FeatureCatalog with Implemented/Planned metadata.
+- Offline LicenseEntitlement with mandatory Pro expiry.
+- EntitlementService with fail-safe Free behavior.
+- Six entitlement unit tests.
+
+VERIFIED
+- Unit tests: 80/80 PASS.
+- Full multi-target solution build: PASS, 0 warnings, 0 errors.
+- Active source and installer metadata: 0.4.0 / 0.4.0.0.
+- git diff --check: PASS.
+- Commit and push: f1876f71477b03073ea46281c7bf2560afa17415.
+- Remote origin/main matched local HEAD; worktree CLEAN.
+
+NOT IMPLEMENTED / NOT RUN
+- Billing and subscription processing.
+- Network activation or licence checks.
+- UI paywall.
+- Pro feature gating.
+- v0.4.0 installer build and lifecycle.
+- v0.4.0 Inventor runtime.
+- Inventor 2022-2026 and Windows 10 runtime.
+
+SAFETY
+- All existing v0.3.1 DXF functionality remains free and ungated.
+- Basic/Standard/Advanced remain UI complexity preferences.
+- Planned Pro capabilities remain unavailable until implemented.
+- No tag, release, deployment or submission is authorized.

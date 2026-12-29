@@ -1,0 +1,10 @@
+{
+  "timestampUtc": "2026-12-23T06:45:02.9408336Z",
+  "repository": "D:\\projects\\Autodesk\\Add-in\\ExpertExport",
+  "version": "0.8.12",
+  "deployedMainAddInSha256": "3DBF4B3FDFD4A8D1FE34AA5549B2E5B44B4A569288D38A3FEFF25FB9352B97EA",
+  "deployedVersion": "0.8.12.0",
+  "systemDetection": null,
+  "result": "PASS",
+  "evidenceDirectory": "D:\\www\\ExpertExport-Phase6-Runtime-20261223-074413-320"
+}

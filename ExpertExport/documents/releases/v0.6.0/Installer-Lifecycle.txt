@@ -1,0 +1,37 @@
+EXPERT EXPORT | INSTALLER LIFECYCLE V0.6.0
+ACTION: Verify MSI upgrade/repair/uninstall and EXE fresh install/reinstall/uninstall, then restore exact original state.
+BACKUP: D:\ExpertExport-Source-Backups\installer-lifecycle-v06-20261216-021526
+EVIDENCE: D:\www\ExpertExport-InstallerLifecycle-v06-20261216-021526
+ORIGINAL_SETTINGS_SHA256: B4D923E070E6D52BB0139C632EEB19EF7D250F93E9F2BF6618B1EEFB70BBAD8A
+CLEAN_TEST_BASELINE: original plugin folders removed after verified backup
+STEP: msi-050-baseline
+MSI_EXIT: /i | 0
+DEPLOYMENT_VERIFY: PASS | version=0.5.0.0 | manifests=1
+STEP: msi-060-upgrade
+MSI_EXIT: /i | 0
+DEPLOYMENT_VERIFY: PASS | version=0.6.0.0 | manifests=1
+SETTINGS_PRESERVED: MSI upgrade
+STEP: msi-060-repair
+MSI_EXIT: /i | 0
+DEPLOYMENT_VERIFY: PASS | version=0.6.0.0 | manifests=1
+SETTINGS_PRESERVED: MSI repair
+STEP: msi-060-uninstall
+UNINSTALL_EXIT: {EB83B99E-FC19-4B8B-934B-542D6C597CF2} | 0
+CLEAN_UNINSTALL: PASS
+SETTINGS_PRESERVED: MSI uninstall
+STEP: exe-060-fresh-install
+EXE_EXIT: 0
+DEPLOYMENT_VERIFY: PASS | version=0.6.0.0 | manifests=1
+STEP: exe-060-reinstall
+EXE_EXIT: 0
+DEPLOYMENT_VERIFY: PASS | version=0.6.0.0 | manifests=1
+SETTINGS_PRESERVED: EXE reinstall
+STEP: exe-060-uninstall
+UNINSTALL_EXIT: C:\ProgramData\Autodesk\ApplicationPlugins\unins000.exe | 0
+CLEAN_UNINSTALL: PASS
+SETTINGS_PRESERVED: EXE uninstall
+RESULT: PASS installer-lifecycle-v06
+NEXT: Restore original state, append lifecycle evidence and finalize release source.
+RESTORED_ADDIN_SHA256: E9A203812943B88BEBD00B0F938A770B8BB4705983D55DFA959555AFBA92B7AD
+RESTORED_SETTINGS_SHA256: B4D923E070E6D52BB0139C632EEB19EF7D250F93E9F2BF6618B1EEFB70BBAD8A
+RESTORE: PASS

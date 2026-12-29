@@ -1,0 +1,40 @@
+<Window x:Class="InventorExport.UI.LocalInsightsNoticeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Expert Export - Local usage insights"
+        Width="620" Height="430" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        Background="{DynamicResource EE.WindowBackground}" Foreground="{DynamicResource EE.Foreground}"
+
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Border Background="{DynamicResource EE.SecondaryBackground}" Margin="12" CornerRadius="10" Padding="20" BorderBrush="{DynamicResource EE.Border}" BorderThickness="1">
+        <StackPanel>
+            <TextBlock Text="Local usage insights" FontSize="24" FontWeight="SemiBold" />
+            <TextBlock Foreground="{DynamicResource EE.Accent}" FontSize="15" Margin="0,6,0,0"
+                       Text="Local only. Nothing is uploaded." />
+            <TextBlock Margin="0,16,0,0" TextWrapping="Wrap"
+                       Text="Expert Export can learn from local exports to suggest an output folder, filename template, export format and source mode, and to warn about repeated failures." />
+            <TextBlock Margin="0,10,0,0" TextWrapping="Wrap"
+                       Text="Stored on this PC: output folder, filename template, format, source mode, success/failure counts and last-used time. No document names, geometry or document contents are stored." />
+            <TextBlock Margin="0,10,0,0" TextWrapping="Wrap"
+                       Text="You can disable learning or delete the local data at any time from the Local Usage Suggestions panel." />
+            <Border Background="{DynamicResource EE.ControlBackground}" BorderBrush="{DynamicResource EE.DisabledBackground}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,16,0,0">
+                <TextBlock Foreground="{DynamicResource EE.MutedForeground}" FontSize="12" TextWrapping="Wrap"
+                           Text="This feature is free. It does not change export settings automatically. Applying a suggestion always requires your explicit action." />
+            </Border>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Content="Disable" x:Name="DisableButton"
+                        AutomationProperties.AutomationId="ExpertExport_DisableLocalInsightsNoticeBtn"
+                        AutomationProperties.Name="Disable local usage insights"
+                        Width="120" Height="36" Click="Disable_Click"
+                        Background="{DynamicResource EE.SecondaryBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.Border}" />
+                <Button Content="Keep enabled" x:Name="KeepEnabledButton"
+                        AutomationProperties.AutomationId="ExpertExport_KeepLocalInsightsNoticeBtn"
+                        AutomationProperties.Name="Keep local usage insights enabled"
+                        Width="140" Height="36" Margin="8,0,0,0" Click="KeepEnabled_Click"
+                        Background="{DynamicResource EE.Success}" Foreground="{DynamicResource EE.AccentForeground}" BorderBrush="{DynamicResource EE.Success}" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

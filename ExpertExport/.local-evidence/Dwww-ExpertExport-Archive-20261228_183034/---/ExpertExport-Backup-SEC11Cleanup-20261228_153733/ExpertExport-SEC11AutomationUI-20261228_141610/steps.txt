@@ -1,0 +1,5 @@
+REQUIRED_FILES=PASS | repository and UI test project
+EXPECTED_GIT_STATE=PASS | bcc24b4dbb12cd35356d93a76a664740bd3ad946
+CLEAN_OR_ALLOWED_TREE_BEFORE=PASS | dirty=2 unexpected=0
+WINDOWS_HOST=PASS | Microsoft Windows NT 10.0.26300.0
+SEC11_AUTOMATION_UI_RUNTIME=FAIL | [xUnit.net 00:00:06.43]     InventorExport.UI.Tests.AutomationWindowUiAutomationTests.AutomationWindowOpensWithExpectedAutomationIdAndCoreControls [FAIL]

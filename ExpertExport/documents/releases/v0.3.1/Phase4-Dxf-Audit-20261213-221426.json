@@ -1,0 +1,1511 @@
+{
+  "reader": "ezdxf",
+  "reader_version": "1.4.5",
+  "file_count": 24,
+  "dxf_versions": [
+    "\"AC1032\""
+  ],
+  "insunits": [
+    "4"
+  ],
+  "measurement": [
+    "1"
+  ],
+  "entity_counts": [
+    "{\"ARC\": 14, \"CIRCLE\": 7, \"LINE\": 44, \"POINT\": 21}"
+  ],
+  "entity_count": [
+    "86"
+  ],
+  "closed_lwpolyline": [
+    "0"
+  ],
+  "closed_polyline": [
+    "0"
+  ],
+  "all_xy_plane": true,
+  "extmin": [
+    "[0.2071069226079025, 9.99999994e-08, 0.0]"
+  ],
+  "extmax": [
+    "[62.76710692260792, 66.52591070553618, 0.0]"
+  ],
+  "used_layers": [
+    "0",
+    "IV_ARC_CENTERS",
+    "IV_BEND",
+    "IV_TANGENT"
+  ],
+  "used_colors": [
+    256
+  ],
+  "used_linetypes": [
+    "BYLAYER"
+  ],
+  "files": [
+    {
+      "file": "A moderately long mounting bracket name for smart column sizing 002.dxf",
+      "bytes": 276612,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 004 with varied name length xxxx.dxf",
+      "bytes": 276529,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 005 with varied name length xxxxx.dxf",
+      "bytes": 276515,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 006 with varied name length xxxxxx.dxf",
+      "bytes": 276608,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 007 with varied name length xxxxxxx.dxf",
+      "bytes": 276535,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 008 with varied name length xxxxxxxx.dxf",
+      "bytes": 276537,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 009 with varied name length xxxxxxxxx.dxf",
+      "bytes": 276499,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 010 with varied name length xxxxxxxxxx.dxf",
+      "bytes": 276517,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 011 with varied name length xxxxxxxxxxx.dxf",
+      "bytes": 276503,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 012 with varied name length xxxxxxxxxxxx.dxf",
+      "bytes": 276610,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 013 with varied name length xxxxxxxxxxxxx.dxf",
+      "bytes": 276515,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 014 with varied name length xxxxxxxxxxxxxx.dxf",
+      "bytes": 276557,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 015 with varied name length xxxxxxxxxxxxxxx.dxf",
+      "bytes": 276642,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 016 with varied name length xxxxxxxxxxxxxxxx.dxf",
+      "bytes": 276515,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 017 with varied name length xxxxxxxxxxxxxxxxx.dxf",
+      "bytes": 276525,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 018 with varied name length xxxxxxxxxxxxxxxxxx.dxf",
+      "bytes": 276527,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 019 with varied name length xxxxxxxxxxxxxxxxxxx.dxf",
+      "bytes": 276429,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 020 with varied name length xxxxxxxxxxxxxxxxxxxx.dxf",
+      "bytes": 276439,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 021 with varied name length xxxxxxxxxxxxxxxxxxxxx.dxf",
+      "bytes": 276541,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 022 with varied name length xxxxxxxxxxxxxxxxxxxxxx.dxf",
+      "bytes": 276505,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 023 with varied name length xxxxxxxxxxxxxxxxxxxxxxx.dxf",
+      "bytes": 276533,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket regression row 024 with varied name length xxxxxxxxxxxxxxxxxxxxxxxx.dxf",
+      "bytes": 276511,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "SheetMetalBracket.dxf",
+      "bytes": 276499,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    },
+    {
+      "file": "Very long sheet metal component description used to verify bounded column autosize and ellipsis behavior Very long sheet metal component descripti.dxf",
+      "bytes": 276572,
+      "dxf_version": "AC1032",
+      "insunits": 4,
+      "measurement": 1,
+      "entity_counts": {
+        "ARC": 14,
+        "CIRCLE": 7,
+        "LINE": 44,
+        "POINT": 21
+      },
+      "entity_count": 86,
+      "closed_lwpolyline": 0,
+      "closed_polyline": 0,
+      "all_xy_plane": true,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ],
+      "used_layers": [
+        "0",
+        "IV_ARC_CENTERS",
+        "IV_BEND",
+        "IV_TANGENT"
+      ],
+      "used_colors": [
+        256
+      ],
+      "used_linetypes": [
+        "BYLAYER"
+      ],
+      "layers": {
+        "0": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_ARC_CENTERS": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_BEND": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "IV_TANGENT": {
+          "color": 7,
+          "linetype": "Continuous"
+        },
+        "Defpoints": {
+          "color": 7,
+          "linetype": "Continuous"
+        }
+      }
+    }
+  ]
+}

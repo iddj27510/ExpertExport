@@ -1,0 +1,522 @@
+{
+  "Product": "Expert Export",
+  "Version": "0.3.1",
+  "Phase": 3,
+  "Suite": "Filesystem",
+  "Timestamp": "2026-12-13T21:57:06.9317034+01:00",
+  "Head": "f6d7cefecbb79963be1e71fc11cb85dee88ef837",
+  "Pass": true,
+  "Checks": [
+    {
+      "Timestamp": "2026-12-13T21:55:31.3790910+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "ADMIN_PRIVILEGES",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:55:31.4007694+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "INVENTOR_EXE_EXISTS",
+      "Passed": true,
+      "Details": "C:\\Program Files\\Autodesk\\Inventor 2027\\Bin\\Inventor.exe"
+    },
+    {
+      "Timestamp": "2026-12-13T21:55:31.4015579+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "SAMPLE_EXISTS",
+      "Passed": true,
+      "Details": "D:\\ExpertExport-CleanVM-Kit\\models\\TestPackage\\Printer-Sheet-Metal\\SheetMetalBracket.ipt"
+    },
+    {
+      "Timestamp": "2026-12-13T21:55:31.4079310+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "NO_EXISTING_INVENTOR",
+      "Passed": true,
+      "Details": "Close all Inventor processes before running this harness."
+    },
+    {
+      "Timestamp": "2026-12-13T21:55:32.5782621+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "INVENTOR_VISIBLE",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:55:46.6184723+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "INVENTOR_UI_WINDOW",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:55:47.9630832+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "ADDIN_TAB",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:55:52.9635774+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "ADDIN_WINDOW",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:55:55.7273850+01:00",
+      "Scenario": "MISSING_OUTPUT_FOLDER",
+      "Check": "INVENTOR_ALIVE_AFTER_COLLECT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:55:56.1624815+01:00",
+      "Scenario": "MISSING_OUTPUT_FOLDER",
+      "Check": "TEMPLATE_APPLIED",
+      "Passed": true,
+      "Details": "Template={doc:Name}"
+    },
+    {
+      "Timestamp": "2026-12-13T21:55:58.4809442+01:00",
+      "Scenario": "MISSING_OUTPUT_FOLDER",
+      "Check": "INVENTOR_ALIVE_AFTER_EXPORT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:55:58.4837377+01:00",
+      "Scenario": "MISSING_OUTPUT_FOLDER",
+      "Check": "EXPORT_RESULT",
+      "Passed": true,
+      "Details": "2026-12-13T21:55:58.3777822+01:00 | BATCH_RESULT=PASS | success=1 | skipped=0 | failed=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:55:58.4863321+01:00",
+      "Scenario": "MISSING_OUTPUT_FOLDER",
+      "Check": "OUTPUT_CREATED",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:00.3193662+01:00",
+      "Scenario": "MISSING_OUTPUT_FOLDER",
+      "Check": "UNC_RO_IS_UNWRITABLE",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:02.0517327+01:00",
+      "Scenario": "UNWRITABLE_OUTPUT_FOLDER",
+      "Check": "INVENTOR_ALIVE_AFTER_COLLECT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:02.4863390+01:00",
+      "Scenario": "UNWRITABLE_OUTPUT_FOLDER",
+      "Check": "TEMPLATE_APPLIED",
+      "Passed": true,
+      "Details": "Template={doc:Name}"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:03.7525398+01:00",
+      "Scenario": "UNWRITABLE_OUTPUT_FOLDER",
+      "Check": "INVENTOR_ALIVE_AFTER_EXPORT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:03.7533668+01:00",
+      "Scenario": "UNWRITABLE_OUTPUT_FOLDER",
+      "Check": "EXPORT_FAILED_CLEANLY",
+      "Passed": true,
+      "Details": "2026-12-13T21:56:03.6869747+01:00 | BATCH_RESULT=FAIL | success=0 | skipped=0 | failed=1"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:03.7545893+01:00",
+      "Scenario": "UNWRITABLE_OUTPUT_FOLDER",
+      "Check": "NO_OUTPUT_FILE",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:05.4325435+01:00",
+      "Scenario": "READ_ONLY_OUTPUT_FILE",
+      "Check": "INVENTOR_ALIVE_AFTER_COLLECT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:05.9019453+01:00",
+      "Scenario": "READ_ONLY_OUTPUT_FILE",
+      "Check": "TEMPLATE_APPLIED",
+      "Passed": true,
+      "Details": "Template={doc:Name}"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:07.5982908+01:00",
+      "Scenario": "READ_ONLY_OUTPUT_FILE",
+      "Check": "INVENTOR_ALIVE_AFTER_EXPORT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:07.6002669+01:00",
+      "Scenario": "READ_ONLY_OUTPUT_FILE",
+      "Check": "EXPORT_RESULT",
+      "Passed": true,
+      "Details": "2026-12-13T21:56:07.5225658+01:00 | BATCH_RESULT=PASS | success=1 | skipped=0 | failed=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:07.6013363+01:00",
+      "Scenario": "READ_ONLY_OUTPUT_FILE",
+      "Check": "VERSIONED_OUTPUT",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:07.6033820+01:00",
+      "Scenario": "READ_ONLY_OUTPUT_FILE",
+      "Check": "ORIGINAL_UNCHANGED",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:09.5567132+01:00",
+      "Scenario": "LOCKED_OUTPUT_FILE",
+      "Check": "INVENTOR_ALIVE_AFTER_COLLECT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:09.9869586+01:00",
+      "Scenario": "LOCKED_OUTPUT_FILE",
+      "Check": "TEMPLATE_APPLIED",
+      "Passed": true,
+      "Details": "Template={doc:Name}"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:11.6858777+01:00",
+      "Scenario": "LOCKED_OUTPUT_FILE",
+      "Check": "INVENTOR_ALIVE_AFTER_EXPORT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:11.6878466+01:00",
+      "Scenario": "LOCKED_OUTPUT_FILE",
+      "Check": "EXPORT_RESULT",
+      "Passed": true,
+      "Details": "2026-12-13T21:56:11.6161358+01:00 | BATCH_RESULT=PASS | success=1 | skipped=0 | failed=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:11.6887322+01:00",
+      "Scenario": "LOCKED_OUTPUT_FILE",
+      "Check": "VERSIONED_OUTPUT",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:11.6911090+01:00",
+      "Scenario": "LOCKED_OUTPUT_FILE",
+      "Check": "ORIGINAL_UNCHANGED",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:11.6959623+01:00",
+      "Scenario": "LONG_PATH",
+      "Check": "PATH_OVER_260",
+      "Passed": true,
+      "Details": "Length=646"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:13.3509730+01:00",
+      "Scenario": "LONG_PATH",
+      "Check": "INVENTOR_ALIVE_AFTER_COLLECT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:13.8016471+01:00",
+      "Scenario": "LONG_PATH",
+      "Check": "TEMPLATE_APPLIED",
+      "Passed": true,
+      "Details": "Template={doc:Name}"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:15.4779547+01:00",
+      "Scenario": "LONG_PATH",
+      "Check": "INVENTOR_ALIVE_AFTER_EXPORT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:15.4884159+01:00",
+      "Scenario": "LONG_PATH",
+      "Check": "EXPORT_RESULT",
+      "Passed": true,
+      "Details": "2026-12-13T21:56:15.3951685+01:00 | BATCH_RESULT=PASS | success=1 | skipped=0 | failed=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:15.5362153+01:00",
+      "Scenario": "LONG_PATH",
+      "Check": "OUTPUT_EXISTS",
+      "Passed": true,
+      "Details": "Files=Mounting Bracket.dxf"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:17.3251208+01:00",
+      "Scenario": "UNICODE_DIACRITICS",
+      "Check": "INVENTOR_ALIVE_AFTER_COLLECT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:17.7557972+01:00",
+      "Scenario": "UNICODE_DIACRITICS",
+      "Check": "TEMPLATE_APPLIED",
+      "Passed": true,
+      "Details": "Template={doc:Name}"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:19.3424672+01:00",
+      "Scenario": "UNICODE_DIACRITICS",
+      "Check": "INVENTOR_ALIVE_AFTER_EXPORT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:19.3449911+01:00",
+      "Scenario": "UNICODE_DIACRITICS",
+      "Check": "EXPORT_RESULT",
+      "Passed": true,
+      "Details": "2026-12-13T21:56:19.3266657+01:00 | BATCH_RESULT=PASS | success=1 | skipped=0 | failed=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:19.3468375+01:00",
+      "Scenario": "UNICODE_DIACRITICS",
+      "Check": "UNICODE_OUTPUT",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:21.1905681+01:00",
+      "Scenario": "UNC_NETWORK_PATH",
+      "Check": "INVENTOR_ALIVE_AFTER_COLLECT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:21.6342805+01:00",
+      "Scenario": "UNC_NETWORK_PATH",
+      "Check": "TEMPLATE_APPLIED",
+      "Passed": true,
+      "Details": "Template={doc:Name}"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:23.3094149+01:00",
+      "Scenario": "UNC_NETWORK_PATH",
+      "Check": "INVENTOR_ALIVE_AFTER_EXPORT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:23.3113461+01:00",
+      "Scenario": "UNC_NETWORK_PATH",
+      "Check": "EXPORT_RESULT",
+      "Passed": true,
+      "Details": "2026-12-13T21:56:23.2268608+01:00 | BATCH_RESULT=PASS | success=1 | skipped=0 | failed=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:23.3185935+01:00",
+      "Scenario": "UNC_NETWORK_PATH",
+      "Check": "UNC_OUTPUT",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:23.3247765+01:00",
+      "Scenario": "ONEDRIVE_FOLDER",
+      "Check": "ONEDRIVE_AVAILABLE",
+      "Passed": true,
+      "Details": "C:\\Users\\iddj2\\OneDrive"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:25.2256367+01:00",
+      "Scenario": "ONEDRIVE_FOLDER",
+      "Check": "INVENTOR_ALIVE_AFTER_COLLECT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:25.6591968+01:00",
+      "Scenario": "ONEDRIVE_FOLDER",
+      "Check": "TEMPLATE_APPLIED",
+      "Passed": true,
+      "Details": "Template={doc:Name}"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:27.4190009+01:00",
+      "Scenario": "ONEDRIVE_FOLDER",
+      "Check": "INVENTOR_ALIVE_AFTER_EXPORT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:27.4208560+01:00",
+      "Scenario": "ONEDRIVE_FOLDER",
+      "Check": "EXPORT_RESULT",
+      "Passed": true,
+      "Details": "2026-12-13T21:56:27.3504577+01:00 | BATCH_RESULT=PASS | success=1 | skipped=0 | failed=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:27.4217798+01:00",
+      "Scenario": "ONEDRIVE_FOLDER",
+      "Check": "ONEDRIVE_OUTPUT",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:30.8683950+01:00",
+      "Scenario": "RESERVED_WINDOWS_FILENAME",
+      "Check": "INVENTOR_ALIVE_AFTER_COLLECT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:31.3112332+01:00",
+      "Scenario": "RESERVED_WINDOWS_FILENAME",
+      "Check": "TEMPLATE_APPLIED",
+      "Passed": true,
+      "Details": "Template=CON"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:33.0059124+01:00",
+      "Scenario": "RESERVED_WINDOWS_FILENAME",
+      "Check": "INVENTOR_ALIVE_AFTER_EXPORT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:33.0075521+01:00",
+      "Scenario": "RESERVED_WINDOWS_FILENAME",
+      "Check": "EXPORT_RESULT",
+      "Passed": true,
+      "Details": "2026-12-13T21:56:32.9177867+01:00 | BATCH_RESULT=PASS | success=1 | skipped=0 | failed=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:33.0104440+01:00",
+      "Scenario": "RESERVED_WINDOWS_FILENAME",
+      "Check": "SANITIZED_OUTPUT",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:35.1238986+01:00",
+      "Scenario": "CASE_INSENSITIVE_COLLISION",
+      "Check": "INVENTOR_ALIVE_AFTER_COLLECT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:35.5663721+01:00",
+      "Scenario": "CASE_INSENSITIVE_COLLISION",
+      "Check": "TEMPLATE_APPLIED",
+      "Passed": true,
+      "Details": "Template={doc:Name}"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:37.6163822+01:00",
+      "Scenario": "CASE_INSENSITIVE_COLLISION",
+      "Check": "INVENTOR_ALIVE_AFTER_EXPORT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:37.6175561+01:00",
+      "Scenario": "CASE_INSENSITIVE_COLLISION",
+      "Check": "EXPORT_RESULT",
+      "Passed": true,
+      "Details": "2026-12-13T21:56:37.5406753+01:00 | BATCH_RESULT=PASS | success=1 | skipped=0 | failed=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:37.6186696+01:00",
+      "Scenario": "CASE_INSENSITIVE_COLLISION",
+      "Check": "VERSIONED_OUTPUT",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:37.6197432+01:00",
+      "Scenario": "CASE_INSENSITIVE_COLLISION",
+      "Check": "ORIGINAL_UNCHANGED",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:37.6296425+01:00",
+      "Scenario": "DISK_FULL_SIMULATION",
+      "Check": "DISKPART_AVAILABLE",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:40.4652191+01:00",
+      "Scenario": "DISK_FULL_SIMULATION",
+      "Check": "STORAGE_CMDLETS_AVAILABLE",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:51.3719456+01:00",
+      "Scenario": "DISK_FULL_SIMULATION",
+      "Check": "VHD_CREATED",
+      "Passed": true,
+      "Details": "Disk=1 Drive=F Path=D:\\www\\ExpertExport-v031-Phase3-Filesystem-20261213-215531\\diskfull.vhd"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:51.8927216+01:00",
+      "Scenario": "DISK_FULL_SIMULATION",
+      "Check": "FREE_SPACE_BELOW_DXF_SIZE",
+      "Passed": true,
+      "Details": "FreeBytes=131072"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:55.3745546+01:00",
+      "Scenario": "DISK_FULL_SIMULATION",
+      "Check": "INVENTOR_ALIVE_AFTER_COLLECT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:56:55.8222489+01:00",
+      "Scenario": "DISK_FULL_SIMULATION",
+      "Check": "TEMPLATE_APPLIED",
+      "Passed": true,
+      "Details": "Template={doc:Name}"
+    },
+    {
+      "Timestamp": "2026-12-13T21:57:03.4929709+01:00",
+      "Scenario": "DISK_FULL_SIMULATION",
+      "Check": "INVENTOR_ALIVE_AFTER_EXPORT",
+      "Passed": true,
+      "Details": "PID=32600 Responding=True"
+    },
+    {
+      "Timestamp": "2026-12-13T21:57:03.4950172+01:00",
+      "Scenario": "DISK_FULL_SIMULATION",
+      "Check": "EXPORT_FAILED_CLEANLY",
+      "Passed": true,
+      "Details": "2026-12-13T21:57:03.3765003+01:00 | BATCH_RESULT=FAIL | success=0 | skipped=0 | failed=1"
+    },
+    {
+      "Timestamp": "2026-12-13T21:57:03.4957221+01:00",
+      "Scenario": "DISK_FULL_SIMULATION",
+      "Check": "NO_OUTPUT_FILE",
+      "Passed": true,
+      "Details": ""
+    }
+  ]
+}

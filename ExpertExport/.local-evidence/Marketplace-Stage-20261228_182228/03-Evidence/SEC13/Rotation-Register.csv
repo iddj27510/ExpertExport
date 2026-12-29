@@ -1,0 +1,2 @@
+recordType,dateUtc,certificateProfile,thumbprint,serialNumber,action,reason,evidence
+BASELINE,2026-12-28,Azure Artifact Signing Public Trust,PENDING,PENDING,service-managed daily renewal,accepted production signing model,Production-Signing-Decision.md

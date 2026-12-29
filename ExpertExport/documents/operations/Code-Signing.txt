@@ -1,0 +1,26 @@
+=== EXPERT EXPORT RELEASE TRUTH 0.8.16 ===
+Version: 0.8.16
+Status: PUBLISHED PRERELEASE
+Tag: v0.8.16
+Release commit: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+Installers: ExpertExport-Release-0.8.16.zip | ExpertExport-Setup-0.8.16.exe | ExpertExport-Setup-0.8.16.msi
+=== END EXPORT RELEASE TRUTH 0.8.16 ===
+
+# Expert Export Code Signing
+
+Updated: 2026-12-28
+Status: CURRENT
+
+- v0.8.16 is published as a GitHub prerelease.
+- Published v0.8.16 EXE and MSI are unsigned (`NotSigned`) under the zero-cost `UNSIGNED_PUBLIC` policy.
+- Do not describe the v0.8.16 installers as development-signed or production-signed.
+- Production signing and trusted Authenticode certificate procurement remain OPEN.
+- VirusTotal vendor review and SmartScreen evidence remain OPEN.
+- Published release assets and hashes remain immutable.
+- Keep private keys, certificates, passwords and local signing configuration out of source and handover packages.
+
+## Historical v0.8.15 signing state
+
+- v0.8.15 was published as a GitHub prerelease.
+- Published v0.8.15 EXE/MSI used a development self-signed certificate.
+- That historical signing state does not apply to v0.8.16.

@@ -1,0 +1,24 @@
+{
+  "id": "sheet-metal-dxf",
+  "wait": true,
+  "verify": true,
+  "timeoutSeconds": 600,
+  "actions": [
+    {
+      "type": "export",
+      "source": "D:\\Parts\\Bracket.ipt",
+      "output": "D:\\DXF",
+      "format": "DXF",
+      "fileNameTemplate": "{doc:Name}",
+      "collisionMode": "VERSION",
+      "dxfVersion": "2018"
+    },
+    {
+      "type": "export",
+      "source": "D:\\Parts",
+      "output": "D:\\DXF",
+      "format": "DXF",
+      "recursive": false
+    }
+  ]
+}

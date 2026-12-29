@@ -1,0 +1,99 @@
+EXPERT EXPORT - PUBLISH ALL
+EXPERT EXPORT - PUBLISH ALL
+Timestamp: 2026-12-28T17:02:43.7906916+01:00
+
+
+STEP: Restore
+  Determining projects to restore...   Restored D:\projects\Autodesk\Add-in\ExpertExport\src\Automation\ExpertExport.Automation.Cli\ExpertExport.Automation.Cli.csproj (in 647 ms).   Restored D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.Engines.Tests\InventorExport.Engines.Tests.csproj (in 647 ms).   5 of 7 projects are up-to-date for restore.
+STEP RESULT: PASS
+
+STEP: Clean Release
+
+STEP RESULT: PASS
+
+STEP: Publish net48
+  Determining projects to restore...   All projects are up-to-date for restore.   InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net48\InventorExport.Core.dll   InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\net48\InventorExport.Engines.dll   InventorExport.UI -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\UI\bin\Release\net48\InventorExport.UI.dll   InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\bin\Release\net48\InventorExport.MainAddIn.dll   InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\artifacts\publish\net48\
+STEP RESULT: PASS
+VERIFIED: net48\InventorExport.MainAddIn.dll | SHA256=F463B5594354ACC9E18F3718A7EE58B34AC0280C0DDDC2C3E546D46ADB536093
+VERIFIED: net48\InventorExport.Core.dll | SHA256=C21B080592F70903F087A2E86FAE3932B3B3DC8C446AD13A4570C5F27835B7C2
+VERIFIED: net48\InventorExport.UI.dll | SHA256=CCC4701F9F145FF6F579062DA4C4D05D4D3E2D603F258F294678CCA8A95046AB
+VERIFIED: net48\InventorExport.Engines.dll | SHA256=A40E5F96DFF8196395BC022DE8EC956E8F1B41C62D32DC28207BBB629B398E81
+VERIFIED: net48\ExpertExport.Inventor.addin | SHA256=3BAE3C5E27F16790455E1AF4C7BDB8120857442A4D9236FE17CFB506B1F7307E
+
+STEP: Publish net8.0-windows
+  Determining projects to restore...   All projects are up-to-date for restore.   InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net8.0-windows\InventorExport.Core.dll   InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\netstandard2.1\InventorExport.Core.dll   InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\netstandard2.1\InventorExport.Engines.dll   InventorExport.UI -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\UI\bin\Release\net8.0-windows\InventorExport.UI.dll   InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\bin\Release\net8.0-windows\InventorExport.MainAddIn.dll   InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\artifacts\publish\net8.0-windows\
+STEP RESULT: PASS
+VERIFIED: net8.0-windows\InventorExport.MainAddIn.dll | SHA256=71348A7A92EEF617DBF89B03B0DF16D1464BEC05CA1258919E802AEC73C25971
+VERIFIED: net8.0-windows\InventorExport.Core.dll | SHA256=77E3229F29900DEA816B5BA3B6F56845F7F3DAAE2841C9256ABCBF25DED32D48
+VERIFIED: net8.0-windows\InventorExport.UI.dll | SHA256=70BFF8EF916028F821100CB66FA6D2A9688C6582063A3A9BA6543EAE201A5F31
+VERIFIED: net8.0-windows\InventorExport.Engines.dll | SHA256=20BCCBE4D722DBF8E8A486C9ADCDDA51AF2DD366EDB999BBF932B59A332077BB
+VERIFIED: net8.0-windows\ExpertExport.Inventor.addin | SHA256=3BAE3C5E27F16790455E1AF4C7BDB8120857442A4D9236FE17CFB506B1F7307E
+VERIFIED: net8.0-windows\InventorExport.MainAddIn.deps.json | SHA256=AB559B8702E587477321FC0BFAA428F3733ADA3BE9CD3A74A5D5998BA94FD2B6
+
+STEP: Publish net10.0-windows
+  Determining projects to restore...   All projects are up-to-date for restore.   InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net10.0-windows\InventorExport.Core.dll   InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\netstandard2.1\InventorExport.Core.dll   InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\netstandard2.1\InventorExport.Engines.dll   InventorExport.UI -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\UI\bin\Release\net10.0-windows\InventorExport.UI.dll   InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\bin\Release\net10.0-windows\InventorExport.MainAddIn.dll   InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\artifacts\publish\net10.0-windows\
+STEP RESULT: PASS
+VERIFIED: net10.0-windows\InventorExport.MainAddIn.dll | SHA256=3614045056FF596118ECA43B7325B0DF71ABB9FE786FF45CFC6AC000FCCB13D1
+VERIFIED: net10.0-windows\InventorExport.Core.dll | SHA256=1A2A77659DB13B2C8768082E42B53031CBFCDB14BC17C65CBC7AA49AFC354C2A
+VERIFIED: net10.0-windows\InventorExport.UI.dll | SHA256=BCDC341013962B9AD6B97A056578AAEBC53B218147E2AE04F2161C9619E9DA0B
+VERIFIED: net10.0-windows\InventorExport.Engines.dll | SHA256=20BCCBE4D722DBF8E8A486C9ADCDDA51AF2DD366EDB999BBF932B59A332077BB
+VERIFIED: net10.0-windows\ExpertExport.Inventor.addin | SHA256=3BAE3C5E27F16790455E1AF4C7BDB8120857442A4D9236FE17CFB506B1F7307E
+VERIFIED: net10.0-windows\InventorExport.MainAddIn.deps.json | SHA256=7B80D7DD4DCE681C7EC7836D71759E33AA0670295485F33C3308FB74D1661EFD
+
+STEP: Publish Automation CLI
+  Determining projects to restore...   All projects are up-to-date for restore.   InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net8.0\InventorExport.Core.dll   InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\netstandard2.1\InventorExport.Core.dll   InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\netstandard2.1\InventorExport.Engines.dll   ExpertExport.Automation.Cli -> D:\projects\Autodesk\Add-in\ExpertExport\src\Automation\ExpertExport.Automation.Cli\bin\Release\net8.0\ExpertExport.Automation.Cli.dll   ExpertExport.Automation.Cli -> D:\projects\Autodesk\Add-in\ExpertExport\artifacts\automation\
+STEP RESULT: PASS
+VERIFIED: automation\ExpertExport.Automation.Cli.dll | SHA256=ED926E6CAC3F3580BC6E5088273BA39A12DF444A6BD5915117F948074AF20310
+
+RESULT: PASS
+NEXT: Run deploy.ps1.
+CLIPBOARD: PASS
+EXPERT EXPORT - PUBLISH ALL
+Timestamp: 2026-12-28T17:02:43.7906916+01:00
+
+
+STEP: Restore
+  Determining projects to restore...   Restored D:\projects\Autodesk\Add-in\ExpertExport\src\Automation\ExpertExport.Automation.Cli\ExpertExport.Automation.Cli.csproj (in 647 ms).   Restored D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.Engines.Tests\InventorExport.Engines.Tests.csproj (in 647 ms).   5 of 7 projects are up-to-date for restore.
+STEP RESULT: PASS
+
+STEP: Clean Release
+
+STEP RESULT: PASS
+
+STEP: Publish net48
+  Determining projects to restore...   All projects are up-to-date for restore.   InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net48\InventorExport.Core.dll   InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\net48\InventorExport.Engines.dll   InventorExport.UI -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\UI\bin\Release\net48\InventorExport.UI.dll   InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\bin\Release\net48\InventorExport.MainAddIn.dll   InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\artifacts\publish\net48\
+STEP RESULT: PASS
+VERIFIED: net48\InventorExport.MainAddIn.dll | SHA256=F463B5594354ACC9E18F3718A7EE58B34AC0280C0DDDC2C3E546D46ADB536093
+VERIFIED: net48\InventorExport.Core.dll | SHA256=C21B080592F70903F087A2E86FAE3932B3B3DC8C446AD13A4570C5F27835B7C2
+VERIFIED: net48\InventorExport.UI.dll | SHA256=CCC4701F9F145FF6F579062DA4C4D05D4D3E2D603F258F294678CCA8A95046AB
+VERIFIED: net48\InventorExport.Engines.dll | SHA256=A40E5F96DFF8196395BC022DE8EC956E8F1B41C62D32DC28207BBB629B398E81
+VERIFIED: net48\ExpertExport.Inventor.addin | SHA256=3BAE3C5E27F16790455E1AF4C7BDB8120857442A4D9236FE17CFB506B1F7307E
+
+STEP: Publish net8.0-windows
+  Determining projects to restore...   All projects are up-to-date for restore.   InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net8.0-windows\InventorExport.Core.dll   InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\netstandard2.1\InventorExport.Core.dll   InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\netstandard2.1\InventorExport.Engines.dll   InventorExport.UI -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\UI\bin\Release\net8.0-windows\InventorExport.UI.dll   InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\bin\Release\net8.0-windows\InventorExport.MainAddIn.dll   InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\artifacts\publish\net8.0-windows\
+STEP RESULT: PASS
+VERIFIED: net8.0-windows\InventorExport.MainAddIn.dll | SHA256=71348A7A92EEF617DBF89B03B0DF16D1464BEC05CA1258919E802AEC73C25971
+VERIFIED: net8.0-windows\InventorExport.Core.dll | SHA256=77E3229F29900DEA816B5BA3B6F56845F7F3DAAE2841C9256ABCBF25DED32D48
+VERIFIED: net8.0-windows\InventorExport.UI.dll | SHA256=70BFF8EF916028F821100CB66FA6D2A9688C6582063A3A9BA6543EAE201A5F31
+VERIFIED: net8.0-windows\InventorExport.Engines.dll | SHA256=20BCCBE4D722DBF8E8A486C9ADCDDA51AF2DD366EDB999BBF932B59A332077BB
+VERIFIED: net8.0-windows\ExpertExport.Inventor.addin | SHA256=3BAE3C5E27F16790455E1AF4C7BDB8120857442A4D9236FE17CFB506B1F7307E
+VERIFIED: net8.0-windows\InventorExport.MainAddIn.deps.json | SHA256=AB559B8702E587477321FC0BFAA428F3733ADA3BE9CD3A74A5D5998BA94FD2B6
+
+STEP: Publish net10.0-windows
+  Determining projects to restore...   All projects are up-to-date for restore.   InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net10.0-windows\InventorExport.Core.dll   InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\netstandard2.1\InventorExport.Core.dll   InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\netstandard2.1\InventorExport.Engines.dll   InventorExport.UI -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\UI\bin\Release\net10.0-windows\InventorExport.UI.dll   InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\bin\Release\net10.0-windows\InventorExport.MainAddIn.dll   InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\artifacts\publish\net10.0-windows\
+STEP RESULT: PASS
+VERIFIED: net10.0-windows\InventorExport.MainAddIn.dll | SHA256=3614045056FF596118ECA43B7325B0DF71ABB9FE786FF45CFC6AC000FCCB13D1
+VERIFIED: net10.0-windows\InventorExport.Core.dll | SHA256=1A2A77659DB13B2C8768082E42B53031CBFCDB14BC17C65CBC7AA49AFC354C2A
+VERIFIED: net10.0-windows\InventorExport.UI.dll | SHA256=BCDC341013962B9AD6B97A056578AAEBC53B218147E2AE04F2161C9619E9DA0B
+VERIFIED: net10.0-windows\InventorExport.Engines.dll | SHA256=20BCCBE4D722DBF8E8A486C9ADCDDA51AF2DD366EDB999BBF932B59A332077BB
+VERIFIED: net10.0-windows\ExpertExport.Inventor.addin | SHA256=3BAE3C5E27F16790455E1AF4C7BDB8120857442A4D9236FE17CFB506B1F7307E
+VERIFIED: net10.0-windows\InventorExport.MainAddIn.deps.json | SHA256=7B80D7DD4DCE681C7EC7836D71759E33AA0670295485F33C3308FB74D1661EFD
+
+STEP: Publish Automation CLI
+  Determining projects to restore...   All projects are up-to-date for restore.   InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net8.0\InventorExport.Core.dll   InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\netstandard2.1\InventorExport.Core.dll   InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\netstandard2.1\InventorExport.Engines.dll   ExpertExport.Automation.Cli -> D:\projects\Autodesk\Add-in\ExpertExport\src\Automation\ExpertExport.Automation.Cli\bin\Release\net8.0\ExpertExport.Automation.Cli.dll   ExpertExport.Automation.Cli -> D:\projects\Autodesk\Add-in\ExpertExport\artifacts\automation\
+STEP RESULT: PASS
+VERIFIED: automation\ExpertExport.Automation.Cli.dll | SHA256=ED926E6CAC3F3580BC6E5088273BA39A12DF444A6BD5915117F948074AF20310
+
+RESULT: PASS
+NEXT: Run deploy.ps1.
+CLIPBOARD: PASS

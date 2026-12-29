@@ -1,0 +1,130 @@
+EXPERT EXPORT - PHASE 16 DEPLOY AND INVENTOR 2027 RUNTIME VERIFICATION
+TIMESTAMP_UTC=2026-12-23T22:28:51.4643910Z
+EXPECTED_FRAMEWORK=net10.0-windows
+REPOSITORY=D:\projects\Autodesk\Add-in\ExpertExport
+EVIDENCE=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_232851
+SCRIPT_SHA256=7DAB3969A4ADA11598D4EC90A1D53FAD55DBA9D2A8AE63F0D6A816AA9B8C153B
+FRAMEWORK_YEAR_MAPPING=PASS | year=2027 framework=net10.0-windows expected=net10.0-windows
+POSITIVE_FIXTURE=PASS | D:\projects\Autodesk\- samples\Autodesk\inventor-sheet-metal-punchtool-new-ide-files\Metric\DimpleSimple_Metric.ipt
+ASSEMBLY_TEMPLATE=PASS | C:\Users\Public\Documents\Autodesk\Inventor 2027\Templates\en-US\Standard.iam
+INVENTOR_EXECUTABLE=PASS | C:\Program Files\Autodesk\Inventor 2027\Bin\Inventor.exe
+INVENTOR_PROCESSES=1
+PUBLISH=PASS | exit=0 log=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_232851\Publish.log
+PUBLISH_FILE_InventorExport.MainAddIn.dll=PASS | InventorExport.MainAddIn.dll
+PUBLISH_FILE_InventorExport.Core.dll=PASS | InventorExport.Core.dll
+PUBLISH_FILE_InventorExport.UI.dll=PASS | InventorExport.UI.dll
+PUBLISH_FILE_InventorExport.Engines.dll=PASS | InventorExport.Engines.dll
+PUBLISH_FILE_InventorExport.MainAddIn.deps.json=PASS | InventorExport.MainAddIn.deps.json
+PUBLISH_FILE_ExpertExport.Inventor.addin=PASS | ExpertExport.Inventor.addin
+BUILT_MAINADDIN_SHA256=30FC955124944414320CFB42CB82F1AEB0FEB31F079BDA53AB444FE037D50C23
+DEPLOYED_MAINADDIN_SHA256=30FC955124944414320CFB42CB82F1AEB0FEB31F079BDA53AB444FE037D50C23
+MISSING_DEPLOYED_FILES=
+DEPLOYED_HASH_MISMATCHES=0
+INVENTOR_STOP_REQUESTED processes=1
+INVENTOR_QUIT_TIMEOUT=42052
+INVENTOR_FORCE_STOP_REQUESTED=only test documents were open
+INVENTOR_STOPPED_FOR_DEPLOY=PASS
+INVENTOR_CLOSED_BEFORE_RUNTIME=PASS | running=0
+DEPLOYMENT_REUSED=PASS | all required deployed files match the new build
+AUTOMATION_CLI=PASS | D:\projects\Autodesk\Add-in\ExpertExport\src\Automation\ExpertExport.Automation.Cli\bin\Release\net8.0\ExpertExport.Automation.Cli.dll
+ACTIVATION_LOG_PATH=C:\Users\iddj2\AppData\Local\ExpertExport\logs\ExpertExport-2026-12-23.log
+INVENTOR_STARTED_BY_SCRIPT=True
+INVENTOR_COM_READY=PASS | System.__ComObject
+SYSTEM_DETECTION_LOG=PASS | 2026-12-23T23:30:13.657+01:00 | INFO | thread=6(.NET TP Worker) | AddInRuntime..ctor | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.5; Apprentice=NOT_INSTALLED
+INVENTOR_2027_DETECTED=PASS | expected=2027 year=2027
+VAULT_DETECTED=NOT_INSTALLED
+VAULT_STATE=PASS | expected=NOT_INSTALLED actual=NOT_INSTALLED
+INVENTOR_SILENT_OPERATION=PASS | previous=False
+AUTOMATION_V1_COMMANDS=PASS | missing=
+POSITIVE_EXPORT_WARMUP=BEGIN | seconds=10
+POSITIVE_EXPORT_WARMUP=PASS
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Pending error= elapsed=0s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Processing error= elapsed=2s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Processing error= elapsed=5s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Processing error= elapsed=7s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Processing error= elapsed=9s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Processing error= elapsed=11s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Processing error= elapsed=14s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Processing error= elapsed=16s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Processing error= elapsed=18s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Processing error= elapsed=20s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Processing error= elapsed=22s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Processing error= elapsed=25s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Processing error= elapsed=27s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Processing error= elapsed=29s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Processing error= elapsed=31s
+JOB_POLL id=129472919ad344b8afa624d8d50a85f4 status=Succeeded error= elapsed=33s
+POSITIVE_DXF=PASS | id=129472919ad344b8afa624d8d50a85f4 status=Succeeded error=
+POSITIVE_DXF_FILE=PASS | files=1
+JOB_POLL id=3394f53bc30f421c9bd06bd6d9f83e4c status=Pending error= elapsed=0s
+JOB_POLL id=3394f53bc30f421c9bd06bd6d9f83e4c status=Processing error= elapsed=2s
+JOB_POLL id=3394f53bc30f421c9bd06bd6d9f83e4c status=Succeeded error= elapsed=5s
+POSITIVE_STEP=PASS | id=3394f53bc30f421c9bd06bd6d9f83e4c status=Succeeded error=
+POSITIVE_STEP_FILE=PASS | files=1
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Pending error= elapsed=0s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=2s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=5s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=7s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=9s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=11s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=13s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=16s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=18s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=20s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=22s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=25s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=27s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=29s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=31s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=33s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=36s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=38s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=40s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=42s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=44s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=47s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=49s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=51s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=53s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=55s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=58s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=60s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=62s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=64s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=66s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Processing error= elapsed=69s
+JOB_POLL id=043f3d0c73c044c596796d629a311eaa status=Succeeded error= elapsed=71s
+POSITIVE_PDF=PASS | id=043f3d0c73c044c596796d629a311eaa status=Succeeded error=
+POSITIVE_PDF_FILE=PASS | files=1
+MISSING_PDF_REFERENCE_FILE_ABSENT=PASS | D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_232851\Fixtures\PDF-MissingPart.ipt
+JOB_POLL id=04fa0f8e65cf4a7e9376874a03a45a0d status=Processing error= elapsed=0s
+JOB_POLL id=04fa0f8e65cf4a7e9376874a03a45a0d status=Processing error= elapsed=2s
+JOB_POLL id=04fa0f8e65cf4a7e9376874a03a45a0d status=Failed error=E_MISSING_REFERENCES: The source document has missing references. Resolve them in Inventor before export. elapsed=5s
+MISSING_PDF_BLOCKED=PASS | id=04fa0f8e65cf4a7e9376874a03a45a0d status=Failed error=E_MISSING_REFERENCES: The source document has missing references. Resolve them in Inventor before export.
+MISSING_PDF_NO_OUTPUT=PASS | files=0
+MISSING_STEP_REFERENCE_FILE_ABSENT=PASS | D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_232851\Fixtures\STEP-MissingPart.ipt
+JOB_POLL id=4a4e26c652ce4d3eb5eade6d6f2dfffb status=Pending error= elapsed=0s
+JOB_POLL id=4a4e26c652ce4d3eb5eade6d6f2dfffb status=Processing error= elapsed=2s
+JOB_POLL id=4a4e26c652ce4d3eb5eade6d6f2dfffb status=Processing error= elapsed=5s
+JOB_POLL id=4a4e26c652ce4d3eb5eade6d6f2dfffb status=Processing error= elapsed=7s
+JOB_POLL id=4a4e26c652ce4d3eb5eade6d6f2dfffb status=Failed error=E_MISSING_REFERENCES: The source document has missing references. Resolve them in Inventor before export. elapsed=9s
+MISSING_STEP_BLOCKED=PASS | id=4a4e26c652ce4d3eb5eade6d6f2dfffb status=Failed error=E_MISSING_REFERENCES: The source document has missing references. Resolve them in Inventor before export.
+MISSING_STEP_NO_OUTPUT=PASS | files=0
+DEPENDENCY_LAST_DXF=2026-12-23T23:30:59.441+01:00 | INFO | thread=2(unnamed) | InventorDependencyGuard.LogSnapshot | DEPENDENCIES | format=DXF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=0 | descriptorMissing=0 | references=0 | unresolved=0 | missingKnown=True | missing=False
+DEPENDENCY_LOG_DXF_POSITIVE=PASS | 2026-12-23T23:30:59.441+01:00 | INFO | thread=2(unnamed) | InventorDependencyGuard.LogSnapshot | DEPENDENCIES | format=DXF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=0 | descriptorMissing=0 | references=0 | unresolved=0 | missingKnown=True | missing=False
+DEPENDENCY_LAST_STEP=2026-12-23T23:32:54.373+01:00 | INFO | thread=2(unnamed) | InventorDependencyGuard.LogSnapshot | DEPENDENCIES | format=STEP | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=2 | descriptorMissing=2 | references=0 | unresolved=0 | missingKnown=True | missing=True
+DEPENDENCY_LOG_STEP_POSITIVE=PASS | 2026-12-23T23:31:08.350+01:00 | INFO | thread=2(unnamed) | InventorDependencyGuard.LogSnapshot | DEPENDENCIES | format=STEP | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=0 | descriptorMissing=0 | references=0 | unresolved=0 | missingKnown=True | missing=False
+DEPENDENCY_LAST_PDF=2026-12-23T23:32:36.926+01:00 | INFO | thread=2(unnamed) | InventorDependencyGuard.LogSnapshot | DEPENDENCIES | format=PDF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=2 | descriptorMissing=2 | references=0 | unresolved=0 | missingKnown=True | missing=True
+DEPENDENCY_LOG_PDF_POSITIVE=PASS | 2026-12-23T23:32:22.020+01:00 | INFO | thread=2(unnamed) | InventorDependencyGuard.LogSnapshot | DEPENDENCIES | format=PDF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=0 | descriptorMissing=0 | references=0 | unresolved=0 | missingKnown=True | missing=False
+DEPENDENCY_LOG_STEP_MISSING=PASS | 2026-12-23T23:32:54.373+01:00 | INFO | thread=2(unnamed) | InventorDependencyGuard.LogSnapshot | DEPENDENCIES | format=STEP | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=2 | descriptorMissing=2 | references=0 | unresolved=0 | missingKnown=True | missing=True
+DEPENDENCY_SAFETY_STEP=PASS | 2026-12-23T23:32:54.373+01:00 | INFO | thread=2(unnamed) | InventorDependencyGuard.LogSnapshot | DEPENDENCIES | format=STEP | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=2 | descriptorMissing=2 | references=0 | unresolved=0 | missingKnown=True | missing=True
+DEPENDENCY_RECURSIVE_API_STEP=PASS | 2026-12-23T23:32:54.373+01:00 | INFO | thread=2(unnamed) | InventorDependencyGuard.LogSnapshot | DEPENDENCIES | format=STEP | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=2 | descriptorMissing=2 | references=0 | unresolved=0 | missingKnown=True | missing=True
+DEPENDENCY_LOG_PDF_MISSING=PASS | 2026-12-23T23:32:36.926+01:00 | INFO | thread=2(unnamed) | InventorDependencyGuard.LogSnapshot | DEPENDENCIES | format=PDF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=2 | descriptorMissing=2 | references=0 | unresolved=0 | missingKnown=True | missing=True
+DEPENDENCY_SAFETY_PDF=PASS | 2026-12-23T23:32:36.926+01:00 | INFO | thread=2(unnamed) | InventorDependencyGuard.LogSnapshot | DEPENDENCIES | format=PDF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=2 | descriptorMissing=2 | references=0 | unresolved=0 | missingKnown=True | missing=True
+DEPENDENCY_RECURSIVE_API_PDF=PASS | 2026-12-23T23:32:36.926+01:00 | INFO | thread=2(unnamed) | InventorDependencyGuard.LogSnapshot | DEPENDENCIES | format=PDF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=2 | descriptorMissing=2 | references=0 | unresolved=0 | missingKnown=True | missing=True
+NEXT: review evidence for Inventor 2027 and continue the compatibility matrix.
+INVENTOR_UI_STATE_RESTORED=Pass | SilentOperation=False; ScreenUpdating=True
+
+RESULT=PASS
+EVIDENCE=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_232851
+UTC=2026-12-23T22:32:55.7189059Z

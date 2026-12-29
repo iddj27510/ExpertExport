@@ -1,0 +1,15 @@
+{
+  "id": 38932,
+  "path": "C:\\Program Files\\Autodesk\\Inventor 2027\\Bin\\Inventor.exe",
+  "startTimeUtc": "2026-12-24T09:28:42.7679759Z",
+  "mainWindowHandle": 34605150,
+  "mainWindowTitle": "",
+  "responding": true,
+  "commandLine": "\"C:\\Program Files\\Autodesk\\Inventor 2027\\Bin\\Inventor.exe\" ",
+  "relevantModules": [
+    "InventorExport.Core.dll",
+    "InventorExport.Engines.dll",
+    "InventorExport.MainAddIn.dll",
+    "InventorExport.UI.dll"
+  ]
+}

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Expert Export 0.8.16" Language="1033" Version="0.8.16.0" Manufacturer="Jugoslav Ilic" UpgradeCode="{2B7A6F4C-7E2D-4E4F-9D8A-8F0C6D5E7A91}">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" Platform="x64" />
+
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of Expert Export is already installed." />
+    <Property Id="ARPPRODUCTICON" Value="ExpertExportIcon" />
+    <Icon Id="ExpertExportIcon" SourceFile="..\assets\ExpertExport.ico" />
+
+    <MediaTemplate EmbedCab="yes" />
+
+
+    <UIRef Id="WixUI_Minimal" />
+    <UIRef Id="WixUI_ErrorProgressText" />
+    <WixVariable Id="WixUILicenseRtf" Value="license.rtf" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="CommonAppDataFolder">
+        <Directory Id="Autodesk" Name="Autodesk">
+          <Directory Id="ApplicationPlugins" Name="ApplicationPlugins">
+            <Directory Id="PLUGIN2022" Name="ExpertExport-2022" />
+            <Directory Id="PLUGIN2023" Name="ExpertExport-2023" />
+            <Directory Id="PLUGIN2024" Name="ExpertExport-2024" />
+            <Directory Id="PLUGIN2025" Name="ExpertExport-2025" />
+            <Directory Id="PLUGIN2026" Name="ExpertExport-2026" />
+            <Directory Id="PLUGIN2027" Name="ExpertExport-2027" />
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <Property Id="INVENTOR2022INSTALLED" Secure="yes">
+      <DirectorySearch Id="INVENTOR2022DIR" Path="[ProgramFiles64Folder]Autodesk\Inventor 2022\Bin" Depth="0">
+        <FileSearch Id="INVENTOR2022EXE" Name="Inventor.exe" />
+      </DirectorySearch>
+    </Property>
+    <Property Id="INVENTOR2023INSTALLED" Secure="yes">
+      <DirectorySearch Id="INVENTOR2023DIR" Path="[ProgramFiles64Folder]Autodesk\Inventor 2023\Bin" Depth="0">
+        <FileSearch Id="INVENTOR2023EXE" Name="Inventor.exe" />
+      </DirectorySearch>
+    </Property>
+    <Property Id="INVENTOR2024INSTALLED" Secure="yes">
+      <DirectorySearch Id="INVENTOR2024DIR" Path="[ProgramFiles64Folder]Autodesk\Inventor 2024\Bin" Depth="0">
+        <FileSearch Id="INVENTOR2024EXE" Name="Inventor.exe" />
+      </DirectorySearch>
+    </Property>
+    <Property Id="INVENTOR2025INSTALLED" Secure="yes">
+      <DirectorySearch Id="INVENTOR2025DIR" Path="[ProgramFiles64Folder]Autodesk\Inventor 2025\Bin" Depth="0">
+        <FileSearch Id="INVENTOR2025EXE" Name="Inventor.exe" />
+      </DirectorySearch>
+    </Property>
+    <Property Id="INVENTOR2026INSTALLED" Secure="yes">
+      <DirectorySearch Id="INVENTOR2026DIR" Path="[ProgramFiles64Folder]Autodesk\Inventor 2026\Bin" Depth="0">
+        <FileSearch Id="INVENTOR2026EXE" Name="Inventor.exe" />
+      </DirectorySearch>
+    </Property>
+    <Property Id="INVENTOR2027INSTALLED" Secure="yes">
+      <DirectorySearch Id="INVENTOR2027DIR" Path="[ProgramFiles64Folder]Autodesk\Inventor 2027\Bin" Depth="0">
+        <FileSearch Id="INVENTOR2027EXE" Name="Inventor.exe" />
+      </DirectorySearch>
+    </Property>
+
+    <Condition Message="Expert Export requires Autodesk Inventor 2022 or newer to be installed.">
+      <![CDATA[Installed OR INVENTOR2022INSTALLED OR INVENTOR2023INSTALLED OR INVENTOR2024INSTALLED OR INVENTOR2025INSTALLED OR INVENTOR2026INSTALLED OR INVENTOR2027INSTALLED]]>
+    </Condition>
+
+    <Feature Id="MainFeature" Title="Expert Export" Level="1">
+      <Feature Id="Inventor2022" Title="Inventor 2022" Level="1">
+        <Condition Level="0">NOT INVENTOR2022INSTALLED</Condition>
+        <ComponentGroupRef Id="ExpertExport2022" />
+        <ComponentRef Id="Cleanup2022" />
+      </Feature>
+      <Feature Id="Inventor2023" Title="Inventor 2023" Level="1">
+        <Condition Level="0">NOT INVENTOR2023INSTALLED</Condition>
+        <ComponentGroupRef Id="ExpertExport2023" />
+        <ComponentRef Id="Cleanup2023" />
+      </Feature>
+      <Feature Id="Inventor2024" Title="Inventor 2024" Level="1">
+        <Condition Level="0">NOT INVENTOR2024INSTALLED</Condition>
+        <ComponentGroupRef Id="ExpertExport2024" />
+        <ComponentRef Id="Cleanup2024" />
+      </Feature>
+      <Feature Id="Inventor2025" Title="Inventor 2025" Level="1">
+        <Condition Level="0">NOT INVENTOR2025INSTALLED</Condition>
+        <ComponentGroupRef Id="ExpertExport2025" />
+        <ComponentRef Id="Cleanup2025" />
+      </Feature>
+      <Feature Id="Inventor2026" Title="Inventor 2026" Level="1">
+        <Condition Level="0">NOT INVENTOR2026INSTALLED</Condition>
+        <ComponentGroupRef Id="ExpertExport2026" />
+        <ComponentRef Id="Cleanup2026" />
+      </Feature>
+      <Feature Id="Inventor2027" Title="Inventor 2027" Level="1">
+        <Condition Level="0">NOT INVENTOR2027INSTALLED</Condition>
+        <ComponentGroupRef Id="ExpertExport2027" />
+        <ComponentRef Id="Cleanup2027" />
+      </Feature>
+    </Feature>
+
+    <Component Id="Cleanup2022" Guid="{D1A9B4C2-7E2A-4E6F-9E0B-1A2C3D4E5F61}" Directory="PLUGIN2022" Win64="yes">
+      <RemoveFolder Id="RemovePlugin2022" On="uninstall" />
+      <RegistryValue Root="HKLM" Key="Software\ExpertExport\MSI" Name="Inventor2022" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+    <Component Id="Cleanup2023" Guid="{D1A9B4C2-7E2A-4E6F-9E0B-1A2C3D4E5F62}" Directory="PLUGIN2023" Win64="yes">
+      <RemoveFolder Id="RemovePlugin2023" On="uninstall" />
+      <RegistryValue Root="HKLM" Key="Software\ExpertExport\MSI" Name="Inventor2023" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+    <Component Id="Cleanup2024" Guid="{D1A9B4C2-7E2A-4E6F-9E0B-1A2C3D4E5F63}" Directory="PLUGIN2024" Win64="yes">
+      <RemoveFolder Id="RemovePlugin2024" On="uninstall" />
+      <RegistryValue Root="HKLM" Key="Software\ExpertExport\MSI" Name="Inventor2024" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+    <Component Id="Cleanup2025" Guid="{D1A9B4C2-7E2A-4E6F-9E0B-1A2C3D4E5F64}" Directory="PLUGIN2025" Win64="yes">
+      <RemoveFolder Id="RemovePlugin2025" On="uninstall" />
+      <RegistryValue Root="HKLM" Key="Software\ExpertExport\MSI" Name="Inventor2025" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+    <Component Id="Cleanup2026" Guid="{D1A9B4C2-7E2A-4E6F-9E0B-1A2C3D4E5F65}" Directory="PLUGIN2026" Win64="yes">
+      <RemoveFolder Id="RemovePlugin2026" On="uninstall" />
+      <RegistryValue Root="HKLM" Key="Software\ExpertExport\MSI" Name="Inventor2026" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+    <Component Id="Cleanup2027" Guid="{D1A9B4C2-7E2A-4E6F-9E0B-1A2C3D4E5F66}" Directory="PLUGIN2027" Win64="yes">
+      <RemoveFolder Id="RemovePlugin2027" On="uninstall" />
+      <RegistryValue Root="HKLM" Key="Software\ExpertExport\MSI" Name="Inventor2027" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Product>
+</Wix>

@@ -1,0 +1,33 @@
+EXPERT EXPORT - v0.0.13 RELEASE POWERSHELL RUNBOOK
+Updated: 2026-12-12
+Status: PUBLISHED / VERIFIED
+
+PREREQUISITES
+- Inventor 2027 installed.
+- PowerShell 7, .NET SDKs, Inno Setup 6 and WiX 3.14 available.
+- GitHub CLI authenticated.
+- Administrator for installer smoke.
+- Clean source-only working tree.
+
+FINAL GATES
+1. Build and static validation.
+2. Unit tests.
+3. CI and CodeQL.
+4. Release candidate ZIP validation.
+5. EXE installer smoke.
+6. MSI installer smoke.
+7. Upgrade v0.0.12 -> v0.0.13.
+8. Runtime, DXF and deterministic cancel.
+9. Original deployment restore.
+10. Asset hash verification.
+
+RESULT
+- All gates: PASS.
+- Tag: v0.0.13.
+- Release commit: 37379dd5a2e30d2e83c04dc6873a3e0610ce7051.
+- Current source baseline after release: d130f7acebf18a922c41e0ec42404aec77484764.
+- Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.0.13
+
+PUBLICATION POLICY
+- Explicit user confirmation is required before any future tag, push, release or store submission.
+- Published v0.0.13 assets and tag must not be modified.

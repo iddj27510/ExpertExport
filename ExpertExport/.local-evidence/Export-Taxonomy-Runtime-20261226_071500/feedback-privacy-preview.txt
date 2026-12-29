@@ -1,0 +1,24 @@
+EXPERT EXPORT FEEDBACK PRIVACY PREVIEW
+Category: Bug
+Severity: Medium
+Subject: 
+Attachments: 0
+Contact permission: NO
+Diagnostics: NO
+Export error category: None
+Export recovery action: None
+Export attempts: 0
+Export rolled back: NO
+ZIP compression: Standard (Optimal)
+
+PACKAGE ENTRIES
+REPORT       feedback.txt
+MANIFEST     manifest.json
+ENVIRONMENT  environment.txt
+HASHES       SHA256SUMS.txt
+
+PRIVACY
+- Original image names and paths are not included.
+- Images are re-encoded as PNG to remove metadata.
+- Screenshots can contain sensitive information. Review them before sharing.
+- Diagnostics and the history database are not included.

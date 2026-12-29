@@ -1,0 +1,1060 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=" (attempt " space="preserve">
+    <value>(pokus</value>
+  </data>
+  <data name="(none)" space="preserve">
+    <value>(žádný)</value>
+  </data>
+  <data name="/" space="preserve">
+    <value>/</value>
+  </data>
+  <data name="A job id is required." space="preserve">
+    <value>Je vyžadováno ID práce.</value>
+  </data>
+  <data name="About" space="preserve">
+    <value>O</value>
+  </data>
+  <data name="Add selected candidates to the persistent export queue" space="preserve">
+    <value>Přidejte vybrané kandidáty do fronty trvalého exportu</value>
+  </data>
+  <data name="Add to Queue" space="preserve">
+    <value>Přidat do fronty</value>
+  </data>
+  <data name="Advanced: batch/folder, queue, automation and history tools." space="preserve">
+    <value>Pokročilé: nástroje pro dávkování/složku, frontu, automatizaci a historii.</value>
+  </data>
+  <data name="Applies to Feedback, Support and delivery ZIP packages." space="preserve">
+    <value>Platí pro zpětnou vazbu, podporu a doručení balíčků ZIP.</value>
+  </data>
+  <data name="Applies to Feedback, Support and delivery ZIP packages. Standard is the recommended default." space="preserve">
+    <value>Platí pro zpětnou vazbu, podporu a doručení balíčků ZIP. Standardní je doporučená výchozí hodnota.</value>
+  </data>
+  <data name="Apply" space="preserve">
+    <value>Použít</value>
+  </data>
+  <data name="Apply batch find and replace" space="preserve">
+    <value>Použijte dávkové hledání a nahrazení</value>
+  </data>
+  <data name="Apply batch rename to candidate names" space="preserve">
+    <value>Použijte dávkové přejmenování na jména kandidátů</value>
+  </data>
+  <data name="Apply batch rename to output filename template" space="preserve">
+    <value>Použijte dávkové přejmenování na výstupní šablonu názvu souboru</value>
+  </data>
+  <data name="Apply selected preset" space="preserve">
+    <value>Použít vybranou předvolbu</value>
+  </data>
+  <data name="Apply settings" space="preserve">
+    <value>Použít nastavení</value>
+  </data>
+  <data name="Assemblies" space="preserve">
+    <value>Sestavy</value>
+  </data>
+  <data name="Auto Collect" space="preserve">
+    <value>AUTOMATICKÝ SBĚR</value>
+  </data>
+
+  <data name="AUTOMATION" space="preserve">
+    <value>AUTOMATIZACE</value>
+  </data>
+  <data name="Basic: essential output settings with refresh, export, cancel and verify." space="preserve">
+    <value>Základní: základní nastavení výstupu s obnovením, exportem, zrušením a ověřením.</value>
+  </data>
+  <data name="Batch find text" space="preserve">
+    <value>Hromadně vyhledat text</value>
+  </data>
+  <data name="Batch Rename" space="preserve">
+    <value>Dávkové přejmenování</value>
+  </data>
+  <data name="Batch replacement text" space="preserve">
+    <value>Text hromadného nahrazení</value>
+  </data>
+  <data name="BOM CSV" space="preserve">
+    <value>BOM CSV</value>
+  </data>
+  <data name="BOM JSON" space="preserve">
+    <value>BOM JSON</value>
+  </data>
+  <data name="BOM report save failed: " space="preserve">
+    <value>Uložení sestavy kusovníku se nezdařilo:</value>
+  </data>
+  <data name="BOM report save failed: {0}" space="preserve">
+    <value>Uložení sestavy kusovníku se nezdařilo: {0}</value>
+  </data>
+  <data name="BOM report saved: " space="preserve">
+    <value>Výkaz kusovníku uložen:</value>
+  </data>
+  <data name="BOM report saved: {0}" space="preserve">
+    <value>Výpis kusovníku uložen: {0}</value>
+  </data>
+  <data name="BOM report saved: {path}" space="preserve">
+    <value>Přehled kusovníku uložen: {path}</value>
+  </data>
+  <data name="BOM report: choose an existing output folder before saving." space="preserve">
+    <value>Výpis kusovníku: před uložením vyberte existující výstupní složku.</value>
+  </data>
+  <data name="BOM report: no candidates." space="preserve">
+    <value>Zpráva o kusovníku: žádní kandidáti.</value>
+  </data>
+  <data name="BOM total quantity: " space="preserve">
+    <value>Celkové množství kusovníku:</value>
+  </data>
+  <data name="BOM total quantity: {0}" space="preserve">
+    <value>Kusovník celkové množství: {0}</value>
+  </data>
+  <data name="BOM total quantity: {bom.TotalQuantity}" space="preserve">
+    <value>Celkové množství kusovníku: {bom.TotalQuantity}</value>
+  </data>
+  <data name="BY MATERIAL" space="preserve">
+    <value>PODLE MATERIÁLU</value>
+  </data>
+  <data name="BY SCOPE ROOT" space="preserve">
+    <value>PODLE KOŘENU ROZSAHU</value>
+  </data>
+  <data name="BY SOURCE FOLDER" space="preserve">
+    <value>PODLE ZDROJOVÉ SLOŽKY</value>
+  </data>
+  <data name="Cancel" space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="Cancel export" space="preserve">
+    <value>Zrušit export</value>
+  </data>
+  <data name="Cancel requested. Waiting for the current Inventor operation to finish..." space="preserve">
+    <value>Požadováno zrušení. Čekání na dokončení aktuální operace aplikace Inventor...</value>
+  </data>
+  <data name="Candidate names" space="preserve">
+    <value>Jména kandidátů</value>
+  </data>
+  <data name="Candidates" space="preserve">
+    <value>Kandidáti</value>
+  </data>
+  <data name="Candidates: " space="preserve">
+    <value>kandidáti:</value>
+  </data>
+  <data name="Candidates: {0}" space="preserve">
+    <value>Kandidáti: {0}</value>
+  </data>
+  <data name="Canonical (mm)" space="preserve">
+    <value>Kanonický (mm)</value>
+  </data>
+  <data name="Case sensitive" space="preserve">
+    <value>Rozlišují se malá a velká písmena</value>
+  </data>
+  <data name="Case sensitive batch find and replace" space="preserve">
+    <value>Vyhledejte a nahraďte šarže s rozlišováním malých a velkých písmen</value>
+  </data>
+  <data name="Choose the workspace mode that fits the current task." space="preserve">
+    <value>Vyberte režim pracovního prostoru, který odpovídá aktuální úloze.</value>
+  </data>
+  <data name="Clear candidate selection" space="preserve">
+    <value>Jasný výběr kandidátů</value>
+  </data>
+  <data name="Close" space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="Close Expert Export" space="preserve">
+    <value>Zavřete Expert Export</value>
+  </data>
+  <data name="Close session summary" space="preserve">
+    <value>Zavřít shrnutí relace</value>
+  </data>
+  <data name="Close Summary" space="preserve">
+    <value>Zavřít Souhrn</value>
+  </data>
+  <data name="Collect the selected Smart document" space="preserve">
+    <value>Shromážděte vybraný dokument Smart</value>
+  </data>
+  <data name="Collision" space="preserve">
+    <value>Kolize</value>
+  </data>
+  <data name="Collision: " space="preserve">
+    <value>Srážka:</value>
+  </data>
+  <data name="CollisionMode" space="preserve">
+    <value>CollisionMode</value>
+  </data>
+  <data name="Copy" space="preserve">
+    <value>Kopírovat</value>
+  </data>
+  <data name="Copy session summary to clipboard" space="preserve">
+    <value>Zkopírujte souhrn relace do schránky</value>
+  </data>
+  <data name="Create local support handoff for this profile" space="preserve">
+    <value>Vytvořte předání místní podpory pro tento profil</value>
+  </data>
+  <data name="Create Local Support Request" space="preserve">
+    <value>Vytvořit místní žádost o podporu</value>
+  </data>
+  <data name="Create support bundle" space="preserve">
+    <value>Vytvořte podpůrný balíček</value>
+  </data>
+
+  <data name="Creates a local JSON/text support request that can be attached to an email." space="preserve">
+    <value>Vytvoří místní požadavek na podporu JSON/text, který lze připojit k e-mailu.</value>
+  </data>
+  <data name="Creates a timestamped ZIP in the selected output folder. Source files remain untouched." space="preserve">
+    <value>Vytvoří časové razítko ZIP ve vybrané výstupní složce. Zdrojové soubory zůstávají nedotčeny.</value>
+  </data>
+  <data name="csv" space="preserve">
+    <value>csv</value>
+  </data>
+  <data name="Delete" space="preserve">
+    <value>Smazat</value>
+  </data>
+  <data name="Delete Profile" space="preserve">
+    <value>Smazat profil</value>
+  </data>
+  <data name="Delete Schedule" space="preserve">
+    <value>Smazat plán</value>
+  </data>
+  <data name="Delete selected preset" space="preserve">
+    <value>Smazat vybranou předvolbu</value>
+  </data>
+  <data name="Delivery" space="preserve">
+    <value>Doručení</value>
+  </data>
+  <data name="Delivery and local support" space="preserve">
+    <value>Doručení a místní podpora</value>
+  </data>
+  <data name="Description" space="preserve">
+    <value>Popis</value>
+  </data>
+  <data name="Dry-run diff is shown in Naming Preview: NEW, UNCHANGED or SOURCE_NEWER." space="preserve">
+    <value>Rozdíl při běhu nasucho je zobrazen v náhledu pojmenování: NEW, UNCHANGED nebo SOURCE_NEWER.</value>
+  </data>
+  <data name="DXF flat pattern, STEP AP214, PDF or binary STL in millimetres. DXF remains the default." space="preserve">
+    <value>Plochý vzor DXF, STEP AP214, PDF nebo binární STL v milimetrech. DXF zůstává výchozí.</value>
+  </data>
+  <data name="DXF layer name for interior profiles. Default: 0." space="preserve">
+    <value>Název vrstvy DXF pro vnitřní profily. Výchozí: 0.</value>
+  </data>
+  <data name="DXF layer name for the outer profile. Default: 0." space="preserve">
+    <value>Název vrstvy DXF pro vnější profil. Výchozí: 0.</value>
+  </data>
+  <data name="DXF layers" space="preserve">
+    <value>Vrstvy DXF</value>
+  </data>
+  <data name="DXF version" space="preserve">
+    <value>Verze DXF</value>
+  </data>
+  <data name="DxfVersion" space="preserve">
+    <value>DxfVersion</value>
+  </data>
+  <data name="EE.Accent" space="preserve">
+    <value>EE.Přízvuk</value>
+  </data>
+  <data name="EE.Border" space="preserve">
+    <value>EE.Border</value>
+  </data>
+  <data name="EE.Error" space="preserve">
+    <value>EE.Chyba</value>
+  </data>
+  <data name="EE.Foreground" space="preserve">
+    <value>EE.Popředí</value>
+  </data>
+  <data name="EE.MutedForeground" space="preserve">
+    <value>EE.MutedForeground</value>
+  </data>
+  <data name="EE.SecondaryBackground" space="preserve">
+    <value>EE.SecondaryBackground</value>
+  </data>
+  <data name="EE.Success" space="preserve">
+    <value>EE.Úspěch</value>
+  </data>
+  <data name="Eligible open document" space="preserve">
+    <value>Vhodný otevřený dokument</value>
+  </data>
+  <data name="Enabled" space="preserve">
+    <value>Povoleno</value>
+  </data>
+  <data name="Exclude pattern" space="preserve">
+    <value>Vyloučit vzor</value>
+  </data>
+  <data name="EXPERT EXPORT" space="preserve">
+    <value>EXPERTNÍ EXPORT</value>
+  </data>
+  <data name="Expert Export - Quick Export" space="preserve">
+    <value>Expert Export - Rychlý export</value>
+  </data>
+  <data name="EXPERT EXPORT - SESSION SUMMARY" space="preserve">
+    <value>EXPERT EXPORT - SOUHRN SEKCE</value>
+  </data>
+  <data name="Expert Export 0.8.10" space="preserve">
+    <value>Expert Export 0.8.10</value>
+  </data>
+  <data name="Expert Export Automation" space="preserve">
+    <value>Expert Export Automatizace</value>
+  </data>
+  <data name="Export " space="preserve">
+    <value>Exportovat</value>
+  </data>
+  <data name="Export duration: " space="preserve">
+    <value>Trvání exportu:</value>
+  </data>
+  <data name="Export duration: {0}" space="preserve">
+    <value>Doba trvání exportu: {0}</value>
+  </data>
+  <data name="Export duration: {_lastExportDuration.Value:c}" space="preserve">
+    <value>Trvání exportu: {_lastExportDuration.Value:c}</value>
+  </data>
+  <data name="Export Expert Export settings to a local JSON file" space="preserve">
+    <value>Exportujte nastavení Expert Export do místního souboru JSON</value>
+  </data>
+  <data name="Export filename template" space="preserve">
+    <value>Exportovat šablonu názvu souboru</value>
+  </data>
+  <data name="Export format" space="preserve">
+    <value>Formát exportu</value>
+  </data>
+  <data name="Export manifest could not be opened: " space="preserve">
+    <value>Export manifestu nelze otevřít:</value>
+  </data>
+  <data name="Export manifest could not be opened: {0}" space="preserve">
+    <value>Export manifestu nelze otevřít: {0}</value>
+  </data>
+  <data name="Export manifest opened in File Explorer." space="preserve">
+    <value>Export manifestu otevřený v Průzkumníku souborů.</value>
+  </data>
+  <data name="Export manifest: " space="preserve">
+    <value>Exportovat manifest:</value>
+  </data>
+  <data name="Export manifest: {0}" space="preserve">
+    <value>Exportovat manifest: {0}</value>
+  </data>
+  <data name="Export output folder" space="preserve">
+    <value>Export výstupní složky</value>
+  </data>
+  <data name="Export preset" space="preserve">
+    <value>Export předvolby</value>
+  </data>
+  <data name="Export progress" space="preserve">
+    <value>Průběh exportu</value>
+  </data>
+  <data name="Export Result" space="preserve">
+    <value>Exportovat výsledek</value>
+  </data>
+  <data name="Export result: " space="preserve">
+    <value>Exportovat výsledek:</value>
+  </data>
+  <data name="Export result: {0}" space="preserve">
+    <value>Výsledek exportu: {0}</value>
+  </data>
+  <data name="Export result: {ExportSummary}" space="preserve">
+    <value>Exportovat výsledek: {ExportSummary}</value>
+  </data>
+  <data name="Export Settings" space="preserve">
+    <value>Nastavení exportu</value>
+  </data>
+  <data name="Export Status" space="preserve">
+    <value>Stav exportu</value>
+  </data>
+  <data name="Export succeeded, but verification could not run: " space="preserve">
+    <value>Export byl úspěšný, ale ověření nelze spustit:</value>
+  </data>
+  <data name="Export succeeded, but verification failed: " space="preserve">
+    <value>Export byl úspěšný, ale ověření se nezdařilo:</value>
+  </data>
+  <data name="Export succeeded. Verifying output..." space="preserve">
+    <value>Export byl úspěšný. Ověřování výstupu...</value>
+  </data>
+  <data name="Export {0}" space="preserve">
+    <value>Export {0}</value>
+  </data>
+  <data name="Exported: " space="preserve">
+    <value>Exportováno:</value>
+  </data>
+  <data name="Exported: {0}" space="preserve">
+    <value>Exportováno: {0}</value>
+  </data>
+  <data name="Exported: {exported}" space="preserve">
+    <value>Exportováno: {exported}</value>
+  </data>
+  <data name="ExportFormat" space="preserve">
+    <value>ExportFormat</value>
+  </data>
+  <data name="Failed: " space="preserve">
+    <value>Selhalo:</value>
+  </data>
+  <data name="Failed: {0}" space="preserve">
+    <value>Selhalo: {0}</value>
+  </data>
+  <data name="Failed: {failed}" space="preserve">
+    <value>Selhalo: {failed}</value>
+  </data>
+  <data name="Fast" space="preserve">
+    <value>Rychle</value>
+  </data>
+  <data name="Filename" space="preserve">
+    <value>Název souboru</value>
+  </data>
+  <data name="Filename collision mode" space="preserve">
+    <value>Režim kolize názvu souboru</value>
+  </data>
+  <data name="Filename template" space="preserve">
+    <value>Šablona názvu souboru</value>
+  </data>
+  <data name="Find" space="preserve">
+    <value>Najít</value>
+  </data>
+  <data name="Flat writes to one folder. Mirror source folders preserves source subfolders. Per assembly folder groups outputs by parent assembly." space="preserve">
+    <value>Flat zapisuje do jedné složky. Zrcadlit zdrojové složky zachová zdrojové podsložky. Složka pro sestavu seskupuje výstupy podle nadřazené sestavy.</value>
+  </data>
+  <data name="Format" space="preserve">
+    <value>Formát</value>
+  </data>
+  <data name="Format: " space="preserve">
+    <value>Formát:</value>
+  </data>
+  <data name="Generate session summary" space="preserve">
+    <value>Vygenerovat souhrn relace</value>
+  </data>
+  <data name="Generated: " space="preserve">
+    <value>Vygenerováno:</value>
+  </data>
+  <data name="Generated: {0}" space="preserve">
+    <value>Vygenerováno: {0}</value>
+  </data>
+  <data name="Generated: {DateTime.Now:O}" space="preserve">
+    <value>Vygenerováno: {DateTime.Now:O}</value>
+  </data>
+  <data name="Help ▾" space="preserve">
+    <value>Pomoc ▾</value>
+  </data>
+  <data name="Import Expert Export settings from a local JSON file" space="preserve">
+    <value>Importujte nastavení Expert Export z místního souboru JSON</value>
+  </data>
+  <data name="Import Settings" space="preserve">
+    <value>Nastavení importu</value>
+  </data>
+  <data name="Include pattern" space="preserve">
+    <value>Zahrnout vzor</value>
+  </data>
+  <data name="Include subfolders" space="preserve">
+    <value>Zahrnout podsložky</value>
+  </data>
+  <data name="IncludeAssemblies" space="preserve">
+    <value>IncludeAssemblies</value>
+  </data>
+  <data name="IncludeSubfolders" space="preserve">
+    <value>IncludeSubfolders</value>
+  </data>
+  <data name="Input folder" space="preserve">
+    <value>Vstupní složka</value>
+  </data>
+  <data name="Interior profiles layer" space="preserve">
+    <value>Vrstva vnitřních profilů</value>
+  </data>
+  <data name="InteriorProfilesLayer" space="preserve">
+    <value>InteriorProfilesLayer</value>
+  </data>
+  <data name="Issues" space="preserve">
+    <value>Problémy</value>
+  </data>
+  <data name="Issues ({0})" space="preserve">
+    <value>Problémy ({0})</value>
+  </data>
+  <data name="Job was not found." space="preserve">
+    <value>Práce nebyla nalezena.</value>
+  </data>
+  <data name="json" space="preserve">
+    <value>json</value>
+  </data>
+  <data name="Keep created flat pattern in open document" space="preserve">
+    <value>Vytvořený plochý vzor ponechte v otevřeném dokumentu</value>
+  </data>
+  <data name="KeepFlatPattern" space="preserve">
+    <value>KeepFlatPattern</value>
+  </data>
+  <data name="Keyboard Shortcuts" space="preserve">
+    <value>Klávesové zkratky</value>
+  </data>
+  <data name="Language" space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="Last run" space="preserve">
+    <value>Poslední běh</value>
+  </data>
+  <data name="Literal text. Regular-expression characters have no special meaning." space="preserve">
+    <value>Doslovný text. Znaky s regulárním výrazem nemají žádný zvláštní význam.</value>
+  </data>
+  <data name="Local support handoff" space="preserve">
+    <value>Předání místní podpory</value>
+  </data>
+  <data name="Material" space="preserve">
+    <value>Materiál</value>
+  </data>
+  <data name="Maximum thickness in millimetres" space="preserve">
+    <value>Maximální tloušťka v milimetrech</value>
+  </data>
+  <data name="Minimum thickness in millimetres" space="preserve">
+    <value>Minimální tloušťka v milimetrech</value>
+  </data>
+  <data name="Mode" space="preserve">
+    <value>Režim</value>
+  </data>
+  <data name="Model State" space="preserve">
+    <value>Modelový stát</value>
+  </data>
+  <data name="Name" space="preserve">
+    <value>Jméno</value>
+  </data>
+  <data name="Name used when saving the current settings as a preset." space="preserve">
+    <value>Název použitý při ukládání aktuálního nastavení jako předvolby.</value>
+  </data>
+  <data name="Naming Preview" space="preserve">
+    <value>Náhled pojmenování</value>
+  </data>
+  <data name="No compression" space="preserve">
+    <value>Žádná komprese</value>
+  </data>
+  <data name="No error detail was provided." space="preserve">
+    <value>Nebyly poskytnuty žádné podrobnosti o chybě.</value>
+  </data>
+  <data name="Off by default. When off, a newly created flat pattern is rolled back after export; the source file is never saved." space="preserve">
+    <value>Ve výchozím nastavení vypnuto. Když je vypnutá, nově vytvořený rozvin se po exportu vrátí zpět; zdrojový soubor se nikdy neuloží.</value>
+  </data>
+  <data name="Open About" space="preserve">
+    <value>Otevřete O aplikaci</value>
+  </data>
+  <data name="Open batch find and replace" space="preserve">
+    <value>Otevřete dávku najít a nahradit</value>
+  </data>
+  <data name="Open Expert Export logs folder" space="preserve">
+    <value>Otevřete složku protokolů Expert Export</value>
+  </data>
+  <data name="Open export output folder" space="preserve">
+    <value>Otevřete výstupní složku pro export</value>
+  </data>
+  <data name="Open export scope selector and preview" space="preserve">
+    <value>Otevřete výběr rozsahu exportu a zobrazte náhled</value>
+  </data>
+  <data name="Open feedback window" space="preserve">
+    <value>Otevřete okno zpětné vazby</value>
+  </data>
+  <data name="Open Help menu" space="preserve">
+    <value>Otevřete nabídku Nápověda</value>
+  </data>
+  <data name="Open keyboard shortcuts" space="preserve">
+    <value>Otevřete klávesové zkratky</value>
+  </data>
+  <data name="Open Logs Folder" space="preserve">
+    <value>Otevřete složku protokolů</value>
+  </data>
+  <data name="Open Manifest" space="preserve">
+    <value>Otevřete Manifest</value>
+  </data>
+  <data name="Open Output Folder" space="preserve">
+    <value>Otevřete výstupní složku</value>
+  </data>
+  <data name="Open Quick Start help" space="preserve">
+    <value>Otevřete nápovědu pro rychlý start</value>
+  </data>
+  <data name="Open Support menu" space="preserve">
+    <value>Otevřete nabídku Podpora</value>
+  </data>
+  <data name="Open system diagnostics" space="preserve">
+    <value>Otevřete diagnostiku systému</value>
+  </data>
+  <data name="Open the latest export manifest in File Explorer" space="preserve">
+    <value>Otevřete nejnovější exportní manifest v Průzkumníku souborů</value>
+  </data>
+  <data name="Open the persistent export queue and watch folder controls" space="preserve">
+    <value>Otevřete stálou exportní frontu a sledujte ovládací prvky složky</value>
+  </data>
+  <data name="Open troubleshooting help" space="preserve">
+    <value>Otevřete nápovědu pro odstraňování problémů</value>
+  </data>
+  <data name="Outer / interior profile layer names" space="preserve">
+    <value>Názvy vrstev vnějšího / vnitřního profilu</value>
+  </data>
+  <data name="Outer profile layer" space="preserve">
+    <value>Vnější profilová vrstva</value>
+  </data>
+  <data name="OuterProfileLayer" space="preserve">
+    <value>Vrstva vnějšího profilu</value>
+  </data>
+  <data name="Output filename template" space="preserve">
+    <value>Šablona výstupního názvu souboru</value>
+  </data>
+  <data name="OUTPUT FILES" space="preserve">
+    <value>VÝSTUPNÍ SOUBORY</value>
+  </data>
+  <data name="Output folder" space="preserve">
+    <value>Výstupní složka</value>
+  </data>
+  <data name="Output folder layout" space="preserve">
+    <value>Rozložení výstupní složky</value>
+  </data>
+  <data name="Output layout" space="preserve">
+    <value>Rozložení výstupu</value>
+  </data>
+  <data name="Output: " space="preserve">
+    <value>výstup:</value>
+  </data>
+  <data name="OutputLayoutMode" space="preserve">
+    <value>OutputLayoutMode</value>
+  </data>
+  <data name="Package Completed Outputs" space="preserve">
+    <value>Výstupy dokončené v balíčku</value>
+  </data>
+  <data name="Package completed queue outputs" space="preserve">
+    <value>Výstupy fronty dokončených balíčků</value>
+  </data>
+  <data name="Package name" space="preserve">
+    <value>Název balíčku</value>
+  </data>
+  <data name="Path" space="preserve">
+    <value>Cesta</value>
+  </data>
+  <data name="Pause" space="preserve">
+    <value>Pauza</value>
+  </data>
+  <data name="Pause export" space="preserve">
+    <value>Pozastavit export</value>
+  </data>
+  <data name="Pre-Flight: select at least one candidate." space="preserve">
+    <value>Před letem: vyberte alespoň jednoho kandidáta.</value>
+  </data>
+  <data name="Pre-Flight: {0} candidate(s) valid and ready for DXF export." space="preserve">
+    <value>Před letem: Kandidát(i) {0} platný a připravený na export DXF.</value>
+  </data>
+  <data name="Pre-Flight: {0} selected candidate(s) failed validation." space="preserve">
+    <value>Před letem: Vybraní kandidáti {0} selhali při ověření.</value>
+  </data>
+  <data name="Pre-Flight: {invalid.Count} selected candidate(s) failed validation." space="preserve">
+    <value>Před letem: {invalid.Count} vybraných kandidátů neprošlo ověřením.</value>
+  </data>
+  <data name="Pre-Flight: {selected.Count} candidate(s) valid and ready for DXF export." space="preserve">
+    <value>Před letem: {selected.Count} kandidátů platných a připravených pro export DXF.</value>
+  </data>
+  <data name="Preset" space="preserve">
+    <value>Přednastaveno</value>
+  </data>
+  <data name="Preset name" space="preserve">
+    <value>Název předvolby</value>
+  </data>
+  <data name="Preview Names" space="preserve">
+    <value>Náhled jmen</value>
+  </data>
+  <data name="Preview planned export filenames" space="preserve">
+    <value>Náhled plánovaných názvů souborů exportu</value>
+  </data>
+  <data name="Profile" space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Profile name" space="preserve">
+    <value>Název profilu</value>
+  </data>
+  <data name="Profiles and rules" space="preserve">
+    <value>Profily a pravidla</value>
+  </data>
+  <data name="Qty" space="preserve">
+    <value>množství</value>
+  </data>
+  <data name="Queue / Watch" space="preserve">
+    <value>Fronta / Sledovat</value>
+  </data>
+  <data name="Queue paused." space="preserve">
+    <value>Fronta pozastavena.</value>
+  </data>
+  <data name="Queued..." space="preserve">
+    <value>Ve frontě...</value>
+  </data>
+  <data name="QueuePaused" space="preserve">
+    <value>QueuePaused</value>
+  </data>
+  <data name="Quick Export" space="preserve">
+    <value>Rychlý export</value>
+  </data>
+  <data name="Quick Export output" space="preserve">
+    <value>Rychlý export výstupu</value>
+  </data>
+  <data name="QUICK EXPORT SETTINGS" space="preserve">
+    <value>QUICK NASTAVENÍ EXPORTU</value>
+  </data>
+  <data name="Quick Export uses these Expert Export settings: " space="preserve">
+    <value>Rychlý export používá tato nastavení Expert Export:</value>
+  </data>
+  <data name="Quick Export uses these Expert Export settings: {0} | {1} | {2} | {3}" space="preserve">
+    <value>Rychlý export používá tato nastavení expertního exportu: {0} | {1} | {2} | {3}</value>
+  </data>
+  <data name="Quick Start" space="preserve">
+    <value>Rychlý start</value>
+  </data>
+  <data name="Ready." space="preserve">
+    <value>Připraveno.</value>
+  </data>
+  <data name="Recurrence" space="preserve">
+    <value>Opakování</value>
+  </data>
+  <data name="Refresh" space="preserve">
+    <value>Obnovit</value>
+  </data>
+  <data name="Refresh candidates" space="preserve">
+    <value>Obnovit kandidáty</value>
+  </data>
+  <data name="Rename" space="preserve">
+    <value>Přejmenovat</value>
+  </data>
+  <data name="Replace" space="preserve">
+    <value>Vyměňte</value>
+  </data>
+  <data name="Replacement may be empty to remove the find text." space="preserve">
+    <value>K odstranění nalezeného textu může být nahrazení prázdné.</value>
+  </data>
+  <data name="Reset" space="preserve">
+    <value>Resetovat</value>
+  </data>
+  <data name="Reset all Expert Export settings and local data to defaults" space="preserve">
+    <value>Obnovte všechna nastavení Expert Export a místní data na výchozí hodnoty</value>
+  </data>
+  <data name="Reset batch find and replace" space="preserve">
+    <value>Obnovit hledání a nahrazení dávky</value>
+  </data>
+  <data name="Reset settings, presets, history and local usage data after confirmation." space="preserve">
+    <value>Po potvrzení resetujte nastavení, předvolby, historii a údaje o místním používání.</value>
+  </data>
+  <data name="Reset to Defaults" space="preserve">
+    <value>Obnovit výchozí</value>
+  </data>
+  <data name="Resume" space="preserve">
+    <value>Pokračovat</value>
+  </data>
+  <data name="Resume export" space="preserve">
+    <value>Obnovit export</value>
+  </data>
+  <data name="Retry failed exports" space="preserve">
+    <value>Opakovat neúspěšné exporty</value>
+  </data>
+  <data name="Run at (local time)" space="preserve">
+    <value>Spustit v (místního času)</value>
+  </data>
+  <data name="Run at UTC" space="preserve">
+    <value>Běžte na UTC</value>
+  </data>
+  <data name="Run Due Now" space="preserve">
+    <value>Spustit nyní</value>
+  </data>
+  <data name="Run Now" space="preserve">
+    <value>Spustit hned</value>
+  </data>
+  <data name="Save" space="preserve">
+    <value>Uložit</value>
+  </data>
+  <data name="Save as TXT" space="preserve">
+    <value>Uložit jako TXT</value>
+  </data>
+  <data name="Save BOM report as CSV" space="preserve">
+    <value>Uložte sestavu kusovníku jako CSV</value>
+  </data>
+  <data name="Save BOM report as JSON" space="preserve">
+    <value>Uložte sestavu kusovníku jako JSON</value>
+  </data>
+  <data name="Save current settings as preset" space="preserve">
+    <value>Uložte aktuální nastavení jako přednastavené</value>
+  </data>
+  <data name="Save Profile" space="preserve">
+    <value>Uložit profil</value>
+  </data>
+  <data name="Save Schedule" space="preserve">
+    <value>Uložit plán</value>
+  </data>
+  <data name="Save session summary as text file" space="preserve">
+    <value>Uložit shrnutí relace jako textový soubor</value>
+  </data>
+  <data name="Scan Configured Folder" space="preserve">
+    <value>Skenovat nakonfigurovanou složku</value>
+  </data>
+  <data name="Scan the configured source folder" space="preserve">
+    <value>Prohledejte nakonfigurovanou zdrojovou složku</value>
+  </data>
+  <data name="Schedule name" space="preserve">
+    <value>Název rozvrhu</value>
+  </data>
+  <data name="Scheduled export" space="preserve">
+    <value>Plánovaný export</value>
+  </data>
+  <data name="Scheduled export · advanced rules · delivery · local support" space="preserve">
+    <value>Plánovaný export · pokročilá pravidla · dodání · místní podpora</value>
+  </data>
+  <data name="Scope Preview" space="preserve">
+    <value>Náhled rozsahu</value>
+  </data>
+  <data name="Select a preset, then choose Apply to load its settings." space="preserve">
+    <value>Vyberte předvolbu a poté zvolte Použít pro načtení jejího nastavení.</value>
+  </data>
+  <data name="Select All" space="preserve">
+    <value>Vyberte Vše</value>
+  </data>
+  <data name="Select all candidates" space="preserve">
+    <value>Vyberte všechny kandidáty</value>
+  </data>
+  <data name="Select None" space="preserve">
+    <value>Vyberte možnost Žádný</value>
+  </data>
+  <data name="Selected candidates" space="preserve">
+    <value>Vybraní kandidáti</value>
+  </data>
+  <data name="Selected: " space="preserve">
+    <value>Vybráno:</value>
+  </data>
+  <data name="Selected: {0}" space="preserve">
+    <value>Vybráno: {0}</value>
+  </data>
+  <data name="Selected: {selected}" space="preserve">
+    <value>Vybráno: {selected}</value>
+  </data>
+  <data name="Send Feedback" space="preserve">
+    <value>Odeslat zpětnou vazbu</value>
+  </data>
+  <data name="SESSION SUMMARY" space="preserve">
+    <value>SOUHRN SEKCE</value>
+  </data>
+  <data name="Session-only transform. Preview and export use the same active options." space="preserve">
+    <value>Transformace pouze pro relaci. Náhled a export používají stejné aktivní možnosti.</value>
+  </data>
+  <data name="Show canonical thickness column" space="preserve">
+    <value>Zobrazit sloupec kanonické tloušťky</value>
+  </data>
+  <data name="Skipped" space="preserve">
+    <value>Přeskočeno</value>
+  </data>
+  <data name="Skipped: " space="preserve">
+    <value>Přeskočeno:</value>
+  </data>
+  <data name="Skipped: {0}" space="preserve">
+    <value>Přeskočeno: {0}</value>
+  </data>
+  <data name="Skipped: {skipped}" space="preserve">
+    <value>Přeskočeno: {přeskočeno}</value>
+  </data>
+  <data name="Smart sheet-metal discovery | Collect + Pre-Flight + Export + Verify" space="preserve">
+    <value>Chytrý objev plechu | Sbírat + Předlet + Export + Ověřit</value>
+  </data>
+  <data name="Smart source choices" space="preserve">
+    <value>Inteligentní volba zdroje</value>
+  </data>
+  <data name="Smart uses the active part/assembly, then the only eligible open document, then the configured or most recent valid folder. It never guesses between multiple eligible documents." space="preserve">
+    <value>Smart použije aktivní díl/sestavu, poté jediný vhodný otevřený dokument a poté nakonfigurovanou nebo poslední platnou složku. Nikdy nehádá mezi více způsobilými dokumenty.</value>
+  </data>
+  <data name="Smart: active part/assembly first; sole eligible open document second; configured/recent folder last. Ambiguous open documents require explicit activation." space="preserve">
+    <value>Smart: nejprve aktivní díl/sestava; druhý způsobilý otevřený dokument; naposledy nakonfigurovaná/poslední složka. Nejednoznačné otevřené dokumenty vyžadují explicitní aktivaci.</value>
+  </data>
+  <data name="Source file is never saved" space="preserve">
+    <value>Zdrojový soubor se nikdy neuloží</value>
+  </data>
+  <data name="Source folder" space="preserve">
+    <value>Zdrojová složka</value>
+  </data>
+  <data name="Source mode" space="preserve">
+    <value>Zdrojový režim</value>
+  </data>
+  <data name="Source: " space="preserve">
+    <value>zdroj:</value>
+  </data>
+  <data name="SourceMode" space="preserve">
+    <value>SourceMode</value>
+  </data>
+  <data name="Standard: source selection, presets, naming, validation and retry controls." space="preserve">
+    <value>Standardní: výběr zdroje, předvolby, pojmenování, ověření a ovládání opakování.</value>
+  </data>
+  <data name="Status refresh failed: " space="preserve">
+    <value>Obnovení stavu se nezdařilo:</value>
+  </data>
+  <data name="Status refresh failed: {0}" space="preserve">
+    <value>Obnovení stavu se nezdařilo: {0}</value>
+  </data>
+  <data name="Subject" space="preserve">
+    <value>Předmět</value>
+  </data>
+  <data name="Succeeded and verified: " space="preserve">
+    <value>Úspěšné a ověřené:</value>
+  </data>
+  <data name="Summary" space="preserve">
+    <value>Shrnutí</value>
+  </data>
+  <data name="Support â–ľ" space="preserve">
+    <value>Podpora â–ľ</value>
+  </data>
+  <data name="Support ▾" space="preserve">
+    <value>Podpora ▾</value>
+  </data>
+  <data name="System Diagnostics" space="preserve">
+    <value>Diagnostika systému</value>
+  </data>
+  <data name="Template: " space="preserve">
+    <value>Šablona:</value>
+  </data>
+  <data name="Test resize Name column" space="preserve">
+    <value>Testovací změna velikosti Sloupec Název</value>
+  </data>
+  <data name="Thickness" space="preserve">
+    <value>Tloušťka</value>
+  </data>
+  <data name="Thickness (mm)" space="preserve">
+    <value>Tloušťka (mm)</value>
+  </data>
+  <data name="Time (HH:mm)" space="preserve">
+    <value>Čas (HH:mm)</value>
+  </data>
+  <data name="Tokens: {doc:Name}, {prop:PartNumber}, {custom:PropertyName}, {date:yyyy-MM-dd}, {time:HH-mm-ss}, {counter:000}, {user}, {machine}." space="preserve">
+    <value>Tokeny: {doc:Name}, {PartNumber} or {prop:PartNumber}, {Revision}, {Description}, {Material}, {Thickness}, {Length}, {Width}, {Format}, {Author}, {custom:PropertyName}, {date:yyyy-MM-dd}, {time:HH-mm-ss}, {counter:000}, {sheet:Number}, {sheet:Name}, {user}, {machine}.</value>
+  </data>
+  <data name="Troubleshooting" space="preserve">
+    <value>Odstraňování problémů</value>
+  </data>
+  <data name="Undo" space="preserve">
+    <value>Vrátit zpět</value>
+  </data>
+  <data name="Undo batch find and replace" space="preserve">
+    <value>Vrátit zpět hromadné vyhledání a nahrazení</value>
+  </data>
+  <data name="Use" space="preserve">
+    <value>Použijte</value>
+  </data>
+  <data name="Use Selected" space="preserve">
+    <value>Použít vybrané</value>
+  </data>
+  <data name="Used by Quick Export and normal Expert Export. Export files are written to this folder. Temporary files stay in the output folder for normal paths and in the system temp folder for long paths, then are removed after verification." space="preserve">
+    <value>Používá Quick Export a normální Expert Export. Exportované soubory se zapisují do této složky. Dočasné soubory zůstávají ve výstupní složce pro normální cesty a v systémové složce temp pro dlouhé cesty, poté jsou po ověření odstraněny.</value>
+  </data>
+  <data name="Validate" space="preserve">
+    <value>Ověřit</value>
+  </data>
+  <data name="Validate selected candidates" space="preserve">
+    <value>Potvrďte vybrané kandidáty</value>
+  </data>
+  <data name="Verified" space="preserve">
+    <value>Ověřeno</value>
+  </data>
+  <data name="Verified: " space="preserve">
+    <value>Ověřeno:</value>
+  </data>
+  <data name="Verified: {0}" space="preserve">
+    <value>Ověřeno: {0}</value>
+  </data>
+  <data name="Verified: {verified}" space="preserve">
+    <value>Ověřeno: {verified}</value>
+  </data>
+  <data name="Verify " space="preserve">
+    <value>Ověřte</value>
+  </data>
+  <data name="Verify duration: " space="preserve">
+    <value>Ověřte dobu trvání:</value>
+  </data>
+  <data name="Verify duration: {0}" space="preserve">
+    <value>Ověřte dobu trvání: {0}</value>
+  </data>
+  <data name="Verify duration: {_lastVerifyDuration.Value:c}" space="preserve">
+    <value>Ověření trvání: {_lastVerifyDuration.Value:c}</value>
+  </data>
+  <data name="Verify Result" space="preserve">
+    <value>Ověřte výsledek</value>
+  </data>
+  <data name="Verify result: " space="preserve">
+    <value>Ověřte výsledek:</value>
+  </data>
+  <data name="Verify result: {0}" space="preserve">
+    <value>Ověřte výsledek: {0}</value>
+  </data>
+  <data name="Verify result: {VerifySummary}" space="preserve">
+    <value>Ověřit výsledek: {VerifySummary}</value>
+  </data>
+  <data name="Verify Status" space="preserve">
+    <value>Ověřte stav</value>
+  </data>
+  <data name="Verify {0}" space="preserve">
+    <value>Ověřte {0}</value>
+  </data>
+  <data name="Version creates _v0001 suffixes. Skip leaves existing files untouched." space="preserve">
+    <value>Verze vytváří přípony _v0001. Přeskočit ponechá existující soubory nedotčené.</value>
+  </data>
+  <data name="WatchFolder" space="preserve">
+    <value>WatchFolder</value>
+  </data>
+  <data name="WatchSubfolders" space="preserve">
+    <value>Sledujte podsložky</value>
+  </data>
+  <data name="Workspace mode" space="preserve">
+    <value>Režim pracovního prostoru</value>
+  </data>
+  <data name="ZIP compression" space="preserve">
+    <value>Komprese ZIP</value>
+  </data>
+  <data name="ZIP compression level" space="preserve">
+    <value>Úroveň komprese ZIP</value>
+  </data>
+  <data name="ZipCompression" space="preserve">
+    <value>ZipCompression</value>
+  </data>
+  <data name="{0} (attempt {1})" space="preserve">
+    <value>{0} (pokus {1})</value>
+  </data>
+  <data name="{0} | candidates={1} | quantity={2}" space="preserve">
+    <value>{0} | kandidáti={1} | množství={2}</value>
+  </data>
+  <data name="{DateTime.Now:O} | SMART_DECISION | code={result.Decision?.ReasonCode} | source={result.Decision?.SourceMode} | document={result.Decision?.DocumentPath} | folder={result.Decision?.FolderPath} | recent={result.Decision?.UsedRecentFolder}" space="preserve">
+    <value>{DateTime.Now:O} | SMART_DECISION | code={result.Decision?.ReasonCode} | source={result.Decision?.SourceMode} | document={result.Decision?.DocumentPath} | folder={result.Decision?.FolderPath} | recent={result.Decision?.UsedRecentFolder}</value>
+  </data>
+  <data name="{DateTime.Now:O} | START | mode={mode} | folder={folder}" space="preserve">
+    <value>{DateTime.Now:O} | START | mode={mode} | folder={folder}</value>
+  </data>
+  <data name="{group.Key} | candidates={group.CandidateCount} | quantity={group.TotalQuantity}" space="preserve">
+    <value>{group.Key} | kandidáti={group.CandidateCount} | množství={group.TotalQuantity}</value>
+  </data>
+<data name="Copy Info" xml:space="preserve"><value>Copy Info</value></data><data name="Sys" xml:space="preserve"><value>Sys</value></data><data name="System information" xml:space="preserve"><value>System information</value></data><data name="Copy Report" xml:space="preserve"><value>Copy Report</value></data><data name="Copy Colors" xml:space="preserve"><value>Copy Colors</value></data><data name="Back" xml:space="preserve"><value>Back</value></data><data name="Publisher" xml:space="preserve"><value>Publisher</value></data><data name="Copyright" xml:space="preserve"><value>Copyright</value></data><data name="Host application" xml:space="preserve"><value>Host application</value></data><data name="License" xml:space="preserve"><value>License</value></data><data name="Website" xml:space="preserve"><value>Website</value></data><data name="Support" xml:space="preserve"><value>Support</value></data><data name="Support page" xml:space="preserve"><value>Support page</value></data>  <data name="Expert Export - Crash / Error Report" xml:space="preserve"><value>Expert Export - Hlášení o selhání / chybě</value></data>
+  <data name="Crash / Error Report" xml:space="preserve"><value>Hlášení o selhání / chybě</value></data>
+  <data name="Local only. This report contains coarse technical context and no document content, paths, names or exception text. Nothing is uploaded automatically." xml:space="preserve"><value>Pouze místně. Tato zpráva obsahuje hrubý technický kontext a neobsahuje obsah dokumentu, cesty, jména ani text výjimky. Nic se automaticky neodesílá.</value></data>
+  <data name="Continue" xml:space="preserve"><value>Pokračovat</value></data>
+  <data name="Close Application" xml:space="preserve"><value>Ukončit aplikaci</value></data>
+  <data name="Add Screenshot" xml:space="preserve"><value>Přidat snímek obrazovky</value></data>
+  <data name="Remove Screenshot" xml:space="preserve"><value>Odebrat snímek obrazovky</value></data>
+  <data name="Screenshot" xml:space="preserve"><value>Snímek obrazovky</value></data>
+  <data name="A screenshot is optional and is captured only after you press Add Screenshot. Review it before sharing." xml:space="preserve"><value>Snímek obrazovky je volitelný a pořídí se pouze po stisku tlačítka Přidat snímek obrazovky. Před sdílením ho zkontrolujte.</value></data>
+  <data name="Local report" xml:space="preserve"><value>Místní zpráva</value></data>
+  <data name="A local report was saved. Nothing was uploaded." xml:space="preserve"><value>Místní zpráva byla uložena. Nic nebylo odesláno.</value></data>
+  <data name="The local report could not be saved. You can still copy it." xml:space="preserve"><value>Místní zprávu se nepodařilo uložit. Stále ji můžete zkopírovat.</value></data>
+  <data name="Screenshot captured and metadata removed, but the local file could not be saved." xml:space="preserve"><value>Snímek obrazovky byl pořízen a metadata odstraněna, ale místní soubor se nepodařilo uložit.</value></data>
+  <data name="Screenshot captured, metadata removed and saved locally." xml:space="preserve"><value>Snímek obrazovky byl pořízen, metadata odstraněna a soubor uložen místně.</value></data>
+  <data name="Screenshot capture failed. You can still copy or continue." xml:space="preserve"><value>Snímek obrazovky se nepodařilo pořídit. Stále můžete kopírovat nebo pokračovat.</value></data>
+  <data name="Screenshot removed." xml:space="preserve"><value>Snímek obrazovky byl odebrán.</value></data>
+  <data name="Screenshot removed from this report, but the local file could not be deleted." xml:space="preserve"><value>Snímek obrazovky byl z této zprávy odebrán, ale místní soubor se nepodařilo smazat.</value></data>
+  <data name="The application could not be closed." xml:space="preserve"><value>Aplikaci se nepodařilo zavřít.</value></data>
+  <data name="Report copied to clipboard." xml:space="preserve"><value>Zpráva byla zkopírována do schránky.</value></data>
+  <data name="Clipboard unavailable. You can still continue or close the application." xml:space="preserve"><value>Schránka není dostupná. Stále můžete pokračovat nebo zavřít aplikaci.</value></data>
+  <data name="ACTIVE INVENTOR PROJECT" xml:space="preserve"><value>ACTIVE INVENTOR PROJECT</value></data>
+  <data name="Active Inventor project detected." xml:space="preserve"><value>Active Inventor project detected.</value></data>
+  <data name="Active Inventor project information" xml:space="preserve"><value>Active Inventor project information</value></data>
+  <data name="Active Inventor project is not accessible: " xml:space="preserve"><value>Active Inventor project is not accessible: </value></data>
+  <data name="Active Inventor project status" xml:space="preserve"><value>Active Inventor project status</value></data>
+  <data name="Active Project" xml:space="preserve"><value>Active Project</value></data>
+  <data name="Active project has no workspace path." xml:space="preserve"><value>Active project has no workspace path.</value></data>
+  <data name="Active project workspace is a network path." xml:space="preserve"><value>Active project workspace is a network path.</value></data>
+  <data name="Include project library and workgroup paths" xml:space="preserve"><value>Include project library and workgroup paths</value></data>
+  <data name="Include project library/workgroup paths" xml:space="preserve"><value>Include project library/workgroup paths</value></data>
+  <data name="No active Inventor project." xml:space="preserve"><value>No active Inventor project.</value></data>
+  <data name="Project" xml:space="preserve"><value>Project</value></data>
+  <data name="Project file" xml:space="preserve"><value>Project file</value></data>
+  <data name="Project paths" xml:space="preserve"><value>Project paths</value></data>
+  <data name="Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable." xml:space="preserve"><value>Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable.</value></data>
+  <data name="Refresh active Inventor project information" xml:space="preserve"><value>Refresh active Inventor project information</value></data>
+  <data name="Refresh project" xml:space="preserve"><value>Refresh project</value></data>
+  <data name="Workspace" xml:space="preserve"><value>Workspace</value></data>
+  <data name="Preview cancelled." space="preserve">
+    <value>Preview cancelled.</value>
+  </data>
+</root>

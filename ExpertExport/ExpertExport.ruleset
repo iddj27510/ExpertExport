@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RuleSet Name="Expert Export Baseline Rules" Description="Incremental code-quality rules for Expert Export. Info-level rules report in the IDE without breaking the existing release build." ToolsVersion="15.0">
+  <Rules AnalyzerId="Microsoft.CodeAnalysis.NetAnalyzers" RuleNamespace="Microsoft.CodeAnalysis.NetAnalyzers">
+    <Rule Id="CA1001" Action="Info" />
+    <Rule Id="CA1031" Action="Info" />
+    <Rule Id="CA1063" Action="Info" />
+    <Rule Id="CA1305" Action="Info" />
+    <Rule Id="CA1307" Action="Info" />
+    <Rule Id="CA1308" Action="Info" />
+    <Rule Id="CA1310" Action="Info" />
+    <Rule Id="CA1816" Action="Info" />
+    <Rule Id="CA1822" Action="Info" />
+    <Rule Id="CA1826" Action="Info" />
+    <Rule Id="CA1830" Action="Info" />
+    <Rule Id="CA1848" Action="Info" />
+    <Rule Id="CA1849" Action="Info" />
+    <Rule Id="CA1852" Action="Info" />
+    <Rule Id="CA1859" Action="Info" />
+    <Rule Id="CA2000" Action="Info" />
+    <Rule Id="CA2201" Action="Info" />
+    <Rule Id="CA2213" Action="Info" />
+  </Rules>
+  <Rules AnalyzerId="Microsoft.CodeAnalysis.CSharp.CodeStyle" RuleNamespace="Microsoft.CodeAnalysis.CSharp.CodeStyle">
+    <Rule Id="IDE0005" Action="Info" />
+    <Rule Id="IDE0011" Action="Info" />
+    <Rule Id="IDE0028" Action="Info" />
+    <Rule Id="IDE0032" Action="Info" />
+    <Rule Id="IDE0044" Action="Info" />
+    <Rule Id="IDE0055" Action="Info" />
+    <Rule Id="IDE0060" Action="Info" />
+    <Rule Id="IDE0161" Action="Info" />
+    <Rule Id="IDE0200" Action="Info" />
+  </Rules>
+</RuleSet>

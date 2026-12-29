@@ -1,0 +1,24 @@
+{
+  "result": "FAIL",
+  "repository": "D:\\projects\\Autodesk\\Add-in\\ExpertExport",
+  "deliveryRoot": "D:\\www\\ExpertExport-UiaWindowFix-20261224_175425",
+  "runRoot": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-UiaWindowFix-20261224_175425",
+  "moduleBackup": "D:\\www\\ExpertExport-UiaWindowFix-20261224_175425\\backup\\scripts\\lib\\InventorUiAutomation.psm1",
+  "moduleSha256": "fa7a59f40ace31d49763c73bac8826294d30676482b3ffaf4142c4baf1e39a24",
+  "patch": "NOT_RUN",
+  "branchCreated": false,
+  "smokeEvidence": "NOT_RUN",
+  "uiResults": "NOT_RUN",
+  "gates": "NOT_RUN",
+  "steps": [
+    "ENVIRONMENT=PASS | Windows=Microsoft Windows NT 10.0.26300.0; PowerShell=7.6.11; Apartment=STA",
+    "GIT_HEAD=FAIL | expected=d3166a1a7aa0ecc697c4ec6e06edd640bdaa83d2 actual=f59fc57462ab1a667859319da0b4e67d007508de exit=0",
+    "SCRIPT_ERROR=FAIL | Repository HEAD does not match the handover snapshot."
+  ],
+  "productDeploy": "NOT_PERFORMED",
+  "commit": "NOT_PERFORMED",
+  "push": "NOT_PERFORMED",
+  "tag": "NOT_PERFORMED",
+  "release": "NOT_PERFORMED",
+  "marketplace": "NOT_PERFORMED"
+}

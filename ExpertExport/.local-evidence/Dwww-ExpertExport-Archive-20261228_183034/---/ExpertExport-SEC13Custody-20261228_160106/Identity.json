@@ -1,0 +1,28 @@
+{
+    "machine":  "WORKSTATION-A1",
+    "user":  "WORKSTATION-A1\\iddj2",
+    "sid":  "S-1-5-21-2916238977-2237270187-4045029261-1001",
+    "isAdministrator":  true,
+    "groups":  [
+                   "",
+                   "GROUP INFORMATION",
+                   "-----------------",
+                   "",
+                   "Group Name                                                    Type             SID                                                                                                         Attributes                                                     ",
+                   "============================================================= ================ =========================================================================================================== ===============================================================",
+                   "Mandatory Label\\High Mandatory Level                          Label            S-1-16-12288                                                                                                                                                               ",
+                   "Everyone                                                      Well-known group S-1-1-0                                                                                                     Mandatory group, Enabled by default, Enabled group             ",
+                   "NT AUTHORITY\\Local account and member of Administrators group Well-known group S-1-5-114                                                                                                   Mandatory group, Enabled by default, Enabled group             ",
+                   "WORKSTATION-A1\\docker-users                                   Alias            S-1-5-21-2916238977-2237270187-4045029261-1049                                                              Mandatory group, Enabled by default, Enabled group             ",
+                   "BUILTIN\\Administrators                                        Alias            S-1-5-32-544                                                                                                Mandatory group, Enabled by default, Enabled group, Group owner",
+                   "BUILTIN\\Users                                                 Alias            S-1-5-32-545                                                                                                Mandatory group, Enabled by default, Enabled group             ",
+                   "NT AUTHORITY\\INTERACTIVE                                      Well-known group S-1-5-4                                                                                                     Mandatory group, Enabled by default, Enabled group             ",
+                   "CONSOLE LOGON                                                 Well-known group S-1-2-1                                                                                                     Mandatory group, Enabled by default, Enabled group             ",
+                   "NT AUTHORITY\\Authenticated Users                              Well-known group S-1-5-11                                                                                                    Mandatory group, Enabled by default, Enabled group             ",
+                   "NT AUTHORITY\\This Organization                                Well-known group S-1-5-15                                                                                                    Mandatory group, Enabled by default, Enabled group             ",
+                   "MicrosoftAccount\\iddj27510@outlook.com                        User             S-1-11-96-3623454863-58364-18864-2661722203-1597581903-359368967-3902011947-642474466-1911965120-2821140221 Mandatory group, Enabled by default, Enabled group             ",
+                   "NT AUTHORITY\\Local account                                    Well-known group S-1-5-113                                                                                                   Mandatory group, Enabled by default, Enabled group             ",
+                   "LOCAL                                                         Well-known group S-1-2-0                                                                                                     Mandatory group, Enabled by default, Enabled group             ",
+                   "NT AUTHORITY\\Cloud Account Authentication                     Well-known group S-1-5-64-36                                                                                                 Mandatory group, Enabled by default, Enabled group             "
+               ]
+}

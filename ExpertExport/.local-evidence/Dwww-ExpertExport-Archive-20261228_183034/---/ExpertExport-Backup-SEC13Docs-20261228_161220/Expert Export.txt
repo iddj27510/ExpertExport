@@ -1,0 +1,242 @@
+=== EXPERT EXPORT RELEASE TRUTH 0.8.16 / REMEDIATION WORKTREE ===
+LATEST_TIMESTAMP_UTC=2026-12-28T14:52:59Z
+CURRENT_SOURCE_HEAD=bcc24b4dbb12cd35356d93a76a664740bd3ad946
+DOCUMENTED_SOURCE_HEAD=bcc24b4dbb12cd35356d93a76a664740bd3ad946
+TEST_SUITE_IMPROVEMENT_COMMIT=ba5a7d6ed4ea6755774acb4020017c4f370a87d3
+TEST_SUITE_IMPROVEMENT_STATUS=COMMITTED_VERIFIED_WINDOWS
+TEST_SUITE_IMPROVEMENT_APPLY=PASS | files=18
+TEST_SUITE_IMPROVEMENT_BUNDLE_SHA256=91E6240CDB4B2209A24F170A8B38A1CAB1123F41BDF71CA2229AF4C252F85CD1
+TEST_SUITE_IMPROVEMENT_BACKUP=D:\www\ExpertExport-Backup-TestSuiteImprovementsCommit-20261228_142850
+TEST_SUITE_IMPROVEMENT_EVIDENCE=D:\www\ExpertExport-Group5Tests-20261228_142640\v1
+TEST_SUITE_ISOLATION_VERIFY=PASS
+TEST_SUITE_PUBLISH_ARTIFACT_GUARD=PASS
+PRODUCTION_TEST_HOOK_REMOVED=PASS
+WINDOWS_FULL_ENGINE_TESTS=PASS | passed=1017 failed=0 skipped=0 total=1017
+WINDOWS_REQUIRED_V1=PASS | Engine 1016/1016; UI 180/180; 0 failed; 0 notExecuted
+WINDOWS_UI_AUTOMATION=PASS | 11/11
+WINDOWS_PERFORMANCE_GATE=PASS | 1/1
+WINDOWS_INSTALLER_CONTRACT=PASS | 67/67
+WINDOWS_ENGINE_COVERAGE=PASS | line=0.8714 branch=0.7311
+WINDOWS_UI_COVERAGE=PASS | line=0.3199 branch=0.2298
+GROUP5_RESULT=PENDING_OPTIONAL_GATES_NOT_REQUESTED
+TEST_SUITE_COMMIT_PUSH=NONE
+TEST_SUITE_COMMIT_TAG=NONE
+TEST_SUITE_COMMIT_RELEASE=NONE
+
+CURRENT_RUNTIME=PASS
+BASELINE_RUNTIME=PASS
+WORKTREE=SEC11_AND_VAULT_HARNESS_AND_DOCS_DIRTY
+DIRTY_FILES=12
+DOCS_DIRTY=9
+SOURCE_DIRTY=0
+UNTRACKED_FILES=3
+DOCS_SYNC=PENDING_COMMIT
+REMEDIATION_COMMIT=3c202e3faead80b82c5b159d736c709f2ad94311
+FOLLOWUP_COMMIT=714c9612cabd0b035df3fd3c180bc98a45bef786
+FOLLOWUP_COMMIT_HASH=714c9612cabd0b035df3fd3c180bc98a45bef786
+SEC11_FOLLOWUP=COMMITTED_VERIFIED_WINDOWS
+INVENTOR_2027_FOLLOWUP_RUNTIME=PASS
+SEC11_AUTOMATION_UI_RUNTIME=PASS | total=3 passed=3 failed=0 notExecuted=0 | evidence=D:\www\ExpertExport-SEC11AutomationUI-20261228_142921
+RELEASE_PUBLICATION=PENDING
+SIGNING_POLICY=UNSIGNED_PUBLIC
+SCOPE_ALIGNMENT=OPTION_A_COMMITTED_AND_VERIFIED
+RELEASE_CONSISTENCY=FAIL_OPEN_GATES
+FULL_VERIFICATION=PASS_WITH_OPEN_GATES
+INVENTOR_2027_RUNTIME=PASS
+INVENTOR_2027_RUNTIME_EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261228_041649
+INVENTOR_2027_MAINADDIN_SHA256=E0E23F1B793B53A14D914D856ECD0ADCF73FD48E3BF0CD061B38BE26CBA777B7
+INVENTOR_2022_2026_RUNTIME=PENDING | no installed 2022-2026 host detected; evidence=D:\www\ExpertExport-RemainingRuntimePreflight-20261228_153914
+VAULT_RUNTIME=PENDING | Vault Client Basic not detected; harness=scripts/verification/vault_client_basic_runtime_verify.ps1; sha256=904E48CBDD98833913832555B36836600326EA94B56AD70FA55DAFF8D4494689; evidence=D:\www\ExpertExport-VaultClientBasicRuntime-2027-20261228_155259
+MANUAL_REVIEW=COMPLETE_FOR_COLLECTED_SCOPE
+SECURITY_AUDIT=DRAFT_NOT_PASS
+SEC01_SEC03_REMEDIATION=REMEDIATED_VERIFIED_WORKING_TREE
+SEC04_SEC15_REMEDIATION=COMMITTED_VERIFIED_WITH_OPEN_GATES
+REGRESSION_TESTS_SEC01_SEC03=PASS
+REGRESSION_TESTS_SEC04_SEC15=PASS_TARGETED_173
+REMEDIATION_DIFF_CHECK=PASS
+POST_CHANGE_SECURITY_SCAN=PASS_WITH_NUGET_WARNING
+OPEN_SECURITY_DECISIONS=1 | SEC-13 custody evidence
+FULL_REBUILD_AFTER_REMEDIATION=PASS_WINDOWS_FAIL_LINUX_MISSING_INTEROP
+NEXT=Run vault_client_basic_runtime_verify.ps1 on a host with Vault Client Basic, Inventor and PowerShell 7; run Inventor 2022-2026 compatibility gates; obtain non-secret SEC-13 custody evidence; production gates remain open
+Version: 0.8.16
+Status: EXISTING v0.8.16 TAG / CURRENT SOURCE COMMITTED / NOT PUBLISHED
+Release state: EXISTING TAG; SCOPE ALIGNMENT AND SECURITY REMEDIATION COMMITTED; TEST SUITE COMMITTED / NOT PUBLISHED / NOT RELEASED
+Current source HEAD: `ba5a7d6ed4ea6755774acb4020017c4f370a87d3`.
+Branch: security/harden-sec11-bounds-20261228_123310
+Dirty files: 0; test-suite commit ba5a7d6 includes 18 files
+Docs sync: COMMITTED
+Installers: existing v0.8.16 assets are historical; no new installer was built after the remediation
+Asset hash authority: documents/Release-Info.txt and artifacts/release/SHA256SUMS.txt
+Build: clean HEAD f4048b7 Release build PASS, 0 warnings, 0 errors; full remediation build FAIL in Linux due to missing Autodesk Inventor Interop and stdole
+Installer lifecycle: baseline Inno Setup EXE smoke and WiX MSI lifecycle PASS; current remediation worktree not rerun
+Runtime: baseline Inventor 2027 CLI Phase 2 PASS at df80fd587c0cc18191d2f5113f4d668ec411d9cb; committed HEAD f4048b7 runtime PASS
+Inventor 2022-2026 runtime: NOT RUN; supported target range
+Vault runtime: NOT RUN; Vault Client Basic [REDACTED] supported; integration Later premium
+V1 acceptance on clean HEAD: Engine 1016/1016, UI 180/180, 0 failed, 0 notExecuted, RESULT=PASS
+Current remediation verification: SEC-01-SEC-03 targeted tests 48/48 PASS; SEC-04-SEC-15 targeted tests 173/173 PASS; code diff check PASS
+Security audit: MANUAL_REVIEW=COMPLETE_FOR_COLLECTED_SCOPE; SECURITY_AUDIT=DRAFT_NOT_PASS
+Security findings: 15 total; SEC-01 to SEC-12 and SEC-14 to SEC-15 working-tree remediated; SEC-13 custody evidence pending
+SEC-01-SEC-03: REMEDIATED_VERIFIED_WORKING_TREE; formal closure PENDING
+SEC-04-SEC-15: WORKING_TREE_VERIFIED_WITH_OPEN_GATES; SEC-13 custody evidence pending
+Post-change security scan: PASS with NuGet scan-tool warning
+Signing: UNSIGNED_PUBLIC; production signing BLOCKED
+Production readiness: FAIL
+Open gates: SEC-13 custody evidence; Inventor 2022-2026 runtime; Vault runtime; production signing; VirusTotal vendor review; SmartScreen; legal; Marketplace
+Handover V5: D:\www\ExpertExport-Handover-20261227_233222.zip
+Handover verification: historical PASS; EVIDENCE_COMPLETE=True; 4/4 evidence roots; 55 evidence files; clipboard readback PASS
+=== END EXPERT EXPORT RELEASE TRUTH 0.8.16 ===
+
+# Expert Export - current document pointer
+
+Status: CURRENT v0.8.16 / OPTION A + SECURITY REMEDIATION WORKTREE
+
+The original document is preserved in `documents/history/Expert Export.txt`.
+
+It described superseded commercial, licensing, entitlement, telemetry or cloud behavior. Current product policy is approved Option A: Free includes all implemented core export capabilities without time, export-count, format, account or activation limits. Paid V1 is 45 USD one-time with no subscription and retains only ProAutomation: persistent queue, CLI submit/status/cancel and ZIP delivery. The active worktree is local-first and offline, with no mandatory account, activation server, cloud backend, paid SDK, paid API or telemetry network delivery.
+
+Current truth:
+
+- `documents/CURRENT.md` - canonical current state
+- `documents/planning/Scope-Policy-20261228.json` - approved Option A scope and edition policy
+- `documents/ExpertExport-Status.txt` - short current status
+- `documents/Release-Info.txt` - source and release candidate metadata
+- `documents/testing/Runtime-Test-Status.txt` - runtime verification limits
+- `documents/releases/v0.8.16/Release-Notes-v0.8.16.md` - current release notes
+- `documents/product/Add-Ins.txt` - master playbook and product appendix
+- `documents/product/Lekcije.txt` - empirical lessons and critical checklist
+- `ExpertExport-Manual-Security-Review-20261228.md` - manual security review for collected scope
+- `ExpertExport-Security-Audit-Evidence-Index-v4-20261228.md` - security evidence index
+- `ExpertExport-Security-Findings-Disposition-Register-20261228.md` - findings disposition register
+- `D:\www\ExpertExport-Handover-20261227_233222.zip` - verified V5 handover
+
+Current evidence:
+
+- Scope apply evidence: `D:\www\ExpertExport-ScopeAlignment_20261228_042419_364`
+- Scope backup: `D:\www\---\ExpertExport-ScopeAlignmentBackup_20261228_042419_171`
+- Current clean post-commit verification: `D:\www\ExpertExport-DirtyVerification_20261228_051001_991`
+- Current Required V1 evidence: `D:\www\ExpertExport-V1Acceptance-20261228_051101`
+- Inventor 2027 committed-HEAD runtime: `D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261228_041649`
+- SEC-01-SEC-03 remediation verification: `2026-12-28T09:23:42Z`
+
+Historical baseline evidence:
+
+- Build evidence: `D:\www\---\ExpertExport-UnsignedReleaseV5-20261227_225410`
+- Installer lifecycle evidence: `D:\www\---\ExpertExport-UnsignedInstallerLifecycle-20261227-230040`
+- Inventor 2027 CLI Phase 2 evidence: `D:\www\---\ExpertExport-CLIPhase2-df80fd5-20261227-230502`
+- V1 acceptance evidence: `D:\www\ExpertExport-V1Acceptance-20261227_232024`
+
+Current boundaries:
+
+- CURRENT_HEAD is `ba5a7d6ed4ea6755774acb4020017c4f370a87d3`; WORKTREE is `CLEAN` with 0 dirty files.
+- Inventor Professional 2027 on Windows 11 Home x64 is the primary target; baseline runtime is PASS and committed-HEAD runtime is PASS.
+- Inventor 2022+ is the supported target range; Inventor 2022-2026 runtime is NOT RUN and must be evidenced per version.
+- Windows 10 is OUT OF TARGET.
+- Vault Client Basic [REDACTED] is supported; core export does not depend on Vault; Vault integration is Later premium and Vault runtime is NOT RUN.
+- Apprentice install/repair assistant is PASS; Apprentice COM remains disabled.
+- Basic [REDACTED] telemetry is limited to a legally approved allowlist; advanced telemetry is explicit opt-in; network delivery is DISABLED.
+- MANUAL_REVIEW is COMPLETE_FOR_COLLECTED_SCOPE; SECURITY_AUDIT remains DRAFT_NOT_PASS.
+- SEC-01-SEC-03 are REMEDIATED_VERIFIED_WORKING_TREE; formal closure is pending post-change scan and owner/audit disposition.
+- SEC-04-SEC-15 remain OPEN; 12 security decisions remain.
+- Full rebuild/tests after remediation are NOT_RUN.
+- Release consistency is FAIL_OPEN_GATES and is reported separately from build/test/docs.
+- Production signing is BLOCKED and production readiness is FAIL.
+- VirusTotal vendor review, SmartScreen, legal and formal Marketplace review remain OPEN.
+- Commit, push, tag, release, deploy, installer and Marketplace publication are disabled without new explicit approval.
+
+Historical Phase 4, Phase 15, v0.8.10, v0.8.14, v0.8.15 and pre-scope v0.8.16 baseline records remain archived and are not current authority.
+
+SCOPE ALIGNMENT TRUTH - 2026-12-28 - OPTION A
+
+Edition:
+- Free: ALL_IMPLEMENTED_CORE_EXPORT_CAPABILITIES_IN_CURRENT_RELEASE.
+- Paid V1: 45 USD one-time; no subscription.
+- Paid premium capability IDs: automation.queue, automation.cli, automation.zip.
+- Additional premium capabilities: none without explicit approval.
+
+Platform:
+- Primary: Inventor Professional 2027 on Windows 11 Home x64.
+- Supported target range: Inventor 2022+.
+- Runtime evidence: separate per Inventor version.
+- Windows 10: OUT OF TARGET.
+- Vault Client Basic: supported detection target; core export independent of Vault.
+- Vault integration: Later premium; runtime NOT RUN.
+
+Telemetry:
+- Basic [REDACTED] telemetry only from a legally approved allowlist.
+- Advanced telemetry only by explicit opt-in.
+- Network delivery: DISABLED.
+
+Repository state:
+- CURRENT_HEAD: f4048b7904987ba1734e37306c00b859f3828590.
+- Branch: security/harden-sec11-bounds-20261228_123310.
+- Worktree: REMEDIATION_DIRTY; 7 files; 0 untracked.
+- Scope alignment commit: bfb587c024c621d46c0b21317725c9bb9064c53.
+- Clean docs sync commit: 7eb72bd658d148d25e468f18b867e5782a9821c6.
+- Header fix commit: f4048b7904987ba1734e37306c00b859f3828590.
+- Remediation commit: NONE.
+- Scope policy: documents/planning/Scope-Policy-20261228.json.
+- Scope alignment: COMMITTED_AND_VERIFIED.
+
+Verification:
+- Clean HEAD git diff --check and documentation verifier: PASS.
+- Clean HEAD Release build: PASS, 0 warnings, 0 errors.
+- Clean HEAD Engine tests: PASS, 989 passed, 0 failed, 0 skipped.
+- Clean HEAD UI tests: PASS, 186 passed, 0 failed, 7 expected skips.
+- Required V1: PASS, Engine 957/957, UI 174/174.
+- Apprentice V1 boundary: PASS_V1_DISABLED_BOUNDARY.
+- Full clean post-commit verification: PASS_WITH_OPEN_GATES.
+- Inventor 2027 runtime: PASS; Windows 11 Home; Free edition; Project scope cancel 152 ms; rollback PASS; RUNTIME_FLOW=PASS.
+- Current remediation targeted tests: SEC-01-SEC-03 PASS; git diff --check PASS.
+- Full Windows verification after remediation and test-suite improvements: PASS.
+- MANUAL_REVIEW=COMPLETE_FOR_COLLECTED_SCOPE; SECURITY_AUDIT=DRAFT_NOT_PASS.
+- SEC-01-SEC-03: REMEDIATED_VERIFIED_WORKING_TREE.
+- POST_CHANGE_SECURITY_SCAN=NOT_RUN; formal closure PENDING.
+- OPEN_SECURITY_DECISIONS=12; SEC-04 through SEC-15.
+- Release consistency: FAIL_OPEN_GATES; scope checks and asset hashes PASS.
+- Inventor 2027 committed-HEAD runtime: PASS; evidence D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261228_041649; MainAddIn SHA256 E0E23F1B793B53A14D914D856ECD0ADCF73FD48E3BF0CD061B38BE26CBA777B7.
+- Inventor 2022-2026 runtime: NOT RUN.
+- Vault runtime: NOT RUN.
+
+Safety state:
+- REMEDIATION_COMMIT=NONE.
+- PUSH=NONE.
+- TAG=NONE.
+- RELEASE=NONE.
+- DEPLOY=NONE.
+- INSTALLER=NONE.
+- MARKETPLACE_PUBLICATION=NONE.
+
+BEGIN EXPORTEXPORT_RUNTIME_UI_20261224 - HISTORICAL
+Runtime UI smoke update - 2026-12-24
+Status: UI_SMOKE=FAIL at test-harness window discovery; product window confirmed visible.
+- Version: 0.8.14; deployed MainAddIn SHA256: AB4CF0D2DB57A62C600467E75771A0073B08C647BF6A2212C2214542EFFAA80D.
+- Windows/Inventor 2027 activation: PASS; all four Expert Export modules loaded.
+- UI tests: PASS; 148 executed, 148 passed, 0 failed.
+- Apprentice assistant UI smoke: FAIL at UIA top-level window discovery.
+- Win32 window probe: PASS; Expert Export 0.8.14 exists, visible=True, enabled=True, HWND=5638088.
+- Root cause: the UIA root enumeration omitted the Inventor-owned WPF window; product window creation succeeded.
+- Apprentice V1 boundary: PASS; Apprentice COM remains disabled.
+- Next step in that historical iteration: add a Win32 top-level window fallback to scripts/lib/InventorUiAutomation.psm1 and rerun the smoke.
+- This historical update did not push, tag, publish a release, publish an installer or submit to Marketplace.
+END EXPORTEXPORT_RUNTIME_UI_20261224
+
+=== EXPORT EXPORT RELEASE TRUTH 0.8.15 - HISTORICAL ===
+Version: 0.8.15
+Status: PUBLISHED PRERELEASE
+Tag: v0.8.15
+Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15
+Release commit: d877aef967152b4b8a4d0ed82141a04e93f71b9b
+Installers: ExpertExport-Release-0.8.15.zip | ExpertExport-Setup-0.8.15.exe | ExpertExport-Setup-0.8.15.msi
+=== END EXPORT RELEASE TRUTH 0.8.15 ===
+
+=== EXPERT EXPORT RELEASE TRUTH 0.8.14 - HISTORICAL ===
+Version: 0.8.14
+Status: PUBLISHED PRERELEASE
+Tag: v0.8.14
+Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.14
+Current source HEAD at that time: 54bfe5faee9e0a895a7a078a168a2a38bb39d58c
+Installers: ExpertExport-Release-0.8.14.zip | ExpertExport-Setup-0.8.14.exe | ExpertExport-Setup-0.8.14.msi
+Security audit: PASS_LOCAL
+Signing: development self-signed; production signing OPEN
+Open gates at that time: production signing, VirusTotal, SmartScreen
+=== END EXPERT EXPORT RELEASE TRUTH 0.8.14 ===

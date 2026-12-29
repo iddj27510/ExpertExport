@@ -1,0 +1,234 @@
+--- a/scripts/verification/inventor_2027_project_scope_acceptance.ps1
++++ b/scripts/verification/inventor_2027_project_scope_acceptance.ps1
+@@ -8,6 +8,7 @@
+ )
+ 
+ # Guarded Inventor 2027 Project scope acceptance harness.
++# EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_HARNESS_V17_20261227
+ # Inventor COM runs on the STA UI thread. Deployment and rollback require -RunRuntime.
+ # Expected source contract: IAsyncDocumentCollector, CollectFromProjectScopeAsync,
+ # ExpertExport_ScopeCancelPreviewBtn and Windows 11 Home compatibility evidence.
+@@ -272,12 +273,27 @@
+     $script:activationLogPath = Join-Path $env:LOCALAPPDATA ('ExpertExport\logs\ExpertExport-' + (Get-Date -Format 'yyyy-MM-dd') + '.log')
+     $script:activationLogOffset = if (Test-Path -LiteralPath $script:activationLogPath -PathType Leaf) { (Get-Item -LiteralPath $script:activationLogPath).Length } else { 0 }
+     $beforeIds = @(Get-Process -Name Inventor -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Id)
+-    $instance = New-Object -ComObject Inventor.Application
+-    $instance.Visible = $true
++    if ($beforeIds.Count -gt 0) {
++        throw ('Existing Inventor process detected before acceptance: ' + ($beforeIds -join ', ') + '. Close Inventor and retry; the harness will not attach to or stop an existing session.')
++    }
++
++    $instance = $null
++    try {
++        $instance = New-Object -ComObject Inventor.Application
++        $instance.Visible = $true
++    }
++    catch {
++        if ($null -ne $instance) { [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($instance) }
++        throw
++    }
++
+     $after = @(Get-Process -Name Inventor -ErrorAction SilentlyContinue)
+     $newProcess = @($after | Where-Object { $beforeIds -notcontains $_.Id } | Sort-Object StartTime -Descending | Select-Object -First 1)
+-    if ($newProcess.Count -eq 0) { $newProcess = @($after | Sort-Object StartTime -Descending | Select-Object -First 1) }
+-    if ($newProcess.Count -eq 0) { throw 'Inventor process was not found after COM start.' }
++    if ($newProcess.Count -eq 0) {
++        [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($instance)
++        throw 'Inventor process started by COM was not identified. No existing process was stopped.'
++    }
++
+     $script:inventor = $instance
+     $script:inventorProcess = $newProcess[0]
+     Add-Report ('INVENTOR_PROCESS_ID=' + $script:inventorProcess.Id)
+@@ -881,8 +897,6 @@
+     $script:runtimeChecksPassed = $true
+ 
+     Write-Host '[9/10] Evidence'
+-    Save-Lines (Join-Path $evidenceDir 'report.txt') $report.ToArray()
+-    Save-Lines (Join-Path $evidenceDir 'steps.txt') $steps.ToArray()
+     Add-Step 'RUNTIME_ACCEPTANCE' 'PASS' 'Project scope cancellation, responsiveness, edition and rollback path completed'
+ }
+ catch {
+@@ -916,6 +930,8 @@
+     Add-Report ('FIXTURE_DIR=' + $fixtureRoot)
+     Add-Report ('PLUGIN_ROLLBACK=' + $(if ($script:deployed) { 'ATTEMPTED' } else { 'NOT_NEEDED' }))
+     Add-Report 'CLIPBOARD_READBACK=PENDING'
++    $clipboardOk = $false
++    $clipboardFailure = $null
+     $clipboardText = $report -join [Environment]::NewLine
+     try {
+         Set-Clipboard -Value $clipboardText
+@@ -928,7 +944,24 @@
+         $clipboardOk = $true
+         Write-Host 'CLIPBOARD_READBACK=PASS'
+     }
+-    catch { Write-Host ('CLIPBOARD_READBACK=FAIL | ' + $_.Exception.Message) }
+-    Write-Host ('RUNTIME_FLOW=' + $(if (-not $RunRuntime) { 'NOT_RUN' } elseif ($clipboardOk -and $null -eq $script:runtimeFailure -and $script:runtimeChecksPassed -and $rollbackPassed) { 'PASS' } else { 'FAIL' }))
++    catch {
++        $clipboardFailure = $_.Exception.Message
++        Write-Host ('CLIPBOARD_READBACK=FAIL | ' + $clipboardFailure)
++    }
++
++    $clipboardMarkerIndex = $report.IndexOf('CLIPBOARD_READBACK=PENDING')
++    if ($clipboardMarkerIndex -ge 0) {
++        $report[$clipboardMarkerIndex] = if ($clipboardOk) { 'CLIPBOARD_READBACK=PASS' } else { 'CLIPBOARD_READBACK=FAIL | ' + $clipboardFailure }
++    }
++    $runtimeFlow = if (-not $RunRuntime) { 'NOT_RUN' } elseif ($clipboardOk -and $null -eq $script:runtimeFailure -and $script:runtimeChecksPassed -and $rollbackPassed) { 'PASS' } else { 'FAIL' }
++    Add-Report ('RUNTIME_FLOW=' + $runtimeFlow)
++
++    if ($RunRuntime) {
++        New-Item -ItemType Directory -Path $evidenceDir -Force | Out-Null
++        Save-Lines (Join-Path $evidenceDir 'report.txt') $report.ToArray()
++        Save-Lines (Join-Path $evidenceDir 'steps.txt') $steps.ToArray()
++    }
++
++    Write-Host ('RUNTIME_FLOW=' + $runtimeFlow)
+     if ($null -ne $script:runtimeFailure) { throw $script:runtimeFailure }
+ }
+--- a/scripts/docs/verify_documentation.ps1
++++ b/scripts/docs/verify_documentation.ps1
+@@ -1,6 +1,8 @@
+ #Requires -Version 5.1
+ [CmdletBinding()]
+-param()
++param(
++    [switch]$AllowDirty
++)
+ 
+ # Verify current documentation facts and the guarded Inventor 2027 acceptance harness.
+ # This script does not change source files, commit, push, deploy or start Inventor.
+@@ -63,7 +65,6 @@
+ Add-Report ('TIMESTAMP_UTC=' + $timestampUtc)
+ Add-Report ('REPOSITORY=' + $repo)
+ Add-Report 'MODE=READ_ONLY_VERIFY'
+-Add-Report 'SOURCE_CHANGES=NONE'
+ Add-Report 'COMMIT=NONE'
+ Add-Report 'PUSH=NONE'
+ Add-Report 'DEPLOY=NONE'
+@@ -78,12 +79,29 @@
+     if ($head -ne $expectedHead) { Add-Failure ('Unexpected HEAD: ' + $head) }
+     if ($branch -ne $expectedBranch) { Add-Failure ('Unexpected branch: ' + $branch) }
+ 
++    $statusLines = @(& git -C $repo status --porcelain -uall)
++    $statusExit = $LASTEXITCODE
++    if ($statusExit -ne 0) { Add-Failure ('Unable to read Git status. Exit code: ' + $statusExit) }
++    $sourceChangeCount = @($statusLines).Count
++    Add-Report ('SOURCE_CHANGES=' + $sourceChangeCount)
++    if ($sourceChangeCount -gt 0) {
++        Add-Report ('SOURCE_STATUS=' + ($statusLines -join ' || '))
++        if (-not $AllowDirty) {
++            Add-Failure ('Working tree has ' + $sourceChangeCount + ' change(s). Use -AllowDirty only for an approved dirty-tree documentation check.')
++        }
++    }
++
+     Write-Host '[2/4] Current-state dokumentacija'
+     foreach ($path in $currentDocs) {
+         $content = Read-Text $path
+         if ($content.Length -eq 0) { continue }
+         Assert-Contains $path $content @($marker, $expectedHead, $expectedBranch, $mainAddInHash, $uiHash, $enginesHash, $coreHash, '982', '182', '386', 'NOT_RUN', 'Project scope', 'Cancel') 'CURRENT_DOC'
+-        # EXPERTEXPORT_DOCUMENTATION_VERIFIER_FINAL_PASS_V19_20261227_060700
++        $encodingMarkers = @('├', 'Ä', '┼', '╦', 'ś', 'Ž', 'â€', 'Ã', 'Ð', 'Ñ', 'Ĺ', 'ˇ', '�')
++        $foundEncodingMarkers = @($encodingMarkers | Where-Object { $content.Contains($_) })
++        if ($foundEncodingMarkers.Count -gt 0) {
++            Add-Failure ('Mojibake markers found: ' + ($foundEncodingMarkers -join ', ') + ' | file=' + $path)
++        }
++        # EXPERTEXPORT_DOCUMENTATION_VERIFIER_DIRTY_MOJIBAKE_GUARD_V20_20261227
+         $finalPassMarker = 'EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_ACCEPTANCE_PASS_V18_20261227_060400'
+         $finalEvidence = 'Inventor2027-ProjectScope-Acceptance-20261227_055935'
+         if ($content -match '(?i)(INVENTOR_RUNTIME=PASS|RUNTIME_ACCEPTANCE=PASS)') {
+--- a/documents/planning/Capability-Registry-v1.0.0.md
++++ b/documents/planning/Capability-Registry-v1.0.0.md
+@@ -55,7 +55,7 @@
+ - Project scope koristi asinhrono kolektovanje dokumenata.
+ - Cancel je dostupan tokom preview-a i mora da bude responsivan.
+ - Inventor COM ostaje na STA UI thread-u.
+-- Free edition ponaĹˇanje mora posebno da se dokaĹľe u Inventor 2027 runtime acceptance-u.
++- Free edition ponašanje mora posebno da se dokaže u Inventor 2027 runtime acceptance-u.
+ Current facts: HEAD=a168cd9170eeac4bcf7082393649edb55235e9e9; Branch=feat/quick-status-accessibility-20261226_005000; Engine=982; UI=182; Localization=386; Runtime=NOT_RUN
+ MainAddIn SHA256: B7C8990B0DA4BBD078CC282894EDEAF418C492C0C58CC484269ADEA459DE7C3B
+ UI SHA256: E69F3E8CDC5A37265E258ACDE8EFA8EDAEA2D4017469CAF39C242C47407E83C0
+--- a/documents/CHANGELOG.md
++++ b/documents/CHANGELOG.md
+@@ -339,7 +339,7 @@
+ 
+ EXPERTEXPORT_ASYNC_SCOPE_PATCH_20261226
+ ## 2026-12-26 Async Project scope preview i cancellation
+-- Project scope preview je prebaÄŤen na asinhrono kolektovanje dokumenata.
++- Project scope preview je prebačen na asinhrono kolektovanje dokumenata.
+ - Cancel je dostupan tokom preview-a i status prikazuje Preview cancelled.
+ - Filesystem enumeration koristi Task.Run, a Inventor COM ostaje na STA UI thread-u.
+ - Build: 0 warnings, 0 errors. Engine: 982 passed. UI: 182 passed, 7 skipped.
+--- a/documents/product/README.md
++++ b/documents/product/README.md
+@@ -22,7 +22,7 @@
+ 1. Otvori Export scope i izaberi Project scope.
+ 2. Pokreni Preview. Projekat se pregleda asinhrono.
+ 3. Tokom pregleda je Cancel aktivan i prozor ostaje responsivan.
+-4. Klikni Cancel za prekid. Status prikazuje Preview cancelled. ili odgovarajuÄ‡i prevod.
++4. Klikni Cancel za prekid. Status prikazuje Preview cancelled. ili odgovarajući prevod.
+ 5. Ako se prozor zatvori bez statusa, proveri Troubleshooting i runtime log.
+ Inventor runtime acceptance za ovu izmenu je NOT_RUN.
+ Current facts: HEAD=a168cd9170eeac4bcf7082393649edb55235e9e9; Branch=feat/quick-status-accessibility-20261226_005000; Engine=982; UI=182; Localization=386; Runtime=NOT_RUN
+--- a/documents/product/User-Guide.txt
++++ b/documents/product/User-Guide.txt
+@@ -188,7 +188,7 @@
+ 1. Otvori Export scope i izaberi Project scope.
+ 2. Pokreni Preview. Projekat se pregleda asinhrono.
+ 3. Tokom pregleda je Cancel aktivan i prozor ostaje responsivan.
+-4. Klikni Cancel za prekid. Status prikazuje Preview cancelled. ili odgovarajuÄ‡i prevod.
++4. Klikni Cancel za prekid. Status prikazuje Preview cancelled. ili odgovarajući prevod.
+ 5. Ako se prozor zatvori bez statusa, proveri Troubleshooting i runtime log.
+ Inventor runtime acceptance za ovu izmenu je NOT_RUN.
+ Current facts: HEAD=a168cd9170eeac4bcf7082393649edb55235e9e9; Branch=feat/quick-status-accessibility-20261226_005000; Engine=982; UI=182; Localization=386; Runtime=NOT_RUN
+--- a/documents/support/Known-Issues.md
++++ b/documents/support/Known-Issues.md
+@@ -41,9 +41,9 @@
+ 
+ EXPERTEXPORT_ASYNC_SCOPE_PATCH_20261226
+ Project scope preview i Cancel
+-- Preview moĹľe da traje duĹľe na velikom projektu zbog rekurzivnog filesystem pregleda.
++- Preview može da traje duže na velikom projektu zbog rekurzivnog filesystem pregleda.
+ - Cancel mora da ostane aktivan i da prekine pregled bez zatvaranja Inventor prozora.
+-- Ako Cancel ne reaguje, saÄŤuvaj runtime log i proveri da li je uÄŤitana taÄŤna MainAddIn DLL verzija.
++- Ako Cancel ne reaguje, sačuvaj runtime log i proveri da li je učitana tačna MainAddIn DLL verzija.
+ - Runtime acceptance za Inventor 2027 i Windows 11 Home je NOT_RUN.
+ Current facts: HEAD=a168cd9170eeac4bcf7082393649edb55235e9e9; Branch=feat/quick-status-accessibility-20261226_005000; Engine=982; UI=182; Localization=386; Runtime=NOT_RUN
+ MainAddIn SHA256: B7C8990B0DA4BBD078CC282894EDEAF418C492C0C58CC484269ADEA459DE7C3B
+--- a/documents/support/Troubleshooting.md
++++ b/documents/support/Troubleshooting.md
+@@ -10,9 +10,9 @@
+ 
+ EXPERTEXPORT_ASYNC_SCOPE_PATCH_20261226
+ Project scope preview i Cancel
+-- Preview moĹľe da traje duĹľe na velikom projektu zbog rekurzivnog filesystem pregleda.
++- Preview može da traje duže na velikom projektu zbog rekurzivnog filesystem pregleda.
+ - Cancel mora da ostane aktivan i da prekine pregled bez zatvaranja Inventor prozora.
+-- Ako Cancel ne reaguje, saÄŤuvaj runtime log i proveri da li je uÄŤitana taÄŤna MainAddIn DLL verzija.
++- Ako Cancel ne reaguje, sačuvaj runtime log i proveri da li je učitana tačna MainAddIn DLL verzija.
+ - Runtime acceptance za Inventor 2027 i Windows 11 Home je NOT_RUN.
+ Current facts: HEAD=a168cd9170eeac4bcf7082393649edb55235e9e9; Branch=feat/quick-status-accessibility-20261226_005000; Engine=982; UI=182; Localization=386; Runtime=NOT_RUN
+ MainAddIn SHA256: B7C8990B0DA4BBD078CC282894EDEAF418C492C0C58CC484269ADEA459DE7C3B
+--- a/documents/testing/Inventor-2022-2027-Runtime-Matrix-Plan-20261219.md
++++ b/documents/testing/Inventor-2022-2027-Runtime-Matrix-Plan-20261219.md
+@@ -118,8 +118,8 @@
+ Inventor 2027 Project scope runtime acceptance
+ - Pokreni guarded harness sa -RunRuntime samo nakon eksplicitne potvrde.
+ - Harness radi backup plugin foldera, deploy, fresh sheet-metal fixtures, Project scope preview, Cancel responsivnost, Free edition proveru i rollback.
+-- Windows 11 Home mora biti izriÄŤito naveden u compatibility evidence-u.
+-- Dok harness nije uspeĹˇno zavrĹˇen, runtime status ostaje NOT_RUN.
++- Windows 11 Home mora biti izričito naveden u compatibility evidence-u.
++- Dok harness nije uspešno završen, runtime status ostaje NOT_RUN.
+ Current facts: HEAD=a168cd9170eeac4bcf7082393649edb55235e9e9; Branch=feat/quick-status-accessibility-20261226_005000; Engine=982; UI=182; Localization=386; Runtime=NOT_RUN
+ MainAddIn SHA256: B7C8990B0DA4BBD078CC282894EDEAF418C492C0C58CC484269ADEA459DE7C3B
+ UI SHA256: E69F3E8CDC5A37265E258ACDE8EFA8EDAEA2D4017469CAF39C242C47407E83C0
+--- a/documents/testing/V1-Test-Acceptance-Matrix-v1.0.0.md
++++ b/documents/testing/V1-Test-Acceptance-Matrix-v1.0.0.md
+@@ -133,7 +133,7 @@
+ Project scope async i cancellation acceptance
+ - Engine: 982 passed, 0 failed, 0 skipped.
+ - UI: 182 passed, 0 failed, 7 skipped, 189 total.
+-- Obavezni runtime koraci: Project scope preview, Cancel responsivnost, status Preview cancelled., taÄŤan loaded DLL hash, Free edition i rollback.
++- Obavezni runtime koraci: Project scope preview, Cancel responsivnost, status Preview cancelled., tačan loaded DLL hash, Free edition i rollback.
+ - Inventor 2027 runtime acceptance: NOT_RUN.
+ Current facts: HEAD=a168cd9170eeac4bcf7082393649edb55235e9e9; Branch=feat/quick-status-accessibility-20261226_005000; Engine=982; UI=182; Localization=386; Runtime=NOT_RUN
+ MainAddIn SHA256: B7C8990B0DA4BBD078CC282894EDEAF418C492C0C58CC484269ADEA459DE7C3B

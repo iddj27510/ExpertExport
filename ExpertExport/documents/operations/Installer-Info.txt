@@ -1,0 +1,63 @@
+=== EXPERT EXPORT RELEASE TRUTH 0.8.15 ===
+Version: 0.8.15
+Status: PUBLISHED PRERELEASE
+Tag: v0.8.15
+Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15
+Release commit: d877aef967152b4b8a4d0ed82141a04e93f71b9b
+Publication commit: b786aada68a3380cd4be2ebcafc38b244b930646
+Current source HEAD: b786aada68a3380cd4be2ebcafc38b244b930646
+Assets:
+- ExpertExport-Release-0.8.15.zip | SHA256 AA43EA6428D4B63F585363EA165B0303778FE1DF8645164D28F285554E98E96D
+- ExpertExport-Setup-0.8.15.exe | SHA256 EA331360B4E01934C31FA3000C4A83B0FE25559D3219A4F4CCECC90941504EC4
+- ExpertExport-Setup-0.8.15.msi | SHA256 639FBDC2880FEC1D4A5D8F34FFE3434D306A76C9CFD1088D19A3F8644DEECFA4
+Hash evidence: HANDOVER-METADATA.json; local and remote rehash PENDING until artifacts are available.
+Security audit: PASS_LOCAL
+Signing: development self-signed; production signing OPEN
+Open gates: production signing, VirusTotal, SmartScreen, remote asset re-verification
+=== END EXPORT RELEASE TRUTH 0.8.15 ===
+# Expert Export Installer Info
+
+Updated: 2026-12-24
+Status: CURRENT
+
+## Installers
+
+- Primary: Inno Setup EXE, installer/ExpertExport.iss.
+- Secondary: WiX MSI, installer/wix/ExpertExport.wxs.
+- Version source: installer/ExpertExport.version and project/package version markers.
+- v0.8.15 EXE/MSI use a development self-signed certificate; production signing is not claimed.
+
+## Previous-version guard
+
+- Helper: installer/ExpertExport-RemovePreviousVersions.ps1.
+- Runs at ssPreInstall before plugin backup or deployment.
+- Production mode removes all previous Expert Export installations.
+- Failure aborts installation.
+- Detection covers HKLM/HKCU, Registry64/Registry32, uninstall entries and custom keys.
+- Numeric version ordering; safe Expert Export-only file cleanup; Recycle Bin recovery.
+
+## Build
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\installer\build_installer.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\installer\wix\build_msi.ps1
+```
+
+Set EXPERTEXPORT_SIGNING_PASSWORD for development signing, or pass -Password to the build script. Never commit the password, PFX, private key or local signing configuration.
+
+## v0.8.15 verification
+
+- Release truth and documented hashes: reconciled from HANDOVER-METADATA.json.
+- Local artifact rehash: PENDING until rtifacts/release contains the v0.8.15 ZIP/EXE/MSI.
+- Remote GitHub asset hash verification: PENDING.
+- Installer contract and smoke: fresh v0.8.15 run PENDING; historical v0.8.14 evidence remains immutable.
+- Production MSI lifecycle: NOT CLAIMED.
+- Canonical truth: documents/releases/v0.8.15/Release-Truth.json.
+
+## Documented v0.8.15 hashes
+
+- Release ZIP SHA256: $ZipSha256
+- EXE SHA256: $ExeSha256
+- MSI SHA256: $MsiSha256
+
+Published release assets remain immutable.

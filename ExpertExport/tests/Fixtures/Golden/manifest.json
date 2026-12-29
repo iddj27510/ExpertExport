@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "canonicalUnit": "mm",
+  "knownDimensionMm": 10,
+  "comparison": "structural and geometric envelope; never byte-for-byte translator metadata",
+  "documentKinds": [
+    { "kind": "Part", "sourceFixtureStatus": "PASS_RUNTIME", "outputFormats": ["DXF", "STEP", "STL", "PDF"] },
+    { "kind": "Assembly", "sourceFixtureStatus": "PASS_RUNTIME", "outputFormats": ["STEP", "STL", "PDF"] },
+    { "kind": "Drawing", "sourceFixtureStatus": "PASS_RUNTIME", "outputFormats": ["PDF"] },
+    { "kind": "Presentation", "sourceFixtureStatus": "PASS_RUNTIME", "outputFormats": ["PDF"] }
+  ],
+  "outputs": [
+    { "file": "known-dimension-10mm.dxf", "format": "DXF", "unit": "mm", "insunits": 4 },
+    { "file": "known-dimension-10mm.step", "format": "STEP", "unit": "mm", "schema": "AP214" },
+    { "file": "known-dimension-10mm.stl", "format": "STL", "numericUnit": "mm", "formatUnit": "unitless" },
+    { "file": "known-dimension-10mm.pdf", "format": "PDF", "unit": "visual" }
+  ]
+}

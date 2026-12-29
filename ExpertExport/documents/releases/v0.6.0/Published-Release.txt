@@ -1,0 +1,14 @@
+EXPERT EXPORT v0.6.0 - PUBLISHED RELEASE
+Release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.6.0
+Published at: 12/15/2026 19:41:03
+Source commit: 685b0760c5a7d023be3ba1aaa7228bd670424289
+Annotated tag: v0.6.0
+
+ExpertExport-Release-0.6.0.zip SHA256: 83ee7aed679dd17d438764ac43a1a5b5a1f778faccf29130ffd3be598ca77a7f
+ExpertExport-Setup-0.6.0.exe SHA256: 86856e2f7d1299ac758ccb0472481b680cc865e9e441d104dc09a6d90c0f5f44
+ExpertExport-Setup-0.6.0.msi SHA256: 2739c79e29a8a88e309d0fe6b4bf113a14f0fa8799f968ad9738184737f44917
+
+Local release gates: PASS
+GitHub Actions / CodeQL: NOT RUN - GitHub account billing/spending-limit failure
+Publication method: manual release from locally verified assets
+Inventor 2022-2026 and Windows 10: NOT VERIFIED

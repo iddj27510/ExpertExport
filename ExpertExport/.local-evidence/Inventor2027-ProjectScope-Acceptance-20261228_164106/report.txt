@@ -1,0 +1,40 @@
+TIMESTAMP_UTC=2026-12-28T16:41:06Z
+FREE_EDITION_ISOLATION=PASS | D:\www\ExpertExport-FreeAcceptance-Isolated-b5d5ddad0ce24c56bdff90cc9898876a
+REPOSITORY=D:\projects\Autodesk\Add-in\ExpertExport
+PLUGIN_DIR=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027
+EXPECTED_EDITION=Free
+MODE=GUARDED_INVENTOR_2027_PROJECT_SCOPE_ACCEPTANCE
+COMMIT=NONE
+PUSH=NONE
+TAG=NONE
+RELEASE=NONE
+INSTALLER=NONE
+INVENTOR_RUNTIME=NOT_RUN
+HEAD=bcc24b4dbb12cd35356d93a76a664740bd3ad946
+BRANCH=security/harden-sec11-bounds-20261228_123310
+SOURCE_CONTRACT=PASS | async collector, Project scope collector and Cancel automation ID verified
+OS=Microsoft Windows 11 Home
+WINDOWS_11_HOME=PASS | Microsoft Windows 11 Home
+BUILD_HASHES=PASS | MainAddIn=3614045056FF596118ECA43B7325B0DF71ABB9FE786FF45CFC6AC000FCCB13D1
+PLUGIN_DIR=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027
+PLUGIN_BACKUP_ZIP=D:\www\ExpertExport-Plugin-Backup-20261228_164106.zip
+PLUGIN_BACKUP_SHA256=9922E2A610A58DF96B714893ACD5431F2378F6C4AA99598E5D141482EF060B60
+PLUGIN_BACKUP=PASS | D:\www\ExpertExport-Plugin-Backup-20261228_164106.zip
+BUILD_DLL_SHA256=InventorExport.MainAddIn.dll|3614045056FF596118ECA43B7325B0DF71ABB9FE786FF45CFC6AC000FCCB13D1
+BUILD_DLL_SHA256=InventorExport.UI.dll|BCDC341013962B9AD6B97A056578AAEBC53B218147E2AE04F2161C9619E9DA0B
+BUILD_DLL_SHA256=InventorExport.Engines.dll|20BCCBE4D722DBF8E8A486C9ADCDDA51AF2DD366EDB999BBF932B59A332077BB
+BUILD_DLL_SHA256=InventorExport.Core.dll|1A2A77659DB13B2C8768082E42B53031CBFCDB14BC17C65CBC7AA49AFC354C2A
+RUNTIME_ACCEPTANCE=FAIL | Access to the path 'C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027\Autodesk.Inventor.Interop.dll' is denied.
+RUNTIME_ACCEPTANCE=FAIL | Access to the path 'C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027\Autodesk.Inventor.Interop.dll' is denied.
+FREE_EDITION_ISOLATION_RESTORE=PASS
+INVENTOR_RUNTIME=FAIL
+FINAL_ERROR=System.UnauthorizedAccessException: Access to the path 'C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027\Autodesk.Inventor.Interop.dll' is denied.
+   at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   at System.IO.File.InternalCopy(String sourceFileName, String destFileName, Boolean overwrite, Boolean checkHost)
+   at System.IO.FileInfo.CopyTo(String destFileName, Boolean overwrite)
+   at Microsoft.PowerShell.Commands.FileSystemProvider.CopyFileInfoItem(FileInfo file, String destinationPath, Boolean force, PowerShell ps)
+EVIDENCE_DIR=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261228_164106
+FIXTURE_DIR=D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164106
+PLUGIN_ROLLBACK=NOT_NEEDED
+CLIPBOARD_READBACK=PASS
+RUNTIME_FLOW=FAIL

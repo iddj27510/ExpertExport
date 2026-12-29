@@ -1,0 +1,81 @@
+EXPERT EXPORT - V1 REQUIRED ACCEPTANCE
+TIMESTAMP_UTC=2026-12-28T16:07:39.3878926Z
+REPOSITORY=D:\projects\Autodesk\Add-in\ExpertExport
+RESULTS=D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1
+BRANCH=security/harden-sec11-bounds-20261228_123310
+HEAD=bcc24b4dbb12cd35356d93a76a664740bd3ad946
+DIRTY_FILES=12
+EXPECTED_BRANCH=PASS | security/harden-sec11-bounds-20261228_123310
+EXPECTED_HEAD=PASS | bcc24b4dbb12cd35356d93a76a664740bd3ad946
+V1_AUTOMATION_CONTRACT=PASS | D:\projects\Autodesk\Add-in\ExpertExport\documents\automation\V1-Automation-Contract.md
+V1_AUTOMATION_CONTRACT_TOKENS=PASS
+DOTNET_EXIT=0 | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\restore.log
+RESTORE=PASS
+DOTNET_EXIT=0 | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\build.log
+BUILD=PASS
+DOTNET_EXIT=0 | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\engine-test.log
+ENGINE_TEST_EXIT=PASS
+DOTNET_EXIT=0 | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\ui-test.log
+UI_TEST_EXIT=PASS
+REQUIRED_TRX=PASS total=1016 passed=1016 failed=0 notExecuted=0
+REQUIRED_TRX=PASS | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\engines\engine-v1.trx | CLIPBOARD=PASS
+ENGINE_REQUIRED_TRX=PASS
+REQUIRED_TRX=PASS total=180 passed=180 failed=0 notExecuted=0
+REQUIRED_TRX=PASS | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\ui\ui-v1.trx | CLIPBOARD=PASS
+UI_REQUIRED_TRX=PASS
+ENGINE_COVERAGE=PASS | line=0.8714 branch=0.7311 | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\engines\0163d810-104f-48f7-bc40-ceaff656d30b\coverage.cobertura.xml
+UI_COVERAGE=PASS | line=0.3199 branch=0.2298 | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\ui\070fc038-327a-4635-9903-efc057915d17\coverage.cobertura.xml
+COVERAGE_BASELINE=PASS
+INVENTOR_RUNTIME=PENDING
+PERFORMANCE_GATE=PENDING
+UIAUTOMATION_GATE=PENDING
+LATER_GATE=NOT_V1
+INSTALLER_GATE=PENDING_TASK60
+COVERAGE_THRESHOLD=NOT_SET_BEFORE_BASELINE
+COMMIT=NOT_PERFORMED
+PUSH=NOT_PERFORMED
+NEXT=Review Windows evidence, then run Inventor runtime and installer gates separately.
+RESULT=PASS
+RESULTS=D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1
+UTC=2026-12-28T16:08:22.8612906Z
+EXPERT EXPORT - V1 REQUIRED ACCEPTANCE
+TIMESTAMP_UTC=2026-12-28T16:07:39.3878926Z
+REPOSITORY=D:\projects\Autodesk\Add-in\ExpertExport
+RESULTS=D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1
+BRANCH=security/harden-sec11-bounds-20261228_123310
+HEAD=bcc24b4dbb12cd35356d93a76a664740bd3ad946
+DIRTY_FILES=12
+EXPECTED_BRANCH=PASS | security/harden-sec11-bounds-20261228_123310
+EXPECTED_HEAD=PASS | bcc24b4dbb12cd35356d93a76a664740bd3ad946
+V1_AUTOMATION_CONTRACT=PASS | D:\projects\Autodesk\Add-in\ExpertExport\documents\automation\V1-Automation-Contract.md
+V1_AUTOMATION_CONTRACT_TOKENS=PASS
+DOTNET_EXIT=0 | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\restore.log
+RESTORE=PASS
+DOTNET_EXIT=0 | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\build.log
+BUILD=PASS
+DOTNET_EXIT=0 | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\engine-test.log
+ENGINE_TEST_EXIT=PASS
+DOTNET_EXIT=0 | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\ui-test.log
+UI_TEST_EXIT=PASS
+REQUIRED_TRX=PASS total=1016 passed=1016 failed=0 notExecuted=0
+REQUIRED_TRX=PASS | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\engines\engine-v1.trx | CLIPBOARD=PASS
+ENGINE_REQUIRED_TRX=PASS
+REQUIRED_TRX=PASS total=180 passed=180 failed=0 notExecuted=0
+REQUIRED_TRX=PASS | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\ui\ui-v1.trx | CLIPBOARD=PASS
+UI_REQUIRED_TRX=PASS
+ENGINE_COVERAGE=PASS | line=0.8714 branch=0.7311 | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\engines\0163d810-104f-48f7-bc40-ceaff656d30b\coverage.cobertura.xml
+UI_COVERAGE=PASS | line=0.3199 branch=0.2298 | D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\ui\070fc038-327a-4635-9903-efc057915d17\coverage.cobertura.xml
+COVERAGE_BASELINE=PASS
+INVENTOR_RUNTIME=PENDING
+PERFORMANCE_GATE=PENDING
+UIAUTOMATION_GATE=PENDING
+LATER_GATE=NOT_V1
+INSTALLER_GATE=PENDING_TASK60
+COVERAGE_THRESHOLD=NOT_SET_BEFORE_BASELINE
+COMMIT=NOT_PERFORMED
+PUSH=NOT_PERFORMED
+NEXT=Review Windows evidence, then run Inventor runtime and installer gates separately.
+RESULT=PASS
+RESULTS=D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1
+UTC=2026-12-28T16:08:22.8612906Z
+CLIPBOARD_READBACK=PASS

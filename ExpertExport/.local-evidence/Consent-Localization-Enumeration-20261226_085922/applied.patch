@@ -1,0 +1,1441 @@
+diff --git a/documents/planning/Capability-Registry-v1.0.0.json b/documents/planning/Capability-Registry-v1.0.0.json
+index 55ff8fa..18d59af 100644
+--- a/documents/planning/Capability-Registry-v1.0.0.json
++++ b/documents/planning/Capability-Registry-v1.0.0.json
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "product": "Expert Export",
+-  "updated": "2026-12-23",
++  "updated": "2026-12-26",
+   "sourceBaseline": "v0.8.13 plus Phase 1 Tasks 39, 11, 51 and 8",
+   "runtimeCatalog": "src/Common/Core/Licensing/FeatureCatalog.cs",
+   "rules": [
+@@ -885,21 +885,6 @@
+       "entitlementFlag": null,
+       "source": null
+     },
+-    {
+-      "id": "scope.project",
+-      "name": "Project export",
+-      "category": "Source and scope",
+-      "description": "Collect all documents in an Inventor project.",
+-      "phase": "V2",
+-      "edition": "Free",
+-      "status": "Later",
+-      "complexity": "M",
+-      "owner": "Document collector",
+-      "acceptance": "Project resolution is deterministic and respects project working paths.",
+-      "runtimeFeature": null,
+-      "entitlementFlag": null,
+-      "source": null
+-    },
+     {
+       "id": "scope.old-versions-exclusion",
+       "name": "OldVersions and backup exclusion",
+@@ -1817,6 +1802,22 @@
+       "runtimeFeature": null,
+       "entitlementFlag": null,
+       "source": null
++    },
++    {
++      "id": "scope.project",
++      "name": "Active Inventor project",
++      "category": "Source and scope",
++      "description": "Project mode V1.1 collects candidates from the active Inventor project workspace and optional project library/workgroup paths.",
++      "phase": "V1",
++      "milestone": "V1.1",
++      "edition": "Free",
++      "status": "Implemented",
++      "complexity": "L",
++      "owner": "Document collector",
++      "acceptance": "Project mode detects the active project, reports workspace and project paths, skips OldVersions/backup/temp/reparse points, and does not expand external assemblies by default.",
++      "runtimeFeature": null,
++      "entitlementFlag": null,
++      "source": "src/MainAddIn/InventorDocumentCollector.cs"
+     }
+   ]
+ }
+diff --git a/documents/planning/Capability-Registry-v1.0.0.md b/documents/planning/Capability-Registry-v1.0.0.md
+index 57ed841..8f34c9d 100644
+--- a/documents/planning/Capability-Registry-v1.0.0.md
++++ b/documents/planning/Capability-Registry-v1.0.0.md
+@@ -2,7 +2,7 @@
+ 
+ Status: **CURRENT ÔÇö Phase 1 source-aligned; runtime evidence remains separate**
+ Canonical machine-readable registry: [`Capability-Registry-v1.0.0.json`](Capability-Registry-v1.0.0.json)
+-Updated: 2026-12-23
++Updated: 2026-12-26
+ 
+ ## Purpose
+ 
+@@ -12,8 +12,8 @@ The runtime licensing catalog remains `src/Common/Core/Licensing/FeatureCatalog.
+ 
+ ## Current cut
+ 
+-- 120 capabilities: 48 implemented V1 and 72 Later.
+-- Free V1: PDF, DXF, STEP AP214 and STL; collection, naming, preview, presets, history, verification, Quick Export, logging, crash/feedback, accessibility and localization.
++- 120 capabilities: 49 implemented V1 and 71 Later.
++- Free V1: PDF, DXF, STEP AP214 and STL; collection, Project mode V1.1, naming, preview, presets, history, verification, Quick Export, logging, crash/feedback, accessibility and localization.
+ - Pro V1: one `ProAutomation` entitlement for the persistent queue, CLI submit/status/cancel and ZIP delivery.
+ - No subscription. Free is 0 USD; Pro is 45 USD one-time.
+ - Watch Folder, scheduling, advanced rules, automation profiles, Vault, priority support, cloud delivery and team/company integrations are Later and are not sold as V1 features.
+@@ -29,6 +29,8 @@ The runtime licensing catalog remains `src/Common/Core/Licensing/FeatureCatalog.
+ - `V2`: next expansion after V1 stability.
+ - `V3`: platform or enterprise scope.
+ 
++Project mode V1.1 keeps phase `V1` and records `milestone: V1.1` in the JSON registry.
++
+ Complexity is relative: `S`, `M`, `L` or `XL`. It is not a schedule commitment.
+ 
+ ## Update rules
+diff --git a/src/Common/UI/ExportScopeViewModel.cs b/src/Common/UI/ExportScopeViewModel.cs
+index 4b384c6..2d561db 100644
+--- a/src/Common/UI/ExportScopeViewModel.cs
++++ b/src/Common/UI/ExportScopeViewModel.cs
+@@ -32,6 +32,7 @@ public sealed class ExportScopeOption<T>
+ public sealed class ExportScopeViewModel : ObservableObject
+ {
+     private readonly IDocumentCollector _collector;
++    private readonly IActiveProjectStatusProvider? _projectStatusProvider;
+     private ExportScopeOption<ExportRootKind>? _selectedRootOption;
+     private ExportScopeOption<ExportExpansionKind>? _selectedExpansionOption;
+     private ExportScopeOption<ExportOccurrencePolicy>? _selectedOccurrenceOption;
+@@ -41,6 +42,8 @@ public sealed class ExportScopeViewModel : ObservableObject
+     private bool _sheetMetalOnly = true;
+     private bool _validOnly;
+     private bool _excludeExternalReferences;
++    private bool _includeProjectLibraries;
++    private InventorProjectStatus _projectStatus = new InventorProjectStatus { Message = "No active Inventor project." };
+     private DateTime? _changedOnlyAfterDate;
+     private string _selectedOccurrencePathsText = string.Empty;
+     private string _maxDepthText = RuntimeLimits.DefaultMaxAssemblyDepth.ToString();
+@@ -53,9 +56,13 @@ public sealed class ExportScopeViewModel : ObservableObject
+     private string _summary = LocalizationService.Translate("Select a scope and click Preview.");
+     private CandidateCollectionResult? _result;
+ 
+-    public ExportScopeViewModel(IDocumentCollector collector, UserSettings settings)
++    public ExportScopeViewModel(
++        IDocumentCollector collector,
++        UserSettings settings,
++        IActiveProjectStatusProvider? projectStatusProvider = null)
+     {
+         _collector = collector ?? throw new ArgumentNullException(nameof(collector));
++        _projectStatusProvider = projectStatusProvider;
+         FolderPath = settings?.SourceFolder ?? string.Empty;
+ 
+         RootOptions = new[]
+@@ -65,7 +72,8 @@ public sealed class ExportScopeViewModel : ObservableObject
+             new ExportScopeOption<ExportRootKind>(ExportRootKind.OpenDocuments, "Open Documents"),
+             new ExportScopeOption<ExportRootKind>(ExportRootKind.SelectedDocuments, "Selected Documents"),
+             new ExportScopeOption<ExportRootKind>(ExportRootKind.Folder, "Folder"),
+-            new ExportScopeOption<ExportRootKind>(ExportRootKind.FolderAssemblyTrees, "Folder Assembly Trees")
++            new ExportScopeOption<ExportRootKind>(ExportRootKind.FolderAssemblyTrees, "Folder Assembly Trees"),
++            new ExportScopeOption<ExportRootKind>(ExportRootKind.Project, LocalizationService.Translate("Active Project"))
+         };
+         ExpansionOptions = new[]
+         {
+@@ -93,6 +101,8 @@ public sealed class ExportScopeViewModel : ObservableObject
+         RemoveDocumentCommand = new RelayCommand<string>(RemoveDocument);
+         ClearDocumentsCommand = new RelayCommand(ClearDocuments);
+         PreviewCommand = new RelayCommand(Preview);
++        RefreshProjectCommand = new RelayCommand(RefreshProjectStatus);
++        RefreshProjectStatus();
+     }
+ 
+     public IReadOnlyList<ExportScopeOption<ExportRootKind>> RootOptions { get; }
+@@ -148,6 +158,8 @@ public sealed class ExportScopeViewModel : ObservableObject
+ 
+     public RelayCommand PreviewCommand { get; }
+ 
++    public RelayCommand RefreshProjectCommand { get; }
++
+     public CandidateCollectionResult? Result
+     {
+         get => _result;
+@@ -180,6 +192,11 @@ public sealed class ExportScopeViewModel : ObservableObject
+             if (!SetProperty(ref _selectedRootOption, value))
+                 return;
+             NormalizeScopeOptions();
++            if (value?.Value == ExportRootKind.Project)
++            {
++                ExcludeExternalReferences = true;
++                RefreshProjectStatus();
++            }
+         }
+     }
+ 
+@@ -239,6 +256,18 @@ public sealed class ExportScopeViewModel : ObservableObject
+         set => SetProperty(ref _excludeExternalReferences, value);
+     }
+ 
++    public bool IncludeProjectLibraries
++    {
++        get => _includeProjectLibraries;
++        set => SetProperty(ref _includeProjectLibraries, value);
++    }
++
++    public InventorProjectStatus ProjectStatus
++    {
++        get => _projectStatus;
++        private set => SetProperty(ref _projectStatus, value);
++    }
++
+     public DateTime? ChangedOnlyAfterDate
+     {
+         get => _changedOnlyAfterDate;
+@@ -269,7 +298,9 @@ public sealed class ExportScopeViewModel : ObservableObject
+ 
+     public bool IsSelectedDocumentsScope => SelectedRootOption?.Value == ExportRootKind.SelectedDocuments;
+ 
+-    public bool CanExpand => SelectedRootOption?.Value is ExportRootKind.ActiveAssemblyTree or ExportRootKind.OpenDocuments or ExportRootKind.SelectedDocuments or ExportRootKind.FolderAssemblyTrees;
++    public bool IsProjectScope => SelectedRootOption?.Value == ExportRootKind.Project;
++
++    public bool CanExpand => SelectedRootOption?.Value is ExportRootKind.ActiveAssemblyTree or ExportRootKind.OpenDocuments or ExportRootKind.SelectedDocuments or ExportRootKind.FolderAssemblyTrees or ExportRootKind.Project;
+ 
+     public bool CanChooseOccurrence => CanExpand;
+ 
+@@ -282,7 +313,7 @@ public sealed class ExportScopeViewModel : ObservableObject
+             IncludeSubfolders = false;
+         if (!CanExpand && SelectedExpansionOption != ExpansionOptions[0])
+             SelectedExpansionOption = ExpansionOptions[0];
+-        if ((root == ExportRootKind.ActiveAssemblyTree || root == ExportRootKind.FolderAssemblyTrees) && SelectedExpansionOption == ExpansionOptions[0])
++        if ((root == ExportRootKind.ActiveAssemblyTree || root == ExportRootKind.FolderAssemblyTrees || root == ExportRootKind.Project) && SelectedExpansionOption == ExpansionOptions[0])
+             SelectedExpansionOption = ExpansionOptions[2];
+         if (!CanChooseOccurrence && SelectedOccurrenceOption != OccurrenceOptions[0])
+             SelectedOccurrenceOption = OccurrenceOptions[0];
+@@ -291,11 +322,28 @@ public sealed class ExportScopeViewModel : ObservableObject
+         OnPropertyChanged(nameof(IsFolderScope));
+         OnPropertyChanged(nameof(IsDocumentListScope));
+         OnPropertyChanged(nameof(IsSelectedDocumentsScope));
++        OnPropertyChanged(nameof(IsProjectScope));
+         OnPropertyChanged(nameof(CanExpand));
+         OnPropertyChanged(nameof(CanChooseOccurrence));
+         OnPropertyChanged(nameof(CanChooseSuppressed));
+     }
+ 
++    private void RefreshProjectStatus()
++    {
++        try
++        {
++            ProjectStatus = _projectStatusProvider?.GetActiveProjectStatus() ??
++                             new InventorProjectStatus { Message = "No active Inventor project." };
++        }
++        catch (Exception ex)
++        {
++            ProjectStatus = new InventorProjectStatus
++            {
++                Message = "Active Inventor project is not accessible: " + ex.Message
++            };
++        }
++    }
++
+     private void AddDocuments()
+     {
+         var dialog = new OpenFileDialog
+@@ -346,6 +394,7 @@ public sealed class ExportScopeViewModel : ObservableObject
+                 SheetMetalOnly = SheetMetalOnly,
+                 ValidOnly = ValidOnly,
+                 ExcludeExternalReferences = ExcludeExternalReferences,
++                IncludeProjectLibraries = IncludeProjectLibraries,
+                 ChangedOnlyAfterUtc = ChangedOnlyAfterDate?.ToUniversalTime(),
+                 MaxDepth = int.TryParse(MaxDepthText, out var depth) ? depth : RuntimeLimits.DefaultMaxAssemblyDepth,
+                 ThicknessMin = _thicknessFilter.MinimumMm,
+diff --git a/src/Common/UI/ExportScopeWindow.xaml b/src/Common/UI/ExportScopeWindow.xaml
+index 07acd9c..22f897f 100644
+--- a/src/Common/UI/ExportScopeWindow.xaml
++++ b/src/Common/UI/ExportScopeWindow.xaml
+@@ -259,6 +259,42 @@
+                               AutomationProperties.Name="{x:Static ui:UiText.IncludeSubfolders}" Style="{StaticResource DarkCheckBox}" Margin="16,0,0,0" />
+                 </StackPanel>
+ 
++                <StackPanel Grid.Row="2" Grid.ColumnSpan="7" Orientation="Vertical" Margin="0,12,0,0"
++                            Visibility="{Binding IsProjectScope, Converter={StaticResource BooleanToVisibilityConverter}}"
++                            AutomationProperties.AutomationId="ExpertExport_ScopeProjectInfo"
++                            AutomationProperties.Name="{x:Static ui:UiText.ActiveInventorProjectInformation}">
++                    <TextBlock Text="{x:Static ui:UiText.ActiveInventorProjectHeading}" FontWeight="SemiBold" Foreground="{DynamicResource EE.Accent}" />
++                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
++                        <TextBlock Text="{x:Static ui:UiText.Project}" Width="90" />
++                        <TextBlock Text="{Binding ProjectStatus.ProjectName}" />
++                    </StackPanel>
++                    <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
++                        <TextBlock Text="{x:Static ui:UiText.ProjectFile}" Width="90" />
++                        <TextBlock Text="{Binding ProjectStatus.ProjectFilePath}" TextTrimming="CharacterEllipsis" />
++                    </StackPanel>
++                    <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
++                        <TextBlock Text="{x:Static ui:UiText.Workspace}" Width="90" />
++                        <TextBlock Text="{Binding ProjectStatus.WorkspacePath}" TextTrimming="CharacterEllipsis" />
++                    </StackPanel>
++                    <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
++                        <TextBlock Text="{x:Static ui:UiText.ProjectPaths}" Width="90" />
++                        <TextBlock Text="{Binding ProjectStatus.ProjectPathCount}" />
++                    </StackPanel>
++                    <TextBlock Text="{Binding ProjectStatus.Message}" Foreground="{DynamicResource EE.Warning}" TextWrapping="Wrap" Margin="0,2,0,0"
++                               AutomationProperties.AutomationId="ExpertExport_ScopeProjectStatus"
++                               AutomationProperties.Name="{x:Static ui:UiText.ActiveInventorProjectStatus}" />
++                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
++                        <CheckBox Content="{x:Static ui:UiText.IncludeProjectLibraries}" IsChecked="{Binding IncludeProjectLibraries}"
++                                  AutomationProperties.AutomationId="ExpertExport_ScopeIncludeProjectLibraries"
++                                  AutomationProperties.Name="{x:Static ui:UiText.IncludeProjectLibrariesAccessible}"
++                                  Style="{StaticResource DarkCheckBox}" />
++                        <Button Content="{x:Static ui:UiText.RefreshProject}" Command="{Binding RefreshProjectCommand}"
++                                AutomationProperties.AutomationId="ExpertExport_ScopeRefreshProjectBtn"
++                                AutomationProperties.Name="{x:Static ui:UiText.RefreshProjectAccessible}"
++                                Style="{StaticResource SecondaryButton}" Margin="12,0,0,0" />
++                    </StackPanel>
++                </StackPanel>
++
+                 <StackPanel Grid.Row="3" Grid.ColumnSpan="7" Orientation="Horizontal" Margin="0,12,0,0"
+                             Visibility="{Binding IsDocumentListScope, Converter={StaticResource BooleanToVisibilityConverter}}">
+                     <Button Content="Add documents..." Command="{Binding AddDocumentsCommand}" IsEnabled="{Binding IsSelectedDocumentsScope}"
+diff --git a/src/Common/UI/ExportScopeWindow.xaml.cs b/src/Common/UI/ExportScopeWindow.xaml.cs
+index bad17ef..48d1cfa 100644
+--- a/src/Common/UI/ExportScopeWindow.xaml.cs
++++ b/src/Common/UI/ExportScopeWindow.xaml.cs
+@@ -13,11 +13,14 @@ public partial class ExportScopeWindow : Window
+ {
+     private readonly ExportScopeViewModel _viewModel;
+ 
+-    public ExportScopeWindow(IDocumentCollector collector, UserSettings settings)
++    public ExportScopeWindow(
++        IDocumentCollector collector,
++        UserSettings settings,
++        IActiveProjectStatusProvider? projectStatusProvider = null)
+     {
+         InitializeComponent();
+         InventorExport.UI.InventorThemeService.Apply(this);
+-        _viewModel = new ExportScopeViewModel(collector, settings);
++        _viewModel = new ExportScopeViewModel(collector, settings, projectStatusProvider);
+         DataContext = _viewModel;
+         Loaded += OnLoaded;
+         Closed += OnClosed;
+diff --git a/src/Common/UI/Feedback/FeedbackWindow.xaml.cs b/src/Common/UI/Feedback/FeedbackWindow.xaml.cs
+index 2f7cafe..fa5afca 100644
+--- a/src/Common/UI/Feedback/FeedbackWindow.xaml.cs
++++ b/src/Common/UI/Feedback/FeedbackWindow.xaml.cs
+@@ -120,10 +120,10 @@ namespace ExpertExport.Common.UI
+                 IncludeDiagnostics = includeDiagnostics,
+                 PrivacyConsent = PrivacyConsentCheck.IsChecked == true,
+                 DiagnosticsText = includeDiagnostics ? BuildDiagnosticsPreview() : string.Empty,
+-                ExportErrorCategory = exportDiagnostics.HasFailure ? exportDiagnostics.Category : (ExportErrorCategory?)null,
+-                ExportRecoveryAction = exportDiagnostics.HasFailure ? exportDiagnostics.RecoveryAction : (ExportRecoveryAction?)null,
+-                ExportAttempts = exportDiagnostics.HasFailure ? exportDiagnostics.Attempts : 0,
+-                ExportRolledBack = exportDiagnostics.HasFailure && exportDiagnostics.RolledBack
++                ExportErrorCategory = includeDiagnostics && exportDiagnostics.HasFailure ? exportDiagnostics.Category : (ExportErrorCategory?)null,
++                ExportRecoveryAction = includeDiagnostics && exportDiagnostics.HasFailure ? exportDiagnostics.RecoveryAction : (ExportRecoveryAction?)null,
++                ExportAttempts = includeDiagnostics && exportDiagnostics.HasFailure ? exportDiagnostics.Attempts : 0,
++                ExportRolledBack = includeDiagnostics && exportDiagnostics.HasFailure && exportDiagnostics.RolledBack
+             };
+         }
+ 
+diff --git a/src/Common/UI/Localization/Strings.resx b/src/Common/UI/Localization/Strings.resx
+index f1784ec..0eae36f 100644
+--- a/src/Common/UI/Localization/Strings.resx
++++ b/src/Common/UI/Localization/Strings.resx
+@@ -1037,4 +1037,23 @@
+   <data name="The application could not be closed." xml:space="preserve"><value>The application could not be closed.</value></data>
+   <data name="Report copied to clipboard." xml:space="preserve"><value>Report copied to clipboard.</value></data>
+   <data name="Clipboard unavailable. You can still continue or close the application." xml:space="preserve"><value>Clipboard unavailable. You can still continue or close the application.</value></data>
++
++  <data name="Active Project" xml:space="preserve"><value>Active Project</value></data>
++  <data name="ACTIVE INVENTOR PROJECT" xml:space="preserve"><value>ACTIVE INVENTOR PROJECT</value></data>
++  <data name="Project" xml:space="preserve"><value>Project</value></data>
++  <data name="Project file" xml:space="preserve"><value>Project file</value></data>
++  <data name="Workspace" xml:space="preserve"><value>Workspace</value></data>
++  <data name="Project paths" xml:space="preserve"><value>Project paths</value></data>
++  <data name="Include project library/workgroup paths" xml:space="preserve"><value>Include project library/workgroup paths</value></data>
++  <data name="Refresh project" xml:space="preserve"><value>Refresh project</value></data>
++  <data name="Active Inventor project information" xml:space="preserve"><value>Active Inventor project information</value></data>
++  <data name="Active Inventor project status" xml:space="preserve"><value>Active Inventor project status</value></data>
++  <data name="Include project library and workgroup paths" xml:space="preserve"><value>Include project library and workgroup paths</value></data>
++  <data name="Refresh active Inventor project information" xml:space="preserve"><value>Refresh active Inventor project information</value></data>
++  <data name="No active Inventor project." xml:space="preserve"><value>No active Inventor project.</value></data>
++  <data name="Active Inventor project detected." xml:space="preserve"><value>Active Inventor project detected.</value></data>
++  <data name="Active project has no workspace path." xml:space="preserve"><value>Active project has no workspace path.</value></data>
++  <data name="Active project workspace is a network path." xml:space="preserve"><value>Active project workspace is a network path.</value></data>
++  <data name="Active Inventor project is not accessible: " xml:space="preserve"><value>Active Inventor project is not accessible: </value></data>
++  <data name="Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable." xml:space="preserve"><value>Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable.</value></data>
+ </root>
+\ No newline at end of file
+diff --git a/src/Common/UI/Localization/Strings.sr-Latn-RS.resx b/src/Common/UI/Localization/Strings.sr-Latn-RS.resx
+index 5dca308..39c689b 100644
+--- a/src/Common/UI/Localization/Strings.sr-Latn-RS.resx
++++ b/src/Common/UI/Localization/Strings.sr-Latn-RS.resx
+@@ -41,4 +41,23 @@
+   <data name="The application could not be closed." xml:space="preserve"><value>Aplikacija nije mogla da se zatvori.</value></data>
+   <data name="Report copied to clipboard." xml:space="preserve"><value>Izve┼ítaj je kopiran u clipboard.</value></data>
+   <data name="Clipboard unavailable. You can still continue or close the application." xml:space="preserve"><value>Clipboard nije dostupan. I dalje mo┼żete nastaviti ili zatvoriti aplikaciju.</value></data>
++
++  <data name="Active Project" xml:space="preserve"><value>Aktivni projekat</value></data>
++  <data name="ACTIVE INVENTOR PROJECT" xml:space="preserve"><value>AKTIVNI INVENTOR PROJEKAT</value></data>
++  <data name="Project" xml:space="preserve"><value>Projekat</value></data>
++  <data name="Project file" xml:space="preserve"><value>Projektni fajl</value></data>
++  <data name="Workspace" xml:space="preserve"><value>Radni prostor</value></data>
++  <data name="Project paths" xml:space="preserve"><value>Putanje projekta</value></data>
++  <data name="Include project library/workgroup paths" xml:space="preserve"><value>Uklju─Źi putanje biblioteka/radnih grupa projekta</value></data>
++  <data name="Refresh project" xml:space="preserve"><value>Osve┼żi projekat</value></data>
++  <data name="Active Inventor project information" xml:space="preserve"><value>Informacije o aktivnom Inventor projektu</value></data>
++  <data name="Active Inventor project status" xml:space="preserve"><value>Status aktivnog Inventor projekta</value></data>
++  <data name="Include project library and workgroup paths" xml:space="preserve"><value>Uklju─Źi putanje biblioteka i radnih grupa projekta</value></data>
++  <data name="Refresh active Inventor project information" xml:space="preserve"><value>Osve┼żi informacije o aktivnom Inventor projektu</value></data>
++  <data name="No active Inventor project." xml:space="preserve"><value>Nema aktivnog Inventor projekta.</value></data>
++  <data name="Active Inventor project detected." xml:space="preserve"><value>Aktivni Inventor projekat je otkriven.</value></data>
++  <data name="Active project has no workspace path." xml:space="preserve"><value>Aktivni projekat nema putanju radnog prostora.</value></data>
++  <data name="Active project workspace is a network path." xml:space="preserve"><value>Radni prostor aktivnog projekta je mre┼żna putanja.</value></data>
++  <data name="Active Inventor project is not accessible: " xml:space="preserve"><value>Aktivni Inventor projekat nije dostupan: </value></data>
++  <data name="Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable." xml:space="preserve"><value>Project mode uvek rekurzivno skenira putanje aktivnog projekta; rekurzija podfoldera se ne konfiguri┼íe.</value></data>
+ </root>
+diff --git a/src/Common/UI/MainViewModel.PresetsAndSettings.cs b/src/Common/UI/MainViewModel.PresetsAndSettings.cs
+index d23137a..3d84988 100644
+--- a/src/Common/UI/MainViewModel.PresetsAndSettings.cs
++++ b/src/Common/UI/MainViewModel.PresetsAndSettings.cs
+@@ -473,7 +473,7 @@ public sealed partial class MainViewModel
+         try
+         {
+             var owner = Application.Current?.Windows.OfType<Window>().FirstOrDefault(window => window.IsVisible);
+-            var window = new ExportScopeWindow(_collector, _settings);
++            var window = new ExportScopeWindow(_collector, _settings, _collector as IActiveProjectStatusProvider);
+             if (owner is not null)
+                 window.Owner = owner;
+             if (window.ShowDialog() == true && window.Result is not null)
+diff --git a/src/Common/UI/UiText.cs b/src/Common/UI/UiText.cs
+index c56b90e..170b162 100644
+--- a/src/Common/UI/UiText.cs
++++ b/src/Common/UI/UiText.cs
+@@ -44,6 +44,18 @@ public static class UiText
+     public static string MaximumCanonicalThicknessTooltip => LocalizationService.Translate("Maximum thickness in millimetres");
+     public static string ShowCanonicalThicknessColumnTooltip => LocalizationService.Translate("Show canonical thickness column");
+     public static string Language => LocalizationService.Translate("Language");
++    public static string ActiveProject => LocalizationService.Translate("Active Project");
++    public static string ActiveInventorProjectHeading => LocalizationService.Translate("ACTIVE INVENTOR PROJECT");
++    public static string Project => LocalizationService.Translate("Project");
++    public static string ProjectFile => LocalizationService.Translate("Project file");
++    public static string Workspace => LocalizationService.Translate("Workspace");
++    public static string ProjectPaths => LocalizationService.Translate("Project paths");
++    public static string IncludeProjectLibraries => LocalizationService.Translate("Include project library/workgroup paths");
++    public static string RefreshProject => LocalizationService.Translate("Refresh project");
++    public static string ActiveInventorProjectInformation => LocalizationService.Translate("Active Inventor project information");
++    public static string ActiveInventorProjectStatus => LocalizationService.Translate("Active Inventor project status");
++    public static string IncludeProjectLibrariesAccessible => LocalizationService.Translate("Include project library and workgroup paths");
++    public static string RefreshProjectAccessible => LocalizationService.Translate("Refresh active Inventor project information");
+ 
+     public static string Support => LocalizationService.Translate("Support");
+     public static string Occurrence => LocalizationService.Translate("Occurrence");
+diff --git a/src/Features/Engines/ExportScope/ExportScopePolicy.cs b/src/Features/Engines/ExportScope/ExportScopePolicy.cs
+index fb41710..981b709 100644
+--- a/src/Features/Engines/ExportScope/ExportScopePolicy.cs
++++ b/src/Features/Engines/ExportScope/ExportScopePolicy.cs
+@@ -12,7 +12,8 @@ namespace InventorExport.Engines.ExportScope
+         OpenDocuments,
+         SelectedDocuments,
+         Folder,
+-        FolderAssemblyTrees
++        FolderAssemblyTrees,
++        Project
+     }
+ 
+     public enum ExportExpansionKind
+@@ -45,6 +46,7 @@ namespace InventorExport.Engines.ExportScope
+         public bool ValidOnly { get; set; }
+         public int MaxDepth { get; set; } = RuntimeLimits.DefaultMaxAssemblyDepth;
+         public string ConfiguredFolder { get; set; } = string.Empty;
++        public bool IncludeProjectLibraries { get; set; }
+         public List<string> SelectedDocumentPaths { get; } = new List<string>();
+         public double? ThicknessMin { get; set; }
+         public double? ThicknessMax { get; set; }
+@@ -66,6 +68,9 @@ namespace InventorExport.Engines.ExportScope
+         public bool SheetMetalOnly { get; set; }
+         public bool ValidOnly { get; set; }
+         public string ConfiguredFolder { get; set; } = string.Empty;
++        public bool IncludeProjectLibraries { get; set; }
++        public bool StopAtExternalReferences { get; set; }
++        public List<string> ReferenceRoots { get; } = new List<string>();
+         public int MaxDepth { get; set; } = RuntimeLimits.DefaultMaxAssemblyDepth;
+         public double? ThicknessMin { get; set; }
+         public double? ThicknessMax { get; set; }
+@@ -98,6 +103,8 @@ namespace InventorExport.Engines.ExportScope
+             plan.SheetMetalOnly = request.SheetMetalOnly;
+             plan.ValidOnly = request.ValidOnly;
+             plan.ConfiguredFolder = request.ConfiguredFolder ?? string.Empty;
++            plan.IncludeProjectLibraries = request.IncludeProjectLibraries;
++            plan.StopAtExternalReferences = request.RootKind == ExportRootKind.Project;
+             plan.MaxDepth = request.MaxDepth;
+             plan.ThicknessMin = request.ThicknessMin;
+             plan.ThicknessMax = request.ThicknessMax;
+@@ -176,6 +183,15 @@ namespace InventorExport.Engines.ExportScope
+                 }
+             }
+ 
++
++            if (request.RootKind == ExportRootKind.Project)
++            {
++                if (request.IncludeSubfolders)
++                {
++                    plan.Errors.Add("Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable.");
++                }
++            }
++
+             if (plan.OccurrencePolicy == ExportOccurrencePolicy.EveryOccurrence && plan.Expansion == ExportExpansionKind.None)
+             {
+                 plan.Errors.Add("EveryOccurrence requires assembly expansion.");
+diff --git a/src/Features/Engines/ExportScope/ExportScopeTraversalPolicy.cs b/src/Features/Engines/ExportScope/ExportScopeTraversalPolicy.cs
+index 7966ec0..d1c02b2 100644
+--- a/src/Features/Engines/ExportScope/ExportScopeTraversalPolicy.cs
++++ b/src/Features/Engines/ExportScope/ExportScopeTraversalPolicy.cs
+@@ -140,10 +140,22 @@ namespace InventorExport.Engines.ExportScope
+                 return;
+             }
+ 
++            if (_plan.StopAtExternalReferences && IsExcludedProjectPath(path, rootFolder))
++            {
++                AddIssue("Excluded project path was skipped: " + path);
++                return;
++            }
++
+             if (snapshot.IsAssembly)
+             {
+                 if (_plan.Expansion == ExportExpansionKind.None)
+                     return;
++                if (_plan.StopAtExternalReferences &&
++                    !IsInScope(path, rootFolder))
++                {
++                    AddIssue("External assembly reference was not expanded: " + path);
++                    return;
++                }
+                 if (_plan.Expansion == ExportExpansionKind.DirectComponents && depth > 0)
+                     return;
+                 if (depth >= _plan.MaxDepth)
+@@ -181,12 +193,12 @@ namespace InventorExport.Engines.ExportScope
+ 
+         private void AddItem(TNode node, ExportScopeNodeSnapshot snapshot, string path, string rootFolder)
+         {
+-        var occurrencePath = string.IsNullOrWhiteSpace(snapshot.OccurrencePath) ? path : snapshot.OccurrencePath;
+-        if (_plan.SelectedOccurrencePaths.Count > 0 &&
+-            !_plan.SelectedOccurrencePaths.Any(selected => string.Equals(selected, occurrencePath, StringComparison.OrdinalIgnoreCase)))
+-            return;
+-        var modelState = snapshot.ModelState ?? string.Empty;
+-            var isExternal = snapshot.IsExternal || (!string.IsNullOrWhiteSpace(rootFolder) && !IsWithinRoot(path, rootFolder));
++            var occurrencePath = string.IsNullOrWhiteSpace(snapshot.OccurrencePath) ? path : snapshot.OccurrencePath;
++            if (_plan.SelectedOccurrencePaths.Count > 0 &&
++                !_plan.SelectedOccurrencePaths.Any(selected => string.Equals(selected, occurrencePath, StringComparison.OrdinalIgnoreCase)))
++                return;
++            var modelState = snapshot.ModelState ?? string.Empty;
++            var isExternal = snapshot.IsExternal || !IsInScope(path, rootFolder);
+ 
+             if (_plan.OccurrencePolicy == ExportOccurrencePolicy.EveryOccurrence)
+             {
+@@ -237,13 +249,37 @@ namespace InventorExport.Engines.ExportScope
+                 _issues.Add(issue);
+         }
+ 
++        private bool IsInScope(string path, string rootFolder)
++        {
++            if (_plan.ReferenceRoots.Count > 0)
++                return _plan.ReferenceRoots.Any(root => IsWithinRoot(path, root));
++            return string.IsNullOrWhiteSpace(rootFolder) || IsWithinRoot(path, rootFolder);
++        }
++
++        private bool IsExcludedProjectPath(string path, string rootFolder)
++        {
++            if (_plan.ReferenceRoots.Count > 0)
++            {
++                foreach (var root in _plan.ReferenceRoots)
++                {
++                    if (IsWithinRoot(path, root) && ProjectScopePathPolicy.IsExcluded(path, root))
++                        return true;
++                }
++                return false;
++            }
++            return !string.IsNullOrWhiteSpace(rootFolder) &&
++                   IsWithinRoot(path, rootFolder) &&
++                   ProjectScopePathPolicy.IsExcluded(path, rootFolder);
++        }
++
+         private static bool IsWithinRoot(string path, string rootFolder)
+         {
+             try
+             {
+                 var fullPath = Path.GetFullPath(path);
+-                var fullRoot = Path.GetFullPath(rootFolder).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+-                return fullPath.StartsWith(fullRoot, StringComparison.OrdinalIgnoreCase);
++                var fullRoot = Path.GetFullPath(rootFolder).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
++                return string.Equals(fullPath, fullRoot, StringComparison.OrdinalIgnoreCase) ||
++                       fullPath.StartsWith(fullRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+             }
+             catch
+             {
+diff --git a/src/Features/Engines/Feedback/FeedbackPackageService.cs b/src/Features/Engines/Feedback/FeedbackPackageService.cs
+index 8671425..e354206 100644
+--- a/src/Features/Engines/Feedback/FeedbackPackageService.cs
++++ b/src/Features/Engines/Feedback/FeedbackPackageService.cs
+@@ -43,10 +43,10 @@ public sealed class FeedbackPackageService
+         text.AppendLine("Attachments: " + attachments.Count);
+         text.AppendLine("Contact permission: " + (draft.OptionalContactConsent ? "YES" : "NO"));
+         text.AppendLine("Diagnostics: " + (draft.IncludeDiagnostics ? "YES" : "NO"));
+-        text.AppendLine("Export error category: " + (draft.ExportErrorCategory?.ToString() ?? "None"));
+-        text.AppendLine("Export recovery action: " + (draft.ExportRecoveryAction?.ToString() ?? "None"));
+-        text.AppendLine("Export attempts: " + draft.ExportAttempts.ToString(CultureInfo.InvariantCulture));
+-        text.AppendLine("Export rolled back: " + (draft.ExportRolledBack ? "YES" : "NO"));
++        text.AppendLine("Export error category: " + (draft.IncludeDiagnostics ? (draft.ExportErrorCategory?.ToString() ?? "None") : "None"));
++        text.AppendLine("Export recovery action: " + (draft.IncludeDiagnostics ? (draft.ExportRecoveryAction?.ToString() ?? "None") : "None"));
++        text.AppendLine("Export attempts: " + (draft.IncludeDiagnostics ? draft.ExportAttempts.ToString(CultureInfo.InvariantCulture) : "0"));
++        text.AppendLine("Export rolled back: " + (draft.IncludeDiagnostics && draft.ExportRolledBack ? "YES" : "NO"));
+         text.AppendLine("ZIP compression: " + options.CompressionMode.ToDisplayName());
+         text.AppendLine();
+         text.AppendLine("PACKAGE ENTRIES");
+@@ -157,10 +157,10 @@ public sealed class FeedbackPackageService
+         text.AppendLine("Diagnostics included: " + (draft.IncludeDiagnostics ? "YES" : "NO"));
+         text.AppendLine();
+         text.AppendLine("EXPORT DIAGNOSTICS");
+-        text.AppendLine("Error category: " + (draft.ExportErrorCategory?.ToString() ?? "None"));
+-        text.AppendLine("Recovery action: " + (draft.ExportRecoveryAction?.ToString() ?? "None"));
+-        text.AppendLine("Attempts: " + draft.ExportAttempts.ToString(CultureInfo.InvariantCulture));
+-        text.AppendLine("Rolled back: " + (draft.ExportRolledBack ? "YES" : "NO"));
++        text.AppendLine("Error category: " + (draft.IncludeDiagnostics ? (draft.ExportErrorCategory?.ToString() ?? "None") : "None"));
++        text.AppendLine("Recovery action: " + (draft.IncludeDiagnostics ? (draft.ExportRecoveryAction?.ToString() ?? "None") : "None"));
++        text.AppendLine("Attempts: " + (draft.IncludeDiagnostics ? draft.ExportAttempts.ToString(CultureInfo.InvariantCulture) : "0"));
++        text.AppendLine("Rolled back: " + (draft.IncludeDiagnostics && draft.ExportRolledBack ? "YES" : "NO"));
+         return text.ToString().TrimEnd();
+     }
+ 
+@@ -186,10 +186,10 @@ public sealed class FeedbackPackageService
+         text.AppendLine("  \"category\": " + JsonString(draft.Category.ToString()) + ",");
+         text.AppendLine("  \"severity\": " + JsonString(draft.Severity.ToString()) + ",");
+         text.AppendLine("  \"diagnostics_included\": " + (draft.IncludeDiagnostics ? "true" : "false") + ",");
+-        text.AppendLine("  \"export_error_category\": " + JsonString(draft.ExportErrorCategory?.ToString() ?? "None") + ",");
+-        text.AppendLine("  \"export_recovery_action\": " + JsonString(draft.ExportRecoveryAction?.ToString() ?? "None") + ",");
+-        text.AppendLine("  \"export_attempts\": " + draft.ExportAttempts.ToString(CultureInfo.InvariantCulture) + ",");
+-        text.AppendLine("  \"export_rolled_back\": " + (draft.ExportRolledBack ? "true" : "false") + ",");
++        text.AppendLine("  \"export_error_category\": " + JsonString(draft.IncludeDiagnostics ? (draft.ExportErrorCategory?.ToString() ?? "None") : "None") + ",");
++        text.AppendLine("  \"export_recovery_action\": " + JsonString(draft.IncludeDiagnostics ? (draft.ExportRecoveryAction?.ToString() ?? "None") : "None") + ",");
++        text.AppendLine("  \"export_attempts\": " + (draft.IncludeDiagnostics ? draft.ExportAttempts.ToString(CultureInfo.InvariantCulture) : "0") + ",");
++        text.AppendLine("  \"export_rolled_back\": " + (draft.IncludeDiagnostics && draft.ExportRolledBack ? "true" : "false") + ",");
+         text.AppendLine("  \"files\": [");
+         var rows = files.ToList();
+         for (var i = 0; i < rows.Count; i++)
+diff --git a/src/MainAddIn/InventorDocumentCollector.cs b/src/MainAddIn/InventorDocumentCollector.cs
+index f6131dd..a49c28e 100644
+--- a/src/MainAddIn/InventorDocumentCollector.cs
++++ b/src/MainAddIn/InventorDocumentCollector.cs
+@@ -12,7 +12,7 @@ using InventorExport.Engines.ExportScope;
+ 
+ namespace InventorExport.AddIn;
+ 
+-internal sealed class InventorDocumentCollector : IDocumentCollector, IActiveDocumentStatusProvider
++internal sealed class InventorDocumentCollector : IDocumentCollector, IActiveDocumentStatusProvider, IActiveProjectStatusProvider
+ {
+     private const string SheetMetalSubType = "{9C464203-9BAE-11D3-8BAD-0060B0CE6BB4}";
+     private const string DesignTrackingPropertySet = "{32853F0F-3444-11D1-9E93-0060B03C1CA6}";
+@@ -33,6 +33,50 @@ internal sealed class InventorDocumentCollector : IDocumentCollector, IActiveDoc
+         }
+     }
+ 
++    public InventorProjectStatus GetActiveProjectStatus()
++    {
++        InventorThreadGuard.Assert();
++        var status = new InventorProjectStatus();
++        dynamic? project = null;
++        try
++        {
++            project = _application.DesignProjectManager?.ActiveDesignProject;
++        }
++        catch (Exception ex)
++        {
++            status.Message = "Active Inventor project is not accessible: " + ex.Message;
++            return status;
++        }
++
++        if (project is null)
++        {
++            status.Message = "No active Inventor project.";
++            return status;
++        }
++
++        status.IsActive = true;
++        try { status.ProjectName = Convert.ToString(project.InternalName) ?? string.Empty; } catch { }
++        try { status.ProjectFilePath = Convert.ToString(project.FullFileName) ?? string.Empty; } catch { }
++        try { status.WorkspacePath = ResolveProjectPath((object)project, Convert.ToString((object)project.WorkspacePath) ?? string.Empty); } catch { }
++        if (string.IsNullOrWhiteSpace(status.ProjectName))
++        {
++            try { status.ProjectName = System.IO.Path.GetFileNameWithoutExtension(status.ProjectFilePath) ?? string.Empty; } catch { }
++        }
++
++        var paths = ReadProjectPaths(project);
++        status.ProjectPathCount = paths.Count;
++        status.IsNetworkWorkspace = !string.IsNullOrWhiteSpace(status.WorkspacePath) &&
++                                    (status.WorkspacePath.StartsWith("\\\\", StringComparison.Ordinal) ||
++                                     status.WorkspacePath.StartsWith("//", StringComparison.Ordinal));
++        if (string.IsNullOrWhiteSpace(status.WorkspacePath))
++            status.Message = "Active project has no workspace path.";
++        else if (status.IsNetworkWorkspace)
++            status.Message = "Active project workspace is a network path.";
++        else
++            status.Message = "Active Inventor project detected.";
++        return status;
++    }
++
+     public CandidateCollectionResult Collect(CandidateCollectionOptions options)
+     {
+         InventorThreadGuard.Assert();
+@@ -312,6 +356,9 @@ internal sealed class InventorDocumentCollector : IDocumentCollector, IActiveDoc
+                     }
+                     break;
+                 }
++                case ExportRootKind.Project:
++                    scannedFiles = CollectFromProjectScope(plan, traversal, issues, openedDocuments);
++                    break;
+                 case ExportRootKind.Folder:
+                 case ExportRootKind.FolderAssemblyTrees:
+                     scannedFiles = CollectFromFolderScope(
+@@ -331,6 +378,8 @@ internal sealed class InventorDocumentCollector : IDocumentCollector, IActiveDoc
+             {
+                 try
+                 {
++                    if (plan.ExcludeExternalReferences && item.IsExternal)
++                        continue;
+                     var document = item.Node.Document;
+                     if (document is null)
+                     {
+@@ -382,6 +431,255 @@ internal sealed class InventorDocumentCollector : IDocumentCollector, IActiveDoc
+         catch { return null; }
+     }
+ 
++    private int CollectFromProjectScope(
++        ExportScopePlan plan,
++        ExportScopeTraversalPolicy<ScopeNode> traversal,
++        List<CandidateCollectionIssue> issues,
++        List<dynamic> openedDocuments)
++    {
++        dynamic? project = null;
++        try { project = _application.DesignProjectManager?.ActiveDesignProject; }
++        catch (Exception ex)
++        {
++            issues.Add(new CandidateCollectionIssue(string.Empty, "Active Inventor project is not accessible: " + ex.Message));
++            return 0;
++        }
++
++        if (project is null)
++        {
++            issues.Add(new CandidateCollectionIssue(string.Empty, "No active Inventor project."));
++            return 0;
++        }
++
++        var workspace = string.Empty;
++        try { workspace = ResolveProjectPath((object)project, Convert.ToString((object)project.WorkspacePath) ?? string.Empty); }
++        catch (Exception ex)
++        {
++            issues.Add(new CandidateCollectionIssue(string.Empty, "Active project workspace is not accessible: " + ex.Message));
++            return 0;
++        }
++
++        if (string.IsNullOrWhiteSpace(workspace))
++        {
++            issues.Add(new CandidateCollectionIssue(string.Empty, "Active project has no workspace path."));
++            return 0;
++        }
++
++        var allPaths = ReadProjectPaths(project);
++        var roots = plan.IncludeProjectLibraries
++            ? allPaths
++            : allPaths.Where(path => ProjectScopePathPolicy.IsWithinRoot(path, workspace) ||
++                                     string.Equals(path.TrimEnd(IOPath.DirectorySeparatorChar, IOPath.AltDirectorySeparatorChar),
++                                         workspace.TrimEnd(IOPath.DirectorySeparatorChar, IOPath.AltDirectorySeparatorChar),
++                                         StringComparison.OrdinalIgnoreCase)).ToList();
++        if (roots.Count == 0)
++            roots.Add(workspace);
++
++        plan.ReferenceRoots.Clear();
++        plan.ReferenceRoots.AddRange(roots);
++
++        var files = new List<string>();
++        var seenFiles = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++        foreach (var root in roots)
++        {
++            if (!Directory.Exists(root))
++            {
++                issues.Add(new CandidateCollectionIssue(root, "Project path does not exist or is not accessible."));
++                continue;
++            }
++
++            try
++            {
++                foreach (var file in SafeFileEnumeration.EnumerateFiles(root, "*", true))
++                {
++                    if (!ProjectScopePathPolicy.IsSupportedDocument(file) || ProjectScopePathPolicy.IsExcluded(file, root))
++                        continue;
++                    if (seenFiles.Add(file))
++                        files.Add(file);
++                }
++            }
++            catch (Exception ex)
++            {
++                issues.Add(new CandidateCollectionIssue(root, "Cannot enumerate project path: " + ex.Message));
++            }
++        }
++
++        var previousSilent = false;
++        var stateCaptured = false;
++        var scanned = 0;
++        try
++        {
++            try
++            {
++                previousSilent = Convert.ToBoolean(_application.SilentOperation);
++                stateCaptured = true;
++            }
++            catch { }
++
++            try { _application.SilentOperation = true; }
++            catch { }
++
++            var projectDocuments = new List<(string File, dynamic Document, string Root, bool IsAssembly)>();
++            foreach (var file in files.OrderBy(path => path, StringComparer.OrdinalIgnoreCase))
++            {
++                scanned++;
++                dynamic? document = null;
++                try
++                {
++                    document = InventorCollectorHelpers.FindOpenDocument(_application, file);
++                    if (document is null)
++                    {
++                        document = _application.Documents.Open(file, false);
++                        if (document is not null)
++                            openedDocuments.Add(document);
++                    }
++
++                    if (document is null)
++                    {
++                        issues.Add(new CandidateCollectionIssue(file, "Inventor could not open the project document."));
++                        continue;
++                    }
++
++                    var root = roots.FirstOrDefault(path => ProjectScopePathPolicy.IsWithinRoot(file, path)) ?? workspace;
++                    var isAssembly = false;
++                    try { isAssembly = InventorCollectorHelpers.ReadDocumentKind(document) == InventorDocumentKind.Assembly; }
++                    catch { }
++                    projectDocuments.Add((file, document, root, isAssembly));
++                }
++                catch (Exception ex)
++                {
++                    issues.Add(new CandidateCollectionIssue(file, ex.Message));
++                }
++            }
++
++            var assemblyFiles = new HashSet<string>(
++                projectDocuments.Where(item => item.IsAssembly).Select(item => item.File),
++                StringComparer.OrdinalIgnoreCase);
++            var referencedAssemblyFiles = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++            if (plan.Expansion == ExportExpansionKind.RecursiveComponents)
++            {
++                foreach (var assembly in projectDocuments.Where(item => item.IsAssembly))
++                {
++                    foreach (var referencedPath in GetDirectReferencedDocumentPaths((object)assembly.Document, plan.SuppressedPolicy == ExportSuppressedPolicy.Include))
++                    {
++                        if (assemblyFiles.Contains(referencedPath))
++                            referencedAssemblyFiles.Add(referencedPath);
++                    }
++                }
++            }
++
++            var assemblies = plan.Expansion == ExportExpansionKind.None
++                ? new List<(string File, dynamic Document, string Root, bool IsAssembly)>()
++                : projectDocuments.Where(item => item.IsAssembly && !referencedAssemblyFiles.Contains(item.File)).ToList();
++            if (plan.Expansion != ExportExpansionKind.None && assemblies.Count == 0 && assemblyFiles.Count > 0)
++                assemblies = projectDocuments.Where(item => item.IsAssembly).ToList();
++            var assemblyRootFiles = new HashSet<string>(assemblies.Select(item => item.File), StringComparer.OrdinalIgnoreCase);
++            foreach (var item in assemblies)
++            {
++                traversal.AddRoot(
++                    new ScopeNode { Document = item.Document },
++                    (Func<ScopeNode, ExportScopeNodeSnapshot>)(node => SnapshotScopeNode(node, openedDocuments)),
++                    (Func<ScopeNode, IEnumerable<ScopeNode>>)(node => GetProjectScopeChildren(plan, node)),
++                    item.Root);
++            }
++
++            var referencedPaths = new HashSet<string>(
++                traversal.Finish().Items.Select(item => item.DocumentPath),
++                StringComparer.OrdinalIgnoreCase);
++            foreach (var item in projectDocuments)
++            {
++                if (assemblyRootFiles.Contains(item.File) || referencedAssemblyFiles.Contains(item.File))
++                    continue;
++                if (referencedPaths.Contains(item.File))
++                    continue;
++                traversal.AddRoot(
++                    new ScopeNode { Document = item.Document },
++                    (Func<ScopeNode, ExportScopeNodeSnapshot>)(node => SnapshotScopeNode(node, openedDocuments)),
++                    (Func<ScopeNode, IEnumerable<ScopeNode>>)(node => GetProjectScopeChildren(plan, node)),
++                    item.Root);
++            }
++        }
++        finally
++        {
++            if (stateCaptured)
++            {
++                try { _application.SilentOperation = previousSilent; }
++                catch { }
++            }
++        }
++
++        return scanned;
++    }
++
++    private static string ResolveProjectPath(object project, string path)
++    {
++        if (string.IsNullOrWhiteSpace(path))
++            return string.Empty;
++        try
++        {
++            if (IOPath.IsPathRooted(path))
++                return IOPath.GetFullPath(path);
++            dynamic dynamicProject = project;
++            var projectFile = Convert.ToString((object)dynamicProject.FullFileName) ?? string.Empty;
++            var projectDirectory = IOPath.GetDirectoryName(projectFile) ?? string.Empty;
++            if (!string.IsNullOrWhiteSpace(projectDirectory))
++                return IOPath.GetFullPath(IOPath.Combine(projectDirectory, path));
++        }
++        catch { }
++        return path;
++    }
++
++    private List<string> ReadProjectPaths(dynamic project)
++    {
++        var paths = new List<string>();
++        try
++        {
++            var workspace = ResolveProjectPath((object)project, Convert.ToString((object)project.WorkspacePath) ?? string.Empty);
++            if (!string.IsNullOrWhiteSpace(workspace))
++                paths.Add(workspace);
++        }
++        catch { }
++
++        try { TryAddProjectPathCollection(project.ProjectPaths, paths); }
++        catch { }
++        try { TryAddProjectPathCollection(project.WorkgroupPaths, paths); }
++        catch { }
++        try { TryAddProjectPathCollection(project.LibraryPaths, paths); }
++        catch { }
++        return ProjectScopePathPolicy.NormalizeRoots(paths.Select(path => ResolveProjectPath((object)project, path))).ToList();
++    }
++
++    private static void TryAddProjectPathCollection(dynamic? collection, List<string> paths)
++    {
++        try
++        {
++            if (collection is null)
++                return;
++            var count = Convert.ToInt32(collection.Count);
++            for (var index = 1; index <= count; index++)
++            {
++                dynamic item = collection.Item(index);
++                var path = string.Empty;
++                try { path = Convert.ToString(item.Path) ?? string.Empty; }
++                catch
++                {
++                    try { path = Convert.ToString(item.FullPath) ?? string.Empty; }
++                    catch
++                    {
++                        try { path = Convert.ToString(item) ?? string.Empty; }
++                        catch { }
++                    }
++                }
++                if (!string.IsNullOrWhiteSpace(path))
++                    paths.Add(path);
++            }
++        }
++        catch
++        {
++            // Project path collections differ between Inventor versions; workspace remains the safe fallback.
++        }
++    }
++
+     private int CollectFromFolderScope(
+         ExportScopePlan plan,
+         ExportScopeTraversalPolicy<ScopeNode> traversal,
+@@ -476,8 +774,68 @@ internal sealed class InventorDocumentCollector : IDocumentCollector, IActiveDoc
+         return scanned;
+     }
+ 
++    private static List<string> GetDirectReferencedDocumentPaths(object document, bool includeSuppressed)
++    {
++        var paths = new List<string>();
++        dynamic occurrences;
++        try
++        {
++            dynamic dynamicDocument = document;
++            occurrences = dynamicDocument.ComponentDefinition.Occurrences;
++        }
++        catch { return paths; }
++
++        try
++        {
++            foreach (dynamic occurrence in occurrences)
++            {
++                if (!includeSuppressed)
++                {
++                    try { if (Convert.ToBoolean(occurrence.Suppressed)) continue; }
++                    catch { }
++                }
++                var path = GetReferencedDocumentPath((object)occurrence);
++                if (!string.IsNullOrWhiteSpace(path))
++                    paths.Add(path);
++            }
++        }
++        catch { }
++        return paths;
++    }
++
++    private static string GetReferencedDocumentPath(object occurrence)
++    {
++        try
++        {
++            dynamic dynamicOccurrence = occurrence;
++            var path = Convert.ToString((object)dynamicOccurrence.ReferencedDocumentDescriptor.FullDocumentName) ?? string.Empty;
++            if (string.IsNullOrWhiteSpace(path))
++                return string.Empty;
++            try { return IOPath.GetFullPath(path); }
++            catch { return path; }
++        }
++        catch { return string.Empty; }
++    }
++
+     private ExportScopeNodeSnapshot SnapshotScopeNode(ScopeNode node, List<dynamic> openedDocuments)
+     {
++        if (node.SkipKnownPath && !string.IsNullOrWhiteSpace(node.KnownPath))
++        {
++            var isAssembly = false;
++            try { isAssembly = string.Equals(IOPath.GetExtension(node.KnownPath), ".iam", StringComparison.OrdinalIgnoreCase); }
++            catch { }
++            return new ExportScopeNodeSnapshot
++            {
++                DocumentPath = node.KnownPath,
++                OccurrencePath = node.OccurrencePath,
++                ParentAssemblyPath = node.ParentAssemblyPath,
++                IsAssembly = isAssembly,
++                IsSheetMetal = false,
++                IsMissing = node.SkipAsMissing,
++                IssueMessage = node.KnownIssue
++            };
++        }
++
+         dynamic? document = node.Document;
+         dynamic? definition = null;
+         var suppressed = false;
+@@ -611,17 +969,55 @@ internal sealed class InventorDocumentCollector : IDocumentCollector, IActiveDoc
+             {
+                 Occurrence = occurrence,
+                 ParentAssemblyPath = documentPath,
+-                OccurrencePath = string.IsNullOrEmpty(occurrencePrefix) ? name : occurrencePrefix + "/" + name
++                OccurrencePath = string.IsNullOrEmpty(occurrencePrefix) ? name : occurrencePrefix + "/" + name,
++                KnownPath = GetReferencedDocumentPath((object)occurrence)
+             };
+         }
+     }
+ 
++    private static IEnumerable<ScopeNode> GetProjectScopeChildren(ExportScopePlan plan, ScopeNode node)
++    {
++        foreach (var child in GetScopeChildren(node))
++        {
++            if (!string.IsNullOrWhiteSpace(child.KnownPath))
++            {
++                var excluded = plan.ReferenceRoots.Any(root =>
++                    ProjectScopePathPolicy.IsWithinRoot(child.KnownPath, root) &&
++                    ProjectScopePathPolicy.IsExcluded(child.KnownPath, root));
++                var outsideRoots = !plan.ReferenceRoots.Any(root => ProjectScopePathPolicy.IsWithinRoot(child.KnownPath, root));
++                var isAssembly = false;
++                try { isAssembly = string.Equals(IOPath.GetExtension(child.KnownPath), ".iam", StringComparison.OrdinalIgnoreCase); }
++                catch { }
++                var external = outsideRoots && (plan.ExcludeExternalReferences || isAssembly);
++                child.SkipKnownPath = excluded || external;
++                if (!child.SkipKnownPath)
++                {
++                    try
++                    {
++                        SafePath.AssertNoReparsePoint(child.KnownPath);
++                    }
++                    catch
++                    {
++                        child.SkipKnownPath = true;
++                        child.SkipAsMissing = true;
++                        child.KnownIssue = "Reference path contains a reparse point or is inaccessible and was skipped.";
++                    }
++                }
++            }
++            yield return child;
++        }
++    }
++
+     private sealed class ScopeNode
+     {
+         public dynamic? Document { get; set; }
+         public dynamic? Occurrence { get; set; }
+         public string ParentAssemblyPath { get; set; } = string.Empty;
+         public string OccurrencePath { get; set; } = string.Empty;
++        public string KnownPath { get; set; } = string.Empty;
++        public bool SkipKnownPath { get; set; }
++        public bool SkipAsMissing { get; set; }
++        public string KnownIssue { get; set; } = string.Empty;
+     }
+ 
+     private InventorDocumentState ReadDocumentState()
+diff --git a/tests/InventorExport.Engines.Tests/CapabilityRegistryTests.cs b/tests/InventorExport.Engines.Tests/CapabilityRegistryTests.cs
+index 3ef42e9..c4ec076 100644
+--- a/tests/InventorExport.Engines.Tests/CapabilityRegistryTests.cs
++++ b/tests/InventorExport.Engines.Tests/CapabilityRegistryTests.cs
+@@ -23,6 +23,7 @@ public sealed class CapabilityRegistryTests
+         public string Category { get; set; } = string.Empty;
+         public string Description { get; set; } = string.Empty;
+         public string Phase { get; set; } = string.Empty;
++        public string? Milestone { get; set; }
+         public string Edition { get; set; } = string.Empty;
+         public string Status { get; set; } = string.Empty;
+         public string Complexity { get; set; } = string.Empty;
+@@ -127,6 +128,18 @@ public sealed class CapabilityRegistryTests
+         Assert.Single(FeatureCatalog.All, item => item.RequiredEdition == Edition.Paid);
+     }
+ 
++    [Fact]
++    public void ProjectModeIsFreeV1Point1Capability()
++    {
++        var item = LoadRegistry().Capabilities.Single(capability => capability.Id == "scope.project");
++
++        Assert.Equal("V1", item.Phase);
++        Assert.Equal("V1.1", item.Milestone);
++        Assert.Equal("Free", item.Edition);
++        Assert.Equal("Implemented", item.Status);
++        Assert.Null(item.EntitlementFlag);
++    }
++
+     [Fact]
+     public void V1IncludesCoreFormatsAndExcludesRemovedPremiumPromises()
+     {
+diff --git a/tests/InventorExport.Engines.Tests/ExportScopePolicyTests.cs b/tests/InventorExport.Engines.Tests/ExportScopePolicyTests.cs
+index 4cf3757..c3c360c 100644
+--- a/tests/InventorExport.Engines.Tests/ExportScopePolicyTests.cs
++++ b/tests/InventorExport.Engines.Tests/ExportScopePolicyTests.cs
+@@ -203,5 +203,46 @@ namespace InventorExport.Engines.Tests
+             Assert.True(plan.SheetMetalOnly);
+             Assert.False(plan.ValidOnly);
+         }
+-    }
+-}
+\ No newline at end of file
++        [Fact]
++        public void ProjectScopeRequiresPreviewAndStopsAtExternalAssemblies()
++        {
++            var plan = ExportScopePolicy.CreatePlan(new ExportScopeRequest
++            {
++                RootKind = ExportRootKind.Project,
++                Expansion = ExportExpansionKind.RecursiveComponents,
++                IncludeProjectLibraries = true
++            });
++
++            Assert.True(plan.IsValid);
++            Assert.True(plan.RequiresPreview);
++            Assert.True(plan.IncludeProjectLibraries);
++            Assert.True(plan.StopAtExternalReferences);
++        }
++
++        [Fact]
++        public void ProjectScopeRejectsFolderSubfolderOption()
++        {
++            var plan = ExportScopePolicy.CreatePlan(new ExportScopeRequest
++            {
++                RootKind = ExportRootKind.Project,
++                IncludeSubfolders = true
++            });
++
++            Assert.False(plan.IsValid);
++            Assert.Contains(plan.Errors, error => error.Contains("always scans"));
++        }
++
++        [Fact]
++        public void ProjectScopeWithoutExpansionDoesNotAllowEveryOccurrence()
++        {
++            var plan = ExportScopePolicy.CreatePlan(new ExportScopeRequest
++            {
++                RootKind = ExportRootKind.Project,
++                OccurrencePolicy = ExportOccurrencePolicy.EveryOccurrence
++            });
++
++            Assert.False(plan.IsValid);
++            Assert.Contains(plan.Errors, error => error.Contains("EveryOccurrence"));
++        }
++}
++}
+diff --git a/tests/InventorExport.Engines.Tests/ExportScopeTraversalPolicyTests.cs b/tests/InventorExport.Engines.Tests/ExportScopeTraversalPolicyTests.cs
+index 7d05d3b..0b3cd5b 100644
+--- a/tests/InventorExport.Engines.Tests/ExportScopeTraversalPolicyTests.cs
++++ b/tests/InventorExport.Engines.Tests/ExportScopeTraversalPolicyTests.cs
+@@ -328,5 +328,69 @@ namespace InventorExport.Engines.Tests
+             Assert.False(plan.IsValid);
+             Assert.Contains(plan.Errors, error => error.Contains("Maximum assembly depth"));
+         }
+-    }
++        [Fact]
++        public void ProjectScopeDoesNotExpandExternalAssemblyReferences()
++        {
++            var externalLeaf = Part(@"D:\ExternalLibrary\leaf.ipt", "Root/External/Leaf");
++            var externalAssembly = Assembly(@"D:\ExternalLibrary\external.iam", externalLeaf);
++            var direct = Part(@"C:\fixtures\direct.ipt", "Root/Direct");
++            var root = Assembly(@"C:\fixtures\root.iam", externalAssembly, direct);
++            var plan = ExportScopePolicy.CreatePlan(new ExportScopeRequest
++            {
++                RootKind = ExportRootKind.Project,
++                Expansion = ExportExpansionKind.RecursiveComponents,
++                SheetMetalOnly = true
++            });
++
++            var result = RunWithRootFolder(plan, @"C:\fixtures", root);
++
++            var item = Assert.Single(result.Items);
++            Assert.Equal(@"C:\fixtures\direct.ipt", item.DocumentPath);
++            Assert.Contains(result.Issues, issue => issue.Contains("External assembly reference") && issue.Contains("external.iam"));
++        }
++
++        [Fact]
++        public void ProjectScopeSkipsReferencesInsideExcludedProjectDirectories()
++        {
++            var excluded = Part(@"C:\fixtures\OldVersions\old.ipt", "Root/Old");
++            var direct = Part(@"C:\fixtures\direct.ipt", "Root/Direct");
++            var root = Assembly(@"C:\fixtures\root.iam", excluded, direct);
++            var plan = ExportScopePolicy.CreatePlan(new ExportScopeRequest
++            {
++                RootKind = ExportRootKind.Project,
++                Expansion = ExportExpansionKind.RecursiveComponents,
++                SheetMetalOnly = true
++            });
++            plan.ReferenceRoots.Add(@"C:\fixtures");
++
++            var result = RunWithRootFolder(plan, @"C:\fixtures", root);
++
++            var item = Assert.Single(result.Items);
++            Assert.Equal(@"C:\fixtures\direct.ipt", item.DocumentPath);
++            Assert.Contains(result.Issues, issue => issue.Contains("Excluded project path was skipped") && issue.Contains("OldVersions"));
++        }
++
++        [Fact]
++        public void ProjectScopeAllowsAssemblyReferencesInsideAnyProjectRoot()
++        {
++            var libraryLeaf = Part(@"D:\Library\leaf.ipt", "Root/Library/Leaf");
++            var libraryAssembly = Assembly(@"D:\Library\library.iam", libraryLeaf);
++            var direct = Part(@"C:\fixtures\direct.ipt", "Root/Direct");
++            var root = Assembly(@"C:\fixtures\root.iam", libraryAssembly, direct);
++            var plan = ExportScopePolicy.CreatePlan(new ExportScopeRequest
++            {
++                RootKind = ExportRootKind.Project,
++                Expansion = ExportExpansionKind.RecursiveComponents,
++                SheetMetalOnly = true
++            });
++            plan.ReferenceRoots.Add(@"C:\fixtures");
++            plan.ReferenceRoots.Add(@"D:\Library");
++
++            var result = RunWithRootFolder(plan, @"C:\fixtures", root);
++
++            Assert.Equal(2, result.Items.Count);
++            Assert.All(result.Items, item => Assert.False(item.IsExternal));
++            Assert.DoesNotContain(result.Issues, issue => issue.Contains("External assembly reference"));
++        }
++}
+ }
+diff --git a/tests/InventorExport.Engines.Tests/FeedbackPackageServiceTests.cs b/tests/InventorExport.Engines.Tests/FeedbackPackageServiceTests.cs
+index 54aa9da..8d08253 100644
+--- a/tests/InventorExport.Engines.Tests/FeedbackPackageServiceTests.cs
++++ b/tests/InventorExport.Engines.Tests/FeedbackPackageServiceTests.cs
+@@ -58,6 +58,7 @@ public sealed class FeedbackPackageServiceTests : IDisposable
+             Subject = "Export failure",
+             Description = "The export failed with a network error.",
+             PrivacyConsent = true,
++            IncludeDiagnostics = true,
+             ExportErrorCategory = ExportErrorCategory.Network,
+             ExportRecoveryAction = ExportRecoveryAction.Retry,
+             ExportAttempts = 3,
+@@ -86,6 +87,51 @@ public sealed class FeedbackPackageServiceTests : IDisposable
+         Assert.Contains("\"export_rolled_back\": false", manifest, StringComparison.Ordinal);
+     }
+ 
++    [Fact]
++    public void ExportTaxonomyIsOmittedWhenDiagnosticsAreNotSelected()
++    {
++        Directory.CreateDirectory(_root);
++        var draft = new FeedbackDraft
++        {
++            Subject = "Export failure",
++            Description = "The export failed with a network error.",
++            PrivacyConsent = true,
++            IncludeDiagnostics = false,
++            ExportErrorCategory = ExportErrorCategory.Network,
++            ExportRecoveryAction = ExportRecoveryAction.Retry,
++            ExportAttempts = 3,
++            ExportRolledBack = true
++        };
++        var service = new FeedbackPackageService();
++        var options = new FeedbackPackageOptions { OutputDirectory = _root };
++
++        var preview = service.Preview(draft, Array.Empty<FeedbackAttachment>(), options);
++        Assert.Contains("Diagnostics: NO", preview.PreviewText, StringComparison.Ordinal);
++        Assert.Contains("Export error category: None", preview.PreviewText, StringComparison.Ordinal);
++        Assert.Contains("Export recovery action: None", preview.PreviewText, StringComparison.Ordinal);
++        Assert.Contains("Export attempts: 0", preview.PreviewText, StringComparison.Ordinal);
++        Assert.Contains("Export rolled back: NO", preview.PreviewText, StringComparison.Ordinal);
++        Assert.DoesNotContain("Network", preview.PreviewText, StringComparison.Ordinal);
++        Assert.DoesNotContain("Retry", preview.PreviewText, StringComparison.Ordinal);
++
++        var result = service.Create(draft, Array.Empty<FeedbackAttachment>(), options);
++        using var zip = ZipFile.OpenRead(result.ZipPath);
++        var feedback = ReadEntry(zip, "feedback.txt");
++        var manifest = ReadEntry(zip, "manifest.json");
++        Assert.Contains("Error category: None", feedback, StringComparison.Ordinal);
++        Assert.Contains("Recovery action: None", feedback, StringComparison.Ordinal);
++        Assert.Contains("Attempts: 0", feedback, StringComparison.Ordinal);
++        Assert.Contains("Rolled back: NO", feedback, StringComparison.Ordinal);
++        Assert.DoesNotContain("Network", feedback, StringComparison.Ordinal);
++        Assert.DoesNotContain("Retry", feedback, StringComparison.Ordinal);
++        Assert.Contains("\"export_error_category\": \"None\"", manifest, StringComparison.Ordinal);
++        Assert.Contains("\"export_recovery_action\": \"None\"", manifest, StringComparison.Ordinal);
++        Assert.Contains("\"export_attempts\": 0", manifest, StringComparison.Ordinal);
++        Assert.Contains("\"export_rolled_back\": false", manifest, StringComparison.Ordinal);
++        Assert.DoesNotContain("Network", manifest, StringComparison.Ordinal);
++        Assert.DoesNotContain(zip.Entries.Select(entry => entry.FullName), name => name.StartsWith("diagnostics/", StringComparison.Ordinal));
++    }
++
+     [Fact]
+     public void CreateRequiresPrivacyConsent()
+     {
+diff --git a/tests/InventorExport.Engines.Tests/SafeFileEnumerationTests.cs b/tests/InventorExport.Engines.Tests/SafeFileEnumerationTests.cs
+index f848155..0b3a4e9 100644
+--- a/tests/InventorExport.Engines.Tests/SafeFileEnumerationTests.cs
++++ b/tests/InventorExport.Engines.Tests/SafeFileEnumerationTests.cs
+@@ -73,6 +73,42 @@ public sealed class SafeFileEnumerationTests : IDisposable
+         Assert.Empty(files);
+     }
+ 
++
++    [Theory]
++    [InlineData("Backup")]
++    [InlineData("backup_2026")]
++    [InlineData("daily_backup")]
++    [InlineData("Temp")]
++    [InlineData("tmp_old")]
++    [InlineData("~scratch")]
++    public void RecursiveEnumerationDoesNotApplyProjectOnlyExclusions(string directoryName)
++    {
++        var included = Directory.CreateDirectory(Path.Combine(_root, directoryName)).FullName;
++        var keep = Directory.CreateDirectory(Path.Combine(_root, "Keep")).FullName;
++        var includedFile = Path.Combine(included, "Included.ipt");
++        var kept = Path.Combine(keep, "Kept.ipt");
++        File.WriteAllText(includedFile, "x");
++        File.WriteAllText(kept, "x");
++
++        var files = SafeFileEnumeration.EnumerateFiles(_root, "*.ipt", true).ToArray();
++
++        Assert.Equal(2, files.Length);
++        Assert.Contains(includedFile, files);
++        Assert.Contains(kept, files);
++    }
++
++    [Fact]
++    public void TempNamedRootCanStillBeScanned()
++    {
++        var root = Directory.CreateDirectory(Path.Combine(_root, "temp")).FullName;
++        var file = Path.Combine(root, "Kept.ipt");
++        File.WriteAllText(file, "x");
++
++        var files = SafeFileEnumeration.EnumerateFiles(root, "*.ipt", true).ToArray();
++
++        Assert.Equal(new[] { file }, files);
++    }
++
+     private static void CreateDirectoryLink(string link, string target)
+     {
+         if (!OperatingSystem.IsWindows())
+diff --git a/tests/InventorExport.UI.Tests/ExportScopeViewModelTests.cs b/tests/InventorExport.UI.Tests/ExportScopeViewModelTests.cs
+index b3308f5..91c85e1 100644
+--- a/tests/InventorExport.UI.Tests/ExportScopeViewModelTests.cs
++++ b/tests/InventorExport.UI.Tests/ExportScopeViewModelTests.cs
+@@ -1,6 +1,7 @@
+ using System;
+ using System.Collections.Generic;
+ using System.IO;
++using System.Linq;
+ using InventorExport.Core;
+ using InventorExport.Engines;
+ using InventorExport.UI;
+@@ -54,4 +55,77 @@ public sealed class ExportScopeViewModelTests
+         public CandidateCollectionResult CollectDocumentByPath(string fullPath, CandidateCollectionOptions options) =>
+             Collect(options);
+     }
++
++    [Fact]
++    public void ProjectScopePreviewIncludesProjectLibrariesAndStatus()
++    {
++        var root = Path.Combine(Path.GetTempPath(), "ExpertExport_ScopeVm_" + Guid.NewGuid().ToString("N"));
++        Directory.CreateDirectory(root);
++        try
++        {
++            var settings = new UserSettings(Path.Combine(root, "settings.json"));
++            var collector = new RecordingCollector();
++            var provider = new RecordingProjectStatusProvider();
++            var viewModel = new ExportScopeViewModel(collector, settings, provider);
++            viewModel.SelectedRootOption = viewModel.RootOptions.Single(option => option.Value == ExportRootKind.Project);
++            viewModel.IncludeProjectLibraries = true;
++
++            viewModel.Preview();
++
++            Assert.NotNull(collector.LastOptions);
++            Assert.NotNull(collector.LastOptions!.Scope);
++            Assert.Equal(ExportRootKind.Project, collector.LastOptions.Scope!.RootKind);
++            Assert.True(collector.LastOptions.Scope.IncludeProjectLibraries);
++            Assert.True(collector.LastOptions.Scope.RequiresPreview);
++            Assert.True(provider.CallCount > 0);
++            Assert.True(viewModel.IsProjectScope);
++            Assert.True(viewModel.ExcludeExternalReferences);
++            Assert.Equal("RuntimeFixtureProject", viewModel.ProjectStatus.ProjectName);
++            Assert.True(viewModel.ProjectStatus.IsNetworkWorkspace);
++        }
++        finally
++        {
++            Directory.Delete(root, true);
++        }
++    }
++
++    [Fact]
++    public void ProjectScopeWithoutProviderReportsNoActiveProject()
++    {
++        var root = Path.Combine(Path.GetTempPath(), "ExpertExport_ScopeVm_" + Guid.NewGuid().ToString("N"));
++        Directory.CreateDirectory(root);
++        try
++        {
++            var settings = new UserSettings(Path.Combine(root, "settings.json"));
++            var viewModel = new ExportScopeViewModel(new RecordingCollector(), settings);
++            viewModel.SelectedRootOption = viewModel.RootOptions.Single(option => option.Value == ExportRootKind.Project);
++
++            Assert.False(viewModel.ProjectStatus.IsActive);
++            Assert.Contains("No active", viewModel.ProjectStatus.Message);
++        }
++        finally
++        {
++            Directory.Delete(root, true);
++        }
++    }
++
++    private sealed class RecordingProjectStatusProvider : IActiveProjectStatusProvider
++    {
++        public int CallCount { get; private set; }
++
++        public InventorProjectStatus GetActiveProjectStatus()
++        {
++            CallCount++;
++            return new InventorProjectStatus
++            {
++                IsActive = true,
++                ProjectName = "RuntimeFixtureProject",
++                ProjectFilePath = @"D:\fixtures\RuntimeFixtureProject.ipj",
++                WorkspacePath = @"\\server\share\RuntimeFixtureProject",
++                ProjectPathCount = 2,
++                IsNetworkWorkspace = true,
++                Message = "Active project workspace is a network path."
++            };
++        }
++    }
+ }

@@ -1,0 +1,29 @@
+EXPERT EXPORT v0.6.0 - EVIDENCE ARCHIVE INDEX
+Indexed: 2026-12-16
+Purpose: locate immutable local evidence without copying binaries into the source repository.
+
+Primary release evidence
+- D:\www\ExpertExport-ReleaseRuntime-v06-v2-20261215-202045
+- D:\www\ExpertExport-InstallerLifecycle-v06-20261215-203201
+- D:\www\ExpertExport-ManualGitHubRelease-v06-20261215-204026
+- D:\www\ExpertExport-PublishedReleaseVerify-v06-20261215-204432 (download incomplete; do not use as hash proof)
+- D:\www\ExpertExport-ReleaseFreshDownload-v06-20261215-205213 (download incomplete; do not use as hash proof)
+
+Public information site
+- Repository: https://github.com/iddj27510/ExpertExport-Public
+- Site: https://iddj27510.github.io/ExpertExport-Public/
+
+Canonical documentation evidence
+- documents\releases\v0.6.0\Build-Evidence.txt
+- documents\releases\v0.6.0\Installer-Lifecycle.txt
+- documents\releases\v0.6.0\Published-Release.txt
+- documents\releases\v0.6.0\Release-Report.md
+
+Canonical hashes
+- ZIP: 83EE7AED679DD17D438764AC43A1A5B5A1F778FACCF29130FFD3BE598CA77A7F
+- EXE: 86856E2F7D1299AC758CCB0472481B680CC865E9E441D104DC09A6D90C0F5F44
+- MSI: 2739C79E29A8A88E309D0FE6B4BF113A14F0FA8799F968AD9738184737F44917
+
+Do not overwrite historical evidence. Add new evidence under a new timestamped folder.
+MARKETPLACE_MEDIA_ZIP | D:\www\ExpertExport-MarketplaceMedia-v06-20261215-213452.zip | 46A30B0DDF9950513AEF8A280DADE71E928BA5F6C9F50F826A2AB9F4A69C52DD | 4142265 bytes
+SUBMISSION_BUNDLE_ZIP | D:\www\ExpertExport-SubmissionBundle-v06-20261215-224406.zip | 8FF9ADEB2F6AD32A56A0F2D5B79D908863E449867D01544B0454476AC0525714 | READY_FOR_PUBLISHER_CENTER_REVIEW

@@ -1,0 +1,20 @@
+BACKUP=D:\projects\Autodesk\Add-in\ExpertExport\backups\v08x-step-unit-fix-20261217-010313-342
+PATCHED_PARSER=PASS
+PATCHED_TESTS=PASS
+BUILD=START
+BUILD=PASS | exit=0
+TESTS=START
+TESTS=FAIL | passed=444 failed=1 exit=1
+Test run for D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.Engines.Tests\bin\Release\net8.0\InventorExport.Engines.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.21]     InventorExport.Engines.Tests.StepFileVerifierTests.StepWithDerivedLengthUnitDoesNotConflictWithGeometryUnit [FAIL]
+  Failed InventorExport.Engines.Tests.StepFileVerifierTests.StepWithDerivedLengthUnitDoesNotConflictWithGeometryUnit [14 ms]
+  Error Message:
+   STEP geometry verification failed: STEP contains conflicting length-unit declarations.
+  Stack Trace:
+     at InventorExport.Engines.Tests.StepFileVerifierTests.StepWithDerivedLengthUnitDoesNotConflictWithGeometryUnit() in D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.Engines.Tests\StepFileVerifierTests.cs:line 112
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:   444, Skipped:     0, Total:   445, Duration: 848 ms - InventorExport.Engines.Tests.dll (net8.0)
+RESULT=FAIL
+REPORT=D:\www\ExpertExport-V08x-Step-Unit-Fix-20261217-010313-342.txt

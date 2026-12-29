@@ -1,0 +1,22 @@
+EXPERT EXPORT - V0.6.0 BUILD EVIDENCE
+Updated: 2026-12-16T02:15:46.0130586+01:00
+Version: 0.6.0
+Source HEAD: 18919661415d89e8f865c5a31406514a7e42f776
+About inventory source commit: 18919661415d89e8f865c5a31406514a7e42f776
+About window build: PASS; Inventor/Windows inventory included
+Unit tests: 266/266 PASS
+Release build: 0 warnings / 0 errors
+Runtime verified: Inventor 2027 / Windows 11 only
+UI contrast runtime: PASS; original deployed DLL restored
+Bundle runtime validation: PASS
+About inventory runtime: PASS
+Installer lifecycle: PASS
+
+ExpertExport-Setup-0.6.0.msi SHA256: 74545EC3FCDE8B866B99DB6913DB5476DFB7190FC74F9E6E5C4130DF7F4E599C
+ExpertExport-Setup-0.6.0.exe SHA256: EC5E690E836DE843842F69AB1A9C083D6E6370DB8ECA6424FEB12105CEBEDE14
+ExpertExport-Release-0.6.0.zip SHA256: 82DB583B46956872D594CAA2649492D5419EC423747A3EE8B5CB7CADE3338DF9
+ExpertExport-0.6.0-Inventor2027.bundle.zip SHA256: FE3A2EE04CB1FF31A23C2A35B15E79AF668912D2D1D113876D657DB707C43977
+
+Inventor 2022-2026 and Windows 10: NOT VERIFIED
+Signature: unsigned by design
+Autodesk submission: NOT PERFORMED

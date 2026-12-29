@@ -1,0 +1,12 @@
+<Resources>
+  <string id="IDS_AXIAL" value="Axial"/>
+  <string id="IDS_PLANAR" value="Planar"/>
+  <string id="IDS_MATE_COMBINED_1" value="Mate Combined1"/>
+  <string id="IDS_MATE_COMBINED_2" value="Mate Combined2"/>
+  <string id="IDS_MATE_COMBINED_3" value="Mate Combined3"/>
+  <string id="IDS_MATE_SERIES" value="Mate Series"/>
+  <string id="MainSketch" value="Washer Sketch"/>
+  <string id="BaseBody" value="Washer"/>
+  <string id="Work Plane1" value="Work Plane1"/>
+  <string id="Work Plane2" value="Work Plane2"/>
+</Resources>

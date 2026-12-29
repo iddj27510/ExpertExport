@@ -1,0 +1,163 @@
+<Window x:Class="InventorExport.UI.ApprenticeServerInstallWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Expert Export - Apprentice Server Assistant" Width="860" Height="720" MinWidth="680" MinHeight="560"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource EE.WindowBackground}" Foreground="{DynamicResource EE.Foreground}"
+        AutomationProperties.AutomationId="ExpertExport_ApprenticeServerInstallWindow"
+        AutomationProperties.Name="Apprentice Server installation assistant"
+        xmlns:ui="clr-namespace:InventorExport.UI">
+    <Window.Resources>
+        <Style x:Key="AssistantButton" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource EE.SecondaryBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource EE.Border}"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}"/>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{DynamicResource EE.SecondaryBackground}" Margin="8" CornerRadius="10" Padding="18"
+            BorderBrush="{DynamicResource EE.Border}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="APPRENTICE SERVER ASSISTANT" FontSize="24" FontWeight="SemiBold"/>
+                <TextBlock Text="Optional read-only Inventor file access for standalone tools and diagnostics. Full Inventor remains required for sheet-metal unfold and DXF export."
+                           Foreground="{DynamicResource EE.MutedForeground}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,14,0,0">
+                <StackPanel>
+                    <Border Padding="14" CornerRadius="6" Background="{DynamicResource EE.ControlBackground}"
+                            BorderBrush="{DynamicResource EE.Border}" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Current status" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="StatusTextBlock" Text="Checking..." Margin="0,6,0,0" FontWeight="SemiBold"
+                                       AutomationProperties.AutomationId="ExpertExport_ApprenticeStatus"
+                                       AutomationProperties.Name="Current Apprentice Server status"/>
+                            <TextBlock x:Name="VersionTextBlock" Text="Version: UNKNOWN" Margin="0,3,0,0"
+                                       Foreground="{DynamicResource EE.MutedForeground}"/>
+                            <TextBlock x:Name="RegistrationToolTextBlock" Text="Registration tool: checking..." Margin="0,3,0,0"
+                                       Foreground="{DynamicResource EE.MutedForeground}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Padding="14" CornerRadius="6" Margin="0,10,0,0" Background="{DynamicResource EE.ControlBackground}"
+                            BorderBrush="{DynamicResource EE.Border}" BorderThickness="1">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Inventor version" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="YearComboBox" Grid.Column="1" Width="130" HorizontalAlignment="Left" Margin="12,0,0,0"
+                                          MinHeight="30" SelectionChanged="YearComboBox_SelectionChanged"
+                                          AutomationProperties.AutomationId="ExpertExport_ApprenticeYear"
+                                          AutomationProperties.Name="Inventor version for Apprentice Server"/>
+                            </Grid>
+                            <TextBlock x:Name="RequirementsTextBlock" Text="" Margin="0,10,0,0" TextWrapping="Wrap"
+                                       AutomationProperties.AutomationId="ExpertExport_ApprenticeRequirements"
+                                       AutomationProperties.Name="System and disk requirements"/>
+                            <TextBlock Text="What it provides" FontWeight="SemiBold" Margin="0,12,0,0"/>
+                            <TextBlock Text="Apprentice Server provides native read-only access to Inventor documents without an Inventor licence. Expert Export V1 does not activate its COM component; this assistant only installs, registers and checks installation status."
+                                       Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{DynamicResource EE.MutedForeground}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Padding="14" CornerRadius="6" Margin="0,10,0,0" Background="{DynamicResource EE.ControlBackground}"
+                            BorderBrush="{DynamicResource EE.Border}" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Assisted installation" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="InstructionsTextBlock" Text="" Margin="0,6,0,0" TextWrapping="Wrap"
+                                       AutomationProperties.AutomationId="ExpertExport_ApprenticeInstructions"
+                                       AutomationProperties.Name="Installation steps"/>
+                            <WrapPanel Margin="0,10,0,0">
+                                <Button x:Name="OpenDownloadButton" Content="Open official Autodesk download" Click="OpenDownload_Click" Style="{StaticResource AssistantButton}"
+                                        AutomationProperties.AutomationId="ExpertExport_ApprenticeDownloadBtn"
+                                        AutomationProperties.Name="Open the official Autodesk Apprentice Server download page"/>
+                                <Button x:Name="OpenInstallFolderButton" Content="Open install folder" Click="OpenInstallFolder_Click"
+                                        Style="{StaticResource AssistantButton}"
+                                        AutomationProperties.AutomationId="ExpertExport_ApprenticeOpenFolderBtn"
+                                        AutomationProperties.Name="Open the Apprentice Server installation folder"/>
+                            </WrapPanel>
+
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="InstallerPathTextBox" IsReadOnly="True" MinHeight="30" Padding="6,3"
+                                         Background="{DynamicResource EE.WindowBackground}" Foreground="{DynamicResource EE.Foreground}"
+                                         BorderBrush="{DynamicResource EE.Border}"
+                                         AutomationProperties.AutomationId="ExpertExport_ApprenticeInstallerPath"
+                                         AutomationProperties.Name="Downloaded Autodesk installer path"/>
+                                <Button x:Name="BrowseInstallerButton" Grid.Column="1" Content="Select installer..." Click="BrowseInstaller_Click" Margin="8,0,0,0"
+                                        Style="{StaticResource AssistantButton}"
+                                        AutomationProperties.AutomationId="ExpertExport_ApprenticeBrowseBtn"
+                                        AutomationProperties.Name="Select the downloaded Autodesk installer"/>
+                            </Grid>
+
+                            <TextBlock x:Name="SignatureTextBlock" Text="Signature: NOT_CHECKED" Margin="0,8,0,0" TextWrapping="Wrap"
+                                       AutomationProperties.AutomationId="ExpertExport_ApprenticeSignature"
+                                       AutomationProperties.Name="Installer signature verification result"/>
+                            <WrapPanel Margin="0,10,0,0">
+                                <Button x:Name="VerifyInstallerButton" Content="Verify installer" Click="VerifyInstaller_Click"
+                                        Style="{StaticResource AssistantButton}" IsEnabled="False"
+                                        AutomationProperties.AutomationId="ExpertExport_ApprenticeVerifyInstallerBtn"
+                                        AutomationProperties.Name="Verify the installer Authenticode signature"/>
+                                <Button x:Name="InstallButton" Content="Install with UAC" Click="Install_Click"
+                                        Style="{StaticResource AssistantButton}" IsEnabled="False"
+                                        AutomationProperties.AutomationId="ExpertExport_ApprenticeInstallBtn"
+                                        AutomationProperties.Name="Run the verified Autodesk installer with administrator rights"/>
+                                <Button x:Name="RegisterButton" Content="Register / repair" Click="Register_Click"
+                                        Style="{StaticResource AssistantButton}" IsEnabled="False"
+                                        AutomationProperties.AutomationId="ExpertExport_ApprenticeRegisterBtn"
+                                        AutomationProperties.Name="Run ApprenticeRegSvr.exe install with administrator rights"/>
+                                <Button x:Name="VerifyButton" Content="Verify installation" Click="Verify_Click"
+                                        Style="{StaticResource AssistantButton}"
+                                        AutomationProperties.AutomationId="ExpertExport_ApprenticeVerifyBtn"
+                                        AutomationProperties.Name="Verify Apprentice Server COM registration and installation status; V1 runtime probing remains disabled"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Padding="12" CornerRadius="6" Margin="0,10,0,0" Background="{DynamicResource EE.ControlBackground}"
+                            BorderBrush="{DynamicResource EE.Border}" BorderThickness="1">
+                        <StackPanel>
+                            <ProgressBar x:Name="BusyProgress" Height="6" IsIndeterminate="True" Visibility="Collapsed"
+                                         AutomationProperties.AutomationId="ExpertExport_ApprenticeProgress"
+                                         AutomationProperties.Name="Installation progress"/>
+                            <TextBlock x:Name="ActionStatusTextBlock" Text="" Margin="0,4,0,0" TextWrapping="Wrap"
+                                       AutomationProperties.AutomationId="ExpertExport_ApprenticeActionStatus"
+                                       AutomationProperties.Name="Installation action status"/>
+                            <TextBlock Text="Autodesk licensing terms apply. Expert Export does not bundle the installer, bypass the EULA or hide UAC. Nothing is uploaded automatically."
+                                       Margin="0,8,0,0" TextWrapping="Wrap" FontSize="12"
+                                       Foreground="{DynamicResource EE.MutedForeground}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <WrapPanel Grid.Row="2" HorizontalAlignment="Right" Margin="0,12,0,0">
+                <Button x:Name="CopyReportButton" Content="Copy report" Click="CopyReport_Click" Style="{StaticResource AssistantButton}"
+                        AutomationProperties.AutomationId="ExpertExport_ApprenticeCopyReportBtn"
+                        AutomationProperties.Name="Copy the Apprentice Server installation report"/>
+                <Button x:Name="CloseButton" Content="{x:Static ui:UiText.Close}" Click="Close_Click" Style="{StaticResource AssistantButton}" Margin="0"
+                        AutomationProperties.AutomationId="ExpertExport_ApprenticeCloseBtn"
+                        AutomationProperties.Name="Close the Apprentice Server assistant"/>
+            </WrapPanel>
+        </Grid>
+    </Border>
+</Window>

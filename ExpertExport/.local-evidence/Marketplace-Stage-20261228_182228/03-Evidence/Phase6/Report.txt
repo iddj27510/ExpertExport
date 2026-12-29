@@ -1,0 +1,25 @@
+EXPERT EXPORT - PHASE 6 SOURCE VERIFICATION
+Timestamp: 2026-12-28T17:15:35.2860174Z
+Repository: D:\Projects\Autodesk\Add-in\ExpertExport
+Evidence: D:\www\ExpertExport-Phase6-Source-20261228-181535-284
+DOTNET_AVAILABLE=PASS | C:\Program Files\dotnet\dotnet.exe
+GIT_HEAD=PASS | bcc24b4dbb12cd35356d93a76a664740bd3ad946
+GIT_STATUS:  M AI-SESSION-MEMORY.md;  M README.md;  M documents/CHANGELOG.md;  M documents/CURRENT.md;  M "documents/Expert Export.txt";  M documents/ExpertExport-Status.txt;  M documents/HANDOFF.txt;  M documents/INDEX.md;  M documents/README.txt;  M documents/Release-Info.txt;  M documents/legal/EULA.md;  M documents/legal/Privacy-Policy.md;  M documents/legal/Third-Party-Notices.md;  M documents/marketplace/v1.0.0/Listing-Draft.md;  M documents/product/help/index.html;  M documents/security/SEC04-SEC15-Remediation-20261228.md;  M documents/testing/Runtime-Test-Status.txt;  M scripts/verification/phase6_source_verify.ps1; ?? scripts/verification/sec11_automation_ui_runtime_verify.ps1; ?? scripts/verification/vault_client_basic_runtime_verify.ps1; ?? tests/InventorExport.UI.Tests/AutomationWindowUiAutomationTests.cs
+VERSION_CONSISTENCY=PASS | 0.8.16
+
+STEP: PowerShell policy
+EXPERT EXPORT - POWERSHELL POLICY VALIDATION Timestamp: 2026-12-28T18:15:35.5103662+01:00 Scripts: 100 POWERSHELL PARSE: PASS NO INTERACTIVE PROMPTS: PASS NO APPEND REDIRECTION: PASS TRY/CATCH POLICY: PASS CLIPBOARD POLICY: PASS RESULT: PASS ERROR: NONE CLIPBOARD: PASS
+POWERSHELL_POLICY=PASS | exit=0
+
+STEP: CI static validation
+EXPERT EXPORT - CI STATIC VALIDATION Timestamp: 2026-12-28T18:15:35.9971292+01:00 Version: 0.8.16 ACTION: Verify version, required files, XML, PowerShell syntax, clipboard policy and source-only Git rules. REQUIRED_FILES=PASS count=27 XML_PARSE=PASS POWERSHELL_POLICY=PASS scripts=100 POWERSHELL_CLIPBOARD_POLICY=PASS SOURCE_ONLY_CHECK=PASS tracked=1133 forbidden=0 RESULT=PASS ERROR=NONE NEXT=Run workflow YAML validation, security validation, build/tests and the hardened Inventor runtime suite. CLIPBOARD=PASS
+CI_STATIC=PASS | exit=0
+
+STEP: Documentation verification
+
+DOCUMENTATION=PASS | exit=0
+BUILD_AND_TESTS=SKIPPED
+
+RESULT: PASS
+EVIDENCE: D:\www\ExpertExport-Phase6-Source-20261228-181535-284
+UTC: 2026-12-28T17:15:37.9148930Z

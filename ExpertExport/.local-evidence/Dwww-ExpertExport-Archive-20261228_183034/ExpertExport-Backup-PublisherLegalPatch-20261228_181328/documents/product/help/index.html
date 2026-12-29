@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- EXPERT_EXPORT_RELEASE_TRUTH_0.8.15 -->
+<!-- Current release: 0.8.15 | v0.8.15 | https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15 | release commit d877aef967152b4b8a4d0ed82141a04e93f71b9b | publication commit b786aada68a3380cd4be2ebcafc38b244b930646 | HEAD b786aada68a3380cd4be2ebcafc38b244b930646 -->
+<!-- END_EXERT_EXPORT_RELEASE_TRUTH_0.8.15 -->
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Expert Export Help</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --panel: #ffffff;
+      --text: #17212b;
+      --muted: #5d6b78;
+      --border: #d8e0e7;
+      --accent: #0b6bcb;
+      --accent-soft: #e8f2ff;
+      --code: #eef2f6;
+      --warn: #8a4b00;
+      --warn-bg: #fff4df;
+      --ok: #146c43;
+      --ok-bg: #e8f6ee;
+      --shadow: 0 12px 34px rgba(23, 33, 43, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111820;
+        --panel: #18222d;
+        --text: #e8eef5;
+        --muted: #a7b6c5;
+        --border: #314153;
+        --accent: #6eb6ff;
+        --accent-soft: #19344f;
+        --code: #22303e;
+        --warn: #ffd18a;
+        --warn-bg: #3a2c18;
+        --ok: #8ce3b4;
+        --ok-bg: #183427;
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 10;
+      padding: 10px 14px;
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+    }
+    .skip-link:focus { left: 8px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 24px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .sidebar {
+      align-self: start;
+      position: sticky;
+      top: 24px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; }
+    h1 { margin: 6px 0 4px; font-size: 28px; line-height: 1.2; }
+    .version { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .search-label { display: block; margin-bottom: 6px; font-weight: 600; }
+    .search {
+      width: 100%;
+      padding: 10px 12px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font: inherit;
+    }
+    nav { margin-top: 18px; }
+    nav a {
+      display: block;
+      padding: 7px 9px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    nav a:hover { background: var(--accent-soft); color: var(--accent); }
+    main { min-width: 0; }
+    .hero, section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero { border-top: 5px solid var(--accent); }
+    .hero p { max-width: 80ch; }
+    h2 { margin-top: 0; font-size: 24px; line-height: 1.25; }
+    h3 { margin-top: 24px; font-size: 18px; }
+    .lead { color: var(--muted); font-size: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      padding: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .card h3 { margin-top: 0; }
+    .callout {
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 16px 0;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+    }
+    .callout.warn { background: var(--warn-bg); border-left-color: var(--warn); color: var(--warn); }
+    .callout.ok { background: var(--ok-bg); border-left-color: var(--ok); color: var(--ok); }
+    code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code);
+      font: 0.92em/1.4 Consolas, "Courier New", monospace;
+      overflow-wrap: anywhere;
+    }
+    pre {
+      padding: 14px;
+      overflow: auto;
+      border-radius: 10px;
+      background: var(--code);
+      border: 1px solid var(--border);
+    }
+    pre code { padding: 0; background: transparent; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 14px; }
+    ul, ol { padding-left: 22px; }
+    li + li { margin-top: 6px; }
+    .muted { color: var(--muted); }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .empty { display: none; padding: 18px; border: 1px dashed var(--border); border-radius: 10px; color: var(--muted); }
+    footer { padding: 8px 4px 28px; color: var(--muted); font-size: 14px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; }
+      .grid { grid-template-columns: 1fr; }
+      .hero, section { padding: 20px; }
+    }
+    @media print {
+      .sidebar, .skip-link, .empty { display: none !important; }
+      .layout { display: block; max-width: none; padding: 0; }
+      .hero, section { box-shadow: none; break-inside: avoid; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to help content</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Help navigation">
+      <div class="brand">Expert Export</div>
+      <h1>Help</h1>
+      <p class="version">V1 reference, updated 2026-12-24<br>Source baseline v0.8.15</p>
+      <label class="search-label" for="help-search">Find a topic</label>
+      <input class="search" id="help-search" type="search" placeholder="naming, DXF, preset, F1" autocomplete="off">
+      <nav aria-label="Help topics">
+        <a href="#quick-start">Quick start</a>
+        <a href="#editions">Free and Pro</a>
+        <a href="#naming">Naming tokens</a>
+        <a href="#formats">Export formats</a>
+        <a href="#presets">Settings and presets</a>
+        <a href="#shortcuts">Keyboard shortcuts</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#faq">FAQ</a>
+        <a href="#privacy">Privacy and offline use</a>
+        <a href="#evidence">Evidence limits</a>
+      </nav>
+    </aside>
+
+    <main id="main">
+      <div class="hero" data-search-section>
+        <span class="tag">Offline local help</span>
+        <h2>Expert Export Help</h2>
+        <p class="lead">Practical reference for collecting Inventor candidates, exporting DXF, STEP AP214, PDF and STL, verifying output and managing local presets.</p>
+        <div class="callout">
+          <strong>Local-first:</strong> this page is stored with the add-in and opened in your default browser. It does not require an account, activation, cloud service or network connection.
+        </div>
+        <p class="muted">Press F1 in Expert Export to open this page. The in-app Help window also has a full-help button.</p>
+      </div>
+
+      <section id="quick-start" data-search-section>
+        <h2>Quick start</h2>
+        <ol>
+          <li>Open a valid Inventor sheet-metal part or assembly.</li>
+          <li>Open <strong>Expert Export</strong> from the Inventor ribbon.</li>
+          <li>Choose the source mode. Smart uses the active document first.</li>
+          <li>Set the output folder and choose DXF, STEP AP214, PDF or STL.</li>
+          <li>Click <strong>Refresh / Collect</strong> and review Pre-Flight issues.</li>
+          <li>Select the rows to export. Use <strong>Preview Names</strong> and <strong>Validate</strong> before a large batch.</li>
+          <li>Click the format export command, or use <strong>Quick Export</strong> for the configured output.</li>
+          <li>Click <strong>Verify Export</strong> and review the session Summary.</li>
+        </ol>
+        <div class="callout warn">
+          Verify checks structure and basic file sanity. It is not a manufacturing validation certificate.
+        </div>
+      </section>
+
+      <section id="editions" data-search-section>
+        <h2>Free and Pro</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Free, 0 USD</h3>
+            <ul>
+              <li>Unlimited core exports with no time limit.</li>
+              <li>DXF, STEP AP214, PDF and STL.</li>
+              <li>No account, activation or licence key.</li>
+              <li>Local settings, presets, verification and summaries.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Pro, 45 USD one-time</h3>
+            <ul>
+              <li>Persistent local queue.</li>
+              <li>CLI submit, status and cancel.</li>
+              <li>ZIP delivery packaging.</li>
+              <li>Offline machine-bound entitlement.</li>
+            </ul>
+          </div>
+        </div>
+        <p>Watch Folder, scheduling, advanced batch rules, automation profiles, Vault and team integrations are Later capabilities, not V1 features.</p>
+      </section>
+
+      <section id="naming" data-search-section>
+        <h2>Naming tokens</h2>
+        <p>The default template is <code>{doc:Name}</code>. Naming Preview uses the same plan as export and does not rename source documents.</p>
+        <table>
+          <thead><tr><th>Token</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><code>{doc:Name}</code></td><td>Source document name without extension.</td><td>Bracket</td></tr>
+            <tr><td><code>{prop:PartNumber}</code></td><td>Standard iProperty value.</td><td>ABC-123</td></tr>
+            <tr><td><code>{custom:PropertyName}</code></td><td>Custom iProperty value.</td><td>RevA</td></tr>
+            <tr><td><code>{occ:Path}</code></td><td>Assembly occurrence path.</td><td>Assembly/Part</td></tr>
+            <tr><td><code>{occ:Name}</code></td><td>Occurrence display name.</td><td>Plate</td></tr>
+            <tr><td><code>{qty}</code></td><td>Quantity for the current scope.</td><td>2</td></tr>
+            <tr><td><code>{scope:Root}</code></td><td>Export scope root name.</td><td>MainAssembly</td></tr>
+          </tbody>
+        </table>
+        <h3>Cleanup and collisions</h3>
+        <ul>
+          <li>Missing properties resolve to an empty string.</li>
+          <li>Redundant separators are removed.</li>
+          <li>Batch Find/Replace is literal and session-only.</li>
+          <li>Collision modes are <strong>Version</strong> and <strong>Skip</strong>.</li>
+        </ul>
+        <pre><code>{doc:Name}_{prop:PartNumber}_{custom:Revision}</code></pre>
+      </section>
+
+      <section id="formats" data-search-section>
+        <h2>Export formats</h2>
+        <table>
+          <thead><tr><th>Format</th><th>Use</th><th>Boundary</th></tr></thead>
+          <tbody>
+            <tr><td><strong>DXF</strong></td><td>Sheet-metal flat patterns for CAD and fabrication preparation.</td><td>Uses a temporary flat pattern. Outer and interior layer names are configurable.</td></tr>
+            <tr><td><strong>STEP AP214</strong></td><td>Neutral 3D model exchange.</td><td>Uses the Inventor STEP translator with AUTOMOTIVE_DESIGN schema.</td></tr>
+            <tr><td><strong>PDF</strong></td><td>Read-only drawing or model output.</td><td>Uses the native Inventor PDF translator with atomic output handling.</td></tr>
+            <tr><td><strong>STL</strong></td><td>Prototype and mesh workflows.</td><td>Binary millimetre output for parts and assemblies, with mesh sanity verification.</td></tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          DWG, DWF, OBJ, FBX and IFC are planned or out of scope for V1. Do not treat a build target as runtime verification.
+        </div>
+      </section>
+
+      <section id="presets" data-search-section>
+        <h2>Settings and presets</h2>
+        <h3>Storage</h3>
+        <ul>
+          <li>Settings: <code>%APPDATA%\ExpertExport\settings.json</code></li>
+          <li>Presets: <code>%APPDATA%\ExpertExport\presets.json</code></li>
+          <li>Logs: <code>%LOCALAPPDATA%\ExpertExport\logs</code></li>
+        </ul>
+        <h3>Preset workflow</h3>
+        <ol>
+          <li>Configure output, filename, collision, format, source and flat-pattern settings.</li>
+          <li>Click <strong>Save</strong> to create or replace a preset.</li>
+          <li>Click <strong>Apply</strong> to restore the accepted settings.</li>
+          <li>Use <strong>Delete</strong> for one preset or <strong>Clear All</strong> for the full list.</li>
+        </ol>
+        <p>Applying a preset updates the existing Expert Export window instead of opening a second instance.</p><p>Preset mutations are transactional. If writing fails, the previous in-memory list remains active. Corrupt settings and preset files are backed up before defaults are used.</p>
+        <h3>Settings precedence</h3>
+        <p>Values use Project, User, then Machine precedence. Basic, Standard and Advanced are visibility preferences, not licence tiers.</p>
+      </section>
+
+      <section id="shortcuts" data-search-section>
+        <h2>Keyboard shortcuts</h2>
+        <table>
+          <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><code>F1</code></td><td>Open local HTML help.</td></tr>
+            <tr><td><code>Ctrl+Shift+E</code></td><td>Open Export Scope.</td></tr>
+            <tr><td><code>F5</code></td><td>Refresh / Collect.</td></tr>
+            <tr><td><code>Ctrl+A</code></td><td>Select all candidates.</td></tr>
+            <tr><td><code>Ctrl+E</code></td><td>Export DXF.</td></tr>
+            <tr><td><code>F6</code></td><td>Verify exported DXF.</td></tr>
+            <tr><td><code>Esc</code></td><td>Close the active session summary or window.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="troubleshooting" data-search-section>
+        <h2>Troubleshooting</h2>
+        <h3>Add-in missing</h3>
+        <ul>
+          <li>Confirm the target Inventor year and matching package.</li>
+          <li>Confirm that only one Expert Export add-in manifest is deployed for that year.</li>
+          <li>Repair or reinstall the matching package.</li>
+        </ul>
+        <h3>Export fails</h3>
+        <ul>
+          <li>Review Pre-Flight issues and per-row status.</li>
+          <li>Enable Local Logging, reproduce the issue, then inspect <code>%LOCALAPPDATA%\ExpertExport\logs</code>.</li>
+          <li>Check disk space and output-folder permissions.</li>
+          <li>For <code>E_DXF_NO_GEOMETRY</code>, open a valid sheet-metal source and collect again.</li>
+        </ul>
+        <h3>Unexpected filename</h3>
+        <ul>
+          <li>Review Naming Preview, tokens and Batch Find/Replace.</li>
+          <li>Check collision mode and existing output files.</li>
+        </ul>
+        <h3>Verify fails</h3>
+        <ul>
+          <li>Confirm the file was produced in the current session.</li>
+          <li>Review structural messages. Verify does not prove geometric correctness.</li>
+        </ul>
+        <h3>Support bundle</h3>
+        <p>Support and Feedback create local packages only. Nothing is uploaded automatically. Review the contents before sharing.</p>
+      </section>
+
+      <section id="faq" data-search-section>
+        <h2>FAQ</h2>
+        <h3>Is an account required?</h3>
+        <p>No. Free and Pro entitlement are local. There is no cloud activation or mandatory account.</p>
+        <h3>Does Quick Export use different settings?</h3>
+        <p>No. Quick Export uses the same saved settings as the main workspace.</p>
+        <h3>Does Verify repair or modify output?</h3>
+        <p>No. Verify is read-only and records structural results, SHA256 and LastWriteTimeUtc.</p>
+        <h3>Are models or filenames uploaded?</h3>
+        <p>No. Telemetry is OFF by default. The active runtime does not upload telemetry, models, paths, filenames or iProperty values.</p>
+        <h3>Can I use Watch Folder or scheduling in V1?</h3>
+        <p>No. Those capabilities are Later. V1 Pro includes the persistent queue, CLI submit/status/cancel and ZIP delivery.</p>
+        <h3>Why does a preset change fail after a disk error?</h3>
+        <p>The store writes a validated candidate before replacing active state. A failed write keeps the previous preset list active.</p>
+      </section>
+
+      <section id="privacy" data-search-section>
+        <h2>Privacy and offline use</h2>
+        <ul>
+          <li>No account, API key, cloud synchronization or network licence check is required.</li>
+          <li>Telemetry is OFF by default. Optional anonymous aggregate telemetry is held in memory only and network delivery is disabled.</li>
+          <li>Local diagnostic logging is off by default.</li>
+          <li>Crash reports contain coarse versions, error category, active operation and recent action labels.</li>
+          <li>Screenshots are optional, explicit and re-encoded as PNG with metadata removed.</li>
+          <li>Support packages are local and user-initiated.</li>
+        </ul>
+        <div class="callout warn">Do not send raw settings, presets, models or DXF files to public channels.</div>
+      </section>
+
+      <section id="evidence" data-search-section>
+        <h2>Evidence limits</h2>
+        <ul>
+          <li>Build PASS is not runtime proof.</li>
+          <li>The published v0.8.13 line has recorded Inventor 2027 runtime verification on Windows 11.</li>
+          <li>Inventor 2022-2026 and Windows 10 remain build targets only until clean-VM evidence is recorded.</li>
+          <li>Structural Verify PASS is not a manufacturing validation certificate.</li>
+          <li>Phase 1 source changes remain unreleased until their own gates pass.</li>
+        </ul>
+      </section>
+
+      <p class="empty" id="no-results">No matching help topic. Try a broader term.</p>
+      <footer>Expert Export local help. This file is self-contained and works offline.</footer>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var input = document.getElementById('help-search');
+      var sections = Array.prototype.slice.call(document.querySelectorAll('[data-search-section]'));
+      var empty = document.getElementById('no-results');
+      if (!input) return;
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLocaleLowerCase();
+        var visible = 0;
+        sections.forEach(function (section) {
+          var match = !query || section.textContent.toLocaleLowerCase().indexOf(query) !== -1;
+          section.hidden = !match;
+          if (match) visible++;
+        });
+        empty.style.display = visible ? 'none' : 'block';
+      });
+    }());
+  </script>
+</body>
+</html>
+
+<!-- EXPERT_EXPORT_RELEASE_TRUTH_0.8.15 -->
+<!-- Current release: 0.8.15 | v0.8.15 | https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15 | release commit d877aef967152b4b8a4d0ed82141a04e93f71b9b | publication commit b786aada68a3380cd4be2ebcafc38b244b930646 | HEAD b786aada68a3380cd4be2ebcafc38b244b930646 -->
+<!-- END_EXERT_EXPORT_RELEASE_TRUTH_0.8.15 -->

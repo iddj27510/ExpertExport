@@ -1,0 +1,56 @@
+EXPERT EXPORT | INSTALLER LIFECYCLE V0.7.0
+STARTED=2026-12-16T19:17:54.9049296+01:00
+REPO=D:\projects\Autodesk\Add-in\ExpertExport
+EVIDENCE=D:\www\ExpertExport-InstallerLifecycle-v070-20261216-191754
+ARTIFACT=D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.7.0.msi; BYTES=19589664; SHA256=00BF61B00CADC120FB84CE2C9BAB9F06B2573346D9D17376947510475FA0C7E5
+ARTIFACT=D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.7.0.exe; BYTES=24686724; SHA256=338C9D8F8D5361C16BA71138B4AB28D832BD7A0BD2FA777CAC6801824C599CF0
+BASELINE_MSI=D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.6.0.msi; SHA256=021AC5B9DF1063B047D148106FF20F9F07A75DB2162924114573C4EA9C8E0F17
+ORIGINAL_PLUGIN_BACKUP=D:\www\ExpertExport-InstallerLifecycle-v070-20261216-191754\original-plugin
+SETTINGS_BACKUP=C:\Users\iddj2\AppData\Local\ExpertExport -> D:\www\ExpertExport-InstallerLifecycle-v070-20261216-191754\original-settings\01-ExpertExport; SHA256=21782C69B9410372D7F0CDC6222EA4E5CDE40DCC653A7DCD7559548B377BF8B3
+SETTINGS_BACKUP=C:\Users\iddj2\AppData\Roaming\ExpertExport -> D:\www\ExpertExport-InstallerLifecycle-v070-20261216-191754\original-settings\02-ExpertExport; SHA256=C911DE486ED28E60B6C3B9E2B63BEE7063F9C64F4BBCD48410D51877BBFE6281
+ORIGINAL_DEPLOYED_VERSION=0.7.0.0
+BUILD_PAYLOAD_VERSION=0.7.0.0
+EXISTING_INSTALL=Expert Export 0.7.0; VERSION=0.7.0.0; KEY={1AAAFE40-BEDC-4D73-97B9-822D7ED763CA}
+RUN_START=msiexec.exe /x {1AAAFE40-BEDC-4D73-97B9-822D7ED763CA} MSIRESTARTMANAGERCONTROL=Disable /qn /norestart
+RUN_END=msiexec.exe; EXIT=0; ELAPSED=1s
+EXISTING_INSTALL=NONE
+CLEAN_TEST_BASELINE=PASS
+STEP=msi-050-baseline
+RUN_START=msiexec.exe /i D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.6.0.msi MSIRESTARTMANAGERCONTROL=Disable /qn /norestart /L*v D:\www\ExpertExport-InstallerLifecycle-v070-20261216-191754\msi-050-baseline-msi.log
+RUN_END=msiexec.exe; EXIT=0; ELAPSED=1s
+DEPLOYMENT_VERIFY: PASS | version=0.6.0.0; assembly=InventorExport.AddIn.dll; manifests=1
+STEP=msi-070-upgrade
+RUN_START=msiexec.exe /i D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.7.0.msi MSIRESTARTMANAGERCONTROL=Disable /qn /norestart
+RUN_END=msiexec.exe; EXIT=0; ELAPSED=3s
+DEPLOYMENT_VERIFY: PASS | version=0.7.0.0; assembly=InventorExport.MainAddIn.dll; manifests=1
+SETTINGS_PRESERVED=PASS; MSI upgrade
+STEP=msi-070-repair
+RUN_START=msiexec.exe /i D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.7.0.msi MSIRESTARTMANAGERCONTROL=Disable /qn /norestart REINSTALL=ALL REINSTALLMODE=vamus
+RUN_END=msiexec.exe; EXIT=0; ELAPSED=2s
+DEPLOYMENT_VERIFY: PASS | version=0.7.0.0; assembly=InventorExport.MainAddIn.dll; manifests=1
+SETTINGS_PRESERVED=PASS; MSI repair
+STEP=msi-070-uninstall
+RUN_START=msiexec.exe /x {D50A5E71-B4C3-4239-888B-E2A62EB53C23} MSIRESTARTMANAGERCONTROL=Disable /qn /norestart
+RUN_END=msiexec.exe; EXIT=0; ELAPSED=0s
+CLEAN_UNINSTALL: PASS
+SETTINGS_PRESERVED=PASS; MSI uninstall
+STEP=exe-070-fresh-install
+RUN_START=D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.7.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+RUN_END=ExpertExport-Setup-0.7.0.exe; EXIT=0; ELAPSED=2s
+DEPLOYMENT_VERIFY: PASS | version=0.7.0.0; assembly=InventorExport.MainAddIn.dll; manifests=1
+STEP=exe-070-reinstall
+RUN_START=D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.7.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+RUN_END=ExpertExport-Setup-0.7.0.exe; EXIT=0; ELAPSED=2s
+DEPLOYMENT_VERIFY: PASS | version=0.7.0.0; assembly=InventorExport.MainAddIn.dll; manifests=1
+SETTINGS_PRESERVED=PASS; EXE reinstall
+STEP=exe-070-uninstall
+RUN_START=C:\ProgramData\Autodesk\ApplicationPlugins\unins000.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+RUN_END=unins000.exe; EXIT=0; ELAPSED=0s
+CLEAN_UNINSTALL: PASS
+SETTINGS_PRESERVED=PASS; EXE uninstall
+RESULT=INSTALLER_LIFECYCLE_PASS
+V1_RELEASE_READY=FALSE
+NEXT=Review evidence, then approve v0.7.0-rc.1 tag.
+RESTORE=START
+RESTORED_DEPLOYED_VERSION=0.7.0.0
+RESTORE=PASS

@@ -1,0 +1,33 @@
+{
+  "result": "FAIL",
+  "repository": "D:\\projects\\Autodesk\\Add-in\\ExpertExport",
+  "deliveryRoot": "D:\\www\\ExpertExport-UiFix-20261224_101859",
+  "runRoot": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-UiFix-20261224_101859",
+  "backupRoot": "D:\\www\\ExpertExport-UiFix-20261224_101859\\backup",
+  "patchPath": "D:\\www\\ExpertExport-UiFix-20261224_101859\\UiFix.patch",
+  "branchCreated": true,
+  "smokeEvidence": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-UiFix-20261224_101859\\ExpertExport-ApprenticeAssistantUiSmoke-20261224_101916",
+  "uiResults": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-UiFix-20261224_101859\\ui-tests",
+  "gates": "UI_TESTS=PASS; DOCUMENTATION_VERIFIER=PASS; RELEASE_CONSISTENCY=PASS; APPRENTICE_V1_BOUNDARY=PASS",
+  "steps": [
+    "ENVIRONMENT=PASS | Windows=Microsoft Windows NT 10.0.26300.0; PowerShell=7.6.11; Apartment=STA",
+    "CLEANUP_OLD_RUNNERS=PASS | removed=2",
+    "GIT_HEAD=PASS | d3166a1a7aa0ecc697c4ec6e06edd640bdaa83d2",
+    "INPUT_FILES=PASS | All target files match the expected Windows working-tree SHA256 hashes.",
+    "GIT_BRANCH=PASS | created=phase1/apprentice-ui-fix-20261224_101859; preserved_dirty_files=5",
+    "BACKUP=PASS | D:\\www\\ExpertExport-UiFix-20261224_101859\\backup",
+    "PATCH_APPLY=PASS | D:\\www\\ExpertExport-UiFix-20261224_101859\\UiFix.patch",
+    "PATCH_CONTENT=PASS | All patched files match the expected Windows working-tree SHA256 hashes.",
+    "UI_TESTS=PASS | exit=0; results=D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-UiFix-20261224_101859\\ui-tests",
+    "UI_SMOKE=FAIL | exit=1; evidence=D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-UiFix-20261224_101859\\ExpertExport-ApprenticeAssistantUiSmoke-20261224_101916",
+    "RELEASE_CONSISTENCY=PASS | exit=0; evidence=D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-UiFix-20261224_101859\\release-consistency",
+    "APPRENTICE_V1_BOUNDARY=PASS | exit=0; evidence=D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-UiFix-20261224_101859\\apprentice-boundary",
+    "DOC_UPDATE=PASS | Engineering and runtime status documents updated with exact UI results.",
+    "DOCUMENTATION_VERIFIER=PASS | exit=0"
+  ],
+  "commit": "NOT_PERFORMED",
+  "push": "NOT_PERFORMED",
+  "tag": "NOT_PERFORMED",
+  "release": "NOT_PERFORMED",
+  "marketplace": "NOT_PERFORMED"
+}

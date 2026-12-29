@@ -1,0 +1,1060 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=" (attempt " space="preserve">
+    <value>（尝试</value>
+  </data>
+  <data name="(none)" space="preserve">
+    <value>（无）</value>
+  </data>
+  <data name="/" space="preserve">
+    <value>/</value>
+  </data>
+  <data name="A job id is required." space="preserve">
+    <value>需要工作 ID。</value>
+  </data>
+  <data name="About" space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="Add selected candidates to the persistent export queue" space="preserve">
+    <value>将选定的候选项添加到持久导出队列</value>
+  </data>
+  <data name="Add to Queue" space="preserve">
+    <value>添加到队列</value>
+  </data>
+  <data name="Advanced: batch/folder, queue, automation and history tools." space="preserve">
+    <value>高级：批处理/文件夹、队列、自动化和历史记录工具。</value>
+  </data>
+  <data name="Applies to Feedback, Support and delivery ZIP packages." space="preserve">
+    <value>适用于反馈、支持和交付 ZIP 包。</value>
+  </data>
+  <data name="Applies to Feedback, Support and delivery ZIP packages. Standard is the recommended default." space="preserve">
+    <value>适用于反馈、支持和交付 ZIP 包。标准是建议的默认值。</value>
+  </data>
+  <data name="Apply" space="preserve">
+    <value>申请</value>
+  </data>
+  <data name="Apply batch find and replace" space="preserve">
+    <value>应用批量查找和替换</value>
+  </data>
+  <data name="Apply batch rename to candidate names" space="preserve">
+    <value>对候选名称应用批量重命名</value>
+  </data>
+  <data name="Apply batch rename to output filename template" space="preserve">
+    <value>将批量重命名应用于输出文件名模板</value>
+  </data>
+  <data name="Apply selected preset" space="preserve">
+    <value>应用选定的预设</value>
+  </data>
+  <data name="Apply settings" space="preserve">
+    <value>应用设置</value>
+  </data>
+  <data name="Assemblies" space="preserve">
+    <value>组件</value>
+  </data>
+  <data name="Auto Collect" space="preserve">
+    <value>自动收集</value>
+  </data>
+
+  <data name="AUTOMATION" space="preserve">
+    <value>自动化</value>
+  </data>
+  <data name="Basic: essential output settings with refresh, export, cancel and verify." space="preserve">
+    <value>基本：基本输出设置，包括刷新、导出、取消和验证。</value>
+  </data>
+  <data name="Batch find text" space="preserve">
+    <value>批量查找文本</value>
+  </data>
+  <data name="Batch Rename" space="preserve">
+    <value>批量重命名</value>
+  </data>
+  <data name="Batch replacement text" space="preserve">
+    <value>批量替换文字</value>
+  </data>
+  <data name="BOM CSV" space="preserve">
+    <value>ZZ保护13ZZ</value>
+  </data>
+  <data name="BOM JSON" space="preserve">
+    <value>ZZ保护12ZZ</value>
+  </data>
+  <data name="BOM report save failed: " space="preserve">
+    <value>BOM 报告保存失败：</value>
+  </data>
+  <data name="BOM report save failed: {0}" space="preserve">
+    <value>BOM 报告保存失败：{0}</value>
+  </data>
+  <data name="BOM report saved: " space="preserve">
+    <value>已保存 BOM 报告：</value>
+  </data>
+  <data name="BOM report saved: {0}" space="preserve">
+    <value>已保存 BOM 报告：{0}</value>
+  </data>
+  <data name="BOM report saved: {path}" space="preserve">
+    <value>已保存 BOM 报告：{path}</value>
+  </data>
+  <data name="BOM report: choose an existing output folder before saving." space="preserve">
+    <value>BOM 报告：保存前选择现有的输出文件夹。</value>
+  </data>
+  <data name="BOM report: no candidates." space="preserve">
+    <value>BOM报告：没有候选人。</value>
+  </data>
+  <data name="BOM total quantity: " space="preserve">
+    <value>BOM总数量：</value>
+  </data>
+  <data name="BOM total quantity: {0}" space="preserve">
+    <value>BOM总数：{0}</value>
+  </data>
+  <data name="BOM total quantity: {bom.TotalQuantity}" space="preserve">
+    <value>BOM 总数量：{bom.TotalQuantity}</value>
+  </data>
+  <data name="BY MATERIAL" space="preserve">
+    <value>按材料分类</value>
+  </data>
+  <data name="BY SCOPE ROOT" space="preserve">
+    <value>按范围根</value>
+  </data>
+  <data name="BY SOURCE FOLDER" space="preserve">
+    <value>按源文件夹</value>
+  </data>
+  <data name="Cancel" space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Cancel export" space="preserve">
+    <value>取消导出</value>
+  </data>
+  <data name="Cancel requested. Waiting for the current Inventor operation to finish..." space="preserve">
+    <value>取消请求。正在等待当前的 Inventor 操作完成...</value>
+  </data>
+  <data name="Candidate names" space="preserve">
+    <value>候选人姓名</value>
+  </data>
+  <data name="Candidates" space="preserve">
+    <value>候选人</value>
+  </data>
+  <data name="Candidates: " space="preserve">
+    <value>候选人：</value>
+  </data>
+  <data name="Candidates: {0}" space="preserve">
+    <value>候选人：{0}</value>
+  </data>
+  <data name="Canonical (mm)" space="preserve">
+    <value>规范（毫米）</value>
+  </data>
+  <data name="Case sensitive" space="preserve">
+    <value>区分大小写</value>
+  </data>
+  <data name="Case sensitive batch find and replace" space="preserve">
+    <value>区分大小写的批量查找和替换</value>
+  </data>
+  <data name="Choose the workspace mode that fits the current task." space="preserve">
+    <value>选择适合当前任务的工作区模式。</value>
+  </data>
+  <data name="Clear candidate selection" space="preserve">
+    <value>明确候选人选择</value>
+  </data>
+  <data name="Close" space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Close Expert Export" space="preserve">
+    <value>关闭 Expert Export</value>
+  </data>
+  <data name="Close session summary" space="preserve">
+    <value>结束会议总结</value>
+  </data>
+  <data name="Close Summary" space="preserve">
+    <value>关闭摘要</value>
+  </data>
+  <data name="Collect the selected Smart document" space="preserve">
+    <value>收集选定的智能文档</value>
+  </data>
+  <data name="Collision" space="preserve">
+    <value>碰撞</value>
+  </data>
+  <data name="Collision: " space="preserve">
+    <value>碰撞：</value>
+  </data>
+  <data name="CollisionMode" space="preserve">
+    <value>碰撞模式</value>
+  </data>
+  <data name="Copy" space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Copy session summary to clipboard" space="preserve">
+    <value>将会话摘要复制到剪贴板</value>
+  </data>
+  <data name="Create local support handoff for this profile" space="preserve">
+    <value>为此配置文件创建本地支持移交</value>
+  </data>
+  <data name="Create Local Support Request" space="preserve">
+    <value>创建本地支持请求</value>
+  </data>
+  <data name="Create support bundle" space="preserve">
+    <value>创建支持包</value>
+  </data>
+
+  <data name="Creates a local JSON/text support request that can be attached to an email." space="preserve">
+    <value>创建可以附加到电子邮件的本地 JSON/文本支持请求。</value>
+  </data>
+  <data name="Creates a timestamped ZIP in the selected output folder. Source files remain untouched." space="preserve">
+    <value>在选定的输出文件夹中创建带时间戳的 ZIP。源文件保持不变。</value>
+  </data>
+  <data name="csv" space="preserve">
+    <value>数据集</value>
+  </data>
+  <data name="Delete" space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Delete Profile" space="preserve">
+    <value>删除个人资料</value>
+  </data>
+  <data name="Delete Schedule" space="preserve">
+    <value>删除日程</value>
+  </data>
+  <data name="Delete selected preset" space="preserve">
+    <value>删除选定的预设</value>
+  </data>
+  <data name="Delivery" space="preserve">
+    <value>发货</value>
+  </data>
+  <data name="Delivery and local support" space="preserve">
+    <value>交付和本地支持</value>
+  </data>
+  <data name="Description" space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="Dry-run diff is shown in Naming Preview: NEW, UNCHANGED or SOURCE_NEWER." space="preserve">
+    <value>试运行差异显示在命名预览中：NEW、UNCHANGED 或 SOURCE_NEWER。</value>
+  </data>
+  <data name="DXF flat pattern, STEP AP214, PDF or binary STL in millimetres. DXF remains the default." space="preserve">
+    <value>DXF 平面图案、STEP AP214、PDF 或二进制 STL（以毫米为单位）。 DXF 保留默认值。</value>
+  </data>
+  <data name="DXF layer name for interior profiles. Default: 0." space="preserve">
+    <value>DXF 内部轮廓的图层名称。默认值：0。</value>
+  </data>
+  <data name="DXF layer name for the outer profile. Default: 0." space="preserve">
+    <value>DXF 外部轮廓的层名称。默认值：0。</value>
+  </data>
+  <data name="DXF layers" space="preserve">
+    <value>DXF层</value>
+  </data>
+  <data name="DXF version" space="preserve">
+    <value>DXF版</value>
+  </data>
+  <data name="DxfVersion" space="preserve">
+    <value>Dxf版本</value>
+  </data>
+  <data name="EE.Accent" space="preserve">
+    <value>EE口音</value>
+  </data>
+  <data name="EE.Border" space="preserve">
+    <value>EE边界</value>
+  </data>
+  <data name="EE.Error" space="preserve">
+    <value>EE错误</value>
+  </data>
+  <data name="EE.Foreground" space="preserve">
+    <value>EE.前景</value>
+  </data>
+  <data name="EE.MutedForeground" space="preserve">
+    <value>EE.静音前景</value>
+  </data>
+  <data name="EE.SecondaryBackground" space="preserve">
+    <value>EE.中学背景</value>
+  </data>
+  <data name="EE.Success" space="preserve">
+    <value>EE.成功</value>
+  </data>
+  <data name="Eligible open document" space="preserve">
+    <value>合格的开放文件</value>
+  </data>
+  <data name="Enabled" space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="Exclude pattern" space="preserve">
+    <value>排除模式</value>
+  </data>
+  <data name="EXPERT EXPORT" space="preserve">
+    <value>专家出口</value>
+  </data>
+  <data name="Expert Export - Quick Export" space="preserve">
+    <value>Expert Export - 快速导出</value>
+  </data>
+  <data name="EXPERT EXPORT - SESSION SUMMARY" space="preserve">
+    <value>专家导出 - 会议总结</value>
+  </data>
+  <data name="Expert Export 0.8.10" space="preserve">
+    <value>ZZ保护5ZZ 0.8.10</value>
+  </data>
+  <data name="Expert Export Automation" space="preserve">
+    <value>Expert Export 自动化</value>
+  </data>
+  <data name="Export " space="preserve">
+    <value>出口</value>
+  </data>
+  <data name="Export duration: " space="preserve">
+    <value>导出时长：</value>
+  </data>
+  <data name="Export duration: {0}" space="preserve">
+    <value>导出时间：{0}</value>
+  </data>
+  <data name="Export duration: {_lastExportDuration.Value:c}" space="preserve">
+    <value>导出持续时间：{_lastExportDuration.Value:c}</value>
+  </data>
+  <data name="Export Expert Export settings to a local JSON file" space="preserve">
+    <value>将 Expert Export 设置导出到本地 JSON 文件</value>
+  </data>
+  <data name="Export filename template" space="preserve">
+    <value>导出文件名模板</value>
+  </data>
+  <data name="Export format" space="preserve">
+    <value>导出格式</value>
+  </data>
+  <data name="Export manifest could not be opened: " space="preserve">
+    <value>无法打开导出清单：</value>
+  </data>
+  <data name="Export manifest could not be opened: {0}" space="preserve">
+    <value>无法打开导出清单：{0}</value>
+  </data>
+  <data name="Export manifest opened in File Explorer." space="preserve">
+    <value>导出在文件资源管理器中打开的清单。</value>
+  </data>
+  <data name="Export manifest: " space="preserve">
+    <value>出口清单：</value>
+  </data>
+  <data name="Export manifest: {0}" space="preserve">
+    <value>出口舱单：{0}</value>
+  </data>
+  <data name="Export output folder" space="preserve">
+    <value>导出输出文件夹</value>
+  </data>
+  <data name="Export preset" space="preserve">
+    <value>导出预设</value>
+  </data>
+  <data name="Export progress" space="preserve">
+    <value>导出进度</value>
+  </data>
+  <data name="Export Result" space="preserve">
+    <value>导出结果</value>
+  </data>
+  <data name="Export result: " space="preserve">
+    <value>导出结果：</value>
+  </data>
+  <data name="Export result: {0}" space="preserve">
+    <value>导出结果：{0}</value>
+  </data>
+  <data name="Export result: {ExportSummary}" space="preserve">
+    <value>导出结果：{ExportSummary}</value>
+  </data>
+  <data name="Export Settings" space="preserve">
+    <value>导出设置</value>
+  </data>
+  <data name="Export Status" space="preserve">
+    <value>出口状态</value>
+  </data>
+  <data name="Export succeeded, but verification could not run: " space="preserve">
+    <value>导出成功，但验证无法运行：</value>
+  </data>
+  <data name="Export succeeded, but verification failed: " space="preserve">
+    <value>导出成功，但验证失败：</value>
+  </data>
+  <data name="Export succeeded. Verifying output..." space="preserve">
+    <value>导出成功。正在验证输出...</value>
+  </data>
+  <data name="Export {0}" space="preserve">
+    <value>出口{0}</value>
+  </data>
+  <data name="Exported: " space="preserve">
+    <value>导出：</value>
+  </data>
+  <data name="Exported: {0}" space="preserve">
+    <value>导出：{0}</value>
+  </data>
+  <data name="Exported: {exported}" space="preserve">
+    <value>导出：{导出}</value>
+  </data>
+  <data name="ExportFormat" space="preserve">
+    <value>导出格式</value>
+  </data>
+  <data name="Failed: " space="preserve">
+    <value>失败：</value>
+  </data>
+  <data name="Failed: {0}" space="preserve">
+    <value>失败：{0}</value>
+  </data>
+  <data name="Failed: {failed}" space="preserve">
+    <value>失败：{失败}</value>
+  </data>
+  <data name="Fast" space="preserve">
+    <value>快</value>
+  </data>
+  <data name="Filename" space="preserve">
+    <value>文件名</value>
+  </data>
+  <data name="Filename collision mode" space="preserve">
+    <value>文件名冲突模式</value>
+  </data>
+  <data name="Filename template" space="preserve">
+    <value>文件名模板</value>
+  </data>
+  <data name="Find" space="preserve">
+    <value>查找</value>
+  </data>
+  <data name="Flat writes to one folder. Mirror source folders preserves source subfolders. Per assembly folder groups outputs by parent assembly." space="preserve">
+    <value>Flat 写入一个文件夹。镜像源文件夹保留源子文件夹。每个程序集文件夹按父程序集对输出进行分组。</value>
+  </data>
+  <data name="Format" space="preserve">
+    <value>格式</value>
+  </data>
+  <data name="Format: " space="preserve">
+    <value>格式：</value>
+  </data>
+  <data name="Generate session summary" space="preserve">
+    <value>生成会话摘要</value>
+  </data>
+  <data name="Generated: " space="preserve">
+    <value>生成：</value>
+  </data>
+  <data name="Generated: {0}" space="preserve">
+    <value>生成：{0}</value>
+  </data>
+  <data name="Generated: {DateTime.Now:O}" space="preserve">
+    <value>生成：{DateTime.Now:O}</value>
+  </data>
+  <data name="Help ▾" space="preserve">
+    <value>帮助 ▾</value>
+  </data>
+  <data name="Import Expert Export settings from a local JSON file" space="preserve">
+    <value>从本地 JSON 文件导入 Expert Export 设置</value>
+  </data>
+  <data name="Import Settings" space="preserve">
+    <value>导入设置</value>
+  </data>
+  <data name="Include pattern" space="preserve">
+    <value>包含图案</value>
+  </data>
+  <data name="Include subfolders" space="preserve">
+    <value>包括子文件夹</value>
+  </data>
+  <data name="IncludeAssemblies" space="preserve">
+    <value>包含程序集</value>
+  </data>
+  <data name="IncludeSubfolders" space="preserve">
+    <value>包含子文件夹</value>
+  </data>
+  <data name="Input folder" space="preserve">
+    <value>输入文件夹</value>
+  </data>
+  <data name="Interior profiles layer" space="preserve">
+    <value>内部型材层</value>
+  </data>
+  <data name="InteriorProfilesLayer" space="preserve">
+    <value>InteriorProfilesLayer</value>
+  </data>
+  <data name="Issues" space="preserve">
+    <value>问题</value>
+  </data>
+  <data name="Issues ({0})" space="preserve">
+    <value>问题（{0}）</value>
+  </data>
+  <data name="Job was not found." space="preserve">
+    <value>没有找到工作。</value>
+  </data>
+  <data name="json" space="preserve">
+    <value>json</value>
+  </data>
+  <data name="Keep created flat pattern in open document" space="preserve">
+    <value>将创建的平面图案保留在打开的文档中</value>
+  </data>
+  <data name="KeepFlatPattern" space="preserve">
+    <value>保持平面图案</value>
+  </data>
+  <data name="Keyboard Shortcuts" space="preserve">
+    <value>键盘快捷键</value>
+  </data>
+  <data name="Language" space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Last run" space="preserve">
+    <value>最后一次运行</value>
+  </data>
+  <data name="Literal text. Regular-expression characters have no special meaning." space="preserve">
+    <value>文字。正则表达式字符没有特殊含义。</value>
+  </data>
+  <data name="Local support handoff" space="preserve">
+    <value>本地支持移交</value>
+  </data>
+  <data name="Material" space="preserve">
+    <value>材质</value>
+  </data>
+  <data name="Maximum thickness in millimetres" space="preserve">
+    <value>最大厚度（毫米）</value>
+  </data>
+  <data name="Minimum thickness in millimetres" space="preserve">
+    <value>最小厚度（毫米）</value>
+  </data>
+  <data name="Mode" space="preserve">
+    <value>模式</value>
+  </data>
+  <data name="Model State" space="preserve">
+    <value>模型状态</value>
+  </data>
+  <data name="Name" space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Name used when saving the current settings as a preset." space="preserve">
+    <value>将当前设置保存为预设时使用的名称。</value>
+  </data>
+  <data name="Naming Preview" space="preserve">
+    <value>命名预览</value>
+  </data>
+  <data name="No compression" space="preserve">
+    <value>无压缩</value>
+  </data>
+  <data name="No error detail was provided." space="preserve">
+    <value>没有提供错误详细信息。</value>
+  </data>
+  <data name="Off by default. When off, a newly created flat pattern is rolled back after export; the source file is never saved." space="preserve">
+    <value>默认关闭。关闭时，新创建的展开模式在导出后会回滚；源文件永远不会被保存。</value>
+  </data>
+  <data name="Open About" space="preserve">
+    <value>打开关于</value>
+  </data>
+  <data name="Open batch find and replace" space="preserve">
+    <value>打开批量查找和替换</value>
+  </data>
+  <data name="Open Expert Export logs folder" space="preserve">
+    <value>打开 Expert Export 日志文件夹</value>
+  </data>
+  <data name="Open export output folder" space="preserve">
+    <value>打开导出输出文件夹</value>
+  </data>
+  <data name="Open export scope selector and preview" space="preserve">
+    <value>打开导出范围选择器并预览</value>
+  </data>
+  <data name="Open feedback window" space="preserve">
+    <value>打开反馈窗口</value>
+  </data>
+  <data name="Open Help menu" space="preserve">
+    <value>打开帮助菜单</value>
+  </data>
+  <data name="Open keyboard shortcuts" space="preserve">
+    <value>打开键盘快捷键</value>
+  </data>
+  <data name="Open Logs Folder" space="preserve">
+    <value>打开日志文件夹</value>
+  </data>
+  <data name="Open Manifest" space="preserve">
+    <value>打开舱单</value>
+  </data>
+  <data name="Open Output Folder" space="preserve">
+    <value>打开输出文件夹</value>
+  </data>
+  <data name="Open Quick Start help" space="preserve">
+    <value>打开快速入门帮助</value>
+  </data>
+  <data name="Open Support menu" space="preserve">
+    <value>打开支持菜单</value>
+  </data>
+  <data name="Open system diagnostics" space="preserve">
+    <value>开放式系统诊断</value>
+  </data>
+  <data name="Open the latest export manifest in File Explorer" space="preserve">
+    <value>在文件资源管理器中打开最新的导出清单</value>
+  </data>
+  <data name="Open the persistent export queue and watch folder controls" space="preserve">
+    <value>打开持久导出队列和监视文件夹控件</value>
+  </data>
+  <data name="Open troubleshooting help" space="preserve">
+    <value>打开故障排除帮助</value>
+  </data>
+  <data name="Outer / interior profile layer names" space="preserve">
+    <value>外部/内部轮廓层名称</value>
+  </data>
+  <data name="Outer profile layer" space="preserve">
+    <value>外轮廓层</value>
+  </data>
+  <data name="OuterProfileLayer" space="preserve">
+    <value>OuterProfileLayer</value>
+  </data>
+  <data name="Output filename template" space="preserve">
+    <value>输出文件名模板</value>
+  </data>
+  <data name="OUTPUT FILES" space="preserve">
+    <value>输出文件</value>
+  </data>
+  <data name="Output folder" space="preserve">
+    <value>输出文件夹</value>
+  </data>
+  <data name="Output folder layout" space="preserve">
+    <value>输出文件夹布局</value>
+  </data>
+  <data name="Output layout" space="preserve">
+    <value>输出布局</value>
+  </data>
+  <data name="Output: " space="preserve">
+    <value>输出：</value>
+  </data>
+  <data name="OutputLayoutMode" space="preserve">
+    <value>输出布局模式</value>
+  </data>
+  <data name="Package Completed Outputs" space="preserve">
+    <value>打包完成的输出</value>
+  </data>
+  <data name="Package completed queue outputs" space="preserve">
+    <value>打包完成队列输出</value>
+  </data>
+  <data name="Package name" space="preserve">
+    <value>套餐名称</value>
+  </data>
+  <data name="Path" space="preserve">
+    <value>路径</value>
+  </data>
+  <data name="Pause" space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="Pause export" space="preserve">
+    <value>暂停导出</value>
+  </data>
+  <data name="Pre-Flight: select at least one candidate." space="preserve">
+    <value>飞行前：选择至少一名候选人。</value>
+  </data>
+  <data name="Pre-Flight: {0} candidate(s) valid and ready for DXF export." space="preserve">
+    <value>飞行前：{0} 候选者有效并准备好进行 DXF 导出。</value>
+  </data>
+  <data name="Pre-Flight: {0} selected candidate(s) failed validation." space="preserve">
+    <value>飞行前：{0} 选定的候选者未通过验证。</value>
+  </data>
+  <data name="Pre-Flight: {invalid.Count} selected candidate(s) failed validation." space="preserve">
+    <value>飞行前：{invalid.Count} 个选定的候选者未通过验证。</value>
+  </data>
+  <data name="Pre-Flight: {selected.Count} candidate(s) valid and ready for DXF export." space="preserve">
+    <value>飞行前：{selected.Count} 个候选者有效并准备好进行 DXF 导出。</value>
+  </data>
+  <data name="Preset" space="preserve">
+    <value>预设</value>
+  </data>
+  <data name="Preset name" space="preserve">
+    <value>预设名称</value>
+  </data>
+  <data name="Preview Names" space="preserve">
+    <value>预览名称</value>
+  </data>
+  <data name="Preview planned export filenames" space="preserve">
+    <value>预览计划导出的文件名</value>
+  </data>
+  <data name="Profile" space="preserve">
+    <value>公司简介</value>
+  </data>
+  <data name="Profile name" space="preserve">
+    <value>个人资料名称</value>
+  </data>
+  <data name="Profiles and rules" space="preserve">
+    <value>简介和规则</value>
+  </data>
+  <data name="Qty" space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="Queue / Watch" space="preserve">
+    <value>排队/观看</value>
+  </data>
+  <data name="Queue paused." space="preserve">
+    <value>队列暂停了。</value>
+  </data>
+  <data name="Queued..." space="preserve">
+    <value>排队...</value>
+  </data>
+  <data name="QueuePaused" space="preserve">
+    <value>队列暂停</value>
+  </data>
+  <data name="Quick Export" space="preserve">
+    <value>快速导出</value>
+  </data>
+  <data name="Quick Export output" space="preserve">
+    <value>快速导出输出</value>
+  </data>
+  <data name="QUICK EXPORT SETTINGS" space="preserve">
+    <value>QUICK 导出设置</value>
+  </data>
+  <data name="Quick Export uses these Expert Export settings: " space="preserve">
+    <value>快速导出使用以下 Expert Export 设置：</value>
+  </data>
+  <data name="Quick Export uses these Expert Export settings: {0} | {1} | {2} | {3}" space="preserve">
+    <value>快速导出使用以下专家导出设置：{0} | {1} | {2} | {3}</value>
+  </data>
+  <data name="Quick Start" space="preserve">
+    <value>快速入门</value>
+  </data>
+  <data name="Ready." space="preserve">
+    <value>准备好了。</value>
+  </data>
+  <data name="Recurrence" space="preserve">
+    <value>复发</value>
+  </data>
+  <data name="Refresh" space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="Refresh candidates" space="preserve">
+    <value>刷新候选人</value>
+  </data>
+  <data name="Rename" space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="Replace" space="preserve">
+    <value>更换</value>
+  </data>
+  <data name="Replacement may be empty to remove the find text." space="preserve">
+    <value>替换可能为空以删除查找文本。</value>
+  </data>
+  <data name="Reset" space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="Reset all Expert Export settings and local data to defaults" space="preserve">
+    <value>将所有 Expert Export 设置和本地数据重置为默认值</value>
+  </data>
+  <data name="Reset batch find and replace" space="preserve">
+    <value>重置批量查找和替换</value>
+  </data>
+  <data name="Reset settings, presets, history and local usage data after confirmation." space="preserve">
+    <value>确认后重置设置、预设、历史记录和本地使用数据。</value>
+  </data>
+  <data name="Reset to Defaults" space="preserve">
+    <value>重置为默认值</value>
+  </data>
+  <data name="Resume" space="preserve">
+    <value>简历</value>
+  </data>
+  <data name="Resume export" space="preserve">
+    <value>恢复导出</value>
+  </data>
+  <data name="Retry failed exports" space="preserve">
+    <value>重试失败的导出</value>
+  </data>
+  <data name="Run at (local time)" space="preserve">
+    <value>运行时间（当地时间）</value>
+  </data>
+  <data name="Run at UTC" space="preserve">
+    <value>在 UTC 运行</value>
+  </data>
+  <data name="Run Due Now" space="preserve">
+    <value>立即到期</value>
+  </data>
+  <data name="Run Now" space="preserve">
+    <value>立即运行</value>
+  </data>
+  <data name="Save" space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Save as TXT" space="preserve">
+    <value>另存为 TXT</value>
+  </data>
+  <data name="Save BOM report as CSV" space="preserve">
+    <value>将 BOM 报告另存为 CSV</value>
+  </data>
+  <data name="Save BOM report as JSON" space="preserve">
+    <value>将 BOM 报告另存为 JSON</value>
+  </data>
+  <data name="Save current settings as preset" space="preserve">
+    <value>将当前设置保存为预设</value>
+  </data>
+  <data name="Save Profile" space="preserve">
+    <value>保存个人资料</value>
+  </data>
+  <data name="Save Schedule" space="preserve">
+    <value>保存日程</value>
+  </data>
+  <data name="Save session summary as text file" space="preserve">
+    <value>将会话摘要保存为文本文件</value>
+  </data>
+  <data name="Scan Configured Folder" space="preserve">
+    <value>扫描配置的文件夹</value>
+  </data>
+  <data name="Scan the configured source folder" space="preserve">
+    <value>扫描配置的源文件夹</value>
+  </data>
+  <data name="Schedule name" space="preserve">
+    <value>日程名称</value>
+  </data>
+  <data name="Scheduled export" space="preserve">
+    <value>预定出口</value>
+  </data>
+  <data name="Scheduled export · advanced rules · delivery · local support" space="preserve">
+    <value>预定导出 · 高级规则 · 交付 · 本地支持</value>
+  </data>
+  <data name="Scope Preview" space="preserve">
+    <value>范围预览</value>
+  </data>
+  <data name="Select a preset, then choose Apply to load its settings." space="preserve">
+    <value>选择一个预设，然后选择“应用”以加载其设置。</value>
+  </data>
+  <data name="Select All" space="preserve">
+    <value>选择全部</value>
+  </data>
+  <data name="Select all candidates" space="preserve">
+    <value>选择所有候选人</value>
+  </data>
+  <data name="Select None" space="preserve">
+    <value>选择无</value>
+  </data>
+  <data name="Selected candidates" space="preserve">
+    <value>选定的候选人</value>
+  </data>
+  <data name="Selected: " space="preserve">
+    <value>已选择：</value>
+  </data>
+  <data name="Selected: {0}" space="preserve">
+    <value>已选择: {0}</value>
+  </data>
+  <data name="Selected: {selected}" space="preserve">
+    <value>已选择：{已选择}</value>
+  </data>
+  <data name="Send Feedback" space="preserve">
+    <value>发送反馈</value>
+  </data>
+  <data name="SESSION SUMMARY" space="preserve">
+    <value>会议总结</value>
+  </data>
+  <data name="Session-only transform. Preview and export use the same active options." space="preserve">
+    <value>仅会话转换。预览和导出使用相同的活动选项。</value>
+  </data>
+  <data name="Show canonical thickness column" space="preserve">
+    <value>显示规范厚度列</value>
+  </data>
+  <data name="Skipped" space="preserve">
+    <value>跳过</value>
+  </data>
+  <data name="Skipped: " space="preserve">
+    <value>跳过：</value>
+  </data>
+  <data name="Skipped: {0}" space="preserve">
+    <value>跳过：{0}</value>
+  </data>
+  <data name="Skipped: {skipped}" space="preserve">
+    <value>跳过：{跳过}</value>
+  </data>
+  <data name="Smart sheet-metal discovery | Collect + Pre-Flight + Export + Verify" space="preserve">
+    <value>智能钣金发现 |收集 + 飞行前 + 导出 + 验证</value>
+  </data>
+  <data name="Smart source choices" space="preserve">
+    <value>智能来源选择</value>
+  </data>
+  <data name="Smart uses the active part/assembly, then the only eligible open document, then the configured or most recent valid folder. It never guesses between multiple eligible documents." space="preserve">
+    <value>Smart 使用活动零件/装配体，然后是唯一符合条件的打开文档，然后是配置的或最近的有效文件夹。它永远不会在多个符合条件的文档之间进行猜测。</value>
+  </data>
+  <data name="Smart: active part/assembly first; sole eligible open document second; configured/recent folder last. Ambiguous open documents require explicit activation." space="preserve">
+    <value>智能：主动零件/装配优先；唯一符合资格的开放文件第二；最后配置/最近的文件夹。不明确的打开文档需要显式激活。</value>
+  </data>
+  <data name="Source file is never saved" space="preserve">
+    <value>源文件从未保存</value>
+  </data>
+  <data name="Source folder" space="preserve">
+    <value>源文件夹</value>
+  </data>
+  <data name="Source mode" space="preserve">
+    <value>源模式</value>
+  </data>
+  <data name="Source: " space="preserve">
+    <value>来源：</value>
+  </data>
+  <data name="SourceMode" space="preserve">
+    <value>源模式</value>
+  </data>
+  <data name="Standard: source selection, presets, naming, validation and retry controls." space="preserve">
+    <value>标准：源选择、预设、命名、验证和重试控制。</value>
+  </data>
+  <data name="Status refresh failed: " space="preserve">
+    <value>状态刷新失败：</value>
+  </data>
+  <data name="Status refresh failed: {0}" space="preserve">
+    <value>状态刷新失败：{0}</value>
+  </data>
+  <data name="Subject" space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="Succeeded and verified: " space="preserve">
+    <value>成功并验证：</value>
+  </data>
+  <data name="Summary" space="preserve">
+    <value>总结</value>
+  </data>
+  <data name="Support â–ľ" space="preserve">
+    <value>支持‾‾</value>
+  </data>
+  <data name="Support ▾" space="preserve">
+    <value>支持▾</value>
+  </data>
+  <data name="System Diagnostics" space="preserve">
+    <value>系统诊断</value>
+  </data>
+  <data name="Template: " space="preserve">
+    <value>模板：</value>
+  </data>
+  <data name="Test resize Name column" space="preserve">
+    <value>测试调整名称列大小</value>
+  </data>
+  <data name="Thickness" space="preserve">
+    <value>厚度</value>
+  </data>
+  <data name="Thickness (mm)" space="preserve">
+    <value>厚度（毫米）</value>
+  </data>
+  <data name="Time (HH:mm)" space="preserve">
+    <value>时间 (HH:mm)</value>
+  </data>
+  <data name="Tokens: {doc:Name}, {prop:PartNumber}, {custom:PropertyName}, {date:yyyy-MM-dd}, {time:HH-mm-ss}, {counter:000}, {user}, {machine}." space="preserve">
+    <value>代币：{doc:Name}, {PartNumber} or {prop:PartNumber}, {Revision}, {Description}, {Material}, {Thickness}, {Length}, {Width}, {Format}, {Author}, {custom:PropertyName}, {date:yyyy-MM-dd}, {time:HH-mm-ss}, {counter:000}, {sheet:Number}, {sheet:Name}, {user}, {machine}.</value>
+  </data>
+  <data name="Troubleshooting" space="preserve">
+    <value>故障排除</value>
+  </data>
+  <data name="Undo" space="preserve">
+    <value>撤消</value>
+  </data>
+  <data name="Undo batch find and replace" space="preserve">
+    <value>撤消批量查找和替换</value>
+  </data>
+  <data name="Use" space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="Use Selected" space="preserve">
+    <value>使用选定的</value>
+  </data>
+  <data name="Used by Quick Export and normal Expert Export. Export files are written to this folder. Temporary files stay in the output folder for normal paths and in the system temp folder for long paths, then are removed after verification." space="preserve">
+    <value>由快速导出和普通 Expert Export 使用。导出文件将写入此文件夹。对于普通路径，临时文件保留在输出文件夹中；对于长路径，临时文件保留在系统临时文件夹中，然后在验证后删除。</value>
+  </data>
+  <data name="Validate" space="preserve">
+    <value>验证</value>
+  </data>
+  <data name="Validate selected candidates" space="preserve">
+    <value>验证选定的候选人</value>
+  </data>
+  <data name="Verified" space="preserve">
+    <value>已验证</value>
+  </data>
+  <data name="Verified: " space="preserve">
+    <value>已验证：</value>
+  </data>
+  <data name="Verified: {0}" space="preserve">
+    <value>已验证：{0}</value>
+  </data>
+  <data name="Verified: {verified}" space="preserve">
+    <value>已验证：{已验证}</value>
+  </data>
+  <data name="Verify " space="preserve">
+    <value>验证</value>
+  </data>
+  <data name="Verify duration: " space="preserve">
+    <value>验证持续时间：</value>
+  </data>
+  <data name="Verify duration: {0}" space="preserve">
+    <value>验证持续时间：{0}</value>
+  </data>
+  <data name="Verify duration: {_lastVerifyDuration.Value:c}" space="preserve">
+    <value>验证持续时间：{_lastVerifyDuration.Value:c}</value>
+  </data>
+  <data name="Verify Result" space="preserve">
+    <value>验证结果</value>
+  </data>
+  <data name="Verify result: " space="preserve">
+    <value>验证结果：</value>
+  </data>
+  <data name="Verify result: {0}" space="preserve">
+    <value>验证结果：{0}</value>
+  </data>
+  <data name="Verify result: {VerifySummary}" space="preserve">
+    <value>验证结果：{VerifySummary}</value>
+  </data>
+  <data name="Verify Status" space="preserve">
+    <value>验证状态</value>
+  </data>
+  <data name="Verify {0}" space="preserve">
+    <value>验证{0}</value>
+  </data>
+  <data name="Version creates _v0001 suffixes. Skip leaves existing files untouched." space="preserve">
+    <value>版本创建 _v0001 后缀。跳过不会影响现有文件。</value>
+  </data>
+  <data name="WatchFolder" space="preserve">
+    <value>监视文件夹</value>
+  </data>
+  <data name="WatchSubfolders" space="preserve">
+    <value>监视子文件夹</value>
+  </data>
+  <data name="Workspace mode" space="preserve">
+    <value>工作区模式</value>
+  </data>
+  <data name="ZIP compression" space="preserve">
+    <value>ZIP 压缩</value>
+  </data>
+  <data name="ZIP compression level" space="preserve">
+    <value>ZIP 压缩级别</value>
+  </data>
+  <data name="ZipCompression" space="preserve">
+    <value>Zip压缩</value>
+  </data>
+  <data name="{0} (attempt {1})" space="preserve">
+    <value>{0}（尝试{1}）</value>
+  </data>
+  <data name="{0} | candidates={1} | quantity={2}" space="preserve">
+    <value>{0} |候选人={1} |数量={2}</value>
+  </data>
+  <data name="{DateTime.Now:O} | SMART_DECISION | code={result.Decision?.ReasonCode} | source={result.Decision?.SourceMode} | document={result.Decision?.DocumentPath} | folder={result.Decision?.FolderPath} | recent={result.Decision?.UsedRecentFolder}" space="preserve">
+    <value>{DateTime.Now:O} |智能决策 |代码={结果.决策?.ReasonCode} |源={结果.决策？.SourceMode} |文档={结果.决策?.DocumentPath} |文件夹={结果.决策？.FolderPath} |最近={结果.决策?.UsedRecentFolder}</value>
+  </data>
+  <data name="{DateTime.Now:O} | START | mode={mode} | folder={folder}" space="preserve">
+    <value>{DateTime.Now:O} |开始 |模式={模式} |文件夹={文件夹}</value>
+  </data>
+  <data name="{group.Key} | candidates={group.CandidateCount} | quantity={group.TotalQuantity}" space="preserve">
+    <value>{组.键} |候选人={group.CandidateCount} |数量={组.TotalQuantity}</value>
+  </data>
+<data name="Copy Info" xml:space="preserve"><value>Copy Info</value></data><data name="Sys" xml:space="preserve"><value>Sys</value></data><data name="System information" xml:space="preserve"><value>System information</value></data><data name="Copy Report" xml:space="preserve"><value>Copy Report</value></data><data name="Copy Colors" xml:space="preserve"><value>Copy Colors</value></data><data name="Back" xml:space="preserve"><value>Back</value></data><data name="Publisher" xml:space="preserve"><value>Publisher</value></data><data name="Copyright" xml:space="preserve"><value>Copyright</value></data><data name="Host application" xml:space="preserve"><value>Host application</value></data><data name="License" xml:space="preserve"><value>License</value></data><data name="Website" xml:space="preserve"><value>Website</value></data><data name="Support" xml:space="preserve"><value>Support</value></data><data name="Support page" xml:space="preserve"><value>Support page</value></data>  <data name="Expert Export - Crash / Error Report" xml:space="preserve"><value>Expert Export - 崩溃/错误报告</value></data>
+  <data name="Crash / Error Report" xml:space="preserve"><value>崩溃/错误报告</value></data>
+  <data name="Local only. This report contains coarse technical context and no document content, paths, names or exception text. Nothing is uploaded automatically." xml:space="preserve"><value>仅在本地。此报告仅包含粗略的技术背景，不包含文档内容、路径、名称或异常文本。不会自动上传任何内容。</value></data>
+  <data name="Continue" xml:space="preserve"><value>继续</value></data>
+  <data name="Close Application" xml:space="preserve"><value>关闭应用程序</value></data>
+  <data name="Add Screenshot" xml:space="preserve"><value>添加截图</value></data>
+  <data name="Remove Screenshot" xml:space="preserve"><value>移除截图</value></data>
+  <data name="Screenshot" xml:space="preserve"><value>截图</value></data>
+  <data name="A screenshot is optional and is captured only after you press Add Screenshot. Review it before sharing." xml:space="preserve"><value>截图是可选的，只有单击“添加截图”后才会捕获。分享前请检查截图。</value></data>
+  <data name="Local report" xml:space="preserve"><value>本地报告</value></data>
+  <data name="A local report was saved. Nothing was uploaded." xml:space="preserve"><value>本地报告已保存。未上传任何内容。</value></data>
+  <data name="The local report could not be saved. You can still copy it." xml:space="preserve"><value>无法保存本地报告。您仍可以复制报告。</value></data>
+  <data name="Screenshot captured and metadata removed, but the local file could not be saved." xml:space="preserve"><value>已捕获截图并移除元数据，但无法保存本地文件。</value></data>
+  <data name="Screenshot captured, metadata removed and saved locally." xml:space="preserve"><value>已捕获截图、移除元数据并保存到本地。</value></data>
+  <data name="Screenshot capture failed. You can still copy or continue." xml:space="preserve"><value>截图捕获失败。您仍可以复制或继续。</value></data>
+  <data name="Screenshot removed." xml:space="preserve"><value>截图已移除。</value></data>
+  <data name="Screenshot removed from this report, but the local file could not be deleted." xml:space="preserve"><value>已从此报告中移除截图，但无法删除本地文件。</value></data>
+  <data name="The application could not be closed." xml:space="preserve"><value>无法关闭应用程序。</value></data>
+  <data name="Report copied to clipboard." xml:space="preserve"><value>报告已复制到剪贴板。</value></data>
+  <data name="Clipboard unavailable. You can still continue or close the application." xml:space="preserve"><value>剪贴板不可用。您仍可以继续或关闭应用程序。</value></data>
+  <data name="ACTIVE INVENTOR PROJECT" xml:space="preserve"><value>ACTIVE INVENTOR PROJECT</value></data>
+  <data name="Active Inventor project detected." xml:space="preserve"><value>Active Inventor project detected.</value></data>
+  <data name="Active Inventor project information" xml:space="preserve"><value>Active Inventor project information</value></data>
+  <data name="Active Inventor project is not accessible: " xml:space="preserve"><value>Active Inventor project is not accessible: </value></data>
+  <data name="Active Inventor project status" xml:space="preserve"><value>Active Inventor project status</value></data>
+  <data name="Active Project" xml:space="preserve"><value>Active Project</value></data>
+  <data name="Active project has no workspace path." xml:space="preserve"><value>Active project has no workspace path.</value></data>
+  <data name="Active project workspace is a network path." xml:space="preserve"><value>Active project workspace is a network path.</value></data>
+  <data name="Include project library and workgroup paths" xml:space="preserve"><value>Include project library and workgroup paths</value></data>
+  <data name="Include project library/workgroup paths" xml:space="preserve"><value>Include project library/workgroup paths</value></data>
+  <data name="No active Inventor project." xml:space="preserve"><value>No active Inventor project.</value></data>
+  <data name="Project" xml:space="preserve"><value>Project</value></data>
+  <data name="Project file" xml:space="preserve"><value>Project file</value></data>
+  <data name="Project paths" xml:space="preserve"><value>Project paths</value></data>
+  <data name="Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable." xml:space="preserve"><value>Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable.</value></data>
+  <data name="Refresh active Inventor project information" xml:space="preserve"><value>Refresh active Inventor project information</value></data>
+  <data name="Refresh project" xml:space="preserve"><value>Refresh project</value></data>
+  <data name="Workspace" xml:space="preserve"><value>Workspace</value></data>
+  <data name="Preview cancelled." space="preserve">
+    <value>Preview cancelled.</value>
+  </data>
+</root>

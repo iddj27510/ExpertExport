@@ -1,0 +1,36 @@
+EXPERT EXPORT - v0.3.1 CLEAN APPLICATION-STATE EVIDENCE
+Updated: 2026-12-14
+OS: Windows 11 Home
+Inventor: 2027
+Scope: clean application state; NOT a clean VM test
+
+PACKAGE VERIFICATION
+- HEAD: f8210075172ed3d9b0c46cb344fc29c28328e712
+- EXE ProductVersion: 0.3.1
+- MSI ProductVersion: 0.3.1.0
+- SHA256SUMS: PASS
+- ZIP structure: PASS, 95 entries
+- EXPECTED JSON: PASS
+
+RUNTIME RESULTS
+- EXE clean application-state install: PASS.
+- EXE Inventor 2027 runtime: PASS 20/20.
+- MSI clean application-state install: PASS.
+- MSI Inventor 2027 runtime: PASS 20/20.
+- Telemetry default OFF and ON/OFF persistence: PASS.
+- Collect/Export/Verify/Summary: PASS.
+- Queue creation and analyzer validation: PASS.
+
+EVIDENCE PACKAGE
+- Directory: D:\www\ExpertExport-v0.3.1-CleanAppEvidence-20261213-203536
+- ZIP: D:\www\ExpertExport-v0.3.1-CleanAppEvidence-20261213-203536.zip
+- ZIP SHA256: 1BF985729BB7650C85FC28E75FC7CA8D7509143BA76FAED73F0543327C9CE475
+
+REMAINING RELEASE GATES
+- Trusted OV/EV code signing certificate: PENDING.
+- Public release signature verification: PENDING.
+- Tag and publish: PENDING.
+- Clean Windows VM test: NOT PERFORMED.
+
+LIMITATION
+This evidence does not replace a clean Windows VM test. It verifies a clean Expert Export application state on the available Windows 11 Home machine.

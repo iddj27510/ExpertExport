@@ -1,0 +1,8 @@
+EXPERT EXPORT v0.8.4 DEPLOY
+DESTINATION=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027
+Evidence source: reconstructed from captured console output and verified session records because the original per-step report files were no longer present in D:\www.
+
+DEPLOYED_MAINADDIN_SHA256=DBF5495FAF0EF71377801588B08095BD01AD937A7C797C84F68EBC34D5BED09B
+DEPLOYED_HASH_MATCHES=PASS
+DEPLOYED_VERSION=PASS | 0.8.4.0
+RESULT=PASS

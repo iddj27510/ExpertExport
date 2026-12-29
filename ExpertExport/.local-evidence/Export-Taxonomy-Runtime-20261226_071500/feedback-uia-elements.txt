@@ -1,0 +1,352 @@
+ | Expert Export - Feedback | ControlType.Window | Window
+TitleBar | Expert Export - Feedback | ControlType.TitleBar | 
+SystemMenuBar | System Menu Bar | ControlType.MenuBar | 
+Item 1 | System | ControlType.MenuItem | 
+Minimize | Minimize | ControlType.Button | 
+Maximize | Maximize | ControlType.Button | 
+Close | Close | ControlType.Button | 
+ | Feedback | ControlType.Text | TextBlock
+ | Send a bug, problem, suggestion, feature request, praise or anything else. | ControlType.Text | TextBlock
+ | Screenshots may contain sensitive information. Images are re-encoded without metadata, but review the Privacy Preview before creating the ZIP. Nothing is uploaded automatically. | ControlType.Text | TextBlock
+ |  | ControlType.Pane | ScrollViewer
+ | Category | ControlType.Text | TextBlock
+ExpertExport_FeedbackCategory | Feedback category | ControlType.ComboBox | ComboBox
+ | Severity | ControlType.Text | TextBlock
+ExpertExport_FeedbackSeverity | Feedback severity | ControlType.ComboBox | ComboBox
+ | Subject | ControlType.Text | TextBlock
+ExpertExport_FeedbackSubject | Feedback subject | ControlType.Edit | TextBox
+VerticalScrollBar |  | ControlType.ScrollBar | ScrollBar
+HorizontalScrollBar |  | ControlType.ScrollBar | ScrollBar
+ | Message | ControlType.Text | TextBlock
+ExpertExport_FeedbackDescription | Feedback message | ControlType.Edit | TextBox
+VerticalScrollBar |  | ControlType.ScrollBar | ScrollBar
+HorizontalScrollBar |  | ControlType.ScrollBar | ScrollBar
+ | Steps to reproduce | ControlType.Text | TextBlock
+ExpertExport_FeedbackSteps | Steps to reproduce | ControlType.Edit | TextBox
+VerticalScrollBar |  | ControlType.ScrollBar | ScrollBar
+HorizontalScrollBar |  | ControlType.ScrollBar | ScrollBar
+ | Expected Behavior | ControlType.Text | TextBlock
+ExpertExport_FeedbackExpected | Expected Behavior | ControlType.Edit | TextBox
+VerticalScrollBar |  | ControlType.ScrollBar | ScrollBar
+HorizontalScrollBar |  | ControlType.ScrollBar | ScrollBar
+ | Actual Behavior | ControlType.Text | TextBlock
+ExpertExport_FeedbackActual | Actual Behavior | ControlType.Edit | TextBox
+VerticalScrollBar |  | ControlType.ScrollBar | ScrollBar
+HorizontalScrollBar |  | ControlType.ScrollBar | ScrollBar
+ | Images and screenshots — drag & drop or press Ctrl+V (max 5, 25 MB total) | ControlType.Text | TextBlock
+ExpertExport_FeedbackCaptureMode | Screenshot capture mode | ControlType.ComboBox | ComboBox
+ExpertExport_FeedbackCaptureScreenshot | Capture screenshot | ControlType.Button | Button
+ | Add Screenshot | ControlType.Text | TextBlock
+ExpertExport_FeedbackAddImages | Add feedback images | ControlType.Button | Button
+ | Add Images | ControlType.Text | TextBlock
+ExpertExport_FeedbackRemoveImage | Remove selected image | ControlType.Button | Button
+ | Remove | ControlType.Text | TextBlock
+ExpertExport_FeedbackAttachments | Feedback attachments | ControlType.List | ListBox
+ | Advanced and privacy | ControlType.Group | Expander
+HeaderSite | Advanced and privacy | ControlType.Button | Button
+ | Advanced and privacy | ControlType.Text | TextBlock
+VerticalScrollBar |  | ControlType.ScrollBar | ScrollBar
+PART_LineUpButton |  | ControlType.Button | RepeatButton
+PageUp |  | ControlType.Button | RepeatButton
+PageDown |  | ControlType.Button | RepeatButton
+ |  | ControlType.Thumb | Thumb
+PART_LineDownButton |  | ControlType.Button | RepeatButton
+HorizontalScrollBar |  | ControlType.ScrollBar | ScrollBar
+ExpertExport_FeedbackPrivacyConsent | Privacy consent | ControlType.CheckBox | CheckBox
+ | I reviewed the Privacy Preview and agree to create this local feedback ZIP. | ControlType.Text | TextBlock
+ExpertExport_FeedbackResult | Feedback result | ControlType.Edit | TextBox
+VerticalScrollBar |  | ControlType.ScrollBar | ScrollBar
+HorizontalScrollBar |  | ControlType.ScrollBar | ScrollBar
+ExpertExport_FeedbackCreateAndEmail | Create feedback ZIP and open email | ControlType.Button | Button
+ | Create & Open Email | ControlType.Text | TextBlock
+ExpertExport_FeedbackCopyZip | Copy feedback ZIP to clipboard | ControlType.Button | Button
+ | Copy ZIP | ControlType.Text | TextBlock
+ExpertExport_FeedbackCreateZip | Create feedback ZIP | ControlType.Button | Button
+ | Create ZIP | ControlType.Text | TextBlock
+ExpertExport_FeedbackCloseButton | Close feedback | ControlType.Button | Button
+ | Close | ControlType.Text | TextBlock
+59648 |  | ControlType.Pane | MDIClient
+4096 | AdImpApplicationFrame | ControlType.Pane | AdImpApplicationFrame
+ | QATHwndSource | ControlType.Pane | Pane
+ |  | ControlType.Custom | 
+ID_New_RibbonItemControl | New | ControlType.Custom | 
+ID_New_FlyoutButtonShowFlyout | New | ControlType.Button | Button
+Badge_1 |  | ControlType.Custom | Badge
+ID_New_FlyoutButtonExecute | New | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ID_Open_RibbonItemControl | Open | ControlType.Custom | 
+ID_Open | Open | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ID_Save_RibbonItemControl | Save | ControlType.Custom | 
+ID_Save | Save | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ID_Undo_RibbonItemControl | Undo | ControlType.Custom | 
+ID_Undo_HistoryButtonFlyout | Undo | ControlType.Button | Button
+mCollapsedToggleButton |  | ControlType.Button | Button
+ID_Undo_HistoryButtonExecute | Undo | ControlType.Button | Button
+mImageControl |  | ControlType.Image | Image
+mCollapsedToggleButton |  | ControlType.Button | Button
+ID_Redo_RibbonItemControl | Redo | ControlType.Custom | 
+ID_Redo_HistoryButtonFlyout | Redo | ControlType.Button | Button
+mCollapsedToggleButton |  | ControlType.Button | Button
+ID_Redo_HistoryButtonExecute | Redo | ControlType.Button | Button
+mImageControl |  | ControlType.Image | Image
+mCollapsedToggleButton |  | ControlType.Button | Button
+AppShowHomeBaseQatCmd_RibbonItemControl | Home | ControlType.Custom | 
+AppShowHomeBaseQatCmd | Home | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+AppProjectsCmd_RibbonItemControl | Projects | ControlType.Custom | 
+AppProjectsCmd | Projects | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ID_ToolBarCustomize_RibbonItemControl | Autodesk.Private.Windows.ToolBars.ToolBarCustomizeButton | ControlType.Custom | 
+ID_ToolBarCustomize_CustomizeButton | Autodesk.Private.Windows.ToolBars.ToolBarCustomizeButton | ControlType.Button | Button
+mText |  | ControlType.Text | TextBlock
+mCollapsedToggleButton |  | ControlType.Button | Button
+InfoCenter |  | ControlType.Custom | 
+ID_IC_ShowSearchText_RibbonItemControl | Show search | ControlType.Custom | 
+ID_IC_ShowSearchText | Show search | ControlType.Button | Button
+mText | Show search | ControlType.Text | TextBlock
+mCollapsedToggleButton |  | ControlType.Button | Button
+ID_IC_HideSearchText_RibbonItemControl | Hide search | ControlType.Custom | 
+ID_IC_HideSearchText | Hide search | ControlType.Button | Button
+mText | Hide search | ControlType.Text | TextBlock
+mCollapsedToggleButton |  | ControlType.Button | Button
+ID_IC_SearchText_RibbonItemControl |  | ControlType.Custom | 
+ID_IC_PART_TextBox |  | ControlType.Edit | TextBox
+VerticalScrollBar |  | ControlType.ScrollBar | ScrollBar
+HorizontalScrollBar |  | ControlType.ScrollBar | ScrollBar
+ID_IC_SearchButton_RibbonItemControl | Search | ControlType.Custom | 
+ID_IC_SearchButton | Search | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ID_IC_SubscriptionButton_RibbonItemControl | Subscription Center | ControlType.Custom | 
+ID_IC_SubscriptionButton | Subscription Center | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ID_IC_CommunicationCenterButton_RibbonItemControl | Communication Center | ControlType.Custom | 
+ID_IC_CommunicationCenterButton | Communication Center | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ID_IC_FavoritesButton_RibbonItemControl | Favorites | ControlType.Custom | 
+ID_IC_FavoritesButton | Favorites | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ID_IC_WebservicesLoginButton_RibbonItemControl | iddj27510 | ControlType.Custom | 
+ID_IC_WebservicesLoginButton | iddj27510 | ControlType.Button | Button
+loggedOutImage |  | ControlType.Image | Image
+loggedInImage |  | ControlType.Image | Image
+uploadingImage |  | ControlType.Image | Image
+ID_IC_ClicUIButton_RibbonItemControl |  | ControlType.Custom | 
+mClicControl |  | ControlType.Custom | ClicControl
+ID_IC_ExchangeButton_RibbonItemControl | Exchange | ControlType.Custom | 
+ID_IC_ExchangeButton | Exchange | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ID_IC_StayConnected_RibbonItemControl |  | ControlType.Custom | 
+AppMenuHelpTopicsCmd_RibbonItemControl | Help | ControlType.Custom | 
+AppMenuHelpTopicsCmd_FlyoutButtonShowFlyout | Help | ControlType.Button | Button
+Badge_1 |  | ControlType.Custom | Badge
+AppMenuHelpTopicsCmd_FlyoutButtonExecute | Help | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ID_IC_SupportAssistantButton_RibbonItemControl | Support Assistant | ControlType.Custom | 
+ID_IC_SupportAssistantButton | Support Assistant | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ID_IC_SEARCHTEXTUSERVISIBILITY_RibbonItemControl |  | ControlType.Custom | 
+ID_IC_NotificationButton_RibbonItemControl | Notification Center | ControlType.Custom | 
+ID_ToolBarOverflow_RibbonItemControl | Autodesk.Windows.RibbonToggleButton | ControlType.Custom | 
+ID_ToolBarOverflow | Autodesk.Windows.RibbonToggleButton | ControlType.Button | Button
+mText |  | ControlType.Text | TextBlock
+mCollapsedToggleButton |  | ControlType.Button | Button
+ID_ToolBarCustomize_RibbonItemControl | Autodesk.Private.Windows.ToolBars.ToolBarCustomizeButton | ControlType.Custom | 
+ID_ToolBarCustomize_CustomizeButton | Autodesk.Private.Windows.ToolBars.ToolBarCustomizeButton | ControlType.Button | Button
+mText |  | ControlType.Text | TextBlock
+mCollapsedToggleButton |  | ControlType.Button | Button
+127 | RibbonBar | ControlType.Pane | Afx:ControlBar:755b0000:8:10003:10
+ | Ribbon | ControlType.Pane | Pane
+Part | Part | ControlType.Custom | InvFlowRibbonControl
+Assembly | Assembly | ControlType.Custom | InvFlowRibbonControl
+Drawing | Drawing | ControlType.Custom | InvFlowRibbonControl
+Presentation | Presentation | ControlType.Custom | InvFlowRibbonControl
+iFeatures | iFeatures | ControlType.Custom | InvFlowRibbonControl
+UnknownDocument | UnknownDocument | ControlType.Custom | InvFlowRibbonControl
+ZeroDoc | ZeroDoc | ControlType.Custom | InvFlowRibbonControl
+id_TabTools_PanelBarScrollViewer | id_TabTools | ControlType.Custom | 
+id_TabTools_ScrollBar | id_TabTools | ControlType.ScrollBar | ScrollBar
+id_PanelP_ToolsOptions | Options | ControlType.Custom | 
+AppApplicationOptionsCmd_RibbonItemControl | ApplicationOptions | ControlType.Custom | 
+AppApplicationOptionsCmd | ApplicationOptions | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+AppDocumentSettingsCmd_RibbonItemControl | DocumentSettings | ControlType.Custom | 
+AppDocumentSettingsCmd | DocumentSettings | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+AppMigrateSettingsCmd_RibbonItemControl | MigrateSettings | ControlType.Custom | 
+AppMigrateSettingsCmd | MigrateSettings | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+AppAppManagerCmd_RibbonItemControl | AutodeskApp Manager | ControlType.Custom | 
+AppAppManagerCmd | AutodeskApp Manager | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+AppHighlightNewSplit_RibbonItemControl | HighlightNew | ControlType.Custom | 
+AppHighlightNewSplit | HighlightNew | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+Badge_1 |  | ControlType.Custom | Badge
+AppCustomizeCmd_RibbonItemControl | Customize | ControlType.Custom | 
+AppCustomizeCmd | Customize | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+AppEditLinksCmd_RibbonItemControl | Links | ControlType.Custom | 
+AppEditLinksCmd | Links | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+AppAddInManagerCmd_RibbonItemControl | Add-Ins | ControlType.Custom | 
+AppAddInManagerCmd | Add-Ins | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+AppMacrosCmd_RibbonItemControl | Macros | ControlType.Custom | 
+AppMacrosCmd | Macros | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+AppVBAEditorCmd_RibbonItemControl | VBA Editor | ControlType.Custom | 
+AppVBAEditorCmd | VBA Editor | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+AppResetLayoutCmd_RibbonItemControl | Reset UI Layout | ControlType.Custom | 
+AppResetLayoutCmd | Reset UI Layout | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+iLogic.Configuration_RibbonItemControl | iLogic Configuration | ControlType.Custom | 
+iLogic.Configuration | iLogic Configuration | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+id_PanelP_ToolsOptions_PanelTitleBar | id_PanelP_ToolsOptions | ControlType.Custom | 
+Badge_1 |  | ControlType.Custom | Badge
+id_PanelP_ToolsOptions |  | ControlType.Button | Button
+id_PanelZ_ToolsContentCenter | Content Center | ControlType.Custom | 
+CCV2EditorButton_RibbonItemControl | Editor | ControlType.Custom | 
+CCV2EditorButton | Editor | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+CCV2BatchPublishButton_RibbonItemControl | Batch Publish | ControlType.Custom | 
+CCV2BatchPublishButton | Batch Publish | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+id_PanelZ_ToolsContentCenter_PanelTitleBar | id_PanelZ_ToolsContentCenter | ControlType.Custom | 
+Badge_1 |  | ControlType.Custom | Badge
+id_PanelZ_ToolsContentCenter |  | ControlType.Button | Button
+iLogic.RibbonPanel | iLogic | ControlType.Custom | 
+iLogic.iCopy_RibbonItemControl | iLogic Design Copy | ControlType.Custom | 
+iLogic.iCopy | iLogic Design Copy | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+iLogic.RibbonPanel_PanelTitleBar | iLogic.RibbonPanel | ControlType.Custom | 
+Badge_1 |  | ControlType.Custom | Badge
+iLogic.RibbonPanel |  | ControlType.Button | Button
+id_PanelP_ToolsWebTools | Web | ControlType.Custom | 
+CCV2OpenCWButton_RibbonItemControl | Supplier Content | ControlType.Custom | 
+CCV2OpenCWButton | Supplier Content | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+AppIdeaStationCmd_RibbonItemControl | Inventor Ideas | ControlType.Custom | 
+AppIdeaStationCmd | Inventor Ideas | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+id_PanelP_ToolsWebTools_PanelTitleBar | id_PanelP_ToolsWebTools | ControlType.Custom | 
+Badge_1 |  | ControlType.Custom | Badge
+id_PanelP_ToolsWebTools |  | ControlType.Button | Button
+id_PanelP_ToolsTeamweb | Team Web | ControlType.Custom | 
+AppTeamWebCmd_RibbonItemControl | Team Web | ControlType.Custom | 
+AppTeamWebCmd | Team Web | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+id_PanelP_ToolsTeamweb_PanelTitleBar | id_PanelP_ToolsTeamweb | ControlType.Custom | 
+Badge_1 |  | ControlType.Custom | Badge
+id_PanelP_ToolsTeamweb |  | ControlType.Button | Button
+Tools-Tutorials | Tutorials | ControlType.Custom | 
+id_PanelP_ShowPanels |  | ControlType.Custom | 
+AppShowPanelsCmd_RibbonItemControl |  | ControlType.Custom | 
+AppShowPanelsCmd |  | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+Badge_1 |  | ControlType.Custom | Badge
+id_PanelP_ShowPanels_PanelTitleBar | id_PanelP_ShowPanels | ControlType.Custom | 
+Badge_1 |  | ControlType.Custom | Badge
+id_PanelP_ShowPanels |  | ControlType.Button | Button
+id_AddInsTab_PanelBarScrollViewer | id_AddInsTab | ControlType.Custom | 
+id_InventorDebugTab_PanelBarScrollViewer | id_InventorDebugTab | ControlType.Custom | 
+id_OnlineTab_PanelBarScrollViewer | id_OnlineTab | ControlType.Custom | 
+ExpertExportTab_PanelBarScrollViewer | ExpertExportTab | ControlType.Custom | 
+ExpertExportTab_ScrollBar | ExpertExportTab | ControlType.ScrollBar | ScrollBar
+ExpertExport_ExportPanel_ZeroDoc | Export | ControlType.Custom | 
+ExpertExport_RunBtn_RibbonItemControl | Expert Export | ControlType.Custom | 
+ExpertExport_RunBtn | Expert Export | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ExpertExport_ExportPanel_ZeroDoc_PanelTitleBar | ExpertExport_ExportPanel_ZeroDoc | ControlType.Custom | 
+Badge_1 |  | ControlType.Custom | Badge
+ExpertExport_ExportPanel_ZeroDoc |  | ControlType.Button | Button
+ExpertExport_HelpPanel_ZeroDoc | Help | ControlType.Custom | 
+ExpertExport_HelpBtn_RibbonItemControl | Help | ControlType.Custom | 
+ExpertExport_HelpBtn | Help | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ExpertExport_SupportBtn_RibbonItemControl | Support | ControlType.Custom | 
+ExpertExport_SupportBtn | Support | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ExpertExport_HelpPanel_ZeroDoc_PanelTitleBar | ExpertExport_HelpPanel_ZeroDoc | ControlType.Custom | 
+Badge_1 |  | ControlType.Custom | Badge
+ExpertExport_HelpPanel_ZeroDoc |  | ControlType.Button | Button
+ExpertExport_FeedbackPanel_ZeroDoc | Feedback | ControlType.Custom | 
+ExpertExport_FeedbackBtn_RibbonItemControl | Feedback | ControlType.Custom | 
+ExpertExport_FeedbackBtn | Feedback | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+Badge_1 |  | ControlType.Custom | Badge
+ExpertExport_FeedbackPanel_ZeroDoc_PanelTitleBar | ExpertExport_FeedbackPanel_ZeroDoc | ControlType.Custom | 
+Badge_1 |  | ControlType.Custom | Badge
+ExpertExport_FeedbackPanel_ZeroDoc |  | ControlType.Button | Button
+ID_ApplicationMenuButton | ID_ApplicationMenuButton | ControlType.Button | Button
+backgroundImage |  | ControlType.Image | Image
+hoverImage |  | ControlType.Image | Image
+pressImage |  | ControlType.Image | Image
+checkedImage |  | ControlType.Image | Image
+disableImage |  | ControlType.Image | Image
+ | File | ControlType.Text | TextBlock
+ID_MinimizeButton | ID_MinimizeButton | ControlType.Button | Button
+mImage |  | ControlType.Image | Image
+RibbonMiniToggleButton_ContextMenu | mMinimizeButtonFlyout | ControlType.Button | Button
+mMainTabs |  | ControlType.Custom | 
+ID_OverflowButton | ID_OverflowButton | ControlType.Button | Button
+id_TabTools | Tools | ControlType.Button | Button
+mContent | Tools | ControlType.Text | TextBlock
+Badge_1 |  | ControlType.Custom | Badge
+id_AddInsTab | Add-Ins | ControlType.Button | Button
+id_InventorDebugTab | Inventor Debug | ControlType.Button | Button
+id_OnlineTab | Collaborate | ControlType.Button | Button
+mContent | Collaborate | ControlType.Text | TextBlock
+Badge_1 |  | ControlType.Custom | Badge
+ExpertExportTab | Expert Export | ControlType.Button | Button
+mContent | Expert Export | ControlType.Text | TextBlock
+Badge_1 |  | ControlType.Custom | Badge
+StatusBar |  | ControlType.StatusBar | msctls_statusbar32
+StatusBar.Pane0 |  | ControlType.Edit | 
+StatusBar.Pane1 |  | ControlType.Edit | 
+StatusBar.Pane2 |  | ControlType.Edit | 
+StatusBar.Pane3 |  | ControlType.Edit | 
+StatusBar.Grip |  | ControlType.Custom | 
+TitleBar | Autodesk Inventor Professional 2027 - EDUCATION (NON COMMERCIAL) | ControlType.TitleBar | 
+SystemMenuBar | System Menu Bar | ControlType.MenuBar | 
+Item 1 | System | ControlType.MenuItem | 
+Minimize | Minimize | ControlType.Button | 
+Restore | Restore | ControlType.Button | 
+Close | Close | ControlType.Button | 

@@ -1,0 +1,274 @@
+<Window x:Class="InventorExport.UI.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About" Width="1000" Height="640" MinWidth="720" MinHeight="480"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+        Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        xmlns:ui="clr-namespace:InventorExport.UI">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="Padding" Value="14,7" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Margin="0,0,0,18" Padding="0,0,0,16"
+                BorderBrush="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}"
+                BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="56" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Width="46" Height="46" CornerRadius="8"
+                        Background="{DynamicResource EE.Accent}">
+                    <TextBlock Text="EE" Foreground="{DynamicResource EE.AccentForeground}" FontSize="20" FontWeight="Bold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="ProductNameTextBlock" Text="Expert Export"
+                               FontSize="22" FontWeight="SemiBold" />
+                    <TextBlock x:Name="VersionTextBlock" Text="Version"
+                               Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+                               Margin="0,2,0,0" />
+                    <TextBlock x:Name="ActionStatusText" Text=""
+                               Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+                               Margin="0,4,0,0" Visibility="Collapsed" TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid x:Name="AboutPanel">
+                <StackPanel>
+                    <TextBlock Text="Advanced export tools for Autodesk Inventor."
+                               FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Text="Create consistent DXF and STEP exports with a focused, local workflow."
+                               Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+                               Margin="0,6,0,6" TextWrapping="Wrap" />
+                    <TextBlock Text="Free: 0 USD. Pro: 45 USD one-time. Pro includes the persistent queue, CLI submit/status/cancel and ZIP delivery."
+                               Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+                               Margin="0,0,0,18" TextWrapping="Wrap" />
+
+                    <Border Padding="16" CornerRadius="6"
+                            Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+                            BorderBrush="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}"
+                            BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="Publisher" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" x:Name="PublisherTextBlock" Text="Jugoslav Ilić" Margin="0,0,0,8" />
+
+                            <TextBlock Grid.Row="1" Text="Copyright" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" x:Name="CopyrightTextBlock" Text="© 2026 Jugoslav Ilić" Margin="0,0,0,8" />
+
+                            <TextBlock Grid.Row="2" Text="Host application" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" x:Name="HostTextBlock" Text="Autodesk Inventor" Margin="0,0,0,8" />
+
+                            <TextBlock Grid.Row="3" Text="License" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <TextBlock Grid.Row="3" Grid.Column="1" Margin="0,0,0,8">
+                                <Hyperlink NavigateUri="https://iddj27510.github.io/ExpertExport-Public/eula.html"
+                                           RequestNavigate="OpenLink_RequestNavigate">Proprietary EULA</Hyperlink>
+                            </TextBlock>
+
+                            <TextBlock Grid.Row="4" Text="Website" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <TextBlock Grid.Row="4" Grid.Column="1" Margin="0,0,0,8">
+                                <Hyperlink NavigateUri="https://iddj27510.github.io/ExpertExport-Public/"
+                                           RequestNavigate="OpenLink_RequestNavigate">iddj27510.github.io/ExpertExport-Public</Hyperlink>
+                            </TextBlock>
+
+                            <TextBlock Grid.Row="5" Text="{x:Static ui:UiText.Support}" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <TextBlock Grid.Row="5" Grid.Column="1" Margin="0,0,0,8">
+                                <Hyperlink NavigateUri="mailto:iddjiddj1@gmail.com"
+                                           RequestNavigate="OpenLink_RequestNavigate">iddjiddj1@gmail.com</Hyperlink>
+                            </TextBlock>
+
+                            <TextBlock Grid.Row="6" Text="Support page" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="6" Grid.Column="1">
+                                <Hyperlink NavigateUri="https://iddj27510.github.io/ExpertExport-Public/support"
+                                           RequestNavigate="OpenLink_RequestNavigate">Open support page</Hyperlink>
+                            </TextBlock>
+                            <TextBlock Grid.Row="7" Text="Apprentice Server" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <StackPanel Grid.Row="7" Grid.Column="1" Margin="0,0,0,8">
+                                <TextBlock Text="Optional. Expert Export V1 keeps Apprentice COM disabled." TextWrapping="Wrap" />
+                                <Button x:Name="ApprenticeServerInstallButton" Content="Install / repair assistant..."
+                                        Click="ApprenticeServerInstallButton_Click" HorizontalAlignment="Left" Margin="0,6,0,0"
+                                        AutomationProperties.AutomationId="ExpertExport_ApprenticeServerInstallBtn"
+                                        AutomationProperties.Name="Open the Apprentice Server installation and repair assistant"/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Row="8" Text="Edition" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <TextBlock Grid.Row="8" Grid.Column="1" x:Name="EditionTextBlock" Text="Free" Margin="0,0,0,8" />
+
+                            <TextBlock Grid.Row="9" Text="Licence status" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="9" Grid.Column="1" x:Name="LicenseStatusTextBlock" Text="Free edition." TextWrapping="Wrap" />
+
+                            <TextBlock Grid.Row="10" Text="Runtime support" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <TextBlock Grid.Row="10" Grid.Column="1" x:Name="RuntimeSupportTextBlock" Text="" Margin="0,0,0,8" TextWrapping="Wrap" AutomationProperties.AutomationId="ExpertExport_AboutRuntimeSupport" />
+                        </Grid>
+                    </Border>
+
+                    <TextBlock Margin="0,16,0,0" TextWrapping="Wrap"
+                               Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+                               Text="Expert Export is an independent add-in. It is not developed, endorsed, certified or supported by Autodesk, Inc." />
+                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap"
+                               Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+                               Text="Autodesk and Inventor are trademarks or registered trademarks of Autodesk, Inc." />
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+            <Grid x:Name="SysPanel" Grid.Row="1" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                    <TextBlock Text="System information" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="Inventor, Windows, UI theme, language, fonts, regional settings, runtime inventory and live color swatches."
+                               Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+                               Margin="0,4,0,0" TextWrapping="Wrap" />
+                    <TextBlock Text="LOCAL DIAGNOSTIC ONLY — this report is not uploaded automatically."
+                               Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
+                               FontWeight="SemiBold" Margin="0,6,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <Border Grid.Row="1" Padding="10" CornerRadius="4"
+                        Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+                        BorderBrush="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}"
+                        BorderThickness="1">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="6" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox Grid.Column="0" x:Name="ReportTextBox"
+                                 AutomationProperties.AutomationId="ExpertExport_AboutReport"
+                                 AutomationProperties.Name="System inventory report"
+                                 IsReadOnly="True" TextWrapping="NoWrap"
+                                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                 FontFamily="Consolas" FontSize="12"
+                                 Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+                                 Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}"
+                                 BorderThickness="0" Padding="10" />
+
+                        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch" ResizeDirection="Columns"
+                                      Background="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}"
+                                      AutomationProperties.AutomationId="ExpertExport_AboutSysSplitter"
+                                      AutomationProperties.Name="Resize report and colors panels" />
+
+                        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <ItemsControl x:Name="ColorItemsControl"
+                                          AutomationProperties.AutomationId="ExpertExport_AboutColors"
+                                          AutomationProperties.Name="Current system colors"
+                                          ItemsSource="{Binding Colors}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Width="250" Margin="0,0,6,6"
+                                              Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="42" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Width="34" Height="34"
+                                                    Background="{Binding Swatch}"
+                                                    BorderBrush="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}"
+                                                    BorderThickness="1" CornerRadius="3"
+                                                    AutomationProperties.AutomationId="ExpertExport_AboutColorSwatch"
+                                                    AutomationProperties.Name="{Binding Name}" />
+                                            <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding Argb}" FontFamily="Consolas" FontSize="12" Margin="0,2,0,0" />
+                                                <TextBlock Text="{Binding Rgb}" FontFamily="Consolas" FontSize="10"
+                                                           Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+                                                           TextWrapping="Wrap" Margin="0,1,0,0" />
+                                                <TextBlock Text="{Binding Source}" FontSize="10"
+                                                           Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+                                                           TextWrapping="Wrap" Margin="0,2,0,0" />
+                                                <Button Content="Copy color" Tag="{Binding}" Click="CopyColorButton_Click"
+                                                        HorizontalAlignment="Left" Margin="0,5,0,0" Padding="8,3" MinHeight="24"
+                                                        AutomationProperties.AutomationId="ExpertExport_AboutCopyColorBtn"
+                                                        AutomationProperties.Name="Copy this color value" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+
+        <StackPanel Grid.Row="2" x:Name="AboutActions" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Content="Copy Info" Click="CopyAboutButton_Click"
+                    AutomationProperties.AutomationId="ExpertExport_AboutCopyInfoBtn"
+                    AutomationProperties.Name="Copy product information to clipboard" />
+            <Button Content="Licence" Click="LicenseButton_Click"
+                    AutomationProperties.AutomationId="ExpertExport_AboutLicenseBtn"
+                    AutomationProperties.Name="Open licence and upgrade window" />
+            <Button Content="Sys" Click="ShowSysButton_Click"
+                    AutomationProperties.AutomationId="ExpertExport_AboutSysBtn"
+                    AutomationProperties.Name="Open system information"
+                    ToolTip="System information for support and diagnostics" />
+            <Button Content="{x:Static ui:UiText.Close}" Click="CloseButton_Click" Margin="0"
+                    AutomationProperties.AutomationId="ExpertExport_AboutCloseBtn"
+                    AutomationProperties.Name="Close About" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" x:Name="SysActions" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,18,0,0" Visibility="Collapsed">
+            <Button Content="Copy Report" Click="CopyButton_Click"
+                    AutomationProperties.AutomationId="ExpertExport_AboutCopyBtn"
+                    AutomationProperties.Name="Copy the full system inventory report to clipboard" />
+            <Button Content="Copy Colors" Click="CopyColorsButton_Click"
+                    AutomationProperties.AutomationId="ExpertExport_AboutCopyColorsBtn"
+                    AutomationProperties.Name="Copy all color names and values to clipboard" />
+            <Button Content="{x:Static ui:UiText.Refresh}" Click="RefreshButton_Click"
+                    AutomationProperties.AutomationId="ExpertExport_AboutRefreshBtn"
+                    AutomationProperties.Name="Refresh the system inventory report and colors" />
+            <Button Content="Back" Click="BackButton_Click"
+                    AutomationProperties.AutomationId="ExpertExport_AboutBackBtn"
+                    AutomationProperties.Name="Return to product information" />
+            <Button Content="{x:Static ui:UiText.Close}" Click="CloseButton_Click" Margin="0"
+                    AutomationProperties.AutomationId="ExpertExport_AboutSysCloseBtn"
+                    AutomationProperties.Name="Close About" />
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Addin Type="Standard">
+  <ClassId>{8F3C1A24-6B7E-4D19-9C0A-2E5F7B1D4A11}</ClassId>
+  <ClientId>{8F3C1A24-6B7E-4D19-9C0A-2E5F7B1D4A11}</ClientId>
+  <DisplayName Language="1033">Expert Export</DisplayName>
+  <Description>Professional batch export for Inventor.</Description>
+  <Assembly>InventorExport.MainAddIn.dll</Assembly>
+  <SupportedSoftwareVersionGreaterThan>21..</SupportedSoftwareVersionGreaterThan>
+  <LoadAutomatically>0</LoadAutomatically>
+  <LoadOnStartUp>1</LoadOnStartUp>
+  <LoadBehavior>0</LoadBehavior>
+  <UserUnloadable>1</UserUnloadable>
+  <Hidden>0</Hidden>
+  <UseInventorAssemblyContext>true</UseInventorAssemblyContext>
+</Addin>

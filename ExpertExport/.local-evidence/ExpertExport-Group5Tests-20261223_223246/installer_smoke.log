@@ -1,0 +1,66 @@
+EXPERT EXPORT - SMART INSTALLER LIFECYCLE SMOKE TEST
+Timestamp: 2026-12-23T22:33:15.3282566+01:00
+
+  EXPERT EXPORT INSTALLATION CLEANUP - SELF TEST
+  
+  Name                           Result Detail
+  ----                           ------ ------
+  VERSION_NUMERIC_ORDER          PASS   0.10.0 > 0.9.9
+  VERSION_FOUR_PART              PASS   1.2.3.4
+  VERSION_INVALID                PASS   invalid -> null
+  NEWEST_BY_VERSION_NOT_PATH     PASS   0.10.0
+  COMMANDLINE_QUOTES             PASS   C:\Program Files\Expert Export\unins000.exe | /VERYSILENT | /NORESTART
+  SAFE_PATH_ACCEPT               PASS   plugin folder accepted
+  SAFE_PATH_REJECT_ROOT          PASS   shared root rejected
+  SAFE_PATH_REJECT_PROGRAM_FILES PASS   Program Files rejected
+  PATH_OVERLAP                   PASS   same path overlaps
+  REGISTRY_VIEWS                 PASS   4 hive/view combinations; open=4
+  
+  
+  RESULT=PASS
+  FAILED=0
+PREINSTALL_HELPER_SELFTEST=PASS | exit=0
+EVIDENCE: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315
+  EXPERT EXPORT - SMART SIGNED INSTALLER BUILD
+Timestamp: 2026-12-23T22:33:15.8275782+01:00
+
+VERSION: 0.8.13 (consistency PASS)
+INNO_SETUP: C:\Users\iddj2\AppData\Local\Programs\Inno Setup 6\ISCC.exe
+SIGNTOOL_MODE: PowerShell fallback
+SIGNTOOL_FALLBACK: D:\projects\Autodesk\Add-in\ExpertExport\installer\signing\Invoke-SignTool.ps1
+  DEVELOPMENT_CERTIFICATE=PASS | D:\projects\Autodesk\Add-in\ExpertExport\installer\signing\ExpertExport-Signing.pfx
+  THUMBPRINT=67DCDE1885A7EB64420A49D63ACABF3A342C9007
+  CERTIFICATE_METADATA=D:\projects\Autodesk\Add-in\ExpertExport\installer\signing\ExpertExport-Signing.json
+  RESULT=PASS
+CERTIFICATE: D:\projects\Autodesk\Add-in\ExpertExport\installer\signing\ExpertExport-Signing.pfx
+TIMESTAMP_URL: http://timestamp.digicert.com
+APP_ID_OVERRIDE: 276FEC40-6B5C-4F67-984E-4E536FFD31E7 (isolated test build)
+
+INSTALLER: D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.8.13-Smoke-20261223-223315.exe
+SIZE_MB: 23.84
+SHA256: C14573F48B9565C526F88688AE793B3A6C525A00EDCE1F7F4B129A543C46BBE4
+SIGNATURE: UnknownError
+SIGNER: CN=Expert Export Development (Self-Signed)
+SIGNER_THUMBPRINT: 67DCDE1885A7EB64420A49D63ACABF3A342C9007
+SMART_DETECTION: registry + version marker + DLL file version
+SCOPES: per-user and per-machine
+SILENT: /VERYSILENT, /CURRENTUSER, /ALLUSERS, /ALLOWDOWNGRADE
+RESULT: PASS
+NEXT: Run installer_contract_tests.ps1 and the isolated installer_smoke_test.ps1.
+TEST_INSTALLER_BUILD=PASS | exit=0
+TEST_INSTALLER_EXISTS=PASS | D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.8.13-Smoke-20261223-223315.exe
+FRESH_INSTALL=PASS | exit=0 folders=6
+INSTALLED_DLL_PRESENT=PASS | D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\InventorExport.MainAddIn.dll
+VERSION_MARKER_PRESENT=PASS | D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\ExpertExport.version
+SAME_VERSION_REPAIR=PASS | exit=0 hash=CAB9A66B83F83DE78CFDBD30584C84BB0A83F09A2A83B6A23B6DEBD72E772F7E
+UPDATE_FROM_OLDER_REGISTRY=PASS | exit=0 folders=6
+DOWNGRADE_BLOCKED_SILENT=PASS | exit=1
+DOWNGRADE_ALLOWED_EXPLICIT=PASS | exit=0
+UNINSTALLER_REGISTERED=PASS | D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\unins000.exe
+UNINSTALL_CLEAN=PASS | exit=0 folders=0
+
+RESULT: PASS
+PASSED: 12
+FAILED: 0
+TEST_APP_ID: 276FEC40-6B5C-4F67-984E-4E536FFD31E7
+EVIDENCE: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315

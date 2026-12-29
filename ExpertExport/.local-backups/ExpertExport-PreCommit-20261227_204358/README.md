@@ -1,0 +1,333 @@
+# Expert Export v0.8.16 - AI Handover
+
+<!-- EXPERT_EXPORT_RELEASE_TRUTH_0.8.16 -->
+> **Current source truth:** Expert Export 0.8.16 (`v0.8.16`) is tagged at `c2f88be94f74e29e0c799701d3cc2c9d86f30a80`.
+> Release publication: PENDING verification. Existing v0.8.15 and earlier releases remain immutable.
+> Current runtime: PENDING for this source revision.
+> Security audit: PASS_LOCAL for source checks; production signing, VirusTotal and SmartScreen remain OPEN.
+<!-- END_EXPERT_EXPORT_RELEASE_TRUTH_0.8.16 -->
+<!-- EXPERT_EXPORT_RELEASE_TRUTH_0.8.14 -->
+> **Historical release truth:** Expert Export 0.8.14 (`v0.8.14`) is published as a GitHub prerelease.
+> Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.14
+> Current source HEAD: `54bfe5faee9e0a895a7a078a168a2a38bb39d58c`
+> Installers: `ExpertExport-Release-0.8.14.zip`, `ExpertExport-Setup-0.8.14.exe`, `ExpertExport-Setup-0.8.14.msi`
+> Security audit: `PASS_LOCAL`; production signing, VirusTotal and SmartScreen remain OPEN.
+<!-- END_EXERT_EXPORT_RELEASE_TRUTH_0.8.14 -->
+
+> **Read this file first.** This is the authoritative, self-contained handover for continuing Expert Export development. The ZIP is source-only and intentionally contains no `.git`, build output, installers or release binaries. Do not ask for context: the current truth, active work, constraints, architecture, commands and next action are recorded below.
+
+## 0. Immediate start — no questions required
+
+1. Open **PowerShell 7 as Administrator**.
+2. Extract this ZIP to a clean local folder. Treat the extraction root as the repository root.
+3. Run the baseline in that order:
+
+```powershell
+Set-Location '<zip-root>'
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\BOOTSTRAP.ps1
+dotnet restore ExpertExport.sln --locked-mode
+dotnet build ExpertExport.sln --configuration Release --no-restore
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\tests\run_task53_telemetry_tests.ps1 -Repo .
+```
+
+4. Read `documents/CURRENT.md`, `documents/HANDOFF.txt`, `documents/testing/Runtime-Test-Status.txt`, `documents/Release-Info.txt`, `documents/ExpertExport-Status.txt`, `documents/INDEX.md`, `documents/README.txt` and `documents/releases/v0.8.16/Release-Notes-v0.8.16.md`.
+5. Continue with **Next step** at the end of this README. Do not re-implement completed Task #52 and do not enable telemetry network delivery.
+
+If Git history is required, clone the immutable tag and overlay this source snapshot:
+
+```powershell
+git clone --branch v0.8.16 --single-branch https://github.com/iddj27510/Expert-Export.git C:\src\ExpertExport-git
+Copy-Item -Path '<zip-root>\*' -Destination 'C:\src\ExpertExport-git' -Recurse -Force
+git -C C:\src\ExpertExport-git status --short
+git -C C:\src\ExpertExport-git rev-parse HEAD
+```
+
+Do not clean, reset, stash or discard source changes. Commit, push, tag and release each require separate explicit user approval.
+
+## 1. Current release and runtime truth
+
+- Product: **Expert Export** Autodesk Inventor add-in.
+- Current source version: **0.8.16 tagged source**.
+- Current HEAD: `c2f88be94f74e29e0c799701d3cc2c9d86f30a80`.
+- Branch: `fix/v0.8.16-docs-verifier-20261227_202140`.
+- Published release: **v0.8.15 GitHub prerelease**, historical.
+- v0.8.16 release publication: **PENDING verification**.
+- Required V1: Engine 957 passed, UI 173 passed, 0 failed, 0 skipped.
+- Full tests: Engine 989 passed; UI 183 passed, 7 expected runtime skips.
+- Runtime verified: historical Inventor 2027 on Windows 11 release lines only.
+- v0.8.16 Inventor 2027 runtime: **PENDING**.
+- Inventor 2022-2026, Windows 10 and Apprentice installed branch: **NOT RUN**.
+- Vault Client Basic: **NOT_INSTALLED** expected on the recorded workstation.
+- Production signing, VirusTotal and SmartScreen: **OPEN**.
+- Telemetry network delivery remains **DISABLED**.
+## 2. Active tasks and exact status
+
+| Item | Status | Meaning / next action |
+|---|---|---|
+| Task #52 local crash/error reporting | **COMPLETE** | Historical implementation and Inventor 2027 runtime PASS. Do not reimplement; this is not v0.8.16 runtime proof. |
+| Task #53 optional telemetry engineering | **PASS** | Two anonymous in-memory levels, privacy allowlist, settings controls, crash event source, failure containment and tests PASS. |
+| Task #53 Inventor 2027 runtime | **HISTORICAL_PASS** | Historical crash smoke and telemetry summary PASS. Does not prove v0.8.16 runtime. |
+| Task #53 as a whole | **PARTIAL_PASS** | Blocked on legal approval of final Level 1 model, an approved $0 anonymous receiver/transport, and receiver retention/security/DPA/cross-border transfer approval. |
+| Telemetry network delivery | **DISABLED** | Must remain disabled until all Task #53 external approvals are recorded. No receiver/account/cloud backend exists. |
+| Task #50 window-opening acceptance | **PASS_WITH_DOCUMENTED_PLATFORM_LIMIT** | Startup <500 ms PASS; approved incremental overhead <100 ms PASS at 49.537 ms. The original absolute <100 ms target was not met on the reference machine and remains documented as a platform limit. |
+| v0.8.16 Inventor 2027 runtime | **PENDING** | Inventor was not started for c2f88be. |
+| Production signing | **NOT COMPLETE** | Published EXE/MSI are development self-signed. |
+| Inventor 2022–2026 runtime matrix | **NOT RUN** | Build targets only. Do not claim runtime support. |
+| Windows 10 runtime | **NOT RUN** | Do not claim runtime support. |
+| Apprentice installed branch | **NOT RUN** | Do not claim runtime support. |
+| Autodesk/Marketplace submission | **NOT PERFORMED** | Future release gate. |
+| GitHub Actions | **BLOCKED** | Jobs did not start because of the account billing/spending-limit blocker; v0.8.14 was published manually from locally verified assets. |
+| NVDA screen-reader transcript | **N/A** | Not completed; user elected to proceed. Accessibility evidence is limited to UIA, DPI 150%/200% and High Contrast. |
+
+## 3. Known bugs, limitations and acceptance blockers
+
+No open functional regression is recorded in the historical release evidence. The known issues are:
+
+1. **Task #50 has a documented platform limit.** The original absolute WPF window target of <100 ms was not met: Expert Export measured 186.25 ms median and 198.2613 ms P90, while an empty WPF window measured 136.713 ms median on the same machine. The owner approved the incremental-overhead criterion; Expert Export overhead was 49.537 ms and passed. Do not describe the original absolute target as achieved.
+2. **Telemetry cannot be delivered.** This is intentional and policy-bound, not a missing implementation bug. Network delivery is disabled until legal and receiver approvals exist.
+3. **Installers are development-signed.** SmartScreen or enterprise policy may warn. Verify `SHA256SUMS.txt`; do not describe the binaries as production-signed.
+4. **Runtime support is narrow.** The current v0.8.16 HEAD is runtime PENDING. Historical Inventor 2027 / Windows 11 release-line PASS does not prove this HEAD. Inventor 2022-2026, Windows 10 and Apprentice are not runtime-verified.
+5. **GitHub Actions is unavailable** because of the account billing/spending-limit blocker. Manual release evidence is valid for v0.8.14; do not claim CI ran.
+6. **Vault detection robustness remains a TODO.** Year-specific Vault Client directory detection can be improved; current tested state is Vault=NOT_INSTALLED on the reference machine.
+
+## 4. TODO backlog
+
+### P0 — policy and release safety
+
+- Keep telemetry network delivery disabled.
+- Obtain written legal approval of the final Level 1 telemetry model.
+- Select and approve a concrete $0 anonymous receiver/transport.
+- Record receiver retention, security, DPA and cross-border transfer approval.
+- Never overwrite an existing tag, release or published asset; never use `--clobber`.
+
+### P1 — next engineering scope
+
+- Task #50 is closed as `PASS_WITH_DOCUMENTED_PLATFORM_LIMIT`; preserve its evidence and do not reopen it without a new owner decision.
+- Review the final documentation/verifier diff, decide on a local commit, then run the Inventor 2027 runtime gate only after explicit approval.
+- Keep Task #52 and Task #53 regression coverage intact.
+
+### P2 — release readiness
+
+- Procure/configure production signing without committing private keys or certificates.
+- Run the Inventor 2022–2026 runtime matrix on real hosts.
+- Run Windows 10 and Apprentice installed-branch runtime checks.
+- Complete Autodesk/Marketplace submission requirements.
+- Resolve GitHub Actions billing/spending limits and re-enable CI.
+
+### P3 — robustness and future scope
+
+- Improve year-specific Vault Client directory detection.
+- DWG/DWF, OBJ, FBX and IFC remain planned or out of scope; do not present them as implemented.
+- Keep evidence retention automatic and timestamped.
+
+## 5. Architecture decisions and reasons
+
+The active decision record is `documents/engineering/ARCHITECTURE-DECISIONS-20261217.md`.
+
+- **ADR-001 — one add-in project/assembly.** `src/MainAddIn/InventorExport.MainAddIn.csproj` and `InventorExport.MainAddIn.dll` are canonical so build, publish, deploy, installer and smoke scripts cannot drift.
+- **ADR-002 — one persistent queue.** SQLite `AutomationJobStore` is the only job inbox; `ExportQueueStore` is a UI facade and migrates legacy JSON once. Manual queue, Watch folder, schedules, Quick Export and CLI share semantics.
+- **ADR-003 — one worker, no idle polling.** `AutomationWorkerService` is the only processor. Same-process work raises an event; cross-process changes use `FileSystemWatcher` with debounce. The main view model only runs a 30-second schedule check.
+- **ADR-004 — partial MainViewModel.** `MainViewModel` is split by responsibility: construction/state, lifecycle, queue/automation, presets/settings, export, history/insights and summary/utilities. The split itself is behavior-neutral.
+- **ADR-005 — Inventor-native appearance.** Fonts and colors come from Inventor; High Contrast uses Windows system colors; minimum sizes are DPI-friendly.
+- **ADR-006 — About/Sys.** About contains product/support identity; Sys is optional asynchronous local diagnostics. Report and Colors share one surface. Sys is never uploaded automatically.
+- **ADR-007 — localization.** English is source/fallback; `.resx` and `ResourceManager` provide translations; Inventor language selects culture; missing translations fall back without changing thread culture.
+- **ADR-008 — release safety.** Existing tags/releases/assets are immutable; automation fails if a tag exists; no `--clobber`; no new tag/release without a new version, fresh gates and explicit approval.
+- **ADR-017 — local-only crash reporting.** Fixed allowlist schema; no identifiers, paths, names, document content, exception text, stack traces, precise timestamps, email or IP; screenshot only after explicit action, metadata-stripped and dimension-bounded; local storage under `%LOCALAPPDATA%\ExpertExport\crash-reports`; no network transport.
+- **Telemetry design.** Two anonymous in-memory levels share `TelemetryService`; `NullTelemetryTransport` is the default; no HTTP/socket/file transport exists; crash events use a closed-set category mapper; failures are contained.
+- **Licensing.** FREE is unlimited, offline and account-free. Paid uses offline machine-bound ECDSA entitlement; invalid/wrong-machine licences fall back to FREE. No cloud licensing or network activation.
+- **Dependency safety.** DXF/STEP/PDF block missing references with `E_MISSING_REFERENCES`; recursive reference traversal is preferred with a 10,000-document safety limit; Model State uses `Update2` with `Update` fallback.
+- **Ribbon/API compatibility.** Inventor 2027 uses modern command APIs; Inventor 2022–2026 retain legacy button execution with reflection fallback. Build compatibility is not runtime proof.
+
+## 6. Repository path structure
+
+```text
+<zip-root>/
+  README.md                         # this authoritative handover
+  BOOTSTRAP.ps1                     # environment/interop/sample verification
+  ExpertExport.sln
+  Directory.Build.props
+  src/
+    Common/Core/                    # domain, licensing, telemetry, diagnostics
+    Common/UI/                      # WPF, MVVM, crash UI, localization
+    Features/Engines/               # DXF/STEP/PDF/STL and verification engines
+    MainAddIn/                      # canonical Inventor add-in entry point
+  tests/
+    InventorExport.Engines.Tests/
+    InventorExport.UI.Tests/
+  installer/
+    ExpertExport.iss
+    _version.ps1
+    build_installer.ps1
+    tests/
+    wix/
+  scripts/
+    build/                          # clean, build, publish, deploy
+    installer/                      # packaging and installer support
+    tests/                          # task gate drivers
+    verification/                   # Phase 6, Task 53, Phase 7, compatibility
+    security/                       # PowerShell/CI/static policy
+    docs/                           # documentation verifier
+    operations/                     # inventory and operational helpers
+    release/                        # signing support
+  documents/
+    CURRENT.md
+    HANDOFF.txt
+    INDEX.md
+    engineering/
+    legal/
+    testing/
+    releases/v0.8.14/
+    operations/
+    planning/                       # includes historical/superseded inputs
+  handover/evidence/v0.8.14/
+  lib/                              # required interop/stdole build references
+  FILE-LIST.txt
+  SHA256SUMS.txt
+  HANDOVER-METADATA.json
+```
+
+Generated `bin/`, `obj/`, `.vs/`, `node_modules/`, `OldVersions/`, `artifacts/`, `releases/`, `TestResults/` and `coverage/` are intentionally absent. Release binaries are on GitHub, not in this source ZIP.
+
+## 7. Build instructions
+
+Run from the ZIP root in PowerShell 7:
+
+```powershell
+Set-Location '<zip-root>'
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\BOOTSTRAP.ps1
+dotnet restore ExpertExport.sln --locked-mode
+dotnet build ExpertExport.sln --configuration Release --no-restore
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\build\build_all.ps1
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\build\publish.ps1
+```
+
+Expected targets include `net48`, `net8.0-windows` and `net10.0-windows`. A successful build is not runtime verification. Preserve `lib/` interop assemblies required by build/publish; never deploy Autodesk interop or `stdole` as application payload.
+
+## 8. Test instructions
+
+Close Inventor before installer/runtime tests. Use an elevated PowerShell 7 session for Inventor and installer gates.
+
+```powershell
+Set-Location '<zip-root>'
+
+# Task #53 build, Engine/UI tests and static no-network/no-disk gate
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\tests\run_task53_telemetry_tests.ps1 -Repo .
+
+# Source verification (use -SkipBuild only when fresh build/test evidence already exists)
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\verification\phase6_source_verify.ps1 -Repo . -OutputRoot D:\www\---
+
+# Deploy and real Inventor 2027 runtime
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\build\deploy.ps1
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\verification\task53_telemetry_runtime_verify.ps1 -Repo . -SkipBuild -SkipDeploy
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\verification\phase6_runtime_verify.ps1 -Repo . -OutputRoot D:\www\---
+
+# Installer gates
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\installer\tests\installer_contract_tests.ps1
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\installer\tests\installer_smoke_test.ps1 -IncludePerMachine
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\installer\wix\build_msi.ps1 -TestMode
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\installer\tests\msi_lifecycle_test.ps1
+
+# Package and release gate
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\installer\ci_package_release.ps1
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\verification\phase7_release_gate.ps1 -Repo . -OutputRoot D:\www\--- -AssetsDirectory artifacts/release
+```
+
+Do not claim a skipped, unavailable or failed gate as PASS. MSI exit code 0 alone is insufficient: verify the deployed MainAddIn DLL hash against the candidate.
+
+## 9. Git status at packaging
+
+Current source state:
+
+- Remote: https://github.com/iddj27510/Expert-Export.git
+- Branch: `fix/v0.8.16-docs-verifier-20261227_202140`
+- HEAD: `c2f88be94f74e29e0c799701d3cc2c9d86f30a80`
+- Tag: `v0.8.16`
+- Worktree: **DIRTY** with documentation/verifier/test-runner changes only.
+- Commit: **NONE**
+- Push: **NONE**
+- Release publication: **PENDING verification**
+
+Historical v0.8.14 packaging snapshot:
+
+- Branch: `task53-optional-telemetry-docs_20261223_085540`
+- HEAD at packaging: `922f88ad181fb6be93fb89d9417590ebef01e58c`
+- Tag: `v0.8.14`
+- Tag/release commit: `3b7d80d69a0629c2a5e4a780744a90ce70ab6ec5`
+- Worktree at packaging: **CLEAN**
+- Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.14
+
+The ZIP intentionally excludes `.git`. Historical status is a snapshot, not a live Git repository.
+## 10. Evidence and document precedence
+
+Use this order:
+
+1. This root `README.md` and the v0.8.16 current source truth.
+2. `documents/CURRENT.md`, `documents/HANDOFF.txt` and `documents/testing/Runtime-Test-Status.txt`.
+3. `documents/Release-Info.txt`, `documents/ExpertExport-Status.txt`, `documents/INDEX.md` and `documents/README.txt`.
+4. `documents/releases/v0.8.16/Release-Notes-v0.8.16.md`.
+5. `documents/planning/Capability-Registry-v1.0.0.json` for capability scope and V1/Later status.
+6. Historical evidence under `documents/releases/v0.8.15/`, `documents/releases/v0.8.14/` and `handover/evidence/v0.8.13/`.
+
+Current compact entry points are `AI-SESSION-MEMORY.md` and `documents/README.txt`. Historical files such as `HANDOVER-FOR-NEXT-AI-v0.8.9.md`, `documents/history/`, archived planning/release snapshots and pre-sync snapshots under `documents/history/documentation-sync-20261223/` are retained for auditability and must not override current evidence.
+## 11. #1 SISTEM — complete session rules
+
+1. User communication is **Serbian Ekavian Latin**, concise. Code, comments, logs and documentation are **English**.
+2. Current repository evidence overrides historical handovers, prompts and lessons.
+3. Never claim an unexecuted, skipped or failed gate as PASS.
+4. Build PASS is not runtime PASS.
+5. Current v0.8.16 runtime is **PENDING**. Historical Inventor 2027 / Windows 11 release-line claims remain historical until reconciled.
+6. FREE remains unlimited, offline, local-first and account-free.
+7. Paid remains offline and machine-bound; invalid entitlement falls back to FREE.
+8. Existing v0.8.5–v0.8.14 tags, releases and published assets are immutable.
+9. No new tag/release without a new version, fresh gates and explicit approval.
+10. Commit, push, tag and release are four separate operations and require four separate explicit approvals.
+11. Use PowerShell 7 runners with UTF-8 BOM, `try/catch/finally`, timestamped evidence and clipboard output.
+12. No `Read-Host`, `pause`, `.cmd`, append redirection or interactive prompts.
+13. MSI exit code 0 is insufficient; deployed DLL hash must match the candidate.
+14. Installer tests must use isolated AppId/ProductCode/UpgradeCode, install root and registry key.
+15. Never touch production during isolated tests. Back up, verify hashes and restore when required.
+16. Keep private keys, certificates, passwords and local signing configuration out of source and handover packages.
+17. If a command fails, stop, preserve evidence and report the exact failure.
+18. Back up before changes and preserve exact failure evidence.
+19. Keep generated output out of source control and out of lean handover packages.
+20. Preserve `lib/` interop assemblies required for build and publish scripts; never deploy them.
+21. Test assemblies, testhost and xUnit must never appear in publish, installer source/payload or handover runtime.
+22. Do not describe development-signed EXE/MSI as production-signed.
+23. Do not enable telemetry network delivery without legal approval and a concrete approved $0 anonymous receiver/transport with retention/DPA/transfer approval.
+24. Do not collect identifiers, paths, names, document content, exception text, precise timestamps or IP addresses in telemetry.
+25. A skipped or unavailable external gate is PENDING, not PASS.
+26. Never overwrite or delete an existing GitHub release; do not use `--clobber`.
+27. Build a fresh test MSI from current publish output before MSI lifecycle tests; never reuse stale metadata.
+28. Verify handover ZIP exclusions, file list and hashes before delivery.
+29. If `D:\www` files move into `D:\www\---`, restore the exact path and continue; do not assume data loss.
+30. The next AI reads this README, runs `BOOTSTRAP.ps1`, verifies the baseline, then continues with the recorded next step without asking for context.
+
+## 12. Next step — choose the next development objective
+
+Documentation is synchronized to **v0.8.16 tagged source**. Task #50 is closed as `PASS_WITH_DOCUMENTED_PLATFORM_LIMIT`; Task #52 is complete; Task #53 engineering is PASS and its Inventor 2027 runtime result is historical; v0.8.16 runtime remains PENDING, and external legal/receiver approvals remain pending.
+
+No new tag, release or installer publication is currently authorized.
+
+1. Run the baseline build and Task #53 tests from section 0.
+2. Read `documents/CURRENT.md`, `documents/HANDOFF.txt`, `documents/testing/Runtime-Test-Status.txt` and `documents/releases/v0.8.16/Release-Notes-v0.8.16.md`.
+3. Review the documentation/verifier fix, run the Inventor 2027 runtime gate only after explicit approval, then reconcile v0.8.16 release evidence.
+4. Keep telemetry network delivery disabled until all external approvals are recorded.
+5. Re-run source, Inventor 2027 runtime and affected installer/package gates after any runtime-affecting change.
+
+**First high-value files for the next selected task:**
+
+- `documents/CURRENT.md`
+- `documents/testing/Runtime-Test-Status.txt`
+- `documents/engineering/ARCHITECTURE-DECISIONS-20261217.md`
+- `scripts/verification/phase6_runtime_verify.ps1`
+- `scripts/verification/phase7_release_gate.ps1`
+
+## 13. Handover package integrity
+
+- `FILE-LIST.txt` contains every included file.
+- `SHA256SUMS.txt` contains SHA-256 hashes for included files except itself.
+- `HANDOVER-METADATA.json` records version, timestamp, source Git state and release identity.
+- The ZIP excludes `.git`, `bin`, `obj`, `.vs`, `node_modules`, `OldVersions/`, generated `artifacts/`, root `releases/`, `backups/`, `installer/wix/stage/`, `installer/backup-*`, `.wrangler/`, `TestResults/`, `coverage/`, `*.exe`, `*.msi`, `*.zip`, `*.user`, `*.prompt`, `*.pdb`, `*.suo`, `*.bak`, local signing JSON, private-key/certificate material and common secret files.
+- The ZIP contains source and text evidence only. Download installers from the immutable v0.8.15 GitHub release if needed.
+
+**Final instruction:** read this README, run `BOOTSTRAP.ps1`, verify the baseline, review the documentation/verifier diff, then decide on a local commit and the Inventor 2027 runtime gate with explicit owner approval. Do not enable telemetry delivery or create a new release without fresh gates and approval.

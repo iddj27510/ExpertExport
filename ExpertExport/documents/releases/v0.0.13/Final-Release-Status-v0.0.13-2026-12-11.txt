@@ -1,0 +1,32 @@
+EXPERT EXPORT v0.0.13 - FINAL RELEASE STATUS
+Date: 2026-12-11
+Status: RELEASED AND VERIFIED
+
+RELEASE
+- URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.0.13
+- Tag: v0.0.13
+- Release commit: 37379dd5a2e30d2e83c04dc6873a3e0610ce7051
+- Current source baseline after release: d130f7acebf18a922c41e0ec42404aec77484764
+- Draft: false
+- Prerelease: false
+
+FINAL VERIFICATION
+- CI: PASS.
+- CodeQL: PASS.
+- EXE installer smoke: PASS.
+- MSI installer smoke: PASS.
+- Upgrade v0.0.12 -> v0.0.13: PASS.
+- Inventor 2027 activation: PASS.
+- DXF export: PASS.
+- Deterministic 24-row cancel: PASS.
+- Original deployment restored: PASS.
+- Single addin manifest: PASS.
+- Published asset hashes: PASS.
+
+ASSETS
+- ExpertExport-Release-0.0.13.zip
+- ExpertExport-Setup-0.0.13.exe
+- ExpertExport-Setup-0.0.13.msi
+- SHA256SUMS.txt
+
+Authoritative hashes: Release-Info.txt.

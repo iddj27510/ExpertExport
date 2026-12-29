@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "product": "Expert Export",
+  "updated": "2026-12-28",
+  "status": "APPROVED_SCOPE_DIRECTION",
+  "sourceTruth": {
+    "repository": "D:\\projects\\Autodesk\\Add-in\\ExpertExport",
+    "branch": "scope/align-inventor2022plus-vault-telemetry-20261228_035151_956",
+    "currentHead": "a74c57602a095083e9cae79197653836f2cb4efa",
+    "documentedHead": "6ae9fe7ab3600ebd46db8f2d7d9da3c8d022a3bd",
+    "baselineBuildHead": "df80fd587c0cc18191d2f5113f4d668ec411d9cb",
+    "baselineRuntimeHead": "df80fd587c0cc18191d2f5113f4d668ec411d9cb",
+    "worktree": "DIRTY",
+    "changeCount": 16,
+    "currentRuntime": "PENDING",
+    "inventor2027BaselineRuntime": "PASS",
+    "inventor2022To2026Runtime": "NOT_RUN",
+    "vaultRuntime": "NOT_RUN",
+    "backup": "D:\\www\\ExpertExport-PreScopeBackup_20261228_035151_956",
+    "diff": "D:\\www\\ExpertExport-PreScopeDiff_20261228_035151_956.patch",
+    "diffSha256": "EFECEC9DAF3B695FC3B236B3BF84A12617F6D6FE21A7712397645E778672193E"
+  },
+  "verifiedInput": {
+    "file": "ExpertExport-ScopeSnapshot_20261228_035812_641.zip",
+    "sizeBytes": 122366,
+    "sha256": "83989D42490E9BD9E089770561FDEF5808D1E68C5B975D953F75F8C62CFD2832",
+    "expectedSha256": "83989D42490E9BD9E089770561FDEF5808D1E68C5B975D953F75F8C62CFD2832",
+    "hashVerified": true,
+    "entryCount": 14
+  },
+  "platform": {
+    "primaryOs": "Windows 11 Home x64",
+    "primaryInventor": "Autodesk Inventor Professional 2027",
+    "supportedInventorMin": 2022,
+    "supportedInventorRule": "2022 and later, with runtime evidence tracked per version",
+    "windows10Target": false,
+    "vaultClientBasic": "SUPPORTED_DETECTION_TARGET",
+    "vaultRequiredForCoreExport": false,
+    "budgetUsd": 0
+  },
+  "architecture": {
+    "language": "C#",
+    "localFirst": true,
+    "offlineOperation": true,
+    "mandatoryAccount": false,
+    "mandatoryActivation": false,
+    "mandatoryCloudBackend": false,
+    "paidSdkRequired": false,
+    "paidApiRequired": false
+  },
+  "editions": {
+    "free": {
+      "priceUsd": 0,
+      "scope": "ALL_IMPLEMENTED_CORE_EXPORT_CAPABILITIES_IN_CURRENT_RELEASE",
+      "timeLimit": false,
+      "exportLimit": false,
+      "accountRequired": false,
+      "activationRequired": false,
+      "subscription": false
+    },
+    "paid": {
+      "name": "Paid",
+      "definitivePremiumEdition": true,
+      "currentPriceUsd": 45,
+      "priceModel": "ONE_TIME",
+      "priceChangeProposed": false,
+      "scope": "EXPLICITLY_APPROVED_PREMIUM_CAPABILITIES_ONLY",
+      "subscription": false,
+      "premiumCapabilities": [
+        "automation.queue",
+        "automation.cli",
+        "automation.zip"
+      ],
+      "additionalPremiumCapabilities": []
+    },
+    "proAutomationDisposition": {
+      "status": "RETAIN_AS_PAID_PREMIUM",
+      "capabilityIds": [
+        "licensing.pro-entitlement",
+        "automation.queue",
+        "automation.cli",
+        "automation.zip"
+      ],
+      "ownerConfirmationRequired": false,
+      "approvedByOwner": true,
+      "approvedDate": "2026-12-28"
+    }
+  },
+  "telemetry": {
+    "basicAnonymous": {
+      "consentRule": "NOT_REQUIRED_ONLY_WHERE_LEGALLY_PERMITTED",
+      "legalReviewRequired": true,
+      "networkDelivery": false,
+      "allowedData": [
+        "product_version",
+        "inventor_version",
+        "windows_version",
+        "feature_usage_counts",
+        "closed_set_error_category",
+        "duration_buckets",
+        "export_format_counts",
+        "success_cancellation_failure_counts"
+      ],
+      "prohibitedData": [
+        "file_paths",
+        "file_names",
+        "document_names",
+        "document_content",
+        "user_names",
+        "email_addresses",
+        "account_identifiers",
+        "machine_identifiers",
+        "ip_addresses",
+        "precise_timestamps",
+        "exception_text",
+        "stack_traces",
+        "unapproved_screenshots"
+      ]
+    },
+    "advanced": {
+      "consentRule": "EXPLICIT_OPT_IN",
+      "requiredForOperation": false,
+      "visibleStatusRequired": true,
+      "networkDelivery": false
+    },
+    "transport": {
+      "status": "DISABLED",
+      "reason": "Pending legal approval and an approved 0 USD transport",
+      "receiverApproved": false,
+      "retentionApproved": false,
+      "dpaApproved": false,
+      "crossBorderTransferApproved": false
+    }
+  },
+  "inventorApi": {
+    "policy": "NEWEST_AVAILABLE_API_WITH_LIVE_CAPABILITY_DETECTION",
+    "gracefulDegradation": true,
+    "optionalProbeMayBlockActivation": false,
+    "buildTargetIsRuntimeProof": false,
+    "runtimeStatus": {
+      "2022": "NOT_RUN",
+      "2023": "NOT_RUN",
+      "2024": "NOT_RUN",
+      "2025": "NOT_RUN",
+      "2026": "NOT_RUN",
+      "2027": "BASELINE_PASS_DIRTY_PENDING"
+    }
+  },
+  "premiumCandidates": {
+    "status": "LATER_UNAPPROVED",
+    "capabilityIds": [
+      "vault.detection",
+      "vault.metadata",
+      "vault.lifecycle",
+      "vault.checkout-checkin",
+      "vault.output",
+      "vault.jobs",
+      "vault.revision",
+      "automation.scheduling",
+      "automation.advanced-rules",
+      "automation.profiles",
+      "automation.task-scheduler",
+      "automation.save-trigger",
+      "automation.vault-trigger",
+      "automation.folder-watcher",
+      "export.ifc",
+      "export.obj",
+      "export.3d-pdf",
+      "export.fbx",
+      "export.usdz",
+      "naming.team-rules",
+      "naming.custom-expressions",
+      "zip.advanced-packages",
+      "audit.sha256",
+      "audit.environment-snapshot",
+      "audit.deterministic-zip",
+      "licensing.transfer",
+      "licensing.team-seats"
+    ]
+  },
+  "excludedCandidates": {
+    "status": "OUTSIDE_CURRENT_LOCAL_FIRST_POLICY",
+    "capabilityIds": [
+      "cloud.delivery",
+      "webhook.delivery",
+      "ftp.delivery",
+      "email.delivery",
+      "remote.control",
+      "team.integrations",
+      "platform.public-sdk",
+      "platform.automation-marketplace",
+      "platform.enterprise-governance"
+    ]
+  },
+  "apprentice": {
+    "installRepairAssistant": "IMPLEMENTED_INSTALLED_BRANCH_PASS",
+    "comRuntime": "DISABLED",
+    "headlessExport": "LATER_SEPARATE_DECISION",
+    "fullInventorRemainsAuthoritative": true
+  },
+  "openDecisions": [
+    "Approve the initial additional Paid premium capability list beyond queue, CLI and ZIP, or confirm that it remains empty for V1.",
+    "Confirm that the existing 45 USD one-time Paid price remains unchanged.",
+    "Approve the basic telemetry data allowlist for legal review.",
+    "Confirm that network telemetry delivery remains disabled until an approved 0 USD transport exists.",
+    "Confirm that Vault integration is Later premium scope and not part of the current release.",
+    "Confirm that Windows 10 remains outside the current target scope."
+  ],
+  "restrictedActions": {
+    "commit": false,
+    "push": false,
+    "tag": false,
+    "release": false,
+    "deploy": false,
+    "installer": false,
+    "marketplacePublication": false
+  },
+  "approvedOption": "A"
+}

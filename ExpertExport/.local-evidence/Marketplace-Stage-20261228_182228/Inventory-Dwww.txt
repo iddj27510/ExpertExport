@@ -1,0 +1,49 @@
+
+Name                                                          Mode  Length   LastWriteTime
+----                                                          ----  ------   -------------
+---                                                           d----          28.12.2026 17:58:15
+Collect-ExpertExportPublisherReview.ps1                       -a--- 2225     28.12.2026 18:04:52
+Create-OuterSubmissionZip.ps1                                 -a--- 11825    28.12.2026 17:33:38
+ExpertExport-0.8.16-Inventor2027.bundle.zip                   -a--- 18023020 28.12.2026 17:19:23
+ExpertExport-Backup-DirtyMarkers-20261228_181534              d----          28.12.2026 18:15:35
+ExpertExport-Backup-PublisherLegalPatch-20261228_181328       d----          28.12.2026 18:13:28
+ExpertExport-BundleBinaryScan-20261228_181928                 d----          28.12.2026 18:19:31
+ExpertExport-CreateOuterSubmissionZip.zip                     -a--- 4402     28.12.2026 17:33:39
+ExpertExport-EULA-Recommended-v0.8.16.md                      -a--- 9702     28.12.2026 18:12:11
+ExpertExport-Final-Publisher-Legal-Media-Review-v0.8.16-v2.md -a--- 14712    28.12.2026 18:09:01
+ExpertExport-Final-Publisher-Legal-Media-Review-v0.8.16.md    -a--- 9239     28.12.2026 18:02:34
+ExpertExport-Final-Review-Summary-v0.8.16-v2.txt              -a--- 2760     28.12.2026 18:09:02
+ExpertExport-Final-Review-Summary-v0.8.16.txt                 -a--- 2167     28.12.2026 18:02:35
+ExpertExport-FinalizeSubmissionAfterRuntime.zip               -a--- 3441     28.12.2026 17:57:58
+ExpertExport-Inventor2027-BundleRuntimeSmoke.zip              -a--- 3886     28.12.2026 17:55:20
+ExpertExport-Inventor2027-Runtime-Result-v0.8.16.txt          -a--- 1229     28.12.2026 17:55:20
+ExpertExport-Listing-Draft-Recommended-v0.8.16.md             -a--- 4406     28.12.2026 18:09:02
+ExpertExport-Marketplace-Final-Status-v0.8.16.txt             -a--- 2011     28.12.2026 17:58:57
+ExpertExport-Marketplace-Stage-20261228_182228                d----          28.12.2026 18:22:28
+ExpertExport-Phase6-Source-20261228-181328-886                d----          28.12.2026 18:13:32
+ExpertExport-Phase6-Source-20261228-181535-284                d----          28.12.2026 18:15:37
+ExpertExport-Plugin-Backup-20261228_164106.zip                -a--- 19370922 28.12.2026 17:41:10
+ExpertExport-Plugin-Backup-20261228_164247.zip                -a--- 19370922 28.12.2026 17:42:50
+ExpertExport-Plugin-Backup-20261228_164909.zip                -a--- 19988756 28.12.2026 17:49:12
+ExpertExport-Privacy-Policy-Recommended-v0.8.16.md            -a--- 14269    28.12.2026 18:12:13
+ExpertExport-PublisherLegalPatch-Result-v0.8.16.txt           -a--- 1100     28.12.2026 18:17:04
+ExpertExport-PublisherLegalPatch-v0.8.16                      d----          28.12.2026 18:13:28
+ExpertExport-PublisherLegalPatch-v0.8.16.zip                  -a--- 16903    28.12.2026 18:17:06
+ExpertExport-PublisherReview-Input-20261228_180600.txt        -a--- 132917   28.12.2026 18:06:00
+ExpertExport-RecoverInventor2027Plugin.zip                    -a--- 2528     28.12.2026 17:46:50
+ExpertExport-SubmissionBundle-v0.8.16-20261228_172555.zip     -a--- 17992008 28.12.2026 17:31:46
+ExpertExport-SubmissionBundle-v0.8.16-20261228_175839.zip     -a--- 17999270 28.12.2026 17:58:41
+Finalize-ExpertExportSubmission.ps1                           -a--- 7033     28.12.2026 17:57:58
+Find-ExpertExportPublisherFiles.ps1                           -a--- 1305     28.12.2026 18:04:14
+plan                                                          d----          28.12.2026 18:21:49
+README-ExpertExportBundleRuntime.txt                          -a--- 815      28.12.2026 17:44:04
+README-ExpertExportPluginRecovery.txt                         -a--- 673      28.12.2026 17:46:51
+README-ExpertExportSubmissionFinalize.txt                     -a--- 592      28.12.2026 17:57:58
+Recover-ExpertExportInventor2027Plugin.ps1                    -a--- 3199     28.12.2026 17:46:52
+Run-ExpertExportBundleRuntime.cmd                             -a--- 277      28.12.2026 17:41:57
+Run-ExpertExportPluginRecovery.cmd                            -a--- 285      28.12.2026 17:46:50
+Run-ExpertExportSubmissionFinalize.cmd                        -a--- 278      28.12.2026 17:57:57
+Scan-ExpertExportBundle.ps1                                   -a--- 5417     28.12.2026 18:17:06
+Test-ExpertExportBundleRuntime.ps1                            -a--- 7792     28.12.2026 17:55:20
+
+

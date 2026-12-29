@@ -1,0 +1,1060 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=" (attempt " space="preserve">
+    <value>(試みてください</value>
+  </data>
+  <data name="(none)" space="preserve">
+    <value>(なし)</value>
+  </data>
+  <data name="/" space="preserve">
+    <value>/</value>
+  </data>
+  <data name="A job id is required." space="preserve">
+    <value>ジョブ ID が必要です。</value>
+  </data>
+  <data name="About" space="preserve">
+    <value>について</value>
+  </data>
+  <data name="Add selected candidates to the persistent export queue" space="preserve">
+    <value>選択した候補を永続エクスポート キューに追加します</value>
+  </data>
+  <data name="Add to Queue" space="preserve">
+    <value>キューに追加</value>
+  </data>
+  <data name="Advanced: batch/folder, queue, automation and history tools." space="preserve">
+    <value>高度な: バッチ/フォルダー、キュー、自動化および履歴ツール。</value>
+  </data>
+  <data name="Applies to Feedback, Support and delivery ZIP packages." space="preserve">
+    <value>フィードバック、サポート、および配信 ZIP パッケージに適用されます。</value>
+  </data>
+  <data name="Applies to Feedback, Support and delivery ZIP packages. Standard is the recommended default." space="preserve">
+    <value>フィードバック、サポート、および配信 ZIP パッケージに適用されます。標準が推奨されるデフォルトです。</value>
+  </data>
+  <data name="Apply" space="preserve">
+    <value>申し込む</value>
+  </data>
+  <data name="Apply batch find and replace" space="preserve">
+    <value>バッチ検索と置換を適用する</value>
+  </data>
+  <data name="Apply batch rename to candidate names" space="preserve">
+    <value>候補名に一括変更を適用する</value>
+  </data>
+  <data name="Apply batch rename to output filename template" space="preserve">
+    <value>出力ファイル名テンプレートに一括名前変更を適用する</value>
+  </data>
+  <data name="Apply selected preset" space="preserve">
+    <value>選択したプリセットを適用する</value>
+  </data>
+  <data name="Apply settings" space="preserve">
+    <value>設定を適用する</value>
+  </data>
+  <data name="Assemblies" space="preserve">
+    <value>アセンブリ</value>
+  </data>
+  <data name="Auto Collect" space="preserve">
+    <value>自動収集</value>
+  </data>
+
+  <data name="AUTOMATION" space="preserve">
+    <value>自動化</value>
+  </data>
+  <data name="Basic: essential output settings with refresh, export, cancel and verify." space="preserve">
+    <value>基本: 更新、エクスポート、キャンセル、検証を含む重要な出力設定。</value>
+  </data>
+  <data name="Batch find text" space="preserve">
+    <value>テキストのバッチ検索</value>
+  </data>
+  <data name="Batch Rename" space="preserve">
+    <value>名前の一括変更</value>
+  </data>
+  <data name="Batch replacement text" space="preserve">
+    <value>テキストの一括置換</value>
+  </data>
+  <data name="BOM CSV" space="preserve">
+    <value>ZZプロテクト13ZZ</value>
+  </data>
+  <data name="BOM JSON" space="preserve">
+    <value>BOM JSON</value>
+  </data>
+  <data name="BOM report save failed: " space="preserve">
+    <value>BOM レポートの保存に失敗しました:</value>
+  </data>
+  <data name="BOM report save failed: {0}" space="preserve">
+    <value>BOM レポートの保存に失敗しました: {0}</value>
+  </data>
+  <data name="BOM report saved: " space="preserve">
+    <value>BOM レポートが保存されました:</value>
+  </data>
+  <data name="BOM report saved: {0}" space="preserve">
+    <value>BOM report saved: {0}</value>
+  </data>
+  <data name="BOM report saved: {path}" space="preserve">
+    <value>BOM レポートが保存されました: {path}</value>
+  </data>
+  <data name="BOM report: choose an existing output folder before saving." space="preserve">
+    <value>BOM レポート: 保存する前に既存の出力フォルダーを選択します。</value>
+  </data>
+  <data name="BOM report: no candidates." space="preserve">
+    <value>BOM レポート: 候補はありません。</value>
+  </data>
+  <data name="BOM total quantity: " space="preserve">
+    <value>BOM 合計数量:</value>
+  </data>
+  <data name="BOM total quantity: {0}" space="preserve">
+    <value>BOM 合計数量: {0}</value>
+  </data>
+  <data name="BOM total quantity: {bom.TotalQuantity}" space="preserve">
+    <value>BOM 合計数量: {bom.TotalQuantity}</value>
+  </data>
+  <data name="BY MATERIAL" space="preserve">
+    <value>素材別</value>
+  </data>
+  <data name="BY SCOPE ROOT" space="preserve">
+    <value>スコープルート別</value>
+  </data>
+  <data name="BY SOURCE FOLDER" space="preserve">
+    <value>ソースフォルダー別</value>
+  </data>
+  <data name="Cancel" space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Cancel export" space="preserve">
+    <value>エクスポートをキャンセルする</value>
+  </data>
+  <data name="Cancel requested. Waiting for the current Inventor operation to finish..." space="preserve">
+    <value>キャンセルが要求されました。現在の Inventor 操作が終了するのを待っています...</value>
+  </data>
+  <data name="Candidate names" space="preserve">
+    <value>候補者名</value>
+  </data>
+  <data name="Candidates" space="preserve">
+    <value>候補者</value>
+  </data>
+  <data name="Candidates: " space="preserve">
+    <value>候補者:</value>
+  </data>
+  <data name="Candidates: {0}" space="preserve">
+    <value>候補者: {0}</value>
+  </data>
+  <data name="Canonical (mm)" space="preserve">
+    <value>正準(mm)</value>
+  </data>
+  <data name="Case sensitive" space="preserve">
+    <value>大文字と小文字を区別する</value>
+  </data>
+  <data name="Case sensitive batch find and replace" space="preserve">
+    <value>大文字と小文字を区別するバッチ検索と置換</value>
+  </data>
+  <data name="Choose the workspace mode that fits the current task." space="preserve">
+    <value>現在のタスクに適したワークスペース モードを選択します。</value>
+  </data>
+  <data name="Clear candidate selection" space="preserve">
+    <value>候補の選択をクリアする</value>
+  </data>
+  <data name="Close" space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Close Expert Export" space="preserve">
+    <value>閉じる Expert Export</value>
+  </data>
+  <data name="Close session summary" space="preserve">
+    <value>セッションの概要を閉じる</value>
+  </data>
+  <data name="Close Summary" space="preserve">
+    <value>概要を閉じる</value>
+  </data>
+  <data name="Collect the selected Smart document" space="preserve">
+    <value>選択したスマートドキュメントを収集します</value>
+  </data>
+  <data name="Collision" space="preserve">
+    <value>衝突</value>
+  </data>
+  <data name="Collision: " space="preserve">
+    <value>衝突:</value>
+  </data>
+  <data name="CollisionMode" space="preserve">
+    <value>衝突モード</value>
+  </data>
+  <data name="Copy" space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Copy session summary to clipboard" space="preserve">
+    <value>セッションの概要をクリップボードにコピー</value>
+  </data>
+  <data name="Create local support handoff for this profile" space="preserve">
+    <value>このプロファイルのローカル サポート ハンドオフを作成する</value>
+  </data>
+  <data name="Create Local Support Request" space="preserve">
+    <value>ローカルサポートリクエストの作成</value>
+  </data>
+  <data name="Create support bundle" space="preserve">
+    <value>サポートバンドルの作成</value>
+  </data>
+
+  <data name="Creates a local JSON/text support request that can be attached to an email." space="preserve">
+    <value>電子メールに添付できるローカル JSON/テキスト サポート リクエストを作成します。</value>
+  </data>
+  <data name="Creates a timestamped ZIP in the selected output folder. Source files remain untouched." space="preserve">
+    <value>選択した出力フォルダーにタイムスタンプ付きの ZIP を作成します。ソースファイルはそのまま残ります。</value>
+  </data>
+  <data name="csv" space="preserve">
+    <value>csv</value>
+  </data>
+  <data name="Delete" space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Delete Profile" space="preserve">
+    <value>プロフィールの削除</value>
+  </data>
+  <data name="Delete Schedule" space="preserve">
+    <value>スケジュールの削除</value>
+  </data>
+  <data name="Delete selected preset" space="preserve">
+    <value>選択したプリセットを削除します</value>
+  </data>
+  <data name="Delivery" space="preserve">
+    <value>配送</value>
+  </data>
+  <data name="Delivery and local support" space="preserve">
+    <value>配送と現地サポート</value>
+  </data>
+  <data name="Description" space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Dry-run diff is shown in Naming Preview: NEW, UNCHANGED or SOURCE_NEWER." space="preserve">
+    <value>ドライランの差分は、名前付けプレビューに NEW、UNCHANGED、または SOURCE_NEWER として表示されます。</value>
+  </data>
+  <data name="DXF flat pattern, STEP AP214, PDF or binary STL in millimetres. DXF remains the default." space="preserve">
+    <value>DXF フラット パターン、STEP AP214、PDF、またはバイナリ STL (ミリメートル単位)。 DXF はデフォルトのままです。</value>
+  </data>
+  <data name="DXF layer name for interior profiles. Default: 0." space="preserve">
+    <value>DXF 内部プロファイルの画層名。デフォルト: 0。</value>
+  </data>
+  <data name="DXF layer name for the outer profile. Default: 0." space="preserve">
+    <value>DXF 外側プロファイルのレイヤー名。デフォルト: 0。</value>
+  </data>
+  <data name="DXF layers" space="preserve">
+    <value>DXF層</value>
+  </data>
+  <data name="DXF version" space="preserve">
+    <value>DXFバージョン</value>
+  </data>
+  <data name="DxfVersion" space="preserve">
+    <value>Dxfバージョン</value>
+  </data>
+  <data name="EE.Accent" space="preserve">
+    <value>EE.アクセント</value>
+  </data>
+  <data name="EE.Border" space="preserve">
+    <value>EE.ボーダー</value>
+  </data>
+  <data name="EE.Error" space="preserve">
+    <value>EE.エラー</value>
+  </data>
+  <data name="EE.Foreground" space="preserve">
+    <value>EE.フォアグラウンド</value>
+  </data>
+  <data name="EE.MutedForeground" space="preserve">
+    <value>EE.ミュートフォアグラウンド</value>
+  </data>
+  <data name="EE.SecondaryBackground" space="preserve">
+    <value>EE.二次背景</value>
+  </data>
+  <data name="EE.Success" space="preserve">
+    <value>EE.成功</value>
+  </data>
+  <data name="Eligible open document" space="preserve">
+    <value>適格なオープンドキュメント</value>
+  </data>
+  <data name="Enabled" space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="Exclude pattern" space="preserve">
+    <value>除外パターン</value>
+  </data>
+  <data name="EXPERT EXPORT" space="preserve">
+    <value>エキスパートエクスポート</value>
+  </data>
+  <data name="Expert Export - Quick Export" space="preserve">
+    <value>Expert Export - クイックエクスポート</value>
+  </data>
+  <data name="EXPERT EXPORT - SESSION SUMMARY" space="preserve">
+    <value>エキスパートエクスポート - セッションの概要</value>
+  </data>
+  <data name="Expert Export 0.8.10" space="preserve">
+    <value>Expert Export 0.8.10</value>
+  </data>
+  <data name="Expert Export Automation" space="preserve">
+    <value>Expert Export 自動化</value>
+  </data>
+  <data name="Export " space="preserve">
+    <value>エクスポート</value>
+  </data>
+  <data name="Export duration: " space="preserve">
+    <value>エクスポート期間:</value>
+  </data>
+  <data name="Export duration: {0}" space="preserve">
+    <value>エクスポート期間: {0}</value>
+  </data>
+  <data name="Export duration: {_lastExportDuration.Value:c}" space="preserve">
+    <value>エクスポート期間: {_lastExportDuration.Value:c}</value>
+  </data>
+  <data name="Export Expert Export settings to a local JSON file" space="preserve">
+    <value>Expert Export 設定をローカル JSON ファイルにエクスポートします</value>
+  </data>
+  <data name="Export filename template" space="preserve">
+    <value>ファイル名のテンプレートをエクスポートする</value>
+  </data>
+  <data name="Export format" space="preserve">
+    <value>エクスポート形式</value>
+  </data>
+  <data name="Export manifest could not be opened: " space="preserve">
+    <value>エクスポートマニフェストを開けませんでした:</value>
+  </data>
+  <data name="Export manifest could not be opened: {0}" space="preserve">
+    <value>エクスポートマニフェストを開けませんでした: {0}</value>
+  </data>
+  <data name="Export manifest opened in File Explorer." space="preserve">
+    <value>ファイル エクスプローラーで開かれたエクスポート マニフェスト。</value>
+  </data>
+  <data name="Export manifest: " space="preserve">
+    <value>マニフェストをエクスポートします:</value>
+  </data>
+  <data name="Export manifest: {0}" space="preserve">
+    <value>Export manifest: {0}</value>
+  </data>
+  <data name="Export output folder" space="preserve">
+    <value>エクスポート出力フォルダー</value>
+  </data>
+  <data name="Export preset" space="preserve">
+    <value>プリセットのエクスポート</value>
+  </data>
+  <data name="Export progress" space="preserve">
+    <value>エクスポートの進行状況</value>
+  </data>
+  <data name="Export Result" space="preserve">
+    <value>エクスポート結果</value>
+  </data>
+  <data name="Export result: " space="preserve">
+    <value>エクスポート結果:</value>
+  </data>
+  <data name="Export result: {0}" space="preserve">
+    <value>エクスポート結果：{0}</value>
+  </data>
+  <data name="Export result: {ExportSummary}" space="preserve">
+    <value>エクスポート結果: {Exportsummary}</value>
+  </data>
+  <data name="Export Settings" space="preserve">
+    <value>設定のエクスポート</value>
+  </data>
+  <data name="Export Status" space="preserve">
+    <value>輸出状況</value>
+  </data>
+  <data name="Export succeeded, but verification could not run: " space="preserve">
+    <value>エクスポートは成功しましたが、検証を実行できませんでした:</value>
+  </data>
+  <data name="Export succeeded, but verification failed: " space="preserve">
+    <value>エクスポートは成功しましたが、検証は失敗しました:</value>
+  </data>
+  <data name="Export succeeded. Verifying output..." space="preserve">
+    <value>エクスポートに成功しました。出力を確認しています...</value>
+  </data>
+  <data name="Export {0}" space="preserve">
+    <value>{0}をエクスポート</value>
+  </data>
+  <data name="Exported: " space="preserve">
+    <value>エクスポート済み:</value>
+  </data>
+  <data name="Exported: {0}" space="preserve">
+    <value>エクスポート済み: {0}</value>
+  </data>
+  <data name="Exported: {exported}" space="preserve">
+    <value>エクスポート済み: {エクスポート済み}</value>
+  </data>
+  <data name="ExportFormat" space="preserve">
+    <value>エクスポート形式</value>
+  </data>
+  <data name="Failed: " space="preserve">
+    <value>失敗しました:</value>
+  </data>
+  <data name="Failed: {0}" space="preserve">
+    <value>失敗: {0}</value>
+  </data>
+  <data name="Failed: {failed}" space="preserve">
+    <value>失敗しました: {失敗しました}</value>
+  </data>
+  <data name="Fast" space="preserve">
+    <value>速い</value>
+  </data>
+  <data name="Filename" space="preserve">
+    <value>ファイル名</value>
+  </data>
+  <data name="Filename collision mode" space="preserve">
+    <value>ファイル名衝突モード</value>
+  </data>
+  <data name="Filename template" space="preserve">
+    <value>ファイル名のテンプレート</value>
+  </data>
+  <data name="Find" space="preserve">
+    <value>探す</value>
+  </data>
+  <data name="Flat writes to one folder. Mirror source folders preserves source subfolders. Per assembly folder groups outputs by parent assembly." space="preserve">
+    <value>フラットは 1 つのフォルダーに書き込みます。ソース フォルダーをミラーリングすると、ソース サブフォルダーが保持されます。アセンブリ フォルダーごとに、出力を親アセンブリごとにグループ化します。</value>
+  </data>
+  <data name="Format" space="preserve">
+    <value>フォーマット</value>
+  </data>
+  <data name="Format: " space="preserve">
+    <value>形式:</value>
+  </data>
+  <data name="Generate session summary" space="preserve">
+    <value>セッションの概要を生成する</value>
+  </data>
+  <data name="Generated: " space="preserve">
+    <value>生成されるもの:</value>
+  </data>
+  <data name="Generated: {0}" space="preserve">
+    <value>Generated: {0}</value>
+  </data>
+  <data name="Generated: {DateTime.Now:O}" space="preserve">
+    <value>生成: {DateTime.Now:O}</value>
+  </data>
+  <data name="Help ▾" space="preserve">
+    <value>ヘルプ ▾</value>
+  </data>
+  <data name="Import Expert Export settings from a local JSON file" space="preserve">
+    <value>ローカルの JSON ファイルから Expert Export 設定をインポートします</value>
+  </data>
+  <data name="Import Settings" space="preserve">
+    <value>インポート設定</value>
+  </data>
+  <data name="Include pattern" space="preserve">
+    <value>パターンを含める</value>
+  </data>
+  <data name="Include subfolders" space="preserve">
+    <value>サブフォルダーを含める</value>
+  </data>
+  <data name="IncludeAssemblies" space="preserve">
+    <value>アセンブリを含める</value>
+  </data>
+  <data name="IncludeSubfolders" space="preserve">
+    <value>サブフォルダーを含める</value>
+  </data>
+  <data name="Input folder" space="preserve">
+    <value>入力フォルダー</value>
+  </data>
+  <data name="Interior profiles layer" space="preserve">
+    <value>内部プロファイルレイヤー</value>
+  </data>
+  <data name="InteriorProfilesLayer" space="preserve">
+    <value>インテリアプロファイルレイヤー</value>
+  </data>
+  <data name="Issues" space="preserve">
+    <value>問題点</value>
+  </data>
+  <data name="Issues ({0})" space="preserve">
+    <value>問題 ({0})</value>
+  </data>
+  <data name="Job was not found." space="preserve">
+    <value>ジョブが見つかりませんでした。</value>
+  </data>
+  <data name="json" space="preserve">
+    <value>json</value>
+  </data>
+  <data name="Keep created flat pattern in open document" space="preserve">
+    <value>作成したフラット パターンを開いたドキュメントに保持する</value>
+  </data>
+  <data name="KeepFlatPattern" space="preserve">
+    <value>フラットパターンを維持</value>
+  </data>
+  <data name="Keyboard Shortcuts" space="preserve">
+    <value>キーボードショートカット</value>
+  </data>
+  <data name="Language" space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Last run" space="preserve">
+    <value>最後の実行</value>
+  </data>
+  <data name="Literal text. Regular-expression characters have no special meaning." space="preserve">
+    <value>文字通りのテキスト。正規表現文字には特別な意味はありません。</value>
+  </data>
+  <data name="Local support handoff" space="preserve">
+    <value>ローカルサポートの引き継ぎ</value>
+  </data>
+  <data name="Material" space="preserve">
+    <value>材質</value>
+  </data>
+  <data name="Maximum thickness in millimetres" space="preserve">
+    <value>最大厚さ（ミリメートル）</value>
+  </data>
+  <data name="Minimum thickness in millimetres" space="preserve">
+    <value>最小厚さ（ミリメートル）</value>
+  </data>
+  <data name="Mode" space="preserve">
+    <value>モード</value>
+  </data>
+  <data name="Model State" space="preserve">
+    <value>モデルの状態</value>
+  </data>
+  <data name="Name" space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Name used when saving the current settings as a preset." space="preserve">
+    <value>現在の設定をプリセットとして保存するときに使用する名前。</value>
+  </data>
+  <data name="Naming Preview" space="preserve">
+    <value>命名プレビュー</value>
+  </data>
+  <data name="No compression" space="preserve">
+    <value>圧縮なし</value>
+  </data>
+  <data name="No error detail was provided." space="preserve">
+    <value>エラーの詳細は提供されませんでした。</value>
+  </data>
+  <data name="Off by default. When off, a newly created flat pattern is rolled back after export; the source file is never saved." space="preserve">
+    <value>デフォルトではオフです。オフの場合、新しく作成されたフラット パターンはエクスポート後にロールバックされます。ソースファイルは決して保存されません。</value>
+  </data>
+  <data name="Open About" space="preserve">
+    <value>概要を開く</value>
+  </data>
+  <data name="Open batch find and replace" space="preserve">
+    <value>バッチ検索と置換を開く</value>
+  </data>
+  <data name="Open Expert Export logs folder" space="preserve">
+    <value>Expert Export ログ フォルダーを開く</value>
+  </data>
+  <data name="Open export output folder" space="preserve">
+    <value>エクスポート出力フォルダーを開く</value>
+  </data>
+  <data name="Open export scope selector and preview" space="preserve">
+    <value>エクスポート範囲セレクターを開いてプレビューする</value>
+  </data>
+  <data name="Open feedback window" space="preserve">
+    <value>フィードバックウィンドウを開く</value>
+  </data>
+  <data name="Open Help menu" space="preserve">
+    <value>ヘルプメニューを開く</value>
+  </data>
+  <data name="Open keyboard shortcuts" space="preserve">
+    <value>キーボードショートカットを開く</value>
+  </data>
+  <data name="Open Logs Folder" space="preserve">
+    <value>ログフォルダーを開く</value>
+  </data>
+  <data name="Open Manifest" space="preserve">
+    <value>マニフェストを開く</value>
+  </data>
+  <data name="Open Output Folder" space="preserve">
+    <value>出力フォルダーを開く</value>
+  </data>
+  <data name="Open Quick Start help" space="preserve">
+    <value>クイックスタートヘルプを開く</value>
+  </data>
+  <data name="Open Support menu" space="preserve">
+    <value>サポートメニューを開く</value>
+  </data>
+  <data name="Open system diagnostics" space="preserve">
+    <value>オープンシステム診断</value>
+  </data>
+  <data name="Open the latest export manifest in File Explorer" space="preserve">
+    <value>ファイル エクスプローラーで最新のエクスポート マニフェストを開きます</value>
+  </data>
+  <data name="Open the persistent export queue and watch folder controls" space="preserve">
+    <value>永続的なエクスポート キューを開き、フォルダー コントロールを監視します。</value>
+  </data>
+  <data name="Open troubleshooting help" space="preserve">
+    <value>トラブルシューティングのヘルプを開く</value>
+  </data>
+  <data name="Outer / interior profile layer names" space="preserve">
+    <value>外側/内側プロファイル レイヤ名</value>
+  </data>
+  <data name="Outer profile layer" space="preserve">
+    <value>外側プロファイル層</value>
+  </data>
+  <data name="OuterProfileLayer" space="preserve">
+    <value>外側プロファイル層</value>
+  </data>
+  <data name="Output filename template" space="preserve">
+    <value>出力ファイル名のテンプレート</value>
+  </data>
+  <data name="OUTPUT FILES" space="preserve">
+    <value>出力ファイル</value>
+  </data>
+  <data name="Output folder" space="preserve">
+    <value>出力フォルダー</value>
+  </data>
+  <data name="Output folder layout" space="preserve">
+    <value>出力フォルダーのレイアウト</value>
+  </data>
+  <data name="Output layout" space="preserve">
+    <value>出力レイアウト</value>
+  </data>
+  <data name="Output: " space="preserve">
+    <value>出力:</value>
+  </data>
+  <data name="OutputLayoutMode" space="preserve">
+    <value>出力レイアウトモード</value>
+  </data>
+  <data name="Package Completed Outputs" space="preserve">
+    <value>パッケージの完成した出力</value>
+  </data>
+  <data name="Package completed queue outputs" space="preserve">
+    <value>パッケージ完了キューの出力</value>
+  </data>
+  <data name="Package name" space="preserve">
+    <value>パッケージ名</value>
+  </data>
+  <data name="Path" space="preserve">
+    <value>パス</value>
+  </data>
+  <data name="Pause" space="preserve">
+    <value>一時停止</value>
+  </data>
+  <data name="Pause export" space="preserve">
+    <value>エクスポートを一時停止する</value>
+  </data>
+  <data name="Pre-Flight: select at least one candidate." space="preserve">
+    <value>飛行前: 候補者を少なくとも 1 人選択します。</value>
+  </data>
+  <data name="Pre-Flight: {0} candidate(s) valid and ready for DXF export." space="preserve">
+    <value>プリフライト: {0} 候補が有効であり、DXF エクスポートの準備ができています。</value>
+  </data>
+  <data name="Pre-Flight: {0} selected candidate(s) failed validation." space="preserve">
+    <value>飛行前: {0} で選択された候補が検証に失敗しました。</value>
+  </data>
+  <data name="Pre-Flight: {invalid.Count} selected candidate(s) failed validation." space="preserve">
+    <value>プリフライト: {invalid.Count} 個の選択された候補が検証に失敗しました。</value>
+  </data>
+  <data name="Pre-Flight: {selected.Count} candidate(s) valid and ready for DXF export." space="preserve">
+    <value>プリフライト: {selected.Count} 個の候補が有効で、DXF エクスポートの準備ができています。</value>
+  </data>
+  <data name="Preset" space="preserve">
+    <value>プリセット</value>
+  </data>
+  <data name="Preset name" space="preserve">
+    <value>プリセット名</value>
+  </data>
+  <data name="Preview Names" space="preserve">
+    <value>プレビュー名</value>
+  </data>
+  <data name="Preview planned export filenames" space="preserve">
+    <value>計画されたエクスポート ファイル名のプレビュー</value>
+  </data>
+  <data name="Profile" space="preserve">
+    <value>プロフィール</value>
+  </data>
+  <data name="Profile name" space="preserve">
+    <value>プロファイル名</value>
+  </data>
+  <data name="Profiles and rules" space="preserve">
+    <value>プロフィールとルール</value>
+  </data>
+  <data name="Qty" space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="Queue / Watch" space="preserve">
+    <value>キュー/ウォッチ</value>
+  </data>
+  <data name="Queue paused." space="preserve">
+    <value>キューは一時停止されました。</value>
+  </data>
+  <data name="Queued..." space="preserve">
+    <value>待機中...</value>
+  </data>
+  <data name="QueuePaused" space="preserve">
+    <value>キュー一時停止中</value>
+  </data>
+  <data name="Quick Export" space="preserve">
+    <value>クイックエクスポート</value>
+  </data>
+  <data name="Quick Export output" space="preserve">
+    <value>クイックエクスポート出力</value>
+  </data>
+  <data name="QUICK EXPORT SETTINGS" space="preserve">
+    <value>QUICK エクスポート設定</value>
+  </data>
+  <data name="Quick Export uses these Expert Export settings: " space="preserve">
+    <value>クイック エクスポートでは、次の Expert Export 設定が使用されます。</value>
+  </data>
+  <data name="Quick Export uses these Expert Export settings: {0} | {1} | {2} | {3}" space="preserve">
+    <value>クイック エクスポートでは、次のエキスパート エクスポート設定が使用されます。 {0} | {1} | {2} | {3}</value>
+  </data>
+  <data name="Quick Start" space="preserve">
+    <value>クイックスタート</value>
+  </data>
+  <data name="Ready." space="preserve">
+    <value>準備完了。</value>
+  </data>
+  <data name="Recurrence" space="preserve">
+    <value>再発</value>
+  </data>
+  <data name="Refresh" space="preserve">
+    <value>リフレッシュ</value>
+  </data>
+  <data name="Refresh candidates" space="preserve">
+    <value>候補を更新する</value>
+  </data>
+  <data name="Rename" space="preserve">
+    <value>名前の変更</value>
+  </data>
+  <data name="Replace" space="preserve">
+    <value>交換する</value>
+  </data>
+  <data name="Replacement may be empty to remove the find text." space="preserve">
+    <value>検索テキストを削除するには、置換を空にすることができます。</value>
+  </data>
+  <data name="Reset" space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="Reset all Expert Export settings and local data to defaults" space="preserve">
+    <value>すべての Expert Export 設定とローカル データをデフォルトにリセットします</value>
+  </data>
+  <data name="Reset batch find and replace" space="preserve">
+    <value>バッチ検索と置換をリセット</value>
+  </data>
+  <data name="Reset settings, presets, history and local usage data after confirmation." space="preserve">
+    <value>確認後、設定、プリセット、履歴、ローカル使用量データをリセットします。</value>
+  </data>
+  <data name="Reset to Defaults" space="preserve">
+    <value>デフォルトにリセット</value>
+  </data>
+  <data name="Resume" space="preserve">
+    <value>再開</value>
+  </data>
+  <data name="Resume export" space="preserve">
+    <value>輸出を再開する</value>
+  </data>
+  <data name="Retry failed exports" space="preserve">
+    <value>失敗したエクスポートを再試行する</value>
+  </data>
+  <data name="Run at (local time)" space="preserve">
+    <value>実行時刻 (現地時間)</value>
+  </data>
+  <data name="Run at UTC" space="preserve">
+    <value>UTCで実行</value>
+  </data>
+  <data name="Run Due Now" space="preserve">
+    <value>今すぐ実行期限</value>
+  </data>
+  <data name="Run Now" space="preserve">
+    <value>今すぐ実行</value>
+  </data>
+  <data name="Save" space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Save as TXT" space="preserve">
+    <value>TXT として保存</value>
+  </data>
+  <data name="Save BOM report as CSV" space="preserve">
+    <value>BOM レポートを CSV として保存</value>
+  </data>
+  <data name="Save BOM report as JSON" space="preserve">
+    <value>BOM レポートを JSON として保存</value>
+  </data>
+  <data name="Save current settings as preset" space="preserve">
+    <value>現在の設定をプリセットとして保存</value>
+  </data>
+  <data name="Save Profile" space="preserve">
+    <value>プロファイルの保存</value>
+  </data>
+  <data name="Save Schedule" space="preserve">
+    <value>スケジュールの保存</value>
+  </data>
+  <data name="Save session summary as text file" space="preserve">
+    <value>セッションの概要をテキスト ファイルとして保存する</value>
+  </data>
+  <data name="Scan Configured Folder" space="preserve">
+    <value>スキャン設定されたフォルダー</value>
+  </data>
+  <data name="Scan the configured source folder" space="preserve">
+    <value>設定されたソースフォルダーをスキャンします</value>
+  </data>
+  <data name="Schedule name" space="preserve">
+    <value>スケジュール名</value>
+  </data>
+  <data name="Scheduled export" space="preserve">
+    <value>スケジュールされたエクスポート</value>
+  </data>
+  <data name="Scheduled export · advanced rules · delivery · local support" space="preserve">
+    <value>スケジュールされたエクスポート、高度なルール、配信、ローカル サポート</value>
+  </data>
+  <data name="Scope Preview" space="preserve">
+    <value>スコープのプレビュー</value>
+  </data>
+  <data name="Select a preset, then choose Apply to load its settings." space="preserve">
+    <value>プリセットを選択し、[適用] を選択してその設定をロードします。</value>
+  </data>
+  <data name="Select All" space="preserve">
+    <value>すべて選択</value>
+  </data>
+  <data name="Select all candidates" space="preserve">
+    <value>候補者をすべて選択する</value>
+  </data>
+  <data name="Select None" space="preserve">
+    <value>なしを選択します</value>
+  </data>
+  <data name="Selected candidates" space="preserve">
+    <value>選ばれた候補者</value>
+  </data>
+  <data name="Selected: " space="preserve">
+    <value>選択済み:</value>
+  </data>
+  <data name="Selected: {0}" space="preserve">
+    <value>選択済み: {0}</value>
+  </data>
+  <data name="Selected: {selected}" space="preserve">
+    <value>選択済み: {選択済み}</value>
+  </data>
+  <data name="Send Feedback" space="preserve">
+    <value>フィードバックを送信する</value>
+  </data>
+  <data name="SESSION SUMMARY" space="preserve">
+    <value>セッションの概要</value>
+  </data>
+  <data name="Session-only transform. Preview and export use the same active options." space="preserve">
+    <value>セッションのみの変換。プレビューとエクスポートでは、同じアクティブなオプションが使用されます。</value>
+  </data>
+  <data name="Show canonical thickness column" space="preserve">
+    <value>正準厚さ列を表示</value>
+  </data>
+  <data name="Skipped" space="preserve">
+    <value>スキップされました</value>
+  </data>
+  <data name="Skipped: " space="preserve">
+    <value>スキップされました:</value>
+  </data>
+  <data name="Skipped: {0}" space="preserve">
+    <value>Skipped: {0}</value>
+  </data>
+  <data name="Skipped: {skipped}" space="preserve">
+    <value>スキップされました: {スキップされました}</value>
+  </data>
+  <data name="Smart sheet-metal discovery | Collect + Pre-Flight + Export + Verify" space="preserve">
+    <value>スマートな板金検出 |収集 + プリフライト + エクスポート + 検証</value>
+  </data>
+  <data name="Smart source choices" space="preserve">
+    <value>賢いソースの選択</value>
+  </data>
+  <data name="Smart uses the active part/assembly, then the only eligible open document, then the configured or most recent valid folder. It never guesses between multiple eligible documents." space="preserve">
+    <value>スマートでは、アクティブなパーツ/アセンブリ、次に適格な開いている唯一のドキュメント、次に構成されたフォルダーまたは最新の有効なフォルダーが使用されます。複数の適格なドキュメントを推測することはありません。</value>
+  </data>
+  <data name="Smart: active part/assembly first; sole eligible open document second; configured/recent folder last. Ambiguous open documents require explicit activation." space="preserve">
+    <value>スマート: アクティブなパーツ/アセンブリが最初です。唯一の適格な公開文書が 2 番目。構成済み/最近のフォルダーが最後です。あいまいな開いているドキュメントには明示的なアクティブ化が必要です。</value>
+  </data>
+  <data name="Source file is never saved" space="preserve">
+    <value>ソースファイルは保存されません</value>
+  </data>
+  <data name="Source folder" space="preserve">
+    <value>ソースフォルダー</value>
+  </data>
+  <data name="Source mode" space="preserve">
+    <value>ソースモード</value>
+  </data>
+  <data name="Source: " space="preserve">
+    <value>出典:</value>
+  </data>
+  <data name="SourceMode" space="preserve">
+    <value>ソースモード</value>
+  </data>
+  <data name="Standard: source selection, presets, naming, validation and retry controls." space="preserve">
+    <value>標準: ソースの選択、プリセット、命名、検証、および再試行の制御。</value>
+  </data>
+  <data name="Status refresh failed: " space="preserve">
+    <value>ステータスの更新に失敗しました:</value>
+  </data>
+  <data name="Status refresh failed: {0}" space="preserve">
+    <value>ステータスの更新に失敗しました: {0}</value>
+  </data>
+  <data name="Subject" space="preserve">
+    <value>件名</value>
+  </data>
+  <data name="Succeeded and verified: " space="preserve">
+    <value>成功して検証されました:</value>
+  </data>
+  <data name="Summary" space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="Support â–ľ" space="preserve">
+    <value>サポート –ľ</value>
+  </data>
+  <data name="Support ▾" space="preserve">
+    <value>サポート ▾</value>
+  </data>
+  <data name="System Diagnostics" space="preserve">
+    <value>システム診断</value>
+  </data>
+  <data name="Template: " space="preserve">
+    <value>テンプレート:</value>
+  </data>
+  <data name="Test resize Name column" space="preserve">
+    <value>名前列のサイズ変更をテストする</value>
+  </data>
+  <data name="Thickness" space="preserve">
+    <value>厚さ</value>
+  </data>
+  <data name="Thickness (mm)" space="preserve">
+    <value>厚さ(mm)</value>
+  </data>
+  <data name="Time (HH:mm)" space="preserve">
+    <value>時間 (HH:mm)</value>
+  </data>
+  <data name="Tokens: {doc:Name}, {prop:PartNumber}, {custom:PropertyName}, {date:yyyy-MM-dd}, {time:HH-mm-ss}, {counter:000}, {user}, {machine}." space="preserve">
+    <value>トークン: {doc:Name}, {PartNumber} or {prop:PartNumber}, {Revision}, {Description}, {Material}, {Thickness}, {Length}, {Width}, {Format}, {Author}, {custom:PropertyName}, {date:yyyy-MM-dd}, {time:HH-mm-ss}, {counter:000}, {sheet:Number}, {sheet:Name}, {user}, {machine}.</value>
+  </data>
+  <data name="Troubleshooting" space="preserve">
+    <value>トラブルシューティング</value>
+  </data>
+  <data name="Undo" space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="Undo batch find and replace" space="preserve">
+    <value>一括検索と置換を元に戻す</value>
+  </data>
+  <data name="Use" space="preserve">
+    <value>使用する</value>
+  </data>
+  <data name="Use Selected" space="preserve">
+    <value>選択したものを使用</value>
+  </data>
+  <data name="Used by Quick Export and normal Expert Export. Export files are written to this folder. Temporary files stay in the output folder for normal paths and in the system temp folder for long paths, then are removed after verification." space="preserve">
+    <value>Quick Export および通常の Expert Export で使用されます。エクスポート ファイルはこのフォルダーに書き込まれます。一時ファイルは、通常のパスの場合は出力フォルダーに、長いパスの場合はシステムの一時フォルダーに残り、検証後に削除されます。</value>
+  </data>
+  <data name="Validate" space="preserve">
+    <value>検証する</value>
+  </data>
+  <data name="Validate selected candidates" space="preserve">
+    <value>選択した候補を検証する</value>
+  </data>
+  <data name="Verified" space="preserve">
+    <value>確認済み</value>
+  </data>
+  <data name="Verified: " space="preserve">
+    <value>検証済み:</value>
+  </data>
+  <data name="Verified: {0}" space="preserve">
+    <value>確認済み: {0}</value>
+  </data>
+  <data name="Verified: {verified}" space="preserve">
+    <value>検証済み: {検証済み}</value>
+  </data>
+  <data name="Verify " space="preserve">
+    <value>検証する</value>
+  </data>
+  <data name="Verify duration: " space="preserve">
+    <value>期間を確認します:</value>
+  </data>
+  <data name="Verify duration: {0}" space="preserve">
+    <value>期間の確認: {0}</value>
+  </data>
+  <data name="Verify duration: {_lastVerifyDuration.Value:c}" space="preserve">
+    <value>検証期間: {_lastVerifyDuration.Value:c}</value>
+  </data>
+  <data name="Verify Result" space="preserve">
+    <value>結果の検証</value>
+  </data>
+  <data name="Verify result: " space="preserve">
+    <value>結果を確認します:</value>
+  </data>
+  <data name="Verify result: {0}" space="preserve">
+    <value>検証結果: {0}</value>
+  </data>
+  <data name="Verify result: {VerifySummary}" space="preserve">
+    <value>検証結果: {Verifysummary}</value>
+  </data>
+  <data name="Verify Status" space="preserve">
+    <value>ステータスの確認</value>
+  </data>
+  <data name="Verify {0}" space="preserve">
+    <value>{0}を確認する</value>
+  </data>
+  <data name="Version creates _v0001 suffixes. Skip leaves existing files untouched." space="preserve">
+    <value>バージョンにより、_v0001 サフィックスが作成されます。スキップすると、既存のファイルはそのまま残ります。</value>
+  </data>
+  <data name="WatchFolder" space="preserve">
+    <value>ウォッチフォルダー</value>
+  </data>
+  <data name="WatchSubfolders" space="preserve">
+    <value>ウォッチサブフォルダー</value>
+  </data>
+  <data name="Workspace mode" space="preserve">
+    <value>ワークスペースモード</value>
+  </data>
+  <data name="ZIP compression" space="preserve">
+    <value>ZIP圧縮</value>
+  </data>
+  <data name="ZIP compression level" space="preserve">
+    <value>ZIP 圧縮レベル</value>
+  </data>
+  <data name="ZipCompression" space="preserve">
+    <value>ジップ圧縮</value>
+  </data>
+  <data name="{0} (attempt {1})" space="preserve">
+    <value>{0} ({1} を試行)</value>
+  </data>
+  <data name="{0} | candidates={1} | quantity={2}" space="preserve">
+    <value>{0} |候補者={1} |数量={2}</value>
+  </data>
+  <data name="{DateTime.Now:O} | SMART_DECISION | code={result.Decision?.ReasonCode} | source={result.Decision?.SourceMode} | document={result.Decision?.DocumentPath} | folder={result.Decision?.FolderPath} | recent={result.Decision?.UsedRecentFolder}" space="preserve">
+    <value>{DateTime.Now:O} |スマートな決定 |コード={結果.決定?.理由コード} |ソース={結果.決定?.ソースモード} | document={result.Decision?.DocumentPath} |フォルダー={結果.決定?.フォルダーパス} |最近={result.Decision?.usedRecentFolder}</value>
+  </data>
+  <data name="{DateTime.Now:O} | START | mode={mode} | folder={folder}" space="preserve">
+    <value>{DateTime.Now:O} |スタート |モード={モード} |フォルダ={フォルダ}</value>
+  </data>
+  <data name="{group.Key} | candidates={group.CandidateCount} | quantity={group.TotalQuantity}" space="preserve">
+    <value>{グループ.キー} |候補者={グループ.候補数} |数量={グループ.合計数量}</value>
+  </data>
+<data name="Copy Info" xml:space="preserve"><value>Copy Info</value></data><data name="Sys" xml:space="preserve"><value>Sys</value></data><data name="System information" xml:space="preserve"><value>System information</value></data><data name="Copy Report" xml:space="preserve"><value>Copy Report</value></data><data name="Copy Colors" xml:space="preserve"><value>Copy Colors</value></data><data name="Back" xml:space="preserve"><value>Back</value></data><data name="Publisher" xml:space="preserve"><value>Publisher</value></data><data name="Copyright" xml:space="preserve"><value>Copyright</value></data><data name="Host application" xml:space="preserve"><value>Host application</value></data><data name="License" xml:space="preserve"><value>License</value></data><data name="Website" xml:space="preserve"><value>Website</value></data><data name="Support" xml:space="preserve"><value>Support</value></data><data name="Support page" xml:space="preserve"><value>Support page</value></data>  <data name="Expert Export - Crash / Error Report" xml:space="preserve"><value>Expert Export - クラッシュ/エラーレポート</value></data>
+  <data name="Crash / Error Report" xml:space="preserve"><value>クラッシュ/エラーレポート</value></data>
+  <data name="Local only. This report contains coarse technical context and no document content, paths, names or exception text. Nothing is uploaded automatically." xml:space="preserve"><value>ローカルのみ。このレポートには大まかな技術情報のみが含まれ、ドキュメントの内容、パス、名前、例外テキストは含まれません。自動アップロードは行われません。</value></data>
+  <data name="Continue" xml:space="preserve"><value>続行</value></data>
+  <data name="Close Application" xml:space="preserve"><value>アプリケーションを閉じる</value></data>
+  <data name="Add Screenshot" xml:space="preserve"><value>スクリーンショットを追加</value></data>
+  <data name="Remove Screenshot" xml:space="preserve"><value>スクリーンショットを削除</value></data>
+  <data name="Screenshot" xml:space="preserve"><value>スクリーンショット</value></data>
+  <data name="A screenshot is optional and is captured only after you press Add Screenshot. Review it before sharing." xml:space="preserve"><value>スクリーンショットは任意です。「スクリーンショットを追加」を押した後にのみ取得されます。共有前に確認してください。</value></data>
+  <data name="Local report" xml:space="preserve"><value>ローカルレポート</value></data>
+  <data name="A local report was saved. Nothing was uploaded." xml:space="preserve"><value>ローカルレポートを保存しました。アップロードは行われていません。</value></data>
+  <data name="The local report could not be saved. You can still copy it." xml:space="preserve"><value>ローカルレポートを保存できませんでした。引き続きコピーできます。</value></data>
+  <data name="Screenshot captured and metadata removed, but the local file could not be saved." xml:space="preserve"><value>スクリーンショットを取得し、メタデータを削除しましたが、ローカルファイルを保存できませんでした。</value></data>
+  <data name="Screenshot captured, metadata removed and saved locally." xml:space="preserve"><value>スクリーンショットを取得し、メタデータを削除してローカルに保存しました。</value></data>
+  <data name="Screenshot capture failed. You can still copy or continue." xml:space="preserve"><value>スクリーンショットの取得に失敗しました。引き続きコピーまたは続行できます。</value></data>
+  <data name="Screenshot removed." xml:space="preserve"><value>スクリーンショットを削除しました。</value></data>
+  <data name="Screenshot removed from this report, but the local file could not be deleted." xml:space="preserve"><value>このレポートからスクリーンショットを削除しましたが、ローカルファイルを削除できませんでした。</value></data>
+  <data name="The application could not be closed." xml:space="preserve"><value>アプリケーションを閉じることができませんでした。</value></data>
+  <data name="Report copied to clipboard." xml:space="preserve"><value>レポートをクリップボードにコピーしました。</value></data>
+  <data name="Clipboard unavailable. You can still continue or close the application." xml:space="preserve"><value>クリップボードを利用できません。引き続き続行またはアプリケーションを閉じることができます。</value></data>
+  <data name="ACTIVE INVENTOR PROJECT" xml:space="preserve"><value>ACTIVE INVENTOR PROJECT</value></data>
+  <data name="Active Inventor project detected." xml:space="preserve"><value>Active Inventor project detected.</value></data>
+  <data name="Active Inventor project information" xml:space="preserve"><value>Active Inventor project information</value></data>
+  <data name="Active Inventor project is not accessible: " xml:space="preserve"><value>Active Inventor project is not accessible: </value></data>
+  <data name="Active Inventor project status" xml:space="preserve"><value>Active Inventor project status</value></data>
+  <data name="Active Project" xml:space="preserve"><value>Active Project</value></data>
+  <data name="Active project has no workspace path." xml:space="preserve"><value>Active project has no workspace path.</value></data>
+  <data name="Active project workspace is a network path." xml:space="preserve"><value>Active project workspace is a network path.</value></data>
+  <data name="Include project library and workgroup paths" xml:space="preserve"><value>Include project library and workgroup paths</value></data>
+  <data name="Include project library/workgroup paths" xml:space="preserve"><value>Include project library/workgroup paths</value></data>
+  <data name="No active Inventor project." xml:space="preserve"><value>No active Inventor project.</value></data>
+  <data name="Project" xml:space="preserve"><value>Project</value></data>
+  <data name="Project file" xml:space="preserve"><value>Project file</value></data>
+  <data name="Project paths" xml:space="preserve"><value>Project paths</value></data>
+  <data name="Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable." xml:space="preserve"><value>Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable.</value></data>
+  <data name="Refresh active Inventor project information" xml:space="preserve"><value>Refresh active Inventor project information</value></data>
+  <data name="Refresh project" xml:space="preserve"><value>Refresh project</value></data>
+  <data name="Workspace" xml:space="preserve"><value>Workspace</value></data>
+  <data name="Preview cancelled." space="preserve">
+    <value>Preview cancelled.</value>
+  </data>
+</root>

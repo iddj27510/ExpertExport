@@ -1,0 +1,1060 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=" (attempt " space="preserve">
+    <value>(시도</value>
+  </data>
+  <data name="(none)" space="preserve">
+    <value>(없음)</value>
+  </data>
+  <data name="/" space="preserve">
+    <value>/</value>
+  </data>
+  <data name="A job id is required." space="preserve">
+    <value>작업 ID가 필요합니다.</value>
+  </data>
+  <data name="About" space="preserve">
+    <value>소개</value>
+  </data>
+  <data name="Add selected candidates to the persistent export queue" space="preserve">
+    <value>영구 내보내기 대기열에 선택한 후보 추가</value>
+  </data>
+  <data name="Add to Queue" space="preserve">
+    <value>대기열에 추가</value>
+  </data>
+  <data name="Advanced: batch/folder, queue, automation and history tools." space="preserve">
+    <value>고급: 배치/폴더, 대기열, 자동화 및 기록 도구.</value>
+  </data>
+  <data name="Applies to Feedback, Support and delivery ZIP packages." space="preserve">
+    <value>피드백, 지원 및 전달 ZIP 패키지에 적용됩니다.</value>
+  </data>
+  <data name="Applies to Feedback, Support and delivery ZIP packages. Standard is the recommended default." space="preserve">
+    <value>피드백, 지원 및 전달 ZIP 패키지에 적용됩니다. 표준은 권장되는 기본값입니다.</value>
+  </data>
+  <data name="Apply" space="preserve">
+    <value>적용</value>
+  </data>
+  <data name="Apply batch find and replace" space="preserve">
+    <value>일괄 찾기 및 바꾸기 적용</value>
+  </data>
+  <data name="Apply batch rename to candidate names" space="preserve">
+    <value>후보 이름에 일괄 이름 변경 적용</value>
+  </data>
+  <data name="Apply batch rename to output filename template" space="preserve">
+    <value>출력 파일 이름 템플릿에 일괄 이름 바꾸기 적용</value>
+  </data>
+  <data name="Apply selected preset" space="preserve">
+    <value>선택한 사전 설정 적용</value>
+  </data>
+  <data name="Apply settings" space="preserve">
+    <value>설정 적용</value>
+  </data>
+  <data name="Assemblies" space="preserve">
+    <value>어셈블리</value>
+  </data>
+  <data name="Auto Collect" space="preserve">
+    <value>자동 수집</value>
+  </data>
+
+  <data name="AUTOMATION" space="preserve">
+    <value>자동화</value>
+  </data>
+  <data name="Basic: essential output settings with refresh, export, cancel and verify." space="preserve">
+    <value>기본: 새로 고침, 내보내기, 취소 및 확인을 포함한 필수 출력 설정입니다.</value>
+  </data>
+  <data name="Batch find text" space="preserve">
+    <value>일괄 찾기 텍스트</value>
+  </data>
+  <data name="Batch Rename" space="preserve">
+    <value>일괄 이름 바꾸기</value>
+  </data>
+  <data name="Batch replacement text" space="preserve">
+    <value>일괄 교체 텍스트</value>
+  </data>
+  <data name="BOM CSV" space="preserve">
+    <value>BOM CSV</value>
+  </data>
+  <data name="BOM JSON" space="preserve">
+    <value>BOM JSON</value>
+  </data>
+  <data name="BOM report save failed: " space="preserve">
+    <value>BOM 보고서 저장 실패:</value>
+  </data>
+  <data name="BOM report save failed: {0}" space="preserve">
+    <value>BOM 보고서 저장 실패: {0}</value>
+  </data>
+  <data name="BOM report saved: " space="preserve">
+    <value>BOM 보고서가 저장되었습니다:</value>
+  </data>
+  <data name="BOM report saved: {0}" space="preserve">
+    <value>BOM 보고서가 저장됨: {0}</value>
+  </data>
+  <data name="BOM report saved: {path}" space="preserve">
+    <value>BOM 보고서가 저장됨: {path}</value>
+  </data>
+  <data name="BOM report: choose an existing output folder before saving." space="preserve">
+    <value>BOM 보고서: 저장하기 전에 기존 출력 폴더를 선택합니다.</value>
+  </data>
+  <data name="BOM report: no candidates." space="preserve">
+    <value>BOM 보고서: 후보가 없습니다.</value>
+  </data>
+  <data name="BOM total quantity: " space="preserve">
+    <value>BOM 총 수량:</value>
+  </data>
+  <data name="BOM total quantity: {0}" space="preserve">
+    <value>BOM 총 수량: {0}</value>
+  </data>
+  <data name="BOM total quantity: {bom.TotalQuantity}" space="preserve">
+    <value>BOM 총 수량: {bom.TotalQuantity}</value>
+  </data>
+  <data name="BY MATERIAL" space="preserve">
+    <value>재료별</value>
+  </data>
+  <data name="BY SCOPE ROOT" space="preserve">
+    <value>범위 루트별</value>
+  </data>
+  <data name="BY SOURCE FOLDER" space="preserve">
+    <value>소스 폴더별</value>
+  </data>
+  <data name="Cancel" space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="Cancel export" space="preserve">
+    <value>내보내기 취소</value>
+  </data>
+  <data name="Cancel requested. Waiting for the current Inventor operation to finish..." space="preserve">
+    <value>취소를 요청했습니다. 현재 Inventor 작업이 완료되기를 기다리는 중...</value>
+  </data>
+  <data name="Candidate names" space="preserve">
+    <value>후보자 이름</value>
+  </data>
+  <data name="Candidates" space="preserve">
+    <value>후보자</value>
+  </data>
+  <data name="Candidates: " space="preserve">
+    <value>후보자:</value>
+  </data>
+  <data name="Candidates: {0}" space="preserve">
+    <value>후보자: {0}</value>
+  </data>
+  <data name="Canonical (mm)" space="preserve">
+    <value>표준(mm)</value>
+  </data>
+  <data name="Case sensitive" space="preserve">
+    <value>대소문자 구분</value>
+  </data>
+  <data name="Case sensitive batch find and replace" space="preserve">
+    <value>대소문자 구분 일괄 찾기 및 바꾸기</value>
+  </data>
+  <data name="Choose the workspace mode that fits the current task." space="preserve">
+    <value>현재 작업에 맞는 작업 공간 모드를 선택하세요.</value>
+  </data>
+  <data name="Clear candidate selection" space="preserve">
+    <value>후보자 선택 지우기</value>
+  </data>
+  <data name="Close" space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="Close Expert Export" space="preserve">
+    <value>Expert Export 닫기</value>
+  </data>
+  <data name="Close session summary" space="preserve">
+    <value>세션 요약 닫기</value>
+  </data>
+  <data name="Close Summary" space="preserve">
+    <value>요약 닫기</value>
+  </data>
+  <data name="Collect the selected Smart document" space="preserve">
+    <value>선택한 스마트 문서 수집</value>
+  </data>
+  <data name="Collision" space="preserve">
+    <value>충돌</value>
+  </data>
+  <data name="Collision: " space="preserve">
+    <value>충돌:</value>
+  </data>
+  <data name="CollisionMode" space="preserve">
+    <value>충돌 모드</value>
+  </data>
+  <data name="Copy" space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="Copy session summary to clipboard" space="preserve">
+    <value>세션 요약을 클립보드에 복사</value>
+  </data>
+  <data name="Create local support handoff for this profile" space="preserve">
+    <value>이 프로필에 대한 로컬 지원 핸드오프 만들기</value>
+  </data>
+  <data name="Create Local Support Request" space="preserve">
+    <value>지역 지원 요청 생성</value>
+  </data>
+  <data name="Create support bundle" space="preserve">
+    <value>지원 번들 생성</value>
+  </data>
+
+  <data name="Creates a local JSON/text support request that can be attached to an email." space="preserve">
+    <value>이메일에 첨부할 수 있는 로컬 JSON/text 지원 요청을 생성합니다.</value>
+  </data>
+  <data name="Creates a timestamped ZIP in the selected output folder. Source files remain untouched." space="preserve">
+    <value>선택한 출력 폴더에 타임스탬프가 지정된 ZIP를 생성합니다. 소스 파일은 그대로 유지됩니다.</value>
+  </data>
+  <data name="csv" space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="Delete" space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="Delete Profile" space="preserve">
+    <value>프로필 삭제</value>
+  </data>
+  <data name="Delete Schedule" space="preserve">
+    <value>일정 삭제</value>
+  </data>
+  <data name="Delete selected preset" space="preserve">
+    <value>선택한 사전 설정 삭제</value>
+  </data>
+  <data name="Delivery" space="preserve">
+    <value>배송</value>
+  </data>
+  <data name="Delivery and local support" space="preserve">
+    <value>배송 및 현지 지원</value>
+  </data>
+  <data name="Description" space="preserve">
+    <value>설명</value>
+  </data>
+  <data name="Dry-run diff is shown in Naming Preview: NEW, UNCHANGED or SOURCE_NEWER." space="preserve">
+    <value>Dry-run diff는 명명 미리 보기: NEW, UNCHANGED 또는 SOURCE_NEWER에 표시됩니다.</value>
+  </data>
+  <data name="DXF flat pattern, STEP AP214, PDF or binary STL in millimetres. DXF remains the default." space="preserve">
+    <value>DXF 플랫 패턴, STEP AP214, PDF 또는 바이너리 STL(밀리미터). DXF는 기본값으로 유지됩니다.</value>
+  </data>
+  <data name="DXF layer name for interior profiles. Default: 0." space="preserve">
+    <value>내부 프로파일의 DXF 레이어 이름입니다. 기본값: 0.</value>
+  </data>
+  <data name="DXF layer name for the outer profile. Default: 0." space="preserve">
+    <value>외부 프로파일의 DXF 레이어 이름입니다. 기본값: 0.</value>
+  </data>
+  <data name="DXF layers" space="preserve">
+    <value>DXF 레이어</value>
+  </data>
+  <data name="DXF version" space="preserve">
+    <value>DXF 버전</value>
+  </data>
+  <data name="DxfVersion" space="preserve">
+    <value>Dxf버전</value>
+  </data>
+  <data name="EE.Accent" space="preserve">
+    <value>EE.악센트</value>
+  </data>
+  <data name="EE.Border" space="preserve">
+    <value>EE.Border</value>
+  </data>
+  <data name="EE.Error" space="preserve">
+    <value>EE.오류</value>
+  </data>
+  <data name="EE.Foreground" space="preserve">
+    <value>EE.전경</value>
+  </data>
+  <data name="EE.MutedForeground" space="preserve">
+    <value>EE.음소거전경</value>
+  </data>
+  <data name="EE.SecondaryBackground" space="preserve">
+    <value>EE.보조배경</value>
+  </data>
+  <data name="EE.Success" space="preserve">
+    <value>EE.성공</value>
+  </data>
+  <data name="Eligible open document" space="preserve">
+    <value>적격한 공개 문서</value>
+  </data>
+  <data name="Enabled" space="preserve">
+    <value>활성화됨</value>
+  </data>
+  <data name="Exclude pattern" space="preserve">
+    <value>패턴 제외</value>
+  </data>
+  <data name="EXPERT EXPORT" space="preserve">
+    <value>전문가 수출</value>
+  </data>
+  <data name="Expert Export - Quick Export" space="preserve">
+    <value>Expert Export - 빠른 내보내기</value>
+  </data>
+  <data name="EXPERT EXPORT - SESSION SUMMARY" space="preserve">
+    <value>전문가 내보내기 - 세션 요약</value>
+  </data>
+  <data name="Expert Export 0.8.10" space="preserve">
+    <value>Expert Export 0.8.10</value>
+  </data>
+  <data name="Expert Export Automation" space="preserve">
+    <value>Expert Export 자동화</value>
+  </data>
+  <data name="Export " space="preserve">
+    <value>수출</value>
+  </data>
+  <data name="Export duration: " space="preserve">
+    <value>내보내기 기간:</value>
+  </data>
+  <data name="Export duration: {0}" space="preserve">
+    <value>내보내기 기간: {0}</value>
+  </data>
+  <data name="Export duration: {_lastExportDuration.Value:c}" space="preserve">
+    <value>내보내기 기간: {_lastExportDuration.Value:c}</value>
+  </data>
+  <data name="Export Expert Export settings to a local JSON file" space="preserve">
+    <value>Expert Export 설정을 로컬 JSON 파일로 내보내기</value>
+  </data>
+  <data name="Export filename template" space="preserve">
+    <value>파일 이름 템플릿 내보내기</value>
+  </data>
+  <data name="Export format" space="preserve">
+    <value>내보내기 형식</value>
+  </data>
+  <data name="Export manifest could not be opened: " space="preserve">
+    <value>내보내기 매니페스트를 열 수 없습니다.</value>
+  </data>
+  <data name="Export manifest could not be opened: {0}" space="preserve">
+    <value>내보내기 매니페스트를 열 수 없습니다: {0}</value>
+  </data>
+  <data name="Export manifest opened in File Explorer." space="preserve">
+    <value>파일 탐색기에서 내보내기 매니페스트가 열립니다.</value>
+  </data>
+  <data name="Export manifest: " space="preserve">
+    <value>매니페스트 내보내기:</value>
+  </data>
+  <data name="Export manifest: {0}" space="preserve">
+    <value>매니페스트 내보내기: {0}</value>
+  </data>
+  <data name="Export output folder" space="preserve">
+    <value>출력 폴더 내보내기</value>
+  </data>
+  <data name="Export preset" space="preserve">
+    <value>사전 설정 내보내기</value>
+  </data>
+  <data name="Export progress" space="preserve">
+    <value>수출 진행상황</value>
+  </data>
+  <data name="Export Result" space="preserve">
+    <value>내보내기 결과</value>
+  </data>
+  <data name="Export result: " space="preserve">
+    <value>결과 내보내기:</value>
+  </data>
+  <data name="Export result: {0}" space="preserve">
+    <value>내보내기 결과: {0}</value>
+  </data>
+  <data name="Export result: {ExportSummary}" space="preserve">
+    <value>결과 내보내기: {ExportSummary}</value>
+  </data>
+  <data name="Export Settings" space="preserve">
+    <value>내보내기 설정</value>
+  </data>
+  <data name="Export Status" space="preserve">
+    <value>수출현황</value>
+  </data>
+  <data name="Export succeeded, but verification could not run: " space="preserve">
+    <value>내보내기에 성공했지만 확인을 실행할 수 없습니다.</value>
+  </data>
+  <data name="Export succeeded, but verification failed: " space="preserve">
+    <value>내보내기에 성공했지만 확인에 실패했습니다.</value>
+  </data>
+  <data name="Export succeeded. Verifying output..." space="preserve">
+    <value>내보내기에 성공했습니다. 출력 확인 중...</value>
+  </data>
+  <data name="Export {0}" space="preserve">
+    <value>{0} 내보내기</value>
+  </data>
+  <data name="Exported: " space="preserve">
+    <value>내보낸 항목:</value>
+  </data>
+  <data name="Exported: {0}" space="preserve">
+    <value>내보낸 날짜: {0}</value>
+  </data>
+  <data name="Exported: {exported}" space="preserve">
+    <value>내보냈습니다: {내보냈습니다}</value>
+  </data>
+  <data name="ExportFormat" space="preserve">
+    <value>내보내기 형식</value>
+  </data>
+  <data name="Failed: " space="preserve">
+    <value>실패:</value>
+  </data>
+  <data name="Failed: {0}" space="preserve">
+    <value>실패: {0}</value>
+  </data>
+  <data name="Failed: {failed}" space="preserve">
+    <value>실패: {실패}</value>
+  </data>
+  <data name="Fast" space="preserve">
+    <value>빠르게</value>
+  </data>
+  <data name="Filename" space="preserve">
+    <value>파일 이름</value>
+  </data>
+  <data name="Filename collision mode" space="preserve">
+    <value>파일 이름 충돌 모드</value>
+  </data>
+  <data name="Filename template" space="preserve">
+    <value>파일 이름 템플릿</value>
+  </data>
+  <data name="Find" space="preserve">
+    <value>찾기</value>
+  </data>
+  <data name="Flat writes to one folder. Mirror source folders preserves source subfolders. Per assembly folder groups outputs by parent assembly." space="preserve">
+    <value>Flat은 하나의 폴더에 씁니다. 미러 소스 폴더는 소스 하위 폴더를 유지합니다. 어셈블리 폴더별 출력은 상위 어셈블리별로 그룹화됩니다.</value>
+  </data>
+  <data name="Format" space="preserve">
+    <value>형식</value>
+  </data>
+  <data name="Format: " space="preserve">
+    <value>형식:</value>
+  </data>
+  <data name="Generate session summary" space="preserve">
+    <value>세션 요약 생성</value>
+  </data>
+  <data name="Generated: " space="preserve">
+    <value>생성됨:</value>
+  </data>
+  <data name="Generated: {0}" space="preserve">
+    <value>생성됨: {0}</value>
+  </data>
+  <data name="Generated: {DateTime.Now:O}" space="preserve">
+    <value>생성됨: {DateTime.Now:O}</value>
+  </data>
+  <data name="Help ▾" space="preserve">
+    <value>도움말 ▾</value>
+  </data>
+  <data name="Import Expert Export settings from a local JSON file" space="preserve">
+    <value>로컬 JSON 파일에서 Expert Export 설정 가져오기</value>
+  </data>
+  <data name="Import Settings" space="preserve">
+    <value>가져오기 설정</value>
+  </data>
+  <data name="Include pattern" space="preserve">
+    <value>패턴 포함</value>
+  </data>
+  <data name="Include subfolders" space="preserve">
+    <value>하위 폴더 포함</value>
+  </data>
+  <data name="IncludeAssemblies" space="preserve">
+    <value>포함어셈블리</value>
+  </data>
+  <data name="IncludeSubfolders" space="preserve">
+    <value>하위 폴더 포함</value>
+  </data>
+  <data name="Input folder" space="preserve">
+    <value>입력 폴더</value>
+  </data>
+  <data name="Interior profiles layer" space="preserve">
+    <value>내부 프로필 레이어</value>
+  </data>
+  <data name="InteriorProfilesLayer" space="preserve">
+    <value>내부프로파일레이어</value>
+  </data>
+  <data name="Issues" space="preserve">
+    <value>문제</value>
+  </data>
+  <data name="Issues ({0})" space="preserve">
+    <value>문제({0})</value>
+  </data>
+  <data name="Job was not found." space="preserve">
+    <value>작업을 찾을 수 없습니다.</value>
+  </data>
+  <data name="json" space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="Keep created flat pattern in open document" space="preserve">
+    <value>열린 문서에서 생성된 플랫 패턴 유지</value>
+  </data>
+  <data name="KeepFlatPattern" space="preserve">
+    <value>평면 패턴 유지</value>
+  </data>
+  <data name="Keyboard Shortcuts" space="preserve">
+    <value>키보드 단축키</value>
+  </data>
+  <data name="Language" space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Last run" space="preserve">
+    <value>마지막 실행</value>
+  </data>
+  <data name="Literal text. Regular-expression characters have no special meaning." space="preserve">
+    <value>리터럴 텍스트. 정규식 문자에는 특별한 의미가 없습니다.</value>
+  </data>
+  <data name="Local support handoff" space="preserve">
+    <value>현지 지원 핸드오프</value>
+  </data>
+  <data name="Material" space="preserve">
+    <value>소재</value>
+  </data>
+  <data name="Maximum thickness in millimetres" space="preserve">
+    <value>최대 두께(밀리미터)</value>
+  </data>
+  <data name="Minimum thickness in millimetres" space="preserve">
+    <value>최소 두께(밀리미터)</value>
+  </data>
+  <data name="Mode" space="preserve">
+    <value>모드</value>
+  </data>
+  <data name="Model State" space="preserve">
+    <value>모델 상태</value>
+  </data>
+  <data name="Name" space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="Name used when saving the current settings as a preset." space="preserve">
+    <value>현재 설정을 프리셋으로 저장할 때 사용되는 이름입니다.</value>
+  </data>
+  <data name="Naming Preview" space="preserve">
+    <value>명명 미리보기</value>
+  </data>
+  <data name="No compression" space="preserve">
+    <value>압축 없음</value>
+  </data>
+  <data name="No error detail was provided." space="preserve">
+    <value>오류 세부정보가 제공되지 않았습니다.</value>
+  </data>
+  <data name="Off by default. When off, a newly created flat pattern is rolled back after export; the source file is never saved." space="preserve">
+    <value>기본적으로 꺼져 있습니다. 끄면 새로 작성된 플랫 패턴이 내보낸 후 롤백됩니다. 소스 파일은 저장되지 않습니다.</value>
+  </data>
+  <data name="Open About" space="preserve">
+    <value>열기</value>
+  </data>
+  <data name="Open batch find and replace" space="preserve">
+    <value>일괄 찾기 및 바꾸기 열기</value>
+  </data>
+  <data name="Open Expert Export logs folder" space="preserve">
+    <value>Expert Export 로그 폴더 열기</value>
+  </data>
+  <data name="Open export output folder" space="preserve">
+    <value>내보내기 출력 폴더 열기</value>
+  </data>
+  <data name="Open export scope selector and preview" space="preserve">
+    <value>내보내기 범위 선택기 열기 및 미리보기</value>
+  </data>
+  <data name="Open feedback window" space="preserve">
+    <value>피드백 창 열기</value>
+  </data>
+  <data name="Open Help menu" space="preserve">
+    <value>도움말 메뉴 열기</value>
+  </data>
+  <data name="Open keyboard shortcuts" space="preserve">
+    <value>키보드 단축키 열기</value>
+  </data>
+  <data name="Open Logs Folder" space="preserve">
+    <value>로그 폴더 열기</value>
+  </data>
+  <data name="Open Manifest" space="preserve">
+    <value>매니페스트 열기</value>
+  </data>
+  <data name="Open Output Folder" space="preserve">
+    <value>출력 폴더 열기</value>
+  </data>
+  <data name="Open Quick Start help" space="preserve">
+    <value>빠른 시작 도움말 열기</value>
+  </data>
+  <data name="Open Support menu" space="preserve">
+    <value>지원 메뉴 열기</value>
+  </data>
+  <data name="Open system diagnostics" space="preserve">
+    <value>개방형 시스템 진단</value>
+  </data>
+  <data name="Open the latest export manifest in File Explorer" space="preserve">
+    <value>파일 탐색기에서 최신 내보내기 매니페스트를 엽니다.</value>
+  </data>
+  <data name="Open the persistent export queue and watch folder controls" space="preserve">
+    <value>영구 내보내기 대기열 및 감시 폴더 컨트롤 열기</value>
+  </data>
+  <data name="Open troubleshooting help" space="preserve">
+    <value>문제 해결 도움말 열기</value>
+  </data>
+  <data name="Outer / interior profile layer names" space="preserve">
+    <value>외부/내부 프로필 레이어 이름</value>
+  </data>
+  <data name="Outer profile layer" space="preserve">
+    <value>외부 프로파일 레이어</value>
+  </data>
+  <data name="OuterProfileLayer" space="preserve">
+    <value>외부 프로파일 레이어</value>
+  </data>
+  <data name="Output filename template" space="preserve">
+    <value>출력 파일 이름 템플릿</value>
+  </data>
+  <data name="OUTPUT FILES" space="preserve">
+    <value>출력 파일</value>
+  </data>
+  <data name="Output folder" space="preserve">
+    <value>출력 폴더</value>
+  </data>
+  <data name="Output folder layout" space="preserve">
+    <value>출력 폴더 레이아웃</value>
+  </data>
+  <data name="Output layout" space="preserve">
+    <value>출력 레이아웃</value>
+  </data>
+  <data name="Output: " space="preserve">
+    <value>출력:</value>
+  </data>
+  <data name="OutputLayoutMode" space="preserve">
+    <value>출력 레이아웃 모드</value>
+  </data>
+  <data name="Package Completed Outputs" space="preserve">
+    <value>패키지 완료 출력</value>
+  </data>
+  <data name="Package completed queue outputs" space="preserve">
+    <value>패키지 완료 대기열 출력</value>
+  </data>
+  <data name="Package name" space="preserve">
+    <value>패키지 이름</value>
+  </data>
+  <data name="Path" space="preserve">
+    <value>경로</value>
+  </data>
+  <data name="Pause" space="preserve">
+    <value>일시중지</value>
+  </data>
+  <data name="Pause export" space="preserve">
+    <value>내보내기 일시중지</value>
+  </data>
+  <data name="Pre-Flight: select at least one candidate." space="preserve">
+    <value>비행 전: 최소 한 명의 후보자를 선택합니다.</value>
+  </data>
+  <data name="Pre-Flight: {0} candidate(s) valid and ready for DXF export." space="preserve">
+    <value>비행 전: {0} 후보가 유효하고 DXF 내보내기 준비가 되었습니다.</value>
+  </data>
+  <data name="Pre-Flight: {0} selected candidate(s) failed validation." space="preserve">
+    <value>비행 전: {0}가 선택한 후보가 검증에 실패했습니다.</value>
+  </data>
+  <data name="Pre-Flight: {invalid.Count} selected candidate(s) failed validation." space="preserve">
+    <value>비행 전: 선택한 후보자 {invalid.Count}명이 검증에 실패했습니다.</value>
+  </data>
+  <data name="Pre-Flight: {selected.Count} candidate(s) valid and ready for DXF export." space="preserve">
+    <value>비행 전: {selected.Count}개의 후보가 유효하고 DXF 내보내기 준비가 되었습니다.</value>
+  </data>
+  <data name="Preset" space="preserve">
+    <value>프리셋</value>
+  </data>
+  <data name="Preset name" space="preserve">
+    <value>프리셋 이름</value>
+  </data>
+  <data name="Preview Names" space="preserve">
+    <value>미리보기 이름</value>
+  </data>
+  <data name="Preview planned export filenames" space="preserve">
+    <value>계획된 내보내기 파일 이름 미리보기</value>
+  </data>
+  <data name="Profile" space="preserve">
+    <value>프로필</value>
+  </data>
+  <data name="Profile name" space="preserve">
+    <value>프로필 이름</value>
+  </data>
+  <data name="Profiles and rules" space="preserve">
+    <value>프로필 및 규칙</value>
+  </data>
+  <data name="Qty" space="preserve">
+    <value>수량</value>
+  </data>
+  <data name="Queue / Watch" space="preserve">
+    <value>대기열/감시</value>
+  </data>
+  <data name="Queue paused." space="preserve">
+    <value>대기열이 일시중지되었습니다.</value>
+  </data>
+  <data name="Queued..." space="preserve">
+    <value>대기 중...</value>
+  </data>
+  <data name="QueuePaused" space="preserve">
+    <value>대기열이 일시중지됨</value>
+  </data>
+  <data name="Quick Export" space="preserve">
+    <value>빠른 내보내기</value>
+  </data>
+  <data name="Quick Export output" space="preserve">
+    <value>빠른 내보내기 출력</value>
+  </data>
+  <data name="QUICK EXPORT SETTINGS" space="preserve">
+    <value>QUICK 내보내기 설정</value>
+  </data>
+  <data name="Quick Export uses these Expert Export settings: " space="preserve">
+    <value>빠른 내보내기는 다음 Expert Export 설정을 사용합니다.</value>
+  </data>
+  <data name="Quick Export uses these Expert Export settings: {0} | {1} | {2} | {3}" space="preserve">
+    <value>빠른 내보내기는 다음 전문가 내보내기 설정을 사용합니다. {0} | {1} | {2} | {3}</value>
+  </data>
+  <data name="Quick Start" space="preserve">
+    <value>빠른 시작</value>
+  </data>
+  <data name="Ready." space="preserve">
+    <value>준비되었습니다.</value>
+  </data>
+  <data name="Recurrence" space="preserve">
+    <value>재발</value>
+  </data>
+  <data name="Refresh" space="preserve">
+    <value>새로고침</value>
+  </data>
+  <data name="Refresh candidates" space="preserve">
+    <value>후보자 새로 고침</value>
+  </data>
+  <data name="Rename" space="preserve">
+    <value>이름 바꾸기</value>
+  </data>
+  <data name="Replace" space="preserve">
+    <value>바꾸기</value>
+  </data>
+  <data name="Replacement may be empty to remove the find text." space="preserve">
+    <value>찾기 텍스트를 제거하려면 대체 항목이 비어 있을 수 있습니다.</value>
+  </data>
+  <data name="Reset" space="preserve">
+    <value>재설정</value>
+  </data>
+  <data name="Reset all Expert Export settings and local data to defaults" space="preserve">
+    <value>모든 Expert Export 설정 및 로컬 데이터를 기본값으로 재설정</value>
+  </data>
+  <data name="Reset batch find and replace" space="preserve">
+    <value>일괄 찾기 및 바꾸기 재설정</value>
+  </data>
+  <data name="Reset settings, presets, history and local usage data after confirmation." space="preserve">
+    <value>확인 후 설정, 사전 설정, 기록 및 로컬 사용 데이터를 재설정합니다.</value>
+  </data>
+  <data name="Reset to Defaults" space="preserve">
+    <value>기본값으로 재설정</value>
+  </data>
+  <data name="Resume" space="preserve">
+    <value>이력서</value>
+  </data>
+  <data name="Resume export" space="preserve">
+    <value>내보내기 재개</value>
+  </data>
+  <data name="Retry failed exports" space="preserve">
+    <value>실패한 내보내기 재시도</value>
+  </data>
+  <data name="Run at (local time)" space="preserve">
+    <value>(현지 시간)에 실행</value>
+  </data>
+  <data name="Run at UTC" space="preserve">
+    <value>UTC에서 실행</value>
+  </data>
+  <data name="Run Due Now" space="preserve">
+    <value>지금 기한을 실행하세요</value>
+  </data>
+  <data name="Run Now" space="preserve">
+    <value>지금 실행</value>
+  </data>
+  <data name="Save" space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="Save as TXT" space="preserve">
+    <value>TXT로 저장</value>
+  </data>
+  <data name="Save BOM report as CSV" space="preserve">
+    <value>BOM 보고서를 CSV로 저장</value>
+  </data>
+  <data name="Save BOM report as JSON" space="preserve">
+    <value>BOM 보고서를 JSON로 저장</value>
+  </data>
+  <data name="Save current settings as preset" space="preserve">
+    <value>현재 설정을 사전 설정으로 저장</value>
+  </data>
+  <data name="Save Profile" space="preserve">
+    <value>프로필 저장</value>
+  </data>
+  <data name="Save Schedule" space="preserve">
+    <value>일정 저장</value>
+  </data>
+  <data name="Save session summary as text file" space="preserve">
+    <value>세션 요약을 텍스트 파일로 저장</value>
+  </data>
+  <data name="Scan Configured Folder" space="preserve">
+    <value>구성된 폴더 스캔</value>
+  </data>
+  <data name="Scan the configured source folder" space="preserve">
+    <value>구성된 소스 폴더 스캔</value>
+  </data>
+  <data name="Schedule name" space="preserve">
+    <value>일정 이름</value>
+  </data>
+  <data name="Scheduled export" space="preserve">
+    <value>내보내기 예약</value>
+  </data>
+  <data name="Scheduled export · advanced rules · delivery · local support" space="preserve">
+    <value>예약된 내보내기 · 고급 규칙 · 배송 · 현지 지원</value>
+  </data>
+  <data name="Scope Preview" space="preserve">
+    <value>범위 미리보기</value>
+  </data>
+  <data name="Select a preset, then choose Apply to load its settings." space="preserve">
+    <value>사전 설정을 선택한 다음 적용을 선택하여 해당 설정을 로드합니다.</value>
+  </data>
+  <data name="Select All" space="preserve">
+    <value>모두 선택</value>
+  </data>
+  <data name="Select all candidates" space="preserve">
+    <value>모든 후보자 선택</value>
+  </data>
+  <data name="Select None" space="preserve">
+    <value>없음을 선택하세요</value>
+  </data>
+  <data name="Selected candidates" space="preserve">
+    <value>선정된 후보자</value>
+  </data>
+  <data name="Selected: " space="preserve">
+    <value>선택됨:</value>
+  </data>
+  <data name="Selected: {0}" space="preserve">
+    <value>선택됨: {0}</value>
+  </data>
+  <data name="Selected: {selected}" space="preserve">
+    <value>선택됨: {선택됨}</value>
+  </data>
+  <data name="Send Feedback" space="preserve">
+    <value>피드백 보내기</value>
+  </data>
+  <data name="SESSION SUMMARY" space="preserve">
+    <value>세션 요약</value>
+  </data>
+  <data name="Session-only transform. Preview and export use the same active options." space="preserve">
+    <value>세션 전용 변환. 미리보기와 내보내기는 동일한 활성 옵션을 사용합니다.</value>
+  </data>
+  <data name="Show canonical thickness column" space="preserve">
+    <value>표준 두께 열 표시</value>
+  </data>
+  <data name="Skipped" space="preserve">
+    <value>건너뛰었습니다.</value>
+  </data>
+  <data name="Skipped: " space="preserve">
+    <value>건너뛴 항목:</value>
+  </data>
+  <data name="Skipped: {0}" space="preserve">
+    <value>건너뛰었습니다: {0}</value>
+  </data>
+  <data name="Skipped: {skipped}" space="preserve">
+    <value>건너뛰었습니다: {건너뛰었습니다}</value>
+  </data>
+  <data name="Smart sheet-metal discovery | Collect + Pre-Flight + Export + Verify" space="preserve">
+    <value>스마트 판금 발견 | 수집 + 비행 전 + 내보내기 + 확인</value>
+  </data>
+  <data name="Smart source choices" space="preserve">
+    <value>스마트한 소스 선택</value>
+  </data>
+  <data name="Smart uses the active part/assembly, then the only eligible open document, then the configured or most recent valid folder. It never guesses between multiple eligible documents." space="preserve">
+    <value>Smart는 활성 부품/어셈블리를 사용한 다음 적합한 열린 문서만 사용한 다음 구성되었거나 가장 최근에 유효한 폴더를 사용합니다. 여러 적격 문서 사이를 추측하지 않습니다.</value>
+  </data>
+  <data name="Smart: active part/assembly first; sole eligible open document second; configured/recent folder last. Ambiguous open documents require explicit activation." space="preserve">
+    <value>스마트: 활성 부품/어셈블리 먼저; 유일한 적격 공개 문서 두 번째; 구성된/최근 폴더가 마지막입니다. 모호하게 열려 있는 문서에는 명시적인 활성화가 필요합니다.</value>
+  </data>
+  <data name="Source file is never saved" space="preserve">
+    <value>소스 파일은 저장되지 않습니다.</value>
+  </data>
+  <data name="Source folder" space="preserve">
+    <value>소스 폴더</value>
+  </data>
+  <data name="Source mode" space="preserve">
+    <value>소스 모드</value>
+  </data>
+  <data name="Source: " space="preserve">
+    <value>출처:</value>
+  </data>
+  <data name="SourceMode" space="preserve">
+    <value>소스 모드</value>
+  </data>
+  <data name="Standard: source selection, presets, naming, validation and retry controls." space="preserve">
+    <value>표준: 소스 선택, 사전 설정, 이름 지정, 유효성 검사 및 재시도 제어.</value>
+  </data>
+  <data name="Status refresh failed: " space="preserve">
+    <value>상태 새로고침 실패:</value>
+  </data>
+  <data name="Status refresh failed: {0}" space="preserve">
+    <value>상태 새로 고침 실패: {0}</value>
+  </data>
+  <data name="Subject" space="preserve">
+    <value>주제</value>
+  </data>
+  <data name="Succeeded and verified: " space="preserve">
+    <value>성공 및 확인됨:</value>
+  </data>
+  <data name="Summary" space="preserve">
+    <value>요약</value>
+  </data>
+  <data name="Support â–ľ" space="preserve">
+    <value>지원 â–ľ</value>
+  </data>
+  <data name="Support ▾" space="preserve">
+    <value>지원 ▾</value>
+  </data>
+  <data name="System Diagnostics" space="preserve">
+    <value>시스템 진단</value>
+  </data>
+  <data name="Template: " space="preserve">
+    <value>템플릿:</value>
+  </data>
+  <data name="Test resize Name column" space="preserve">
+    <value>테스트 크기 조정 이름 열</value>
+  </data>
+  <data name="Thickness" space="preserve">
+    <value>두께</value>
+  </data>
+  <data name="Thickness (mm)" space="preserve">
+    <value>두께(mm)</value>
+  </data>
+  <data name="Time (HH:mm)" space="preserve">
+    <value>시간(HH:mm)</value>
+  </data>
+  <data name="Tokens: {doc:Name}, {prop:PartNumber}, {custom:PropertyName}, {date:yyyy-MM-dd}, {time:HH-mm-ss}, {counter:000}, {user}, {machine}." space="preserve">
+    <value>토큰: {doc:Name}, {PartNumber} or {prop:PartNumber}, {Revision}, {Description}, {Material}, {Thickness}, {Length}, {Width}, {Format}, {Author}, {custom:PropertyName}, {date:yyyy-MM-dd}, {time:HH-mm-ss}, {counter:000}, {sheet:Number}, {sheet:Name}, {user}, {machine}.</value>
+  </data>
+  <data name="Troubleshooting" space="preserve">
+    <value>문제 해결</value>
+  </data>
+  <data name="Undo" space="preserve">
+    <value>실행 취소</value>
+  </data>
+  <data name="Undo batch find and replace" space="preserve">
+    <value>일괄 찾기 및 바꾸기 실행 취소</value>
+  </data>
+  <data name="Use" space="preserve">
+    <value>사용</value>
+  </data>
+  <data name="Use Selected" space="preserve">
+    <value>선택 사용</value>
+  </data>
+  <data name="Used by Quick Export and normal Expert Export. Export files are written to this folder. Temporary files stay in the output folder for normal paths and in the system temp folder for long paths, then are removed after verification." space="preserve">
+    <value>빠른 내보내기 및 일반 Expert Export에서 사용됩니다. 내보내기 파일은 이 폴더에 기록됩니다. 임시 파일은 일반 경로의 경우 출력 폴더에, 긴 경로의 경우 시스템 임시 폴더에 남아 있다가 확인 후 제거됩니다.</value>
+  </data>
+  <data name="Validate" space="preserve">
+    <value>검증</value>
+  </data>
+  <data name="Validate selected candidates" space="preserve">
+    <value>선정된 후보자 검증</value>
+  </data>
+  <data name="Verified" space="preserve">
+    <value>확인됨</value>
+  </data>
+  <data name="Verified: " space="preserve">
+    <value>확인됨:</value>
+  </data>
+  <data name="Verified: {0}" space="preserve">
+    <value>확인됨: {0}</value>
+  </data>
+  <data name="Verified: {verified}" space="preserve">
+    <value>확인됨: {확인됨}</value>
+  </data>
+  <data name="Verify " space="preserve">
+    <value>확인</value>
+  </data>
+  <data name="Verify duration: " space="preserve">
+    <value>기간 확인:</value>
+  </data>
+  <data name="Verify duration: {0}" space="preserve">
+    <value>기간 확인: {0}</value>
+  </data>
+  <data name="Verify duration: {_lastVerifyDuration.Value:c}" space="preserve">
+    <value>확인 기간: {_lastVerifyDuration.Value:c}</value>
+  </data>
+  <data name="Verify Result" space="preserve">
+    <value>결과 확인</value>
+  </data>
+  <data name="Verify result: " space="preserve">
+    <value>결과 확인:</value>
+  </data>
+  <data name="Verify result: {0}" space="preserve">
+    <value>결과 확인: {0}</value>
+  </data>
+  <data name="Verify result: {VerifySummary}" space="preserve">
+    <value>확인 결과: {VerifySummary}</value>
+  </data>
+  <data name="Verify Status" space="preserve">
+    <value>상태 확인</value>
+  </data>
+  <data name="Verify {0}" space="preserve">
+    <value>{0} 확인</value>
+  </data>
+  <data name="Version creates _v0001 suffixes. Skip leaves existing files untouched." space="preserve">
+    <value>버전은 _v0001 접미사를 생성합니다. 건너뛰기는 기존 파일을 그대로 유지합니다.</value>
+  </data>
+  <data name="WatchFolder" space="preserve">
+    <value>감시폴더</value>
+  </data>
+  <data name="WatchSubfolders" space="preserve">
+    <value>Watch하위 폴더</value>
+  </data>
+  <data name="Workspace mode" space="preserve">
+    <value>작업 공간 모드</value>
+  </data>
+  <data name="ZIP compression" space="preserve">
+    <value>ZIP 압축</value>
+  </data>
+  <data name="ZIP compression level" space="preserve">
+    <value>ZIP 압축 수준</value>
+  </data>
+  <data name="ZipCompression" space="preserve">
+    <value>Zip압축</value>
+  </data>
+  <data name="{0} (attempt {1})" space="preserve">
+    <value>{0}({1} 시도)</value>
+  </data>
+  <data name="{0} | candidates={1} | quantity={2}" space="preserve">
+    <value>{0} | 후보자={1} | 수량={2}</value>
+  </data>
+  <data name="{DateTime.Now:O} | SMART_DECISION | code={result.Decision?.ReasonCode} | source={result.Decision?.SourceMode} | document={result.Decision?.DocumentPath} | folder={result.Decision?.FolderPath} | recent={result.Decision?.UsedRecentFolder}" space="preserve">
+    <value>{DateTime.Now:O} | 스마트한 결정 | 코드={result.Decision?.ReasonCode} | 소스={result.Decision?.SourceMode} | document={result.Decision?.DocumentPath} | 폴더={result.Decision?.FolderPath} | 최근={result.Decision?.UsedRecentFolder}</value>
+  </data>
+  <data name="{DateTime.Now:O} | START | mode={mode} | folder={folder}" space="preserve">
+    <value>{DateTime.Now:O} | 시작 | 모드={모드} | 폴더={폴더}</value>
+  </data>
+  <data name="{group.Key} | candidates={group.CandidateCount} | quantity={group.TotalQuantity}" space="preserve">
+    <value>{그룹.키} | 후보자={group.CandidateCount} | 수량={group.TotalQuantity}</value>
+  </data>
+<data name="Copy Info" xml:space="preserve"><value>Copy Info</value></data><data name="Sys" xml:space="preserve"><value>Sys</value></data><data name="System information" xml:space="preserve"><value>System information</value></data><data name="Copy Report" xml:space="preserve"><value>Copy Report</value></data><data name="Copy Colors" xml:space="preserve"><value>Copy Colors</value></data><data name="Back" xml:space="preserve"><value>Back</value></data><data name="Publisher" xml:space="preserve"><value>Publisher</value></data><data name="Copyright" xml:space="preserve"><value>Copyright</value></data><data name="Host application" xml:space="preserve"><value>Host application</value></data><data name="License" xml:space="preserve"><value>License</value></data><data name="Website" xml:space="preserve"><value>Website</value></data><data name="Support" xml:space="preserve"><value>Support</value></data><data name="Support page" xml:space="preserve"><value>Support page</value></data>  <data name="Expert Export - Crash / Error Report" xml:space="preserve"><value>Expert Export - 충돌/오류 보고서</value></data>
+  <data name="Crash / Error Report" xml:space="preserve"><value>충돌/오류 보고서</value></data>
+  <data name="Local only. This report contains coarse technical context and no document content, paths, names or exception text. Nothing is uploaded automatically." xml:space="preserve"><value>로컬 전용입니다. 이 보고서에는 대략적인 기술 컨텍스트만 포함되며 문서 내용, 경로, 이름, 예외 텍스트는 포함되지 않습니다. 자동으로 업로드되지 않습니다.</value></data>
+  <data name="Continue" xml:space="preserve"><value>계속</value></data>
+  <data name="Close Application" xml:space="preserve"><value>애플리케이션 닫기</value></data>
+  <data name="Add Screenshot" xml:space="preserve"><value>스크린샷 추가</value></data>
+  <data name="Remove Screenshot" xml:space="preserve"><value>스크린샷 제거</value></data>
+  <data name="Screenshot" xml:space="preserve"><value>스크린샷</value></data>
+  <data name="A screenshot is optional and is captured only after you press Add Screenshot. Review it before sharing." xml:space="preserve"><value>스크린샷은 선택 사항이며 스크린샷 추가를 누른 후에만 캡처됩니다. 공유하기 전에 확인하세요.</value></data>
+  <data name="Local report" xml:space="preserve"><value>로컬 보고서</value></data>
+  <data name="A local report was saved. Nothing was uploaded." xml:space="preserve"><value>로컬 보고서를 저장했습니다. 업로드되지 않았습니다.</value></data>
+  <data name="The local report could not be saved. You can still copy it." xml:space="preserve"><value>로컬 보고서를 저장하지 못했습니다. 계속 복사할 수 있습니다.</value></data>
+  <data name="Screenshot captured and metadata removed, but the local file could not be saved." xml:space="preserve"><value>스크린샷을 캡처하고 메타데이터를 제거했지만 로컬 파일을 저장하지 못했습니다.</value></data>
+  <data name="Screenshot captured, metadata removed and saved locally." xml:space="preserve"><value>스크린샷을 캡처하고 메타데이터를 제거하여 로컬에 저장했습니다.</value></data>
+  <data name="Screenshot capture failed. You can still copy or continue." xml:space="preserve"><value>스크린샷 캡처에 실패했습니다. 계속 복사하거나 진행할 수 있습니다.</value></data>
+  <data name="Screenshot removed." xml:space="preserve"><value>스크린샷을 제거했습니다.</value></data>
+  <data name="Screenshot removed from this report, but the local file could not be deleted." xml:space="preserve"><value>이 보고서에서 스크린샷을 제거했지만 로컬 파일을 삭제하지 못했습니다.</value></data>
+  <data name="The application could not be closed." xml:space="preserve"><value>애플리케이션을 닫지 못했습니다.</value></data>
+  <data name="Report copied to clipboard." xml:space="preserve"><value>보고서를 클립보드에 복사했습니다.</value></data>
+  <data name="Clipboard unavailable. You can still continue or close the application." xml:space="preserve"><value>클립보드를 사용할 수 없습니다. 계속 진행하거나 애플리케이션을 닫을 수 있습니다.</value></data>
+  <data name="ACTIVE INVENTOR PROJECT" xml:space="preserve"><value>ACTIVE INVENTOR PROJECT</value></data>
+  <data name="Active Inventor project detected." xml:space="preserve"><value>Active Inventor project detected.</value></data>
+  <data name="Active Inventor project information" xml:space="preserve"><value>Active Inventor project information</value></data>
+  <data name="Active Inventor project is not accessible: " xml:space="preserve"><value>Active Inventor project is not accessible: </value></data>
+  <data name="Active Inventor project status" xml:space="preserve"><value>Active Inventor project status</value></data>
+  <data name="Active Project" xml:space="preserve"><value>Active Project</value></data>
+  <data name="Active project has no workspace path." xml:space="preserve"><value>Active project has no workspace path.</value></data>
+  <data name="Active project workspace is a network path." xml:space="preserve"><value>Active project workspace is a network path.</value></data>
+  <data name="Include project library and workgroup paths" xml:space="preserve"><value>Include project library and workgroup paths</value></data>
+  <data name="Include project library/workgroup paths" xml:space="preserve"><value>Include project library/workgroup paths</value></data>
+  <data name="No active Inventor project." xml:space="preserve"><value>No active Inventor project.</value></data>
+  <data name="Project" xml:space="preserve"><value>Project</value></data>
+  <data name="Project file" xml:space="preserve"><value>Project file</value></data>
+  <data name="Project paths" xml:space="preserve"><value>Project paths</value></data>
+  <data name="Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable." xml:space="preserve"><value>Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable.</value></data>
+  <data name="Refresh active Inventor project information" xml:space="preserve"><value>Refresh active Inventor project information</value></data>
+  <data name="Refresh project" xml:space="preserve"><value>Refresh project</value></data>
+  <data name="Workspace" xml:space="preserve"><value>Workspace</value></data>
+  <data name="Preview cancelled." space="preserve">
+    <value>Preview cancelled.</value>
+  </data>
+</root>

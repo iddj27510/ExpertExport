@@ -1,0 +1,19 @@
+{
+  "timestampUtc": "2026-12-24T09:30:02.8857761+00:00",
+  "result": "FAIL",
+  "evidenceDirectory": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-RuntimeSmoke-20261224_102826\\ExpertExport-ApprenticeAssistantUiSmoke-20261224_102851",
+  "inventorProcessId": 38932,
+  "launchedInventor": false,
+  "inventorProcesses": [],
+  "apprenticeModulesBefore": [],
+  "apprenticeModulesDelta": [],
+  "moduleCheckStatus": "PASS",
+  "steps": [
+    "ENVIRONMENT=PASS | Windows=Microsoft Windows NT 10.0.26300.0; PowerShell=7.6.11",
+    "UIAUTOMATION_MODULE=PASS | D:\\projects\\Autodesk\\Add-in\\ExpertExport\\scripts\\verification\\..\\lib\\InventorUiAutomation.psm1",
+    "INVENTOR_PROCESS=PASS | pid=38932; launched=False",
+    "APPRENTICE_MODULE_BASELINE=PASS | count=0",
+    "RUNTIME_ERROR=FAIL | Window not found for process 38932 with name containing 'Expert Export'."
+  ],
+  "nextStep": "Preserve evidence, inspect the failed or pending step, and rerun on Windows with Inventor 2027."
+}

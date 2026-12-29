@@ -1,0 +1,13 @@
+Expert Export 0.7.0 published release
+Release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.7.0
+Tag: v0.7.0
+Tag commit: 63223973d00747147fd0dfe0df65f6642c02f8bd
+EXE: ExpertExport-Setup-0.7.0.exe
+EXE bytes: 24686724
+EXE SHA256: 338C9D8F8D5361C16BA71138B4AB28D832BD7A0BD2FA777CAC6801824C599CF0
+MSI: ExpertExport-Setup-0.7.0.msi
+MSI bytes: 19589664
+MSI SHA256: 00BF61B00CADC120FB84CE2C9BAB9F06B2573346D9D17376947510475FA0C7E5
+Installer lifecycle: PASS
+Settings preservation and restore: PASS
+V1_RELEASE_READY=FALSE

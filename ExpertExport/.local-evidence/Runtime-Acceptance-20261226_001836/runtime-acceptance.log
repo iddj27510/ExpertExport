@@ -1,0 +1,131 @@
+STEP=SAFE_INVENTOR_SHUTDOWN
+STEP=PATCH_RUNTIME_ACCEPTANCE_HOOKS
+PATCH_UNCHANGED=D:\Projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\DxfExportEngine.cs
+PATCH_UNCHANGED=D:\Projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\ExportFileTransaction.cs
+STEP=RESTORE
+STEP=dotnet restore D:\Projects\Autodesk\Add-in\ExpertExport\ExpertExport.sln --locked-mode --nologo
+RESTORE_LOG=D:\www\ExpertExport-Runtime-Fault-Injection-20261226_000700\restore.log
+STEP=BUILD
+STEP=dotnet build D:\Projects\Autodesk\Add-in\ExpertExport\ExpertExport.sln --configuration Release --no-restore --nologo --verbosity minimal -p:TreatWarningsAsErrors=true -p:NuGetAudit=false
+BUILD_LOG=D:\www\ExpertExport-Runtime-Fault-Injection-20261226_000700\build.log
+STEP=ENGINE_TESTS
+STEP=dotnet test D:\Projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.Engines.Tests --configuration Release --no-build --no-restore --logger trx;LogFileName=engine.trx --results-directory D:\www\ExpertExport-Runtime-Fault-Injection-20261226_000700
+ENGINE_TEST_LOG=D:\www\ExpertExport-Runtime-Fault-Injection-20261226_000700\engine-tests.log
+STEP=UI_TESTS
+STEP=dotnet test D:\Projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.UI.Tests --configuration Release --no-build --no-restore --logger trx;LogFileName=ui.trx --results-directory D:\www\ExpertExport-Runtime-Fault-Injection-20261226_000700
+UI_TEST_LOG=D:\www\ExpertExport-Runtime-Fault-Injection-20261226_000700\ui-tests.log
+STEP=DEPLOY
+DEPLOYED_BUILD_HASH=1DFC493EE8960BA2A0302E13EA0B53AB18C65D6C15C51A5A238A3000BC3B46D8
+DEPLOY_BACKUP=D:\Projects\Autodesk\Add-in\ExpertExport\backups\runtime-fault-injection-20261226_001905\ExpertExport-2027
+STEP=DECODE_REMAINING_GATES
+REMAINING_SCRIPT=D:\www\ExpertExport-Remaining-Gates-20261226_000700.ps1
+STEP=RUN_REMAINING_GATES
+REMAINING_GATES=20261226_001907
+EVIDENCE=D:\www\ExpertExport-Remaining-Gates-20261226_001907
+FIXTURE_PART=D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt
+FIXTURE_ASSEMBLY=D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalAssembly.iam
+MISSING_REFERENCE_TARGET=D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt
+[PASS] LOGGING_ENABLED | C:\Users\iddj2\AppData\Roaming\ExpertExport\settings.json
+STEP=INVENTOR_STA_SESSION
+[PASS] INVENTOR_VERSION | product=Autodesk Inventor 2027 year=2027 exe=C:\Program Files\Autodesk\Inventor 2027\Bin\Inventor.exe
+[PASS] INVENTOR_BITNESS | x64 | C:\Program Files\Autodesk\Inventor 2027\Bin\Inventor.exe
+[PASS] INVENTOR_EDITION | Professional
+[PASS] PLUGIN_REGISTRATION_LOADED | C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027\InventorExport.MainAddIn.dll
+[PASS] LOADED_BUILD_MATCH | 1DFC493EE8960BA2A0302E13EA0B53AB18C65D6C15C51A5A238A3000BC3B46D8
+True
+[PASS] STA_COMPLIANCE | STA
+MISSING_REFERENCE_FIXTURE=D:\www\ExpertExport-Remaining-Gates-20261226_001907\missing-reference-fixture\RuntimeSheetMetalAssembly.iam
+STEP=MISSING_REFERENCE_RUNTIME
+[PASS] MISSING_REFERENCE_ISSUE_COUNT | 3 | Candidates: 0 | Total quantity: 0 | Issues: 3 | Scanned files: 1 | Scope: Active Assembly Tree | Subfolders: No
+True
+[PASS] ASSEMBLY_MISSING_REFERENCE_TEXT | EXPORT SCOPE PREVIEW Local export scope preview before export. No cloud or additional licenses. Scope root Active Document Active Assembly Tree Open Documents Selected Documents Folder Folder Assembly Trees Expansion No Expansion Direct Components Recursive Components Occurrence Unique Documents Every Occurrence Suppressed occurrences Exclude Include Max. depth Sheet-metal only Valid only Folder Selected documents: 0 Exclude external references Changed after Select a date Occurrence paths Thickness (mm) - Canonical (mm) Name Quantity Thickness Canonical (mm) Material Model state Occurrence External Path SELECTED DOCUMENTS SUMMARY AND ISSUES Candidates: 0 | Total quantity: 0 | Issues: 3 | Scanned files: 1 | Scope: Active Assembly Tree | Subfolders: No Missing or inaccessible referenced document: D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt [D:\www\ExpertExport-Remaining-Gates-20261226_001907\missing-reference-fixture\RuntimeSheetMetalAssembly.iam/RuntimeSheetMetalPart:1] (Missing or inaccessible referenced document: D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt (Assembly occurrence definition is inaccessible: Unexpected HRESULT has been returned from a call to a COM component.)) Missing or inaccessible referenced document: D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt [D:\www\ExpertExport-Remaining-Gates-20261226_001907\missing-reference-fixture\RuntimeSheetMetalAssembly.iam/RuntimeSheetMetalSubassembly:1/RuntimeSheetMetalPart:1] (Missing or inaccessible referenced document: D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt (Assembly occurrence definition is inaccessible: Unexpected HRESULT has been returned from a call to a COM component.)) Missing or inaccessible referenced document: D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt [D:\www\ExpertExport-Remaining-Gates-20261226_001907\missing-reference-fixture\RuntimeSheetMetalAssembly.iam/RuntimeSheetMetalPart:2] (Missing or inaccessible referenced document: D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt (Assembly occurrence definition is inaccessible: Unexpected HRESULT has been returned from a call to a COM component.)) Preview Apply to main list Close
+True
+FIXTURE_REFERENCE_RESTORED=D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt
+STEP=ASSEMBLY_BOM_SCOPE
+[PASS] ASSEMBLY_CANDIDATE_COUNT | 3
+True
+[PASS] ASSEMBLY_TOTAL_QUANTITY | 3
+True
+[PASS] ASSEMBLY_GRID_QUANTITY | 3 from 3 rows
+[PASS] ASSEMBLY_MATERIALS | Generic
+True
+[PASS] ASSEMBLY_THICKNESS | 0.5
+True
+[PASS] ASSEMBLY_OCCURRENCE_RuntimeSheetMetalPart | RuntimeSheetMetalPart
+True
+[PASS] ASSEMBLY_OCCURRENCE_RuntimeSheetMetalSubassembly | RuntimeSheetMetalSubassembly
+True
+[PASS] ASSEMBLY_ISSUE_COUNT | 0
+True
+STEP=OLDVERSIONS_EXCLUSION
+[PASS] OLDVERSIONS_EXCLUDED | rows=1
+True
+STEP=CANCEL_AND_ERROR_EVIDENCE
+CANCEL_STEP=OPEN_DOCUMENT
+CANCEL_STEP=OPEN_MAIN_WINDOW
+CANCEL_STEP=SET_OUTPUT
+CANCEL_STEP=OPEN_SCOPE
+CANCEL_STEP=SET_ROOT_KIND
+CANCEL_STEP=SET_FOLDER
+CANCEL_STEP=SET_SUBFOLDERS
+CANCEL_STEP=SET_SHEET_ONLY
+CANCEL_STEP=SCOPE_PREVIEW
+CANCEL_STEP=SCOPE_APPLY
+CANDIDATE_ROWS=1 SELECTED_ROWS=120
+CANCEL_STEP=START_EXPORT
+CANCEL_STEP=WAIT_CANCEL_ENABLED
+CANCEL_STEP=INVOKE_CANCEL
+[PASS] CANCEL_DETERMINISTIC | DXF export cancelled. 41 exported | 79 skipped | 0 failed
+True
+[PASS] CANCEL_NO_UNVERIFIED_OUTPUT | files=42 unverified=0
+True
+[PASS] CANCEL_LOG | C:\Users\iddj2\AppData\Local\ExpertExport\logs\ExpertExport-2026-12-26.log
+True
+[PASS] ADDIN_ACTIVATION_LOG | C:\Users\iddj2\AppData\Local\ExpertExport\logs\ExpertExport-2026-12-26.log
+STEP=PARTIAL_FAILURE_RUNTIME
+PARTIAL_BAD_PART_TRUNCATED=D:\www\ExpertExport-Remaining-Gates-20261226_001907\partial-fixture\BadPart.ipt
+CANDIDATE_ROWS=1 SELECTED_ROWS=2
+[PASS] PARTIAL_FAILURE_PRESERVED | DXF export complete. 1 exported | 0 skipped | 1 failed | 1 exported | 0 skipped | 1 failed | files=1
+True
+STEP=RETRY_BACKOFF_RUNTIME
+CANDIDATE_ROWS=1 SELECTED_ROWS=5
+[PASS] RETRY_BACKOFF_RUNTIME | DXF export complete. 5 exported | 0 skipped | 0 failed | files=5 | retry_log=True
+True
+STEP=ROLLBACK_RUNTIME
+CANDIDATE_ROWS=1 SELECTED_ROWS=1
+[PASS] ROLLBACK_RUNTIME | DXF export complete. 0 exported | 0 skipped | 1 failed | rollback_log=True | remaining=0
+True
+STEP=RUNTIME_FAILURE_EVIDENCE
+[PASS] ERROR_TAXONOMY_LOG | C:\Users\iddj2\AppData\Local\ExpertExport\logs\ExpertExport-2026-12-26.log
+[PASS] EXPORT_STACK_TRACE_RUNTIME | C:\Users\iddj2\AppData\Local\ExpertExport\logs\ExpertExport-2026-12-26.log
+SETTINGS_RESTORED=C:\Users\iddj2\AppData\Roaming\ExpertExport\settings.json
+[PASS] LOGGING_ENABLED | C:\Users\iddj2\AppData\Roaming\ExpertExport\settings.json
+[PASS] INVENTOR_VERSION | product=Autodesk Inventor 2027 year=2027 exe=C:\Program Files\Autodesk\Inventor 2027\Bin\Inventor.exe
+[PASS] INVENTOR_BITNESS | x64 | C:\Program Files\Autodesk\Inventor 2027\Bin\Inventor.exe
+[PASS] INVENTOR_EDITION | Professional
+[PASS] PLUGIN_REGISTRATION_LOADED | C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027\InventorExport.MainAddIn.dll
+[PASS] LOADED_BUILD_MATCH | 1DFC493EE8960BA2A0302E13EA0B53AB18C65D6C15C51A5A238A3000BC3B46D8
+[PASS] STA_COMPLIANCE | STA
+[PASS] MISSING_REFERENCE_ISSUE_COUNT | 3 | Candidates: 0 | Total quantity: 0 | Issues: 3 | Scanned files: 1 | Scope: Active Assembly Tree | Subfolders: No
+[PASS] ASSEMBLY_MISSING_REFERENCE_TEXT | EXPORT SCOPE PREVIEW Local export scope preview before export. No cloud or additional licenses. Scope root Active Document Active Assembly Tree Open Documents Selected Documents Folder Folder Assembly Trees Expansion No Expansion Direct Components Recursive Components Occurrence Unique Documents Every Occurrence Suppressed occurrences Exclude Include Max. depth Sheet-metal only Valid only Folder Selected documents: 0 Exclude external references Changed after Select a date Occurrence paths Thickness (mm) - Canonical (mm) Name Quantity Thickness Canonical (mm) Material Model state Occurrence External Path SELECTED DOCUMENTS SUMMARY AND ISSUES Candidates: 0 | Total quantity: 0 | Issues: 3 | Scanned files: 1 | Scope: Active Assembly Tree | Subfolders: No Missing or inaccessible referenced document: D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt [D:\www\ExpertExport-Remaining-Gates-20261226_001907\missing-reference-fixture\RuntimeSheetMetalAssembly.iam/RuntimeSheetMetalPart:1] (Missing or inaccessible referenced document: D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt (Assembly occurrence definition is inaccessible: Unexpected HRESULT has been returned from a call to a COM component.)) Missing or inaccessible referenced document: D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt [D:\www\ExpertExport-Remaining-Gates-20261226_001907\missing-reference-fixture\RuntimeSheetMetalAssembly.iam/RuntimeSheetMetalSubassembly:1/RuntimeSheetMetalPart:1] (Missing or inaccessible referenced document: D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt (Assembly occurrence definition is inaccessible: Unexpected HRESULT has been returned from a call to a COM component.)) Missing or inaccessible referenced document: D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt [D:\www\ExpertExport-Remaining-Gates-20261226_001907\missing-reference-fixture\RuntimeSheetMetalAssembly.iam/RuntimeSheetMetalPart:2] (Missing or inaccessible referenced document: D:\www\ExpertExport-Runtime-Fixtures-20261226_000347\RuntimeSheetMetalPart.ipt (Assembly occurrence definition is inaccessible: Unexpected HRESULT has been returned from a call to a COM component.)) Preview Apply to main list Close
+[PASS] ASSEMBLY_CANDIDATE_COUNT | 3
+[PASS] ASSEMBLY_TOTAL_QUANTITY | 3
+[PASS] ASSEMBLY_GRID_QUANTITY | 3 from 3 rows
+[PASS] ASSEMBLY_MATERIALS | Generic
+[PASS] ASSEMBLY_THICKNESS | 0.5
+[PASS] ASSEMBLY_OCCURRENCE_RuntimeSheetMetalPart | RuntimeSheetMetalPart
+[PASS] ASSEMBLY_OCCURRENCE_RuntimeSheetMetalSubassembly | RuntimeSheetMetalSubassembly
+[PASS] ASSEMBLY_ISSUE_COUNT | 0
+[PASS] OLDVERSIONS_EXCLUDED | rows=1
+[PASS] CANCEL_DETERMINISTIC | DXF export cancelled. 41 exported | 79 skipped | 0 failed
+[PASS] CANCEL_NO_UNVERIFIED_OUTPUT | files=42 unverified=0
+[PASS] CANCEL_LOG | C:\Users\iddj2\AppData\Local\ExpertExport\logs\ExpertExport-2026-12-26.log
+[PASS] ADDIN_ACTIVATION_LOG | C:\Users\iddj2\AppData\Local\ExpertExport\logs\ExpertExport-2026-12-26.log
+[PASS] PARTIAL_FAILURE_PRESERVED | DXF export complete. 1 exported | 0 skipped | 1 failed | 1 exported | 0 skipped | 1 failed | files=1
+[PASS] RETRY_BACKOFF_RUNTIME | DXF export complete. 5 exported | 0 skipped | 0 failed | files=5 | retry_log=True
+[PASS] ROLLBACK_RUNTIME | DXF export complete. 0 exported | 0 skipped | 1 failed | rollback_log=True | remaining=0
+[PASS] ERROR_TAXONOMY_LOG | C:\Users\iddj2\AppData\Local\ExpertExport\logs\ExpertExport-2026-12-26.log
+[PASS] EXPORT_STACK_TRACE_RUNTIME | C:\Users\iddj2\AppData\Local\ExpertExport\logs\ExpertExport-2026-12-26.log
+CLIPBOARD=UPDATED
+RESULT=PASS
+REMAINING_EXIT=0

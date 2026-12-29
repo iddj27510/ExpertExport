@@ -1,0 +1,15 @@
+UNAPPROVED_VERB_WARNING_ABSENT=True
+COMMAND=Cancel-ExpertExportJob|Alias
+COMMAND=Get-ExpertExportDoctor|Function
+COMMAND=Get-ExpertExportJob|Function
+COMMAND=Get-ExpertExportJobList|Function
+COMMAND=Reset-ExpertExportInterruptedJobs|Function
+COMMAND=Start-ExpertExportJob|Function
+COMMAND=Start-ExpertExportWorkflow|Function
+COMMAND=Stop-ExpertExportJob|Function
+COMMAND=Submit-ExpertExportJob|Alias
+COMMAND=Submit-ExpertExportWorkflow|Alias
+COMMAND=Test-ExpertExportJob|Function
+COMMAND=Verify-ExpertExportJob|Alias
+DOCTOR_READY=True
+RESULT=PASS

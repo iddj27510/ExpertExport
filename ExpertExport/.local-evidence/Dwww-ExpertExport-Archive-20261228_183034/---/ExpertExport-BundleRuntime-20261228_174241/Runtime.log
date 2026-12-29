@@ -1,0 +1,17 @@
+[1/10] Git i build
+SOURCE_CONTRACT=PASS | async collector, Project scope collector and Cancel automation ID verified
+WINDOWS_11_HOME=PASS | Microsoft Windows 11 Home
+BUILD_HASHES=PASS | MainAddIn=3614045056FF596118ECA43B7325B0DF71ABB9FE786FF45CFC6AC000FCCB13D1
+[2/10] Backup plugin foldera
+PLUGIN_BACKUP=PASS | D:\www\ExpertExport-Plugin-Backup-20261228_164247.zip
+[3/10] Deploy builda
+SQLITE_RUNTIME_FILES=PASS | provider, batteries, core and native e_sqlite3 are deployed
+DEPLOY=PASS | plugin=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027, sha256=3614045056FF596118ECA43B7325B0DF71ABB9FE786FF45CFC6AC000FCCB13D1
+[4/10] Inventor COM i fixture
+INVENTOR_START=PASS | pid=12148
+FIXTURE_TEMPLATE_COPY=PASS | C:\Program Files\Autodesk\Inventor 2027\Design Accelerator\en-US\models\FD-BellSpring-in.iptres -> D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164247\Workspace\RuntimeSheetMetalPart.ipt
+FIXTURE_TEMPLATE_COPY=PASS | C:\Program Files\Autodesk\Inventor 2027\Design Accelerator\models\FDCalcTemplIN.iam -> D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164247\Workspace\RuntimeSheetMetalSubassembly.iam
+FIXTURE_TEMPLATE_COPY=PASS | C:\Program Files\Autodesk\Inventor 2027\Design Accelerator\models\FDCalcTemplIN.iam -> D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164247\Workspace\RuntimeSheetMetalAssembly.iam
+FIXTURES=PASS | part=D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164247\Workspace\RuntimeSheetMetalPart.ipt, assembly=D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164247\Workspace\RuntimeSheetMetalAssembly.iam
+[5/10] Otvaranje assembly i provera add-in-a
+

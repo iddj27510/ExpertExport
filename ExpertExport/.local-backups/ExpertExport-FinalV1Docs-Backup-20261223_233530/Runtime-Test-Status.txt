@@ -1,0 +1,103 @@
+EXPERT EXPORT - RUNTIME TEST STATUS
+Updated: 2026-12-23
+Current source version: v0.8.13 published prerelease
+Release tag: v0.8.13
+Release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.13
+Runtime state: V0.8.13 INVENTOR 2027 / WINDOWS 11 PASS; PHASE 1 RUNTIME=PENDING; PHASE 1 INSTALLER SMOKE=PASS; PHASE 1 MSI LIFECYCLE=PASS; 2022-2026 MATRIX NOT RUN
+
+CURRENT V0.8.13 ACCEPTANCE
+- Windows Release build: PASS.
+- Engine tests: PASS.
+- UI tests: PASS.
+- Task #53 Inventor 2027 runtime: PASS; crash smoke and telemetry summary updated while network delivery remained disabled.
+- Phase 6 source: PASS.
+- Phase 6 Inventor 2027 runtime: PASS.
+- Installer contract: PASS.
+- Installer smoke: PASS.
+- MSI lifecycle: PASS in isolated test mode.
+- Release package: PASS.
+- Release asset hashes: PASS.
+- Canonical release evidence: documents/testing/v0.8.13-Release-Evidence-20261223.md.
+- Full gate report: handover/evidence/v0.8.13/Full-Gates-Report.txt.
+
+TASK STATUS
+- Task #48: COMMITTED_BUILD_TEST_PASS_RUNTIME_PENDING.
+- Task #49: COMMITTED_BUILD_TEST_PASS_RUNTIME_PENDING. Windows required V1 gate PASS; Engine 798/798, UI 123/123, failed=0, notExecuted=0. Performance gate PASS 1/1; UIAutomation gate PASS 5/5; Installer contract PASS; Installer Smoke PASS; isolated MSI lifecycle PASS. Inventor/CLI runtime PENDING_PRO_LICENSE.
+- Task #50: PASS_WITH_DOCUMENTED_PLATFORM_LIMIT.
+- Task #51 local diagnostic logging: PASS.
+- Task #52 local crash/error reporting: COMPLETE; Inventor 2027 runtime PASS.
+- Task #53 telemetry engineering and Inventor 2027 runtime: PASS.
+- Task #53 as a whole: PARTIAL_PASS pending legal Level 1 approval, approved $0 anonymous receiver/transport, and receiver retention/security/DPA/cross-border transfer approval.
+- Telemetry network delivery: DISABLED.
+
+TASK 49 WINDOWS V1 ACCEPTANCE
+- Timestamp: 2026-12-23T21:45:28Z.
+- Build: PASS.
+- Engine tests: PASS, 798/798.
+- UI tests: PASS, 123/123.
+- Required TRX: failed=0, notExecuted=0.
+- Cobertura baseline: Engine line 0.8238, branch 0.6987; UI line 0.2068, branch 0.1468.
+- Evidence: D:\www\---\ExpertExport-Group5Tests-20261223_224404\v1.
+- Performance gate: PASS, 1/1, failed=0, notExecuted=0.
+- Performance evidence: D:\www\ExpertExport-Group5Tests-20261223_222454\performance\performance.trx.
+- UIAutomation gate: PASS, 5/5, failed=0, notExecuted=0.
+- UIAutomation evidence: D:\www\ExpertExport-Group5Tests-20261223_222732\ui-automation\uiautomation.trx.
+- Installer contract: PASS; evidence D:\www\ExpertExport-Group5Tests-20261223_223246\installer-contract.log.
+- Installer Smoke: PASS; evidence D:\www\ExpertExport-Group5Tests-20261223_223246\installer_smoke.log.
+- MSI lifecycle: PASS in isolated test mode; evidence D:\www\---\ExpertExport-Group5Tests-20261223_224404\msi_lifecycle.log; summary D:\www\---\ExpertExport-Group5Tests-20261223_224404\Summary.json.
+- Inventor/CLI runtime: PASS; Phase 16 Inventor 2027 evidence is recorded below.
+
+PHASE 16 INVENTOR 2027 RUNTIME
+- Timestamp: 2026-12-23T22:28:51Z.
+- Result: PASS.
+- Framework: net10.0-windows.
+- Inventor: 2027; Vault=NOT_INSTALLED.
+- Positive DXF, STEP and PDF exports: PASS.
+- Missing-reference STEP and PDF exports: PASS; E_MISSING_REFERENCES; zero output files.
+- Dependency diagnostics: PASS for DXF, STEP and PDF positive and missing-reference paths.
+- Activation log: C:\Users\iddj2\AppData\Local\ExpertExport\logs\ExpertExport-2026-12-23.log; Activate: PASS.
+- Report: D:\www\ExpertExport-Phase16-Runtime-Report-Inventor2027-20261223_232851.txt.
+- Report SHA256: 8B41BCD3465D3A2A564C74FF685A213A2B9CFA4CACE20C43A5175F60E9B0FDB3.
+- Evidence: D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_232851.
+- Verifier SHA256: 7DAB3969A4ADA11598D4EC90A1D53FAD55DBA9D2A8AE63F0D6A816AA9B8C153B.
+- Deployed MainAddIn SHA256: 30FC955124944414320CFB42CB82F1AEB0FEB31F079BDA53AB444FE037D50C23.
+- Harness hardening: fresh Inventor process before runtime verification; canonical daily activation-log path.
+
+PUBLISHED ASSETS
+- Release ZIP SHA256: B9432BF7D91793A827DACD88C0DF54FF9455398D653884E5E5E2CF31F2BF64E1
+- EXE SHA256: 38EAF0CB401AFAAC50EBCC077E3FACADBD48FC94BADC6AE4BC0E94ECDD2DB9C7
+- MSI SHA256: E1DE9BC0162D2726430642932D946BDBA27D5E29B3E6163823D264D0128810C4
+- Release commit: 3b7d80d69a0629c2a5e4a780744a90ce70ab6ec5
+- Publication evidence: documents/releases/v0.8.13/Publication-20261223.md
+
+RUNTIME EVIDENCE
+- Phase 6 source summary: handover/evidence/v0.8.13/Phase6-Source-Summary.json
+- Phase 6 runtime summary: handover/evidence/v0.8.13/Phase6-Runtime-Summary.json
+- Deployed MainAddIn SHA256: 444CAF139B35BF06E1009F801F7DF98249653CAD69B0CB69617B30F0517455DF
+- Deployed version: 0.8.13.0
+
+COMPATIBILITY LIMITS
+- Inventor 2027 on Windows 11: runtime-verified for the immutable v0.8.13 release line only.
+- Phase 16 Inventor 2027 runtime for Tasks 48 and 49 source: PASS; broader Phase 1 runtime remains pending.
+- Inventor 2022-2026 runtime: NOT RUN; build targets only.
+- Windows 10 runtime: NOT RUN; not claimed.
+- Apprentice Server installed branch: NOT RUN; not claimed.
+- Production signing: NOT COMPLETE; published EXE/MSI are development self-signed.
+- Production MSI lifecycle: NOT CLAIMED; isolated test-mode lifecycle passed.
+- Autodesk submission: NOT PERFORMED.
+- GitHub Actions: BLOCKED by account billing/spending limits.
+
+RELEASE BOUNDARY
+- v0.8.13 is a published prerelease; tag, release and assets are immutable.
+- Development-signed EXE/MSI may trigger SmartScreen or enterprise policy warnings. Verify SHA256SUMS.txt.
+- No new tag, release or installer publication is authorized without a new version, fresh gates and explicit approval.
+
+EVIDENCE POLICY
+- Do not claim an unexecuted, skipped or failed Windows gate as PASS.
+- Build PASS is not runtime proof.
+- Required V1 tests pass only when total > 0, failed = 0 and notExecuted = 0.
+- Inventor runtime NotExecuted is PENDING, never PASS.
+- Coverage threshold is not set before the first measured Cobertura baseline.
+- Inventor 2022-2026 must not be described as runtime-verified.
+- Production signing must not be claimed from the development certificate.
+- Telemetry network delivery must remain disabled until all external approvals are recorded.

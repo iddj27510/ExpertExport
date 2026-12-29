@@ -1,0 +1,1652 @@
+﻿2026-12-23 22:33:54.896   Log opened. (Time zone: UTC+01:00)
+2026-12-23 22:33:54.896   Setup version: Inno Setup version 6.7.3
+2026-12-23 22:33:54.896   Original Setup EXE: D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.8.13-Smoke-20261223-223315.exe
+2026-12-23 22:33:54.896   Setup command line: /SL5="$1DB0904,23781462,838656,D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.8.13-Smoke-20261223-223315.exe" /VERYSILENT /CURRENTUSER /DIR=D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins /EXPERTEXPORTTESTMODE /LOG=D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\fresh-install.log
+2026-12-23 22:33:54.896   Windows version: 10.0.26300
+2026-12-23 22:33:54.896   Windows architecture: x64 (64-bit)
+2026-12-23 22:33:54.896   Machine types supported by system: x86 x64
+2026-12-23 22:33:54.896   User privileges: Administrative
+2026-12-23 22:33:54.898   Administrative install mode: No
+2026-12-23 22:33:54.898   Install mode root key: HKEY_CURRENT_USER
+2026-12-23 22:33:54.898   64-bit install mode: Yes
+2026-12-23 22:33:54.898   RedirectionGuard status for current process: Enabled in enforcing mode
+2026-12-23 22:33:54.900   Created protected temporary directory: C:\Users\iddj2\AppData\Local\Temp\is-AJENS1Y1IX.tmp
+2026-12-23 22:33:54.904   Installation detection: exists=False; version=; scope=unknown; action=install; inconsistent=False; repairNeeded=False
+2026-12-23 22:33:55.033   Found 171 files to register with RestartManager.
+2026-12-23 22:33:55.033   Calling RestartManager's RmGetList.
+2026-12-23 22:33:55.044   RmGetList finished successfully.
+2026-12-23 22:33:55.044   RestartManager found no applications using one of our files.
+2026-12-23 22:33:55.047   Starting the installation process.
+2026-12-23 22:33:55.049   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022
+2026-12-23 22:33:55.050   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\en
+2026-12-23 22:33:55.050   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023
+2026-12-23 22:33:55.050   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\en
+2026-12-23 22:33:55.050   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024
+2026-12-23 22:33:55.050   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\en
+2026-12-23 22:33:55.050   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025
+2026-12-23 22:33:55.050   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\en
+2026-12-23 22:33:55.050   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026
+2026-12-23 22:33:55.050   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\en
+2026-12-23 22:33:55.051   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027
+2026-12-23 22:33:55.051   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\en
+2026-12-23 22:33:55.051   Directory for uninstall files: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins
+2026-12-23 22:33:55.051   Creating new uninstall log: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\unins000.dat
+2026-12-23 22:33:55.059   -- File entry --
+2026-12-23 22:33:55.060   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\unins000.exe
+2026-12-23 22:33:55.060   Non-default bitness: 32-bit
+2026-12-23 22:33:55.067   Time stamp of our file: 2026-12-23 22:33:49.585
+2026-12-23 22:33:55.067   Installing the file.
+2026-12-23 22:33:55.117   Successfully installed the file.
+2026-12-23 22:33:55.117   -- File entry --
+2026-12-23 22:33:55.117   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\CommunityToolkit.Mvvm.dll
+2026-12-23 22:33:55.117   Time stamp of our file: 2024-09-18 12:52:00.000
+2026-12-23 22:33:55.117   Installing the file.
+2026-12-23 22:33:55.221   Successfully installed the file.
+2026-12-23 22:33:55.221   -- File entry --
+2026-12-23 22:33:55.221   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\InventorExport.Core.dll
+2026-12-23 22:33:55.222   Time stamp of our file: 2026-12-23 09:12:40.000
+2026-12-23 22:33:55.222   Installing the file.
+2026-12-23 22:33:55.556   Successfully installed the file.
+2026-12-23 22:33:55.556   -- File entry --
+2026-12-23 22:33:55.556   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\InventorExport.Core.xml
+2026-12-23 22:33:55.556   Time stamp of our file: 2026-12-23 09:12:40.000
+2026-12-23 22:33:55.556   Installing the file.
+2026-12-23 22:33:55.574   Successfully installed the file.
+2026-12-23 22:33:55.574   -- File entry --
+2026-12-23 22:33:55.574   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\InventorExport.Engines.dll
+2026-12-23 22:33:55.574   Time stamp of our file: 2026-12-23 09:12:40.000
+2026-12-23 22:33:55.574   Installing the file.
+2026-12-23 22:33:55.706   Successfully installed the file.
+2026-12-23 22:33:55.706   -- File entry --
+2026-12-23 22:33:55.706   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\InventorExport.Engines.xml
+2026-12-23 22:33:55.706   Time stamp of our file: 2026-12-23 09:12:40.000
+2026-12-23 22:33:55.706   Installing the file.
+2026-12-23 22:33:55.720   Successfully installed the file.
+2026-12-23 22:33:55.720   -- File entry --
+2026-12-23 22:33:55.720   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\InventorExport.MainAddIn.dll
+2026-12-23 22:33:55.721   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:55.721   Installing the file.
+2026-12-23 22:33:56.652   Successfully installed the file.
+2026-12-23 22:33:56.652   -- File entry --
+2026-12-23 22:33:56.652   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\InventorExport.MainAddIn.xml
+2026-12-23 22:33:56.652   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:56.652   Installing the file.
+2026-12-23 22:33:56.654   Successfully installed the file.
+2026-12-23 22:33:56.654   -- File entry --
+2026-12-23 22:33:56.654   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\InventorExport.UI.dll
+2026-12-23 22:33:56.654   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:56.654   Installing the file.
+2026-12-23 22:33:57.091   Successfully installed the file.
+2026-12-23 22:33:57.091   -- File entry --
+2026-12-23 22:33:57.091   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\InventorExport.UI.xml
+2026-12-23 22:33:57.091   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:57.091   Installing the file.
+2026-12-23 22:33:57.110   Successfully installed the file.
+2026-12-23 22:33:57.110   -- File entry --
+2026-12-23 22:33:57.110   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\Microsoft.Bcl.AsyncInterfaces.dll
+2026-12-23 22:33:57.110   Time stamp of our file: 2023-10-31 16:00:18.000
+2026-12-23 22:33:57.110   Installing the file.
+2026-12-23 22:33:57.129   Successfully installed the file.
+2026-12-23 22:33:57.129   -- File entry --
+2026-12-23 22:33:57.130   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\Microsoft.Data.Sqlite.dll
+2026-12-23 22:33:57.130   Time stamp of our file: 2026-08-22 16:53:48.000
+2026-12-23 22:33:57.130   Installing the file.
+2026-12-23 22:33:57.182   Successfully installed the file.
+2026-12-23 22:33:57.182   -- File entry --
+2026-12-23 22:33:57.182   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\Newtonsoft.Json.dll
+2026-12-23 22:33:57.182   Time stamp of our file: 2023-03-08 08:09:56.000
+2026-12-23 22:33:57.182   Installing the file.
+2026-12-23 22:33:57.242   Successfully installed the file.
+2026-12-23 22:33:57.242   -- File entry --
+2026-12-23 22:33:57.242   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\SQLitePCLRaw.batteries_v2.dll
+2026-12-23 22:33:57.242   Time stamp of our file: 2026-07-14 20:02:14.000
+2026-12-23 22:33:57.242   Installing the file.
+2026-12-23 22:33:57.265   Successfully installed the file.
+2026-12-23 22:33:57.265   -- File entry --
+2026-12-23 22:33:57.265   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\SQLitePCLRaw.core.dll
+2026-12-23 22:33:57.265   Time stamp of our file: 2026-07-14 20:01:50.000
+2026-12-23 22:33:57.265   Installing the file.
+2026-12-23 22:33:57.288   Successfully installed the file.
+2026-12-23 22:33:57.288   -- File entry --
+2026-12-23 22:33:57.289   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\SQLitePCLRaw.provider.dynamic_cdecl.dll
+2026-12-23 22:33:57.289   Time stamp of our file: 2026-07-14 20:01:54.000
+2026-12-23 22:33:57.289   Installing the file.
+2026-12-23 22:33:57.320   Successfully installed the file.
+2026-12-23 22:33:57.320   -- File entry --
+2026-12-23 22:33:57.320   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\System.Buffers.dll
+2026-12-23 22:33:57.320   Time stamp of our file: 2020-02-19 11:05:18.000
+2026-12-23 22:33:57.320   Installing the file.
+2026-12-23 22:33:57.337   Successfully installed the file.
+2026-12-23 22:33:57.337   -- File entry --
+2026-12-23 22:33:57.337   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\System.ComponentModel.Annotations.dll
+2026-12-23 22:33:57.338   Time stamp of our file: 2018-05-15 14:29:36.000
+2026-12-23 22:33:57.338   Installing the file.
+2026-12-23 22:33:57.359   Successfully installed the file.
+2026-12-23 22:33:57.359   -- File entry --
+2026-12-23 22:33:57.359   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\System.Memory.dll
+2026-12-23 22:33:57.359   Time stamp of our file: 2022-05-08 04:31:02.000
+2026-12-23 22:33:57.359   Installing the file.
+2026-12-23 22:33:57.415   Successfully installed the file.
+2026-12-23 22:33:57.415   -- File entry --
+2026-12-23 22:33:57.416   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\System.Numerics.Vectors.dll
+2026-12-23 22:33:57.416   Time stamp of our file: 2018-05-15 14:29:44.000
+2026-12-23 22:33:57.416   Installing the file.
+2026-12-23 22:33:57.756   Successfully installed the file.
+2026-12-23 22:33:57.756   -- File entry --
+2026-12-23 22:33:57.756   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\System.Runtime.CompilerServices.Unsafe.dll
+2026-12-23 22:33:57.757   Time stamp of our file: 2021-10-23 00:40:18.000
+2026-12-23 22:33:57.757   Installing the file.
+2026-12-23 22:33:57.768   Successfully installed the file.
+2026-12-23 22:33:57.768   -- File entry --
+2026-12-23 22:33:57.768   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\System.Threading.Tasks.Extensions.dll
+2026-12-23 22:33:57.769   Time stamp of our file: 2020-02-19 11:05:18.000
+2026-12-23 22:33:57.769   Installing the file.
+2026-12-23 22:33:57.831   Successfully installed the file.
+2026-12-23 22:33:57.831   -- File entry --
+2026-12-23 22:33:57.831   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\cs\InventorExport.UI.resources.dll
+2026-12-23 22:33:57.831   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:57.831   Installing the file.
+2026-12-23 22:33:57.831   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\cs
+2026-12-23 22:33:57.873   Successfully installed the file.
+2026-12-23 22:33:57.873   -- File entry --
+2026-12-23 22:33:57.874   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\de\InventorExport.UI.resources.dll
+2026-12-23 22:33:57.875   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:57.875   Installing the file.
+2026-12-23 22:33:57.875   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\de
+2026-12-23 22:33:57.890   Successfully installed the file.
+2026-12-23 22:33:57.890   -- File entry --
+2026-12-23 22:33:57.890   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\es\InventorExport.UI.resources.dll
+2026-12-23 22:33:57.890   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:57.890   Installing the file.
+2026-12-23 22:33:57.890   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\es
+2026-12-23 22:33:57.892   Successfully installed the file.
+2026-12-23 22:33:57.892   -- File entry --
+2026-12-23 22:33:57.892   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\fr\InventorExport.UI.resources.dll
+2026-12-23 22:33:57.892   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:57.892   Installing the file.
+2026-12-23 22:33:57.892   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\fr
+2026-12-23 22:33:57.904   Successfully installed the file.
+2026-12-23 22:33:57.904   -- File entry --
+2026-12-23 22:33:57.904   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\it\InventorExport.UI.resources.dll
+2026-12-23 22:33:57.904   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:57.904   Installing the file.
+2026-12-23 22:33:57.904   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\it
+2026-12-23 22:33:57.906   Successfully installed the file.
+2026-12-23 22:33:57.906   -- File entry --
+2026-12-23 22:33:57.906   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\ja\InventorExport.UI.resources.dll
+2026-12-23 22:33:57.906   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:57.906   Installing the file.
+2026-12-23 22:33:57.906   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\ja
+2026-12-23 22:33:57.916   Successfully installed the file.
+2026-12-23 22:33:57.916   -- File entry --
+2026-12-23 22:33:57.917   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\ko\InventorExport.UI.resources.dll
+2026-12-23 22:33:57.917   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:57.917   Installing the file.
+2026-12-23 22:33:57.917   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\ko
+2026-12-23 22:33:57.918   Successfully installed the file.
+2026-12-23 22:33:57.918   -- File entry --
+2026-12-23 22:33:57.918   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\pl\InventorExport.UI.resources.dll
+2026-12-23 22:33:57.919   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:57.919   Installing the file.
+2026-12-23 22:33:57.919   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\pl
+2026-12-23 22:33:57.920   Successfully installed the file.
+2026-12-23 22:33:57.920   -- File entry --
+2026-12-23 22:33:57.920   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\pt-BR\InventorExport.UI.resources.dll
+2026-12-23 22:33:57.920   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:57.920   Installing the file.
+2026-12-23 22:33:57.920   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\pt-BR
+2026-12-23 22:33:57.922   Successfully installed the file.
+2026-12-23 22:33:57.922   -- File entry --
+2026-12-23 22:33:57.922   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\ru\InventorExport.UI.resources.dll
+2026-12-23 22:33:57.922   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:57.922   Installing the file.
+2026-12-23 22:33:57.922   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\ru
+2026-12-23 22:33:57.933   Successfully installed the file.
+2026-12-23 22:33:57.933   -- File entry --
+2026-12-23 22:33:57.933   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\runtimes\win-x64\native\e_sqlite3.dll
+2026-12-23 22:33:57.933   Time stamp of our file: 2026-07-07 03:11:30.000
+2026-12-23 22:33:57.933   Installing the file.
+2026-12-23 22:33:57.933   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\runtimes
+2026-12-23 22:33:57.933   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\runtimes\win-x64
+2026-12-23 22:33:57.934   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\runtimes\win-x64\native
+2026-12-23 22:33:57.979   Successfully installed the file.
+2026-12-23 22:33:57.979   -- File entry --
+2026-12-23 22:33:57.979   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\sr-Latn-RS\InventorExport.UI.resources.dll
+2026-12-23 22:33:57.979   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:57.979   Installing the file.
+2026-12-23 22:33:57.979   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\sr-Latn-RS
+2026-12-23 22:33:57.992   Successfully installed the file.
+2026-12-23 22:33:57.992   -- File entry --
+2026-12-23 22:33:57.993   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\zh-CN\InventorExport.UI.resources.dll
+2026-12-23 22:33:57.993   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:57.993   Installing the file.
+2026-12-23 22:33:57.994   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\zh-CN
+2026-12-23 22:33:58.007   Successfully installed the file.
+2026-12-23 22:33:58.007   -- File entry --
+2026-12-23 22:33:58.007   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\zh-TW\InventorExport.UI.resources.dll
+2026-12-23 22:33:58.007   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:58.007   Installing the file.
+2026-12-23 22:33:58.007   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\zh-TW
+2026-12-23 22:33:58.008   Successfully installed the file.
+2026-12-23 22:33:58.008   -- File entry --
+2026-12-23 22:33:58.010   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\ExpertExport.Inventor.addin
+2026-12-23 22:33:58.010   Time stamp of our file: 2026-12-18 21:19:56.000
+2026-12-23 22:33:58.010   Installing the file.
+2026-12-23 22:33:58.014   Successfully installed the file.
+2026-12-23 22:33:58.014   -- File entry --
+2026-12-23 22:33:58.014   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2022\ExpertExport.version
+2026-12-23 22:33:58.014   Time stamp of our file: 2026-12-23 09:01:06.000
+2026-12-23 22:33:58.014   Installing the file.
+2026-12-23 22:33:58.017   Successfully installed the file.
+2026-12-23 22:33:58.017   -- File entry --
+2026-12-23 22:33:58.017   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\CommunityToolkit.Mvvm.dll
+2026-12-23 22:33:58.017   Time stamp of our file: 2024-09-18 12:52:00.000
+2026-12-23 22:33:58.017   Installing the file.
+2026-12-23 22:33:58.129   Successfully installed the file.
+2026-12-23 22:33:58.129   -- File entry --
+2026-12-23 22:33:58.130   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\InventorExport.Core.dll
+2026-12-23 22:33:58.130   Time stamp of our file: 2026-12-23 09:12:40.000
+2026-12-23 22:33:58.130   Installing the file.
+2026-12-23 22:33:58.372   Successfully installed the file.
+2026-12-23 22:33:58.372   -- File entry --
+2026-12-23 22:33:58.373   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\InventorExport.Core.xml
+2026-12-23 22:33:58.374   Time stamp of our file: 2026-12-23 09:12:40.000
+2026-12-23 22:33:58.374   Installing the file.
+2026-12-23 22:33:58.394   Successfully installed the file.
+2026-12-23 22:33:58.394   -- File entry --
+2026-12-23 22:33:58.395   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\InventorExport.Engines.dll
+2026-12-23 22:33:58.395   Time stamp of our file: 2026-12-23 09:12:40.000
+2026-12-23 22:33:58.395   Installing the file.
+2026-12-23 22:33:58.622   Successfully installed the file.
+2026-12-23 22:33:58.622   -- File entry --
+2026-12-23 22:33:58.622   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\InventorExport.Engines.xml
+2026-12-23 22:33:58.622   Time stamp of our file: 2026-12-23 09:12:40.000
+2026-12-23 22:33:58.622   Installing the file.
+2026-12-23 22:33:58.648   Successfully installed the file.
+2026-12-23 22:33:58.648   -- File entry --
+2026-12-23 22:33:58.648   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\InventorExport.MainAddIn.dll
+2026-12-23 22:33:58.649   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:58.649   Installing the file.
+2026-12-23 22:33:59.588   Successfully installed the file.
+2026-12-23 22:33:59.588   -- File entry --
+2026-12-23 22:33:59.589   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\InventorExport.MainAddIn.xml
+2026-12-23 22:33:59.589   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:59.589   Installing the file.
+2026-12-23 22:33:59.592   Successfully installed the file.
+2026-12-23 22:33:59.592   -- File entry --
+2026-12-23 22:33:59.593   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\InventorExport.UI.dll
+2026-12-23 22:33:59.593   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:33:59.593   Installing the file.
+2026-12-23 22:34:00.041   Successfully installed the file.
+2026-12-23 22:34:00.041   -- File entry --
+2026-12-23 22:34:00.042   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\InventorExport.UI.xml
+2026-12-23 22:34:00.042   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.042   Installing the file.
+2026-12-23 22:34:00.060   Successfully installed the file.
+2026-12-23 22:34:00.060   -- File entry --
+2026-12-23 22:34:00.061   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\Microsoft.Bcl.AsyncInterfaces.dll
+2026-12-23 22:34:00.061   Time stamp of our file: 2023-10-31 16:00:18.000
+2026-12-23 22:34:00.061   Installing the file.
+2026-12-23 22:34:00.122   Successfully installed the file.
+2026-12-23 22:34:00.122   -- File entry --
+2026-12-23 22:34:00.123   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\Microsoft.Data.Sqlite.dll
+2026-12-23 22:34:00.123   Time stamp of our file: 2026-08-22 16:53:48.000
+2026-12-23 22:34:00.123   Installing the file.
+2026-12-23 22:34:00.125   Successfully installed the file.
+2026-12-23 22:34:00.125   -- File entry --
+2026-12-23 22:34:00.125   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\Newtonsoft.Json.dll
+2026-12-23 22:34:00.125   Time stamp of our file: 2023-03-08 08:09:56.000
+2026-12-23 22:34:00.125   Installing the file.
+2026-12-23 22:34:00.130   Successfully installed the file.
+2026-12-23 22:34:00.130   -- File entry --
+2026-12-23 22:34:00.130   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\SQLitePCLRaw.batteries_v2.dll
+2026-12-23 22:34:00.130   Time stamp of our file: 2026-07-14 20:02:14.000
+2026-12-23 22:34:00.131   Installing the file.
+2026-12-23 22:34:00.131   Successfully installed the file.
+2026-12-23 22:34:00.131   -- File entry --
+2026-12-23 22:34:00.131   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\SQLitePCLRaw.core.dll
+2026-12-23 22:34:00.131   Time stamp of our file: 2026-07-14 20:01:50.000
+2026-12-23 22:34:00.131   Installing the file.
+2026-12-23 22:34:00.132   Successfully installed the file.
+2026-12-23 22:34:00.132   -- File entry --
+2026-12-23 22:34:00.133   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\SQLitePCLRaw.provider.dynamic_cdecl.dll
+2026-12-23 22:34:00.133   Time stamp of our file: 2026-07-14 20:01:54.000
+2026-12-23 22:34:00.133   Installing the file.
+2026-12-23 22:34:00.135   Successfully installed the file.
+2026-12-23 22:34:00.135   -- File entry --
+2026-12-23 22:34:00.135   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\System.Buffers.dll
+2026-12-23 22:34:00.135   Time stamp of our file: 2020-02-19 11:05:18.000
+2026-12-23 22:34:00.135   Installing the file.
+2026-12-23 22:34:00.137   Successfully installed the file.
+2026-12-23 22:34:00.137   -- File entry --
+2026-12-23 22:34:00.138   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\System.ComponentModel.Annotations.dll
+2026-12-23 22:34:00.138   Time stamp of our file: 2018-05-15 14:29:36.000
+2026-12-23 22:34:00.138   Installing the file.
+2026-12-23 22:34:00.140   Successfully installed the file.
+2026-12-23 22:34:00.140   -- File entry --
+2026-12-23 22:34:00.141   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\System.Memory.dll
+2026-12-23 22:34:00.141   Time stamp of our file: 2022-05-08 04:31:02.000
+2026-12-23 22:34:00.141   Installing the file.
+2026-12-23 22:34:00.143   Successfully installed the file.
+2026-12-23 22:34:00.143   -- File entry --
+2026-12-23 22:34:00.143   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\System.Numerics.Vectors.dll
+2026-12-23 22:34:00.143   Time stamp of our file: 2018-05-15 14:29:44.000
+2026-12-23 22:34:00.143   Installing the file.
+2026-12-23 22:34:00.145   Successfully installed the file.
+2026-12-23 22:34:00.145   -- File entry --
+2026-12-23 22:34:00.146   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\System.Runtime.CompilerServices.Unsafe.dll
+2026-12-23 22:34:00.146   Time stamp of our file: 2021-10-23 00:40:18.000
+2026-12-23 22:34:00.146   Installing the file.
+2026-12-23 22:34:00.150   Successfully installed the file.
+2026-12-23 22:34:00.150   -- File entry --
+2026-12-23 22:34:00.151   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\System.Threading.Tasks.Extensions.dll
+2026-12-23 22:34:00.151   Time stamp of our file: 2020-02-19 11:05:18.000
+2026-12-23 22:34:00.151   Installing the file.
+2026-12-23 22:34:00.152   Successfully installed the file.
+2026-12-23 22:34:00.152   -- File entry --
+2026-12-23 22:34:00.152   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\cs\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.152   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.152   Installing the file.
+2026-12-23 22:34:00.152   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\cs
+2026-12-23 22:34:00.153   Successfully installed the file.
+2026-12-23 22:34:00.153   -- File entry --
+2026-12-23 22:34:00.154   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\de\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.154   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.154   Installing the file.
+2026-12-23 22:34:00.155   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\de
+2026-12-23 22:34:00.157   Successfully installed the file.
+2026-12-23 22:34:00.158   -- File entry --
+2026-12-23 22:34:00.158   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\es\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.159   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.159   Installing the file.
+2026-12-23 22:34:00.159   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\es
+2026-12-23 22:34:00.188   Successfully installed the file.
+2026-12-23 22:34:00.189   -- File entry --
+2026-12-23 22:34:00.189   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\fr\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.190   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.190   Installing the file.
+2026-12-23 22:34:00.190   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\fr
+2026-12-23 22:34:00.193   Successfully installed the file.
+2026-12-23 22:34:00.193   -- File entry --
+2026-12-23 22:34:00.193   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\it\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.193   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.193   Installing the file.
+2026-12-23 22:34:00.193   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\it
+2026-12-23 22:34:00.205   Successfully installed the file.
+2026-12-23 22:34:00.205   -- File entry --
+2026-12-23 22:34:00.206   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\ja\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.206   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.206   Installing the file.
+2026-12-23 22:34:00.207   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\ja
+2026-12-23 22:34:00.209   Successfully installed the file.
+2026-12-23 22:34:00.210   -- File entry --
+2026-12-23 22:34:00.210   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\ko\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.211   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.211   Installing the file.
+2026-12-23 22:34:00.211   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\ko
+2026-12-23 22:34:00.236   Successfully installed the file.
+2026-12-23 22:34:00.237   -- File entry --
+2026-12-23 22:34:00.237   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\pl\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.238   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.238   Installing the file.
+2026-12-23 22:34:00.238   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\pl
+2026-12-23 22:34:00.255   Successfully installed the file.
+2026-12-23 22:34:00.255   -- File entry --
+2026-12-23 22:34:00.257   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\pt-BR\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.257   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.258   Installing the file.
+2026-12-23 22:34:00.258   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\pt-BR
+2026-12-23 22:34:00.296   Successfully installed the file.
+2026-12-23 22:34:00.296   -- File entry --
+2026-12-23 22:34:00.297   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\ru\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.297   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.297   Installing the file.
+2026-12-23 22:34:00.298   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\ru
+2026-12-23 22:34:00.301   Successfully installed the file.
+2026-12-23 22:34:00.301   -- File entry --
+2026-12-23 22:34:00.301   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\runtimes\win-x64\native\e_sqlite3.dll
+2026-12-23 22:34:00.302   Time stamp of our file: 2026-07-07 03:11:30.000
+2026-12-23 22:34:00.302   Installing the file.
+2026-12-23 22:34:00.302   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\runtimes
+2026-12-23 22:34:00.303   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\runtimes\win-x64
+2026-12-23 22:34:00.304   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\runtimes\win-x64\native
+2026-12-23 22:34:00.314   Successfully installed the file.
+2026-12-23 22:34:00.314   -- File entry --
+2026-12-23 22:34:00.315   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\sr-Latn-RS\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.315   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.315   Installing the file.
+2026-12-23 22:34:00.315   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\sr-Latn-RS
+2026-12-23 22:34:00.319   Successfully installed the file.
+2026-12-23 22:34:00.319   -- File entry --
+2026-12-23 22:34:00.320   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\zh-CN\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.320   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.320   Installing the file.
+2026-12-23 22:34:00.320   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\zh-CN
+2026-12-23 22:34:00.323   Successfully installed the file.
+2026-12-23 22:34:00.323   -- File entry --
+2026-12-23 22:34:00.323   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\zh-TW\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.324   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.324   Installing the file.
+2026-12-23 22:34:00.324   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\zh-TW
+2026-12-23 22:34:00.356   Successfully installed the file.
+2026-12-23 22:34:00.356   -- File entry --
+2026-12-23 22:34:00.356   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\ExpertExport.Inventor.addin
+2026-12-23 22:34:00.356   Time stamp of our file: 2026-12-18 21:19:56.000
+2026-12-23 22:34:00.356   Installing the file.
+2026-12-23 22:34:00.357   Successfully installed the file.
+2026-12-23 22:34:00.357   -- File entry --
+2026-12-23 22:34:00.358   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2023\ExpertExport.version
+2026-12-23 22:34:00.358   Time stamp of our file: 2026-12-23 09:01:06.000
+2026-12-23 22:34:00.358   Installing the file.
+2026-12-23 22:34:00.360   Successfully installed the file.
+2026-12-23 22:34:00.361   -- File entry --
+2026-12-23 22:34:00.361   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\CommunityToolkit.Mvvm.dll
+2026-12-23 22:34:00.362   Time stamp of our file: 2024-09-18 12:52:00.000
+2026-12-23 22:34:00.362   Installing the file.
+2026-12-23 22:34:00.364   Successfully installed the file.
+2026-12-23 22:34:00.364   -- File entry --
+2026-12-23 22:34:00.364   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\InventorExport.Core.dll
+2026-12-23 22:34:00.364   Time stamp of our file: 2026-12-23 09:12:40.000
+2026-12-23 22:34:00.364   Installing the file.
+2026-12-23 22:34:00.365   Successfully installed the file.
+2026-12-23 22:34:00.365   -- File entry --
+2026-12-23 22:34:00.365   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\InventorExport.Core.xml
+2026-12-23 22:34:00.365   Time stamp of our file: 2026-12-23 09:12:40.000
+2026-12-23 22:34:00.365   Installing the file.
+2026-12-23 22:34:00.368   Successfully installed the file.
+2026-12-23 22:34:00.368   -- File entry --
+2026-12-23 22:34:00.369   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\InventorExport.Engines.dll
+2026-12-23 22:34:00.369   Time stamp of our file: 2026-12-23 09:12:40.000
+2026-12-23 22:34:00.369   Installing the file.
+2026-12-23 22:34:00.372   Successfully installed the file.
+2026-12-23 22:34:00.372   -- File entry --
+2026-12-23 22:34:00.373   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\InventorExport.Engines.xml
+2026-12-23 22:34:00.373   Time stamp of our file: 2026-12-23 09:12:40.000
+2026-12-23 22:34:00.373   Installing the file.
+2026-12-23 22:34:00.376   Successfully installed the file.
+2026-12-23 22:34:00.376   -- File entry --
+2026-12-23 22:34:00.377   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\InventorExport.MainAddIn.dll
+2026-12-23 22:34:00.377   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.377   Installing the file.
+2026-12-23 22:34:00.379   Successfully installed the file.
+2026-12-23 22:34:00.379   -- File entry --
+2026-12-23 22:34:00.380   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\InventorExport.MainAddIn.xml
+2026-12-23 22:34:00.380   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.380   Installing the file.
+2026-12-23 22:34:00.382   Successfully installed the file.
+2026-12-23 22:34:00.382   -- File entry --
+2026-12-23 22:34:00.383   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\InventorExport.UI.dll
+2026-12-23 22:34:00.383   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.383   Installing the file.
+2026-12-23 22:34:00.386   Successfully installed the file.
+2026-12-23 22:34:00.386   -- File entry --
+2026-12-23 22:34:00.386   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\InventorExport.UI.xml
+2026-12-23 22:34:00.387   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.387   Installing the file.
+2026-12-23 22:34:00.387   Successfully installed the file.
+2026-12-23 22:34:00.387   -- File entry --
+2026-12-23 22:34:00.387   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\Microsoft.Bcl.AsyncInterfaces.dll
+2026-12-23 22:34:00.387   Time stamp of our file: 2023-10-31 16:00:18.000
+2026-12-23 22:34:00.387   Installing the file.
+2026-12-23 22:34:00.389   Successfully installed the file.
+2026-12-23 22:34:00.390   -- File entry --
+2026-12-23 22:34:00.390   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\Microsoft.Data.Sqlite.dll
+2026-12-23 22:34:00.391   Time stamp of our file: 2026-08-22 16:53:48.000
+2026-12-23 22:34:00.391   Installing the file.
+2026-12-23 22:34:00.395   Successfully installed the file.
+2026-12-23 22:34:00.395   -- File entry --
+2026-12-23 22:34:00.396   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\Newtonsoft.Json.dll
+2026-12-23 22:34:00.396   Time stamp of our file: 2023-03-08 08:09:56.000
+2026-12-23 22:34:00.396   Installing the file.
+2026-12-23 22:34:00.398   Successfully installed the file.
+2026-12-23 22:34:00.398   -- File entry --
+2026-12-23 22:34:00.398   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\SQLitePCLRaw.batteries_v2.dll
+2026-12-23 22:34:00.399   Time stamp of our file: 2026-07-14 20:02:14.000
+2026-12-23 22:34:00.399   Installing the file.
+2026-12-23 22:34:00.399   Successfully installed the file.
+2026-12-23 22:34:00.399   -- File entry --
+2026-12-23 22:34:00.399   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\SQLitePCLRaw.core.dll
+2026-12-23 22:34:00.399   Time stamp of our file: 2026-07-14 20:01:50.000
+2026-12-23 22:34:00.399   Installing the file.
+2026-12-23 22:34:00.400   Successfully installed the file.
+2026-12-23 22:34:00.400   -- File entry --
+2026-12-23 22:34:00.400   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\SQLitePCLRaw.provider.dynamic_cdecl.dll
+2026-12-23 22:34:00.400   Time stamp of our file: 2026-07-14 20:01:54.000
+2026-12-23 22:34:00.400   Installing the file.
+2026-12-23 22:34:00.401   Successfully installed the file.
+2026-12-23 22:34:00.401   -- File entry --
+2026-12-23 22:34:00.401   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\System.Buffers.dll
+2026-12-23 22:34:00.401   Time stamp of our file: 2020-02-19 11:05:18.000
+2026-12-23 22:34:00.401   Installing the file.
+2026-12-23 22:34:00.403   Successfully installed the file.
+2026-12-23 22:34:00.403   -- File entry --
+2026-12-23 22:34:00.403   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\System.ComponentModel.Annotations.dll
+2026-12-23 22:34:00.403   Time stamp of our file: 2018-05-15 14:29:36.000
+2026-12-23 22:34:00.403   Installing the file.
+2026-12-23 22:34:00.403   Successfully installed the file.
+2026-12-23 22:34:00.403   -- File entry --
+2026-12-23 22:34:00.403   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\System.Memory.dll
+2026-12-23 22:34:00.404   Time stamp of our file: 2022-05-08 04:31:02.000
+2026-12-23 22:34:00.404   Installing the file.
+2026-12-23 22:34:00.411   Successfully installed the file.
+2026-12-23 22:34:00.411   -- File entry --
+2026-12-23 22:34:00.413   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\System.Numerics.Vectors.dll
+2026-12-23 22:34:00.413   Time stamp of our file: 2018-05-15 14:29:44.000
+2026-12-23 22:34:00.413   Installing the file.
+2026-12-23 22:34:00.418   Successfully installed the file.
+2026-12-23 22:34:00.418   -- File entry --
+2026-12-23 22:34:00.418   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\System.Runtime.CompilerServices.Unsafe.dll
+2026-12-23 22:34:00.418   Time stamp of our file: 2021-10-23 00:40:18.000
+2026-12-23 22:34:00.418   Installing the file.
+2026-12-23 22:34:00.419   Successfully installed the file.
+2026-12-23 22:34:00.419   -- File entry --
+2026-12-23 22:34:00.419   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\System.Threading.Tasks.Extensions.dll
+2026-12-23 22:34:00.419   Time stamp of our file: 2020-02-19 11:05:18.000
+2026-12-23 22:34:00.419   Installing the file.
+2026-12-23 22:34:00.419   Successfully installed the file.
+2026-12-23 22:34:00.419   -- File entry --
+2026-12-23 22:34:00.419   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\cs\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.419   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.419   Installing the file.
+2026-12-23 22:34:00.419   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\cs
+2026-12-23 22:34:00.421   Successfully installed the file.
+2026-12-23 22:34:00.421   -- File entry --
+2026-12-23 22:34:00.421   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\de\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.421   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.421   Installing the file.
+2026-12-23 22:34:00.421   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\de
+2026-12-23 22:34:00.421   Successfully installed the file.
+2026-12-23 22:34:00.421   -- File entry --
+2026-12-23 22:34:00.421   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\es\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.422   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.422   Installing the file.
+2026-12-23 22:34:00.422   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\es
+2026-12-23 22:34:00.424   Successfully installed the file.
+2026-12-23 22:34:00.424   -- File entry --
+2026-12-23 22:34:00.425   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\fr\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.425   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.425   Installing the file.
+2026-12-23 22:34:00.426   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\fr
+2026-12-23 22:34:00.428   Successfully installed the file.
+2026-12-23 22:34:00.428   -- File entry --
+2026-12-23 22:34:00.428   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\it\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.428   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.428   Installing the file.
+2026-12-23 22:34:00.428   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\it
+2026-12-23 22:34:00.430   Successfully installed the file.
+2026-12-23 22:34:00.430   -- File entry --
+2026-12-23 22:34:00.430   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\ja\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.430   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.430   Installing the file.
+2026-12-23 22:34:00.430   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\ja
+2026-12-23 22:34:00.435   Successfully installed the file.
+2026-12-23 22:34:00.435   -- File entry --
+2026-12-23 22:34:00.436   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\ko\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.436   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.436   Installing the file.
+2026-12-23 22:34:00.437   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\ko
+2026-12-23 22:34:00.438   Successfully installed the file.
+2026-12-23 22:34:00.438   -- File entry --
+2026-12-23 22:34:00.438   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\pl\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.438   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.438   Installing the file.
+2026-12-23 22:34:00.438   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\pl
+2026-12-23 22:34:00.440   Successfully installed the file.
+2026-12-23 22:34:00.440   -- File entry --
+2026-12-23 22:34:00.440   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\pt-BR\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.440   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.440   Installing the file.
+2026-12-23 22:34:00.440   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\pt-BR
+2026-12-23 22:34:00.442   Successfully installed the file.
+2026-12-23 22:34:00.442   -- File entry --
+2026-12-23 22:34:00.442   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\ru\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.442   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.442   Installing the file.
+2026-12-23 22:34:00.442   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\ru
+2026-12-23 22:34:00.442   Successfully installed the file.
+2026-12-23 22:34:00.442   -- File entry --
+2026-12-23 22:34:00.442   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\runtimes\win-x64\native\e_sqlite3.dll
+2026-12-23 22:34:00.442   Time stamp of our file: 2026-07-07 03:11:30.000
+2026-12-23 22:34:00.442   Installing the file.
+2026-12-23 22:34:00.442   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\runtimes
+2026-12-23 22:34:00.445   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\runtimes\win-x64
+2026-12-23 22:34:00.445   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\runtimes\win-x64\native
+2026-12-23 22:34:00.468   Successfully installed the file.
+2026-12-23 22:34:00.468   -- File entry --
+2026-12-23 22:34:00.469   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\sr-Latn-RS\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.469   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.469   Installing the file.
+2026-12-23 22:34:00.470   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\sr-Latn-RS
+2026-12-23 22:34:00.472   Successfully installed the file.
+2026-12-23 22:34:00.473   -- File entry --
+2026-12-23 22:34:00.473   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\zh-CN\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.474   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.474   Installing the file.
+2026-12-23 22:34:00.474   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\zh-CN
+2026-12-23 22:34:00.476   Successfully installed the file.
+2026-12-23 22:34:00.476   -- File entry --
+2026-12-23 22:34:00.477   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\zh-TW\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.477   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.477   Installing the file.
+2026-12-23 22:34:00.478   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\zh-TW
+2026-12-23 22:34:00.480   Successfully installed the file.
+2026-12-23 22:34:00.481   -- File entry --
+2026-12-23 22:34:00.481   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\ExpertExport.Inventor.addin
+2026-12-23 22:34:00.481   Time stamp of our file: 2026-12-18 21:19:56.000
+2026-12-23 22:34:00.481   Installing the file.
+2026-12-23 22:34:00.484   Successfully installed the file.
+2026-12-23 22:34:00.484   -- File entry --
+2026-12-23 22:34:00.485   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2024\ExpertExport.version
+2026-12-23 22:34:00.485   Time stamp of our file: 2026-12-23 09:01:06.000
+2026-12-23 22:34:00.485   Installing the file.
+2026-12-23 22:34:00.486   Successfully installed the file.
+2026-12-23 22:34:00.486   -- File entry --
+2026-12-23 22:34:00.486   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\CommunityToolkit.Mvvm.dll
+2026-12-23 22:34:00.486   Time stamp of our file: 2024-09-18 12:52:00.000
+2026-12-23 22:34:00.486   Installing the file.
+2026-12-23 22:34:00.497   Successfully installed the file.
+2026-12-23 22:34:00.497   -- File entry --
+2026-12-23 22:34:00.498   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\InventorExport.Core.dll
+2026-12-23 22:34:00.498   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.499   Installing the file.
+2026-12-23 22:34:00.516   Successfully installed the file.
+2026-12-23 22:34:00.517   -- File entry --
+2026-12-23 22:34:00.517   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\InventorExport.Core.xml
+2026-12-23 22:34:00.517   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:00.517   Installing the file.
+2026-12-23 22:34:00.518   Successfully installed the file.
+2026-12-23 22:34:00.518   -- File entry --
+2026-12-23 22:34:00.518   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\InventorExport.Engines.dll
+2026-12-23 22:34:00.518   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.518   Installing the file.
+2026-12-23 22:34:00.537   Successfully installed the file.
+2026-12-23 22:34:00.537   -- File entry --
+2026-12-23 22:34:00.538   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\InventorExport.Engines.xml
+2026-12-23 22:34:00.539   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.539   Installing the file.
+2026-12-23 22:34:00.544   Successfully installed the file.
+2026-12-23 22:34:00.544   -- File entry --
+2026-12-23 22:34:00.544   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\InventorExport.MainAddIn.deps.json
+2026-12-23 22:34:00.545   Time stamp of our file: 2026-12-23 09:07:20.000
+2026-12-23 22:34:00.545   Installing the file.
+2026-12-23 22:34:00.549   Successfully installed the file.
+2026-12-23 22:34:00.550   -- File entry --
+2026-12-23 22:34:00.553   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\InventorExport.MainAddIn.dll
+2026-12-23 22:34:00.553   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.553   Installing the file.
+2026-12-23 22:34:00.568   Successfully installed the file.
+2026-12-23 22:34:00.568   -- File entry --
+2026-12-23 22:34:00.569   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\InventorExport.MainAddIn.xml
+2026-12-23 22:34:00.570   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.570   Installing the file.
+2026-12-23 22:34:00.574   Successfully installed the file.
+2026-12-23 22:34:00.574   -- File entry --
+2026-12-23 22:34:00.575   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\InventorExport.UI.dll
+2026-12-23 22:34:00.575   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.575   Installing the file.
+2026-12-23 22:34:00.594   Successfully installed the file.
+2026-12-23 22:34:00.594   -- File entry --
+2026-12-23 22:34:00.594   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\InventorExport.UI.xml
+2026-12-23 22:34:00.595   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.595   Installing the file.
+2026-12-23 22:34:00.597   Successfully installed the file.
+2026-12-23 22:34:00.597   -- File entry --
+2026-12-23 22:34:00.598   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\Microsoft.Data.Sqlite.dll
+2026-12-23 22:34:00.598   Time stamp of our file: 2026-08-22 16:53:52.000
+2026-12-23 22:34:00.598   Installing the file.
+2026-12-23 22:34:00.609   Successfully installed the file.
+2026-12-23 22:34:00.610   -- File entry --
+2026-12-23 22:34:00.610   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\Newtonsoft.Json.dll
+2026-12-23 22:34:00.611   Time stamp of our file: 2023-03-08 08:09:54.000
+2026-12-23 22:34:00.612   Installing the file.
+2026-12-23 22:34:00.651   Successfully installed the file.
+2026-12-23 22:34:00.651   -- File entry --
+2026-12-23 22:34:00.652   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\SQLitePCLRaw.batteries_v2.dll
+2026-12-23 22:34:00.653   Time stamp of our file: 2026-07-14 20:02:14.000
+2026-12-23 22:34:00.653   Installing the file.
+2026-12-23 22:34:00.663   Successfully installed the file.
+2026-12-23 22:34:00.663   -- File entry --
+2026-12-23 22:34:00.664   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\SQLitePCLRaw.core.dll
+2026-12-23 22:34:00.664   Time stamp of our file: 2026-07-14 20:01:50.000
+2026-12-23 22:34:00.664   Installing the file.
+2026-12-23 22:34:00.671   Successfully installed the file.
+2026-12-23 22:34:00.672   -- File entry --
+2026-12-23 22:34:00.672   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\SQLitePCLRaw.provider.e_sqlite3.dll
+2026-12-23 22:34:00.673   Time stamp of our file: 2026-07-14 20:01:58.000
+2026-12-23 22:34:00.673   Installing the file.
+2026-12-23 22:34:00.681   Successfully installed the file.
+2026-12-23 22:34:00.682   -- File entry --
+2026-12-23 22:34:00.682   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\cs\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.683   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.683   Installing the file.
+2026-12-23 22:34:00.684   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\cs
+2026-12-23 22:34:00.690   Successfully installed the file.
+2026-12-23 22:34:00.690   -- File entry --
+2026-12-23 22:34:00.691   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\de\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.692   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.692   Installing the file.
+2026-12-23 22:34:00.692   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\de
+2026-12-23 22:34:00.699   Successfully installed the file.
+2026-12-23 22:34:00.699   -- File entry --
+2026-12-23 22:34:00.700   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\es\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.703   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.703   Installing the file.
+2026-12-23 22:34:00.703   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\es
+2026-12-23 22:34:00.707   Successfully installed the file.
+2026-12-23 22:34:00.708   -- File entry --
+2026-12-23 22:34:00.708   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\fr\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.709   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.709   Installing the file.
+2026-12-23 22:34:00.709   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\fr
+2026-12-23 22:34:00.714   Successfully installed the file.
+2026-12-23 22:34:00.714   -- File entry --
+2026-12-23 22:34:00.715   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\it\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.715   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.716   Installing the file.
+2026-12-23 22:34:00.716   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\it
+2026-12-23 22:34:00.722   Successfully installed the file.
+2026-12-23 22:34:00.722   -- File entry --
+2026-12-23 22:34:00.723   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\ja\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.724   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.724   Installing the file.
+2026-12-23 22:34:00.724   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\ja
+2026-12-23 22:34:00.727   Successfully installed the file.
+2026-12-23 22:34:00.727   -- File entry --
+2026-12-23 22:34:00.727   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\ko\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.728   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.728   Installing the file.
+2026-12-23 22:34:00.728   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\ko
+2026-12-23 22:34:00.732   Successfully installed the file.
+2026-12-23 22:34:00.732   -- File entry --
+2026-12-23 22:34:00.732   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\pl\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.733   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.733   Installing the file.
+2026-12-23 22:34:00.733   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\pl
+2026-12-23 22:34:00.739   Successfully installed the file.
+2026-12-23 22:34:00.739   -- File entry --
+2026-12-23 22:34:00.742   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\pt-BR\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.742   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.742   Installing the file.
+2026-12-23 22:34:00.743   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\pt-BR
+2026-12-23 22:34:00.747   Successfully installed the file.
+2026-12-23 22:34:00.748   -- File entry --
+2026-12-23 22:34:00.748   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\ru\InventorExport.UI.resources.dll
+2026-12-23 22:34:00.749   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:00.749   Installing the file.
+2026-12-23 22:34:00.749   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\ru
+2026-12-23 22:34:00.756   Successfully installed the file.
+2026-12-23 22:34:00.756   -- File entry --
+2026-12-23 22:34:00.757   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+2026-12-23 22:34:00.757   Time stamp of our file: 2026-07-07 03:08:32.000
+2026-12-23 22:34:00.757   Installing the file.
+2026-12-23 22:34:00.757   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes
+2026-12-23 22:34:00.760   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\browser-wasm
+2026-12-23 22:34:00.760   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\browser-wasm\nativeassets
+2026-12-23 22:34:00.761   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\browser-wasm\nativeassets\net8.0
+2026-12-23 22:34:00.860   Successfully installed the file.
+2026-12-23 22:34:00.861   -- File entry --
+2026-12-23 22:34:00.861   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-arm\native\libe_sqlite3.so
+2026-12-23 22:34:00.862   Time stamp of our file: 2026-07-07 03:08:46.000
+2026-12-23 22:34:00.862   Installing the file.
+2026-12-23 22:34:00.862   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-arm
+2026-12-23 22:34:00.863   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-arm\native
+2026-12-23 22:34:00.950   Successfully installed the file.
+2026-12-23 22:34:00.951   -- File entry --
+2026-12-23 22:34:00.951   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-arm64\native\libe_sqlite3.so
+2026-12-23 22:34:00.952   Time stamp of our file: 2026-07-07 03:12:18.000
+2026-12-23 22:34:00.952   Installing the file.
+2026-12-23 22:34:00.952   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-arm64
+2026-12-23 22:34:00.953   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-arm64\native
+2026-12-23 22:34:01.061   Successfully installed the file.
+2026-12-23 22:34:01.061   -- File entry --
+2026-12-23 22:34:01.061   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-armel\native\libe_sqlite3.so
+2026-12-23 22:34:01.061   Time stamp of our file: 2026-07-07 03:09:04.000
+2026-12-23 22:34:01.061   Installing the file.
+2026-12-23 22:34:01.062   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-armel
+2026-12-23 22:34:01.062   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-armel\native
+2026-12-23 22:34:01.153   Successfully installed the file.
+2026-12-23 22:34:01.153   -- File entry --
+2026-12-23 22:34:01.154   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-mips64\native\libe_sqlite3.so
+2026-12-23 22:34:01.154   Time stamp of our file: 2026-07-07 03:09:24.000
+2026-12-23 22:34:01.154   Installing the file.
+2026-12-23 22:34:01.154   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-mips64
+2026-12-23 22:34:01.156   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-mips64\native
+2026-12-23 22:34:01.261   Successfully installed the file.
+2026-12-23 22:34:01.261   -- File entry --
+2026-12-23 22:34:01.261   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-arm\native\libe_sqlite3.so
+2026-12-23 22:34:01.262   Time stamp of our file: 2026-07-07 03:11:18.000
+2026-12-23 22:34:01.262   Installing the file.
+2026-12-23 22:34:01.262   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-arm
+2026-12-23 22:34:01.263   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-arm\native
+2026-12-23 22:34:01.335   Successfully installed the file.
+2026-12-23 22:34:01.335   -- File entry --
+2026-12-23 22:34:01.335   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+2026-12-23 22:34:01.335   Time stamp of our file: 2026-07-07 03:10:58.000
+2026-12-23 22:34:01.335   Installing the file.
+2026-12-23 22:34:01.335   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-arm64
+2026-12-23 22:34:01.335   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-arm64\native
+2026-12-23 22:34:01.414   Successfully installed the file.
+2026-12-23 22:34:01.414   -- File entry --
+2026-12-23 22:34:01.414   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-riscv64\native\libe_sqlite3.so
+2026-12-23 22:34:01.415   Time stamp of our file: 2026-07-07 03:12:00.000
+2026-12-23 22:34:01.415   Installing the file.
+2026-12-23 22:34:01.415   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-riscv64
+2026-12-23 22:34:01.416   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-riscv64\native
+2026-12-23 22:34:01.503   Successfully installed the file.
+2026-12-23 22:34:01.503   -- File entry --
+2026-12-23 22:34:01.503   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-s390x\native\libe_sqlite3.so
+2026-12-23 22:34:01.504   Time stamp of our file: 2026-07-07 03:11:40.000
+2026-12-23 22:34:01.504   Installing the file.
+2026-12-23 22:34:01.504   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-s390x
+2026-12-23 22:34:01.504   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-s390x\native
+2026-12-23 22:34:01.616   Successfully installed the file.
+2026-12-23 22:34:01.616   -- File entry --
+2026-12-23 22:34:01.617   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-x64\native\libe_sqlite3.so
+2026-12-23 22:34:01.617   Time stamp of our file: 2026-07-07 03:10:36.000
+2026-12-23 22:34:01.617   Installing the file.
+2026-12-23 22:34:01.617   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-x64
+2026-12-23 22:34:01.618   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-musl-x64\native
+2026-12-23 22:34:01.717   Successfully installed the file.
+2026-12-23 22:34:01.718   -- File entry --
+2026-12-23 22:34:01.718   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-ppc64le\native\libe_sqlite3.so
+2026-12-23 22:34:01.719   Time stamp of our file: 2026-07-07 03:10:00.000
+2026-12-23 22:34:01.719   Installing the file.
+2026-12-23 22:34:01.719   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-ppc64le
+2026-12-23 22:34:01.720   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-ppc64le\native
+2026-12-23 22:34:01.849   Successfully installed the file.
+2026-12-23 22:34:01.849   -- File entry --
+2026-12-23 22:34:01.850   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-riscv64\native\libe_sqlite3.so
+2026-12-23 22:34:01.850   Time stamp of our file: 2026-07-07 03:10:22.000
+2026-12-23 22:34:01.850   Installing the file.
+2026-12-23 22:34:01.850   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-riscv64
+2026-12-23 22:34:01.852   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-riscv64\native
+2026-12-23 22:34:01.902   Successfully installed the file.
+2026-12-23 22:34:01.902   -- File entry --
+2026-12-23 22:34:01.902   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-s390x\native\libe_sqlite3.so
+2026-12-23 22:34:01.903   Time stamp of our file: 2026-07-07 03:09:42.000
+2026-12-23 22:34:01.903   Installing the file.
+2026-12-23 22:34:01.903   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-s390x
+2026-12-23 22:34:01.903   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-s390x\native
+2026-12-23 22:34:01.929   Successfully installed the file.
+2026-12-23 22:34:01.929   -- File entry --
+2026-12-23 22:34:01.929   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-x64\native\libe_sqlite3.so
+2026-12-23 22:34:01.929   Time stamp of our file: 2026-07-07 03:19:58.000
+2026-12-23 22:34:01.929   Installing the file.
+2026-12-23 22:34:01.929   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-x64
+2026-12-23 22:34:01.929   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-x64\native
+2026-12-23 22:34:01.942   Successfully installed the file.
+2026-12-23 22:34:01.942   -- File entry --
+2026-12-23 22:34:01.942   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-x86\native\libe_sqlite3.so
+2026-12-23 22:34:01.942   Time stamp of our file: 2026-07-07 03:20:16.000
+2026-12-23 22:34:01.942   Installing the file.
+2026-12-23 22:34:01.942   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-x86
+2026-12-23 22:34:01.943   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\linux-x86\native
+2026-12-23 22:34:01.971   Successfully installed the file.
+2026-12-23 22:34:01.972   -- File entry --
+2026-12-23 22:34:01.972   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+2026-12-23 22:34:01.972   Time stamp of our file: 2026-07-07 03:09:46.000
+2026-12-23 22:34:01.972   Installing the file.
+2026-12-23 22:34:01.972   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\maccatalyst-arm64
+2026-12-23 22:34:01.972   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\maccatalyst-arm64\native
+2026-12-23 22:34:02.003   Successfully installed the file.
+2026-12-23 22:34:02.003   -- File entry --
+2026-12-23 22:34:02.003   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+2026-12-23 22:34:02.003   Time stamp of our file: 2026-07-07 03:09:34.000
+2026-12-23 22:34:02.003   Installing the file.
+2026-12-23 22:34:02.004   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\maccatalyst-x64
+2026-12-23 22:34:02.004   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\maccatalyst-x64\native
+2026-12-23 22:34:02.143   Successfully installed the file.
+2026-12-23 22:34:02.144   -- File entry --
+2026-12-23 22:34:02.144   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\osx-arm64\native\libe_sqlite3.dylib
+2026-12-23 22:34:02.145   Time stamp of our file: 2026-07-07 03:07:28.000
+2026-12-23 22:34:02.145   Installing the file.
+2026-12-23 22:34:02.145   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\osx-arm64
+2026-12-23 22:34:02.146   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\osx-arm64\native
+2026-12-23 22:34:02.201   Successfully installed the file.
+2026-12-23 22:34:02.201   -- File entry --
+2026-12-23 22:34:02.202   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\osx-x64\native\libe_sqlite3.dylib
+2026-12-23 22:34:02.202   Time stamp of our file: 2026-07-07 03:07:14.000
+2026-12-23 22:34:02.203   Installing the file.
+2026-12-23 22:34:02.204   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\osx-x64
+2026-12-23 22:34:02.206   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\osx-x64\native
+2026-12-23 22:34:02.266   Successfully installed the file.
+2026-12-23 22:34:02.267   -- File entry --
+2026-12-23 22:34:02.268   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\win-arm64\native\e_sqlite3.dll
+2026-12-23 22:34:02.268   Time stamp of our file: 2026-07-07 03:12:18.000
+2026-12-23 22:34:02.268   Installing the file.
+2026-12-23 22:34:02.268   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\win-arm64
+2026-12-23 22:34:02.269   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\win-arm64\native
+2026-12-23 22:34:02.401   Successfully installed the file.
+2026-12-23 22:34:02.403   -- File entry --
+2026-12-23 22:34:02.403   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\win-x64\native\e_sqlite3.dll
+2026-12-23 22:34:02.404   Time stamp of our file: 2026-07-07 03:11:30.000
+2026-12-23 22:34:02.404   Installing the file.
+2026-12-23 22:34:02.404   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\win-x64
+2026-12-23 22:34:02.405   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\win-x64\native
+2026-12-23 22:34:02.564   Successfully installed the file.
+2026-12-23 22:34:02.564   -- File entry --
+2026-12-23 22:34:02.565   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\win-x86\native\e_sqlite3.dll
+2026-12-23 22:34:02.565   Time stamp of our file: 2026-07-07 03:10:06.000
+2026-12-23 22:34:02.565   Installing the file.
+2026-12-23 22:34:02.565   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\win-x86
+2026-12-23 22:34:02.565   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\runtimes\win-x86\native
+2026-12-23 22:34:02.686   Successfully installed the file.
+2026-12-23 22:34:02.686   -- File entry --
+2026-12-23 22:34:02.687   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\sr-Latn-RS\InventorExport.UI.resources.dll
+2026-12-23 22:34:02.687   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.687   Installing the file.
+2026-12-23 22:34:02.687   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\sr-Latn-RS
+2026-12-23 22:34:02.691   Successfully installed the file.
+2026-12-23 22:34:02.691   -- File entry --
+2026-12-23 22:34:02.691   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\zh-CN\InventorExport.UI.resources.dll
+2026-12-23 22:34:02.692   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.692   Installing the file.
+2026-12-23 22:34:02.692   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\zh-CN
+2026-12-23 22:34:02.699   Successfully installed the file.
+2026-12-23 22:34:02.699   -- File entry --
+2026-12-23 22:34:02.699   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\zh-TW\InventorExport.UI.resources.dll
+2026-12-23 22:34:02.700   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.700   Installing the file.
+2026-12-23 22:34:02.700   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\zh-TW
+2026-12-23 22:34:02.704   Successfully installed the file.
+2026-12-23 22:34:02.704   -- File entry --
+2026-12-23 22:34:02.705   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\ExpertExport.Inventor.addin
+2026-12-23 22:34:02.705   Time stamp of our file: 2026-12-18 21:19:56.000
+2026-12-23 22:34:02.705   Installing the file.
+2026-12-23 22:34:02.708   Successfully installed the file.
+2026-12-23 22:34:02.708   -- File entry --
+2026-12-23 22:34:02.709   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2025\ExpertExport.version
+2026-12-23 22:34:02.709   Time stamp of our file: 2026-12-23 09:01:06.000
+2026-12-23 22:34:02.709   Installing the file.
+2026-12-23 22:34:02.709   Successfully installed the file.
+2026-12-23 22:34:02.709   -- File entry --
+2026-12-23 22:34:02.709   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\CommunityToolkit.Mvvm.dll
+2026-12-23 22:34:02.709   Time stamp of our file: 2024-09-18 12:52:00.000
+2026-12-23 22:34:02.709   Installing the file.
+2026-12-23 22:34:02.711   Successfully installed the file.
+2026-12-23 22:34:02.711   -- File entry --
+2026-12-23 22:34:02.711   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\InventorExport.Core.dll
+2026-12-23 22:34:02.711   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:02.711   Installing the file.
+2026-12-23 22:34:02.712   Successfully installed the file.
+2026-12-23 22:34:02.712   -- File entry --
+2026-12-23 22:34:02.713   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\InventorExport.Core.xml
+2026-12-23 22:34:02.713   Time stamp of our file: 2026-12-23 09:12:42.000
+2026-12-23 22:34:02.713   Installing the file.
+2026-12-23 22:34:02.716   Successfully installed the file.
+2026-12-23 22:34:02.716   -- File entry --
+2026-12-23 22:34:02.716   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\InventorExport.Engines.dll
+2026-12-23 22:34:02.717   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.717   Installing the file.
+2026-12-23 22:34:02.719   Successfully installed the file.
+2026-12-23 22:34:02.720   -- File entry --
+2026-12-23 22:34:02.720   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\InventorExport.Engines.xml
+2026-12-23 22:34:02.721   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.721   Installing the file.
+2026-12-23 22:34:02.723   Successfully installed the file.
+2026-12-23 22:34:02.723   -- File entry --
+2026-12-23 22:34:02.723   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\InventorExport.MainAddIn.deps.json
+2026-12-23 22:34:02.723   Time stamp of our file: 2026-12-23 09:07:20.000
+2026-12-23 22:34:02.723   Installing the file.
+2026-12-23 22:34:02.723   Successfully installed the file.
+2026-12-23 22:34:02.723   -- File entry --
+2026-12-23 22:34:02.723   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\InventorExport.MainAddIn.dll
+2026-12-23 22:34:02.723   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.723   Installing the file.
+2026-12-23 22:34:02.724   Successfully installed the file.
+2026-12-23 22:34:02.724   -- File entry --
+2026-12-23 22:34:02.724   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\InventorExport.MainAddIn.xml
+2026-12-23 22:34:02.724   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.724   Installing the file.
+2026-12-23 22:34:02.725   Successfully installed the file.
+2026-12-23 22:34:02.725   -- File entry --
+2026-12-23 22:34:02.725   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\InventorExport.UI.dll
+2026-12-23 22:34:02.725   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.725   Installing the file.
+2026-12-23 22:34:02.729   Successfully installed the file.
+2026-12-23 22:34:02.729   -- File entry --
+2026-12-23 22:34:02.729   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\InventorExport.UI.xml
+2026-12-23 22:34:02.730   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.730   Installing the file.
+2026-12-23 22:34:02.731   Successfully installed the file.
+2026-12-23 22:34:02.731   -- File entry --
+2026-12-23 22:34:02.731   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\Microsoft.Data.Sqlite.dll
+2026-12-23 22:34:02.731   Time stamp of our file: 2026-08-22 16:53:52.000
+2026-12-23 22:34:02.731   Installing the file.
+2026-12-23 22:34:02.732   Successfully installed the file.
+2026-12-23 22:34:02.732   -- File entry --
+2026-12-23 22:34:02.732   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\Newtonsoft.Json.dll
+2026-12-23 22:34:02.732   Time stamp of our file: 2023-03-08 08:09:54.000
+2026-12-23 22:34:02.732   Installing the file.
+2026-12-23 22:34:02.735   Successfully installed the file.
+2026-12-23 22:34:02.735   -- File entry --
+2026-12-23 22:34:02.736   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\SQLitePCLRaw.batteries_v2.dll
+2026-12-23 22:34:02.736   Time stamp of our file: 2026-07-14 20:02:14.000
+2026-12-23 22:34:02.736   Installing the file.
+2026-12-23 22:34:02.738   Successfully installed the file.
+2026-12-23 22:34:02.738   -- File entry --
+2026-12-23 22:34:02.738   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\SQLitePCLRaw.core.dll
+2026-12-23 22:34:02.738   Time stamp of our file: 2026-07-14 20:01:50.000
+2026-12-23 22:34:02.738   Installing the file.
+2026-12-23 22:34:02.739   Successfully installed the file.
+2026-12-23 22:34:02.739   -- File entry --
+2026-12-23 22:34:02.739   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\SQLitePCLRaw.provider.e_sqlite3.dll
+2026-12-23 22:34:02.739   Time stamp of our file: 2026-07-14 20:01:58.000
+2026-12-23 22:34:02.739   Installing the file.
+2026-12-23 22:34:02.740   Successfully installed the file.
+2026-12-23 22:34:02.740   -- File entry --
+2026-12-23 22:34:02.740   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\cs\InventorExport.UI.resources.dll
+2026-12-23 22:34:02.740   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.740   Installing the file.
+2026-12-23 22:34:02.740   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\cs
+2026-12-23 22:34:02.743   Successfully installed the file.
+2026-12-23 22:34:02.743   -- File entry --
+2026-12-23 22:34:02.744   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\de\InventorExport.UI.resources.dll
+2026-12-23 22:34:02.744   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.744   Installing the file.
+2026-12-23 22:34:02.745   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\de
+2026-12-23 22:34:02.746   Successfully installed the file.
+2026-12-23 22:34:02.746   -- File entry --
+2026-12-23 22:34:02.747   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\es\InventorExport.UI.resources.dll
+2026-12-23 22:34:02.747   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.747   Installing the file.
+2026-12-23 22:34:02.748   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\es
+2026-12-23 22:34:02.765   Successfully installed the file.
+2026-12-23 22:34:02.765   -- File entry --
+2026-12-23 22:34:02.765   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\fr\InventorExport.UI.resources.dll
+2026-12-23 22:34:02.766   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.766   Installing the file.
+2026-12-23 22:34:02.766   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\fr
+2026-12-23 22:34:02.766   Successfully installed the file.
+2026-12-23 22:34:02.766   -- File entry --
+2026-12-23 22:34:02.766   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\it\InventorExport.UI.resources.dll
+2026-12-23 22:34:02.766   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.766   Installing the file.
+2026-12-23 22:34:02.766   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\it
+2026-12-23 22:34:02.800   Successfully installed the file.
+2026-12-23 22:34:02.800   -- File entry --
+2026-12-23 22:34:02.800   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\ja\InventorExport.UI.resources.dll
+2026-12-23 22:34:02.800   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.800   Installing the file.
+2026-12-23 22:34:02.800   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\ja
+2026-12-23 22:34:02.800   Successfully installed the file.
+2026-12-23 22:34:02.800   -- File entry --
+2026-12-23 22:34:02.800   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\ko\InventorExport.UI.resources.dll
+2026-12-23 22:34:02.800   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.800   Installing the file.
+2026-12-23 22:34:02.800   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\ko
+2026-12-23 22:34:02.822   Successfully installed the file.
+2026-12-23 22:34:02.822   -- File entry --
+2026-12-23 22:34:02.822   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\pl\InventorExport.UI.resources.dll
+2026-12-23 22:34:02.822   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.822   Installing the file.
+2026-12-23 22:34:02.822   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\pl
+2026-12-23 22:34:02.858   Successfully installed the file.
+2026-12-23 22:34:02.859   -- File entry --
+2026-12-23 22:34:02.859   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\pt-BR\InventorExport.UI.resources.dll
+2026-12-23 22:34:02.860   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.860   Installing the file.
+2026-12-23 22:34:02.860   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\pt-BR
+2026-12-23 22:34:02.872   Successfully installed the file.
+2026-12-23 22:34:02.873   -- File entry --
+2026-12-23 22:34:02.873   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\ru\InventorExport.UI.resources.dll
+2026-12-23 22:34:02.873   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:02.873   Installing the file.
+2026-12-23 22:34:02.873   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\ru
+2026-12-23 22:34:02.874   Successfully installed the file.
+2026-12-23 22:34:02.874   -- File entry --
+2026-12-23 22:34:02.874   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+2026-12-23 22:34:02.874   Time stamp of our file: 2026-07-07 03:08:32.000
+2026-12-23 22:34:02.874   Installing the file.
+2026-12-23 22:34:02.874   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes
+2026-12-23 22:34:02.875   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\browser-wasm
+2026-12-23 22:34:02.875   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\browser-wasm\nativeassets
+2026-12-23 22:34:02.876   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\browser-wasm\nativeassets\net8.0
+2026-12-23 22:34:02.884   Successfully installed the file.
+2026-12-23 22:34:02.885   -- File entry --
+2026-12-23 22:34:02.885   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-arm\native\libe_sqlite3.so
+2026-12-23 22:34:02.885   Time stamp of our file: 2026-07-07 03:08:46.000
+2026-12-23 22:34:02.885   Installing the file.
+2026-12-23 22:34:02.885   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-arm
+2026-12-23 22:34:02.885   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-arm\native
+2026-12-23 22:34:02.887   Successfully installed the file.
+2026-12-23 22:34:02.887   -- File entry --
+2026-12-23 22:34:02.887   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-arm64\native\libe_sqlite3.so
+2026-12-23 22:34:02.887   Time stamp of our file: 2026-07-07 03:12:18.000
+2026-12-23 22:34:02.887   Installing the file.
+2026-12-23 22:34:02.887   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-arm64
+2026-12-23 22:34:02.887   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-arm64\native
+2026-12-23 22:34:02.896   Successfully installed the file.
+2026-12-23 22:34:02.896   -- File entry --
+2026-12-23 22:34:02.897   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-armel\native\libe_sqlite3.so
+2026-12-23 22:34:02.897   Time stamp of our file: 2026-07-07 03:09:04.000
+2026-12-23 22:34:02.897   Installing the file.
+2026-12-23 22:34:02.898   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-armel
+2026-12-23 22:34:02.898   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-armel\native
+2026-12-23 22:34:02.905   Successfully installed the file.
+2026-12-23 22:34:02.905   -- File entry --
+2026-12-23 22:34:02.906   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-mips64\native\libe_sqlite3.so
+2026-12-23 22:34:02.906   Time stamp of our file: 2026-07-07 03:09:24.000
+2026-12-23 22:34:02.906   Installing the file.
+2026-12-23 22:34:02.906   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-mips64
+2026-12-23 22:34:02.907   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-mips64\native
+2026-12-23 22:34:02.918   Successfully installed the file.
+2026-12-23 22:34:02.918   -- File entry --
+2026-12-23 22:34:02.919   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-arm\native\libe_sqlite3.so
+2026-12-23 22:34:02.919   Time stamp of our file: 2026-07-07 03:11:18.000
+2026-12-23 22:34:02.919   Installing the file.
+2026-12-23 22:34:02.920   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-arm
+2026-12-23 22:34:02.920   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-arm\native
+2026-12-23 22:34:02.928   Successfully installed the file.
+2026-12-23 22:34:02.928   -- File entry --
+2026-12-23 22:34:02.928   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+2026-12-23 22:34:02.928   Time stamp of our file: 2026-07-07 03:10:58.000
+2026-12-23 22:34:02.928   Installing the file.
+2026-12-23 22:34:02.928   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-arm64
+2026-12-23 22:34:02.929   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-arm64\native
+2026-12-23 22:34:02.938   Successfully installed the file.
+2026-12-23 22:34:02.938   -- File entry --
+2026-12-23 22:34:02.939   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-riscv64\native\libe_sqlite3.so
+2026-12-23 22:34:02.939   Time stamp of our file: 2026-07-07 03:12:00.000
+2026-12-23 22:34:02.939   Installing the file.
+2026-12-23 22:34:02.940   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-riscv64
+2026-12-23 22:34:02.941   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-riscv64\native
+2026-12-23 22:34:02.951   Successfully installed the file.
+2026-12-23 22:34:02.951   -- File entry --
+2026-12-23 22:34:02.952   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-s390x\native\libe_sqlite3.so
+2026-12-23 22:34:02.953   Time stamp of our file: 2026-07-07 03:11:40.000
+2026-12-23 22:34:02.953   Installing the file.
+2026-12-23 22:34:02.953   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-s390x
+2026-12-23 22:34:02.953   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-s390x\native
+2026-12-23 22:34:02.970   Successfully installed the file.
+2026-12-23 22:34:02.970   -- File entry --
+2026-12-23 22:34:02.970   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-x64\native\libe_sqlite3.so
+2026-12-23 22:34:02.972   Time stamp of our file: 2026-07-07 03:10:36.000
+2026-12-23 22:34:02.972   Installing the file.
+2026-12-23 22:34:02.972   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-x64
+2026-12-23 22:34:02.973   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-musl-x64\native
+2026-12-23 22:34:02.983   Successfully installed the file.
+2026-12-23 22:34:02.983   -- File entry --
+2026-12-23 22:34:02.983   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-ppc64le\native\libe_sqlite3.so
+2026-12-23 22:34:02.983   Time stamp of our file: 2026-07-07 03:10:00.000
+2026-12-23 22:34:02.983   Installing the file.
+2026-12-23 22:34:02.983   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-ppc64le
+2026-12-23 22:34:02.984   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-ppc64le\native
+2026-12-23 22:34:02.996   Successfully installed the file.
+2026-12-23 22:34:02.996   -- File entry --
+2026-12-23 22:34:02.996   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-riscv64\native\libe_sqlite3.so
+2026-12-23 22:34:02.997   Time stamp of our file: 2026-07-07 03:10:22.000
+2026-12-23 22:34:02.997   Installing the file.
+2026-12-23 22:34:02.997   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-riscv64
+2026-12-23 22:34:02.997   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-riscv64\native
+2026-12-23 22:34:03.009   Successfully installed the file.
+2026-12-23 22:34:03.009   -- File entry --
+2026-12-23 22:34:03.010   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-s390x\native\libe_sqlite3.so
+2026-12-23 22:34:03.011   Time stamp of our file: 2026-07-07 03:09:42.000
+2026-12-23 22:34:03.011   Installing the file.
+2026-12-23 22:34:03.011   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-s390x
+2026-12-23 22:34:03.012   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-s390x\native
+2026-12-23 22:34:03.022   Successfully installed the file.
+2026-12-23 22:34:03.022   -- File entry --
+2026-12-23 22:34:03.022   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-x64\native\libe_sqlite3.so
+2026-12-23 22:34:03.022   Time stamp of our file: 2026-07-07 03:19:58.000
+2026-12-23 22:34:03.022   Installing the file.
+2026-12-23 22:34:03.022   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-x64
+2026-12-23 22:34:03.022   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-x64\native
+2026-12-23 22:34:03.035   Successfully installed the file.
+2026-12-23 22:34:03.036   -- File entry --
+2026-12-23 22:34:03.037   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-x86\native\libe_sqlite3.so
+2026-12-23 22:34:03.037   Time stamp of our file: 2026-07-07 03:20:16.000
+2026-12-23 22:34:03.037   Installing the file.
+2026-12-23 22:34:03.037   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-x86
+2026-12-23 22:34:03.038   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\linux-x86\native
+2026-12-23 22:34:03.046   Successfully installed the file.
+2026-12-23 22:34:03.046   -- File entry --
+2026-12-23 22:34:03.046   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+2026-12-23 22:34:03.047   Time stamp of our file: 2026-07-07 03:09:46.000
+2026-12-23 22:34:03.047   Installing the file.
+2026-12-23 22:34:03.047   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\maccatalyst-arm64
+2026-12-23 22:34:03.047   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\maccatalyst-arm64\native
+2026-12-23 22:34:03.064   Successfully installed the file.
+2026-12-23 22:34:03.064   -- File entry --
+2026-12-23 22:34:03.064   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+2026-12-23 22:34:03.065   Time stamp of our file: 2026-07-07 03:09:34.000
+2026-12-23 22:34:03.065   Installing the file.
+2026-12-23 22:34:03.066   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\maccatalyst-x64
+2026-12-23 22:34:03.066   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\maccatalyst-x64\native
+2026-12-23 22:34:03.082   Successfully installed the file.
+2026-12-23 22:34:03.082   -- File entry --
+2026-12-23 22:34:03.083   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\osx-arm64\native\libe_sqlite3.dylib
+2026-12-23 22:34:03.083   Time stamp of our file: 2026-07-07 03:07:28.000
+2026-12-23 22:34:03.083   Installing the file.
+2026-12-23 22:34:03.084   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\osx-arm64
+2026-12-23 22:34:03.085   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\osx-arm64\native
+2026-12-23 22:34:03.101   Successfully installed the file.
+2026-12-23 22:34:03.101   -- File entry --
+2026-12-23 22:34:03.102   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\osx-x64\native\libe_sqlite3.dylib
+2026-12-23 22:34:03.103   Time stamp of our file: 2026-07-07 03:07:14.000
+2026-12-23 22:34:03.103   Installing the file.
+2026-12-23 22:34:03.103   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\osx-x64
+2026-12-23 22:34:03.104   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\osx-x64\native
+2026-12-23 22:34:03.116   Successfully installed the file.
+2026-12-23 22:34:03.116   -- File entry --
+2026-12-23 22:34:03.116   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\win-arm64\native\e_sqlite3.dll
+2026-12-23 22:34:03.116   Time stamp of our file: 2026-07-07 03:12:18.000
+2026-12-23 22:34:03.116   Installing the file.
+2026-12-23 22:34:03.116   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\win-arm64
+2026-12-23 22:34:03.116   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\win-arm64\native
+2026-12-23 22:34:03.135   Successfully installed the file.
+2026-12-23 22:34:03.135   -- File entry --
+2026-12-23 22:34:03.136   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\win-x64\native\e_sqlite3.dll
+2026-12-23 22:34:03.136   Time stamp of our file: 2026-07-07 03:11:30.000
+2026-12-23 22:34:03.136   Installing the file.
+2026-12-23 22:34:03.136   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\win-x64
+2026-12-23 22:34:03.138   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\win-x64\native
+2026-12-23 22:34:03.151   Successfully installed the file.
+2026-12-23 22:34:03.151   -- File entry --
+2026-12-23 22:34:03.151   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\win-x86\native\e_sqlite3.dll
+2026-12-23 22:34:03.151   Time stamp of our file: 2026-07-07 03:10:06.000
+2026-12-23 22:34:03.151   Installing the file.
+2026-12-23 22:34:03.152   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\win-x86
+2026-12-23 22:34:03.152   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\runtimes\win-x86\native
+2026-12-23 22:34:03.164   Successfully installed the file.
+2026-12-23 22:34:03.164   -- File entry --
+2026-12-23 22:34:03.165   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\sr-Latn-RS\InventorExport.UI.resources.dll
+2026-12-23 22:34:03.165   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:03.165   Installing the file.
+2026-12-23 22:34:03.166   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\sr-Latn-RS
+2026-12-23 22:34:03.168   Successfully installed the file.
+2026-12-23 22:34:03.168   -- File entry --
+2026-12-23 22:34:03.169   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\zh-CN\InventorExport.UI.resources.dll
+2026-12-23 22:34:03.169   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:03.170   Installing the file.
+2026-12-23 22:34:03.170   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\zh-CN
+2026-12-23 22:34:03.172   Successfully installed the file.
+2026-12-23 22:34:03.172   -- File entry --
+2026-12-23 22:34:03.173   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\zh-TW\InventorExport.UI.resources.dll
+2026-12-23 22:34:03.174   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:03.174   Installing the file.
+2026-12-23 22:34:03.174   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\zh-TW
+2026-12-23 22:34:03.201   Successfully installed the file.
+2026-12-23 22:34:03.201   -- File entry --
+2026-12-23 22:34:03.201   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\ExpertExport.Inventor.addin
+2026-12-23 22:34:03.201   Time stamp of our file: 2026-12-18 21:19:56.000
+2026-12-23 22:34:03.201   Installing the file.
+2026-12-23 22:34:03.203   Successfully installed the file.
+2026-12-23 22:34:03.203   -- File entry --
+2026-12-23 22:34:03.203   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2026\ExpertExport.version
+2026-12-23 22:34:03.204   Time stamp of our file: 2026-12-23 09:01:06.000
+2026-12-23 22:34:03.204   Installing the file.
+2026-12-23 22:34:03.206   Successfully installed the file.
+2026-12-23 22:34:03.207   -- File entry --
+2026-12-23 22:34:03.207   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\CommunityToolkit.Mvvm.dll
+2026-12-23 22:34:03.207   Time stamp of our file: 2024-09-18 12:52:00.000
+2026-12-23 22:34:03.207   Installing the file.
+2026-12-23 22:34:03.220   Successfully installed the file.
+2026-12-23 22:34:03.220   -- File entry --
+2026-12-23 22:34:03.220   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\InventorExport.Core.dll
+2026-12-23 22:34:03.221   Time stamp of our file: 2026-12-23 09:12:46.000
+2026-12-23 22:34:03.221   Installing the file.
+2026-12-23 22:34:03.236   Successfully installed the file.
+2026-12-23 22:34:03.237   -- File entry --
+2026-12-23 22:34:03.237   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\InventorExport.Core.xml
+2026-12-23 22:34:03.238   Time stamp of our file: 2026-12-23 09:12:46.000
+2026-12-23 22:34:03.238   Installing the file.
+2026-12-23 22:34:03.240   Successfully installed the file.
+2026-12-23 22:34:03.241   -- File entry --
+2026-12-23 22:34:03.241   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\InventorExport.Engines.dll
+2026-12-23 22:34:03.242   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:03.242   Installing the file.
+2026-12-23 22:34:03.259   Successfully installed the file.
+2026-12-23 22:34:03.259   -- File entry --
+2026-12-23 22:34:03.259   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\InventorExport.Engines.xml
+2026-12-23 22:34:03.260   Time stamp of our file: 2026-12-23 09:12:44.000
+2026-12-23 22:34:03.260   Installing the file.
+2026-12-23 22:34:03.263   Successfully installed the file.
+2026-12-23 22:34:03.263   -- File entry --
+2026-12-23 22:34:03.264   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\InventorExport.MainAddIn.deps.json
+2026-12-23 22:34:03.264   Time stamp of our file: 2026-12-23 09:07:24.000
+2026-12-23 22:34:03.264   Installing the file.
+2026-12-23 22:34:03.266   Successfully installed the file.
+2026-12-23 22:34:03.266   -- File entry --
+2026-12-23 22:34:03.266   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\InventorExport.MainAddIn.dll
+2026-12-23 22:34:03.268   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:03.268   Installing the file.
+2026-12-23 22:34:03.280   Successfully installed the file.
+2026-12-23 22:34:03.280   -- File entry --
+2026-12-23 22:34:03.280   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\InventorExport.MainAddIn.xml
+2026-12-23 22:34:03.281   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:03.281   Installing the file.
+2026-12-23 22:34:03.283   Successfully installed the file.
+2026-12-23 22:34:03.283   -- File entry --
+2026-12-23 22:34:03.284   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\InventorExport.UI.dll
+2026-12-23 22:34:03.284   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:03.284   Installing the file.
+2026-12-23 22:34:03.317   Successfully installed the file.
+2026-12-23 22:34:03.317   -- File entry --
+2026-12-23 22:34:03.318   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\InventorExport.UI.xml
+2026-12-23 22:34:03.318   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:03.318   Installing the file.
+2026-12-23 22:34:03.321   Successfully installed the file.
+2026-12-23 22:34:03.322   -- File entry --
+2026-12-23 22:34:03.322   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\Microsoft.Data.Sqlite.dll
+2026-12-23 22:34:03.323   Time stamp of our file: 2026-08-22 16:53:52.000
+2026-12-23 22:34:03.323   Installing the file.
+2026-12-23 22:34:03.337   Successfully installed the file.
+2026-12-23 22:34:03.338   -- File entry --
+2026-12-23 22:34:03.338   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\Newtonsoft.Json.dll
+2026-12-23 22:34:03.339   Time stamp of our file: 2023-03-08 08:09:54.000
+2026-12-23 22:34:03.339   Installing the file.
+2026-12-23 22:34:03.384   Successfully installed the file.
+2026-12-23 22:34:03.385   -- File entry --
+2026-12-23 22:34:03.385   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\SQLitePCLRaw.batteries_v2.dll
+2026-12-23 22:34:03.386   Time stamp of our file: 2026-07-14 20:02:14.000
+2026-12-23 22:34:03.386   Installing the file.
+2026-12-23 22:34:03.388   Successfully installed the file.
+2026-12-23 22:34:03.389   -- File entry --
+2026-12-23 22:34:03.389   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\SQLitePCLRaw.core.dll
+2026-12-23 22:34:03.390   Time stamp of our file: 2026-07-14 20:01:50.000
+2026-12-23 22:34:03.390   Installing the file.
+2026-12-23 22:34:03.396   Successfully installed the file.
+2026-12-23 22:34:03.396   -- File entry --
+2026-12-23 22:34:03.397   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\SQLitePCLRaw.provider.e_sqlite3.dll
+2026-12-23 22:34:03.397   Time stamp of our file: 2026-07-14 20:01:58.000
+2026-12-23 22:34:03.398   Installing the file.
+2026-12-23 22:34:03.402   Successfully installed the file.
+2026-12-23 22:34:03.402   -- File entry --
+2026-12-23 22:34:03.403   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\cs\InventorExport.UI.resources.dll
+2026-12-23 22:34:03.403   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:03.403   Installing the file.
+2026-12-23 22:34:03.403   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\cs
+2026-12-23 22:34:03.408   Successfully installed the file.
+2026-12-23 22:34:03.408   -- File entry --
+2026-12-23 22:34:03.409   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\de\InventorExport.UI.resources.dll
+2026-12-23 22:34:03.409   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:03.409   Installing the file.
+2026-12-23 22:34:03.409   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\de
+2026-12-23 22:34:03.415   Successfully installed the file.
+2026-12-23 22:34:03.415   -- File entry --
+2026-12-23 22:34:03.415   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\es\InventorExport.UI.resources.dll
+2026-12-23 22:34:03.416   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:03.416   Installing the file.
+2026-12-23 22:34:03.416   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\es
+2026-12-23 22:34:03.422   Successfully installed the file.
+2026-12-23 22:34:03.422   -- File entry --
+2026-12-23 22:34:03.423   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\fr\InventorExport.UI.resources.dll
+2026-12-23 22:34:03.423   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:03.423   Installing the file.
+2026-12-23 22:34:03.423   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\fr
+2026-12-23 22:34:03.427   Successfully installed the file.
+2026-12-23 22:34:03.428   -- File entry --
+2026-12-23 22:34:03.428   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\it\InventorExport.UI.resources.dll
+2026-12-23 22:34:03.429   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:03.429   Installing the file.
+2026-12-23 22:34:03.429   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\it
+2026-12-23 22:34:03.434   Successfully installed the file.
+2026-12-23 22:34:03.434   -- File entry --
+2026-12-23 22:34:03.435   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\ja\InventorExport.UI.resources.dll
+2026-12-23 22:34:03.435   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:03.436   Installing the file.
+2026-12-23 22:34:03.436   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\ja
+2026-12-23 22:34:03.439   Successfully installed the file.
+2026-12-23 22:34:03.440   -- File entry --
+2026-12-23 22:34:03.440   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\ko\InventorExport.UI.resources.dll
+2026-12-23 22:34:03.441   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:03.441   Installing the file.
+2026-12-23 22:34:03.441   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\ko
+2026-12-23 22:34:03.445   Successfully installed the file.
+2026-12-23 22:34:03.446   -- File entry --
+2026-12-23 22:34:03.446   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\pl\InventorExport.UI.resources.dll
+2026-12-23 22:34:03.447   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:03.447   Installing the file.
+2026-12-23 22:34:03.447   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\pl
+2026-12-23 22:34:03.451   Successfully installed the file.
+2026-12-23 22:34:03.451   -- File entry --
+2026-12-23 22:34:03.451   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\pt-BR\InventorExport.UI.resources.dll
+2026-12-23 22:34:03.452   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:03.452   Installing the file.
+2026-12-23 22:34:03.452   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\pt-BR
+2026-12-23 22:34:03.456   Successfully installed the file.
+2026-12-23 22:34:03.456   -- File entry --
+2026-12-23 22:34:03.457   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\ru\InventorExport.UI.resources.dll
+2026-12-23 22:34:03.457   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:03.457   Installing the file.
+2026-12-23 22:34:03.457   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\ru
+2026-12-23 22:34:03.462   Successfully installed the file.
+2026-12-23 22:34:03.462   -- File entry --
+2026-12-23 22:34:03.463   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\browser-wasm\nativeassets\net9.0\e_sqlite3.a
+2026-12-23 22:34:03.464   Time stamp of our file: 2026-07-07 03:08:06.000
+2026-12-23 22:34:03.464   Installing the file.
+2026-12-23 22:34:03.464   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes
+2026-12-23 22:34:03.465   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\browser-wasm
+2026-12-23 22:34:03.466   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\browser-wasm\nativeassets
+2026-12-23 22:34:03.467   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\browser-wasm\nativeassets\net9.0
+2026-12-23 22:34:03.574   Successfully installed the file.
+2026-12-23 22:34:03.575   -- File entry --
+2026-12-23 22:34:03.576   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-arm\native\libe_sqlite3.so
+2026-12-23 22:34:03.576   Time stamp of our file: 2026-07-07 03:08:46.000
+2026-12-23 22:34:03.576   Installing the file.
+2026-12-23 22:34:03.577   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-arm
+2026-12-23 22:34:03.577   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-arm\native
+2026-12-23 22:34:03.662   Successfully installed the file.
+2026-12-23 22:34:03.662   -- File entry --
+2026-12-23 22:34:03.663   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-arm64\native\libe_sqlite3.so
+2026-12-23 22:34:03.663   Time stamp of our file: 2026-07-07 03:12:18.000
+2026-12-23 22:34:03.663   Installing the file.
+2026-12-23 22:34:03.663   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-arm64
+2026-12-23 22:34:03.664   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-arm64\native
+2026-12-23 22:34:03.771   Successfully installed the file.
+2026-12-23 22:34:03.771   -- File entry --
+2026-12-23 22:34:03.772   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-armel\native\libe_sqlite3.so
+2026-12-23 22:34:03.772   Time stamp of our file: 2026-07-07 03:09:04.000
+2026-12-23 22:34:03.772   Installing the file.
+2026-12-23 22:34:03.772   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-armel
+2026-12-23 22:34:03.775   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-armel\native
+2026-12-23 22:34:03.874   Successfully installed the file.
+2026-12-23 22:34:03.875   -- File entry --
+2026-12-23 22:34:03.875   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-mips64\native\libe_sqlite3.so
+2026-12-23 22:34:03.876   Time stamp of our file: 2026-07-07 03:09:24.000
+2026-12-23 22:34:03.876   Installing the file.
+2026-12-23 22:34:03.876   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-mips64
+2026-12-23 22:34:03.877   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-mips64\native
+2026-12-23 22:34:03.984   Successfully installed the file.
+2026-12-23 22:34:03.985   -- File entry --
+2026-12-23 22:34:03.985   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-arm\native\libe_sqlite3.so
+2026-12-23 22:34:03.986   Time stamp of our file: 2026-07-07 03:11:18.000
+2026-12-23 22:34:03.986   Installing the file.
+2026-12-23 22:34:03.986   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-arm
+2026-12-23 22:34:03.986   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-arm\native
+2026-12-23 22:34:04.064   Successfully installed the file.
+2026-12-23 22:34:04.064   -- File entry --
+2026-12-23 22:34:04.065   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+2026-12-23 22:34:04.066   Time stamp of our file: 2026-07-07 03:10:58.000
+2026-12-23 22:34:04.066   Installing the file.
+2026-12-23 22:34:04.066   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-arm64
+2026-12-23 22:34:04.068   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-arm64\native
+2026-12-23 22:34:04.143   Successfully installed the file.
+2026-12-23 22:34:04.143   -- File entry --
+2026-12-23 22:34:04.143   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-riscv64\native\libe_sqlite3.so
+2026-12-23 22:34:04.144   Time stamp of our file: 2026-07-07 03:12:00.000
+2026-12-23 22:34:04.144   Installing the file.
+2026-12-23 22:34:04.144   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-riscv64
+2026-12-23 22:34:04.145   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-riscv64\native
+2026-12-23 22:34:04.234   Successfully installed the file.
+2026-12-23 22:34:04.234   -- File entry --
+2026-12-23 22:34:04.234   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-s390x\native\libe_sqlite3.so
+2026-12-23 22:34:04.235   Time stamp of our file: 2026-07-07 03:11:40.000
+2026-12-23 22:34:04.235   Installing the file.
+2026-12-23 22:34:04.235   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-s390x
+2026-12-23 22:34:04.236   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-s390x\native
+2026-12-23 22:34:04.342   Successfully installed the file.
+2026-12-23 22:34:04.342   -- File entry --
+2026-12-23 22:34:04.343   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-x64\native\libe_sqlite3.so
+2026-12-23 22:34:04.343   Time stamp of our file: 2026-07-07 03:10:36.000
+2026-12-23 22:34:04.343   Installing the file.
+2026-12-23 22:34:04.344   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-x64
+2026-12-23 22:34:04.344   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-musl-x64\native
+2026-12-23 22:34:04.452   Successfully installed the file.
+2026-12-23 22:34:04.452   -- File entry --
+2026-12-23 22:34:04.453   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-ppc64le\native\libe_sqlite3.so
+2026-12-23 22:34:04.454   Time stamp of our file: 2026-07-07 03:10:00.000
+2026-12-23 22:34:04.454   Installing the file.
+2026-12-23 22:34:04.454   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-ppc64le
+2026-12-23 22:34:04.454   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-ppc64le\native
+2026-12-23 22:34:04.506   Successfully installed the file.
+2026-12-23 22:34:04.506   -- File entry --
+2026-12-23 22:34:04.506   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-riscv64\native\libe_sqlite3.so
+2026-12-23 22:34:04.506   Time stamp of our file: 2026-07-07 03:10:22.000
+2026-12-23 22:34:04.506   Installing the file.
+2026-12-23 22:34:04.506   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-riscv64
+2026-12-23 22:34:04.507   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-riscv64\native
+2026-12-23 22:34:04.590   Successfully installed the file.
+2026-12-23 22:34:04.590   -- File entry --
+2026-12-23 22:34:04.591   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-s390x\native\libe_sqlite3.so
+2026-12-23 22:34:04.591   Time stamp of our file: 2026-07-07 03:09:42.000
+2026-12-23 22:34:04.591   Installing the file.
+2026-12-23 22:34:04.591   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-s390x
+2026-12-23 22:34:04.591   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-s390x\native
+2026-12-23 22:34:04.616   Successfully installed the file.
+2026-12-23 22:34:04.617   -- File entry --
+2026-12-23 22:34:04.617   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-x64\native\libe_sqlite3.so
+2026-12-23 22:34:04.617   Time stamp of our file: 2026-07-07 03:19:58.000
+2026-12-23 22:34:04.617   Installing the file.
+2026-12-23 22:34:04.617   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-x64
+2026-12-23 22:34:04.617   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-x64\native
+2026-12-23 22:34:04.630   Successfully installed the file.
+2026-12-23 22:34:04.630   -- File entry --
+2026-12-23 22:34:04.630   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-x86\native\libe_sqlite3.so
+2026-12-23 22:34:04.630   Time stamp of our file: 2026-07-07 03:20:16.000
+2026-12-23 22:34:04.630   Installing the file.
+2026-12-23 22:34:04.630   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-x86
+2026-12-23 22:34:04.630   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\linux-x86\native
+2026-12-23 22:34:04.730   Successfully installed the file.
+2026-12-23 22:34:04.730   -- File entry --
+2026-12-23 22:34:04.730   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+2026-12-23 22:34:04.731   Time stamp of our file: 2026-07-07 03:09:46.000
+2026-12-23 22:34:04.731   Installing the file.
+2026-12-23 22:34:04.731   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\maccatalyst-arm64
+2026-12-23 22:34:04.732   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\maccatalyst-arm64\native
+2026-12-23 22:34:04.855   Successfully installed the file.
+2026-12-23 22:34:04.855   -- File entry --
+2026-12-23 22:34:04.856   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+2026-12-23 22:34:04.857   Time stamp of our file: 2026-07-07 03:09:34.000
+2026-12-23 22:34:04.857   Installing the file.
+2026-12-23 22:34:04.857   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\maccatalyst-x64
+2026-12-23 22:34:04.858   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\maccatalyst-x64\native
+2026-12-23 22:34:04.991   Successfully installed the file.
+2026-12-23 22:34:04.992   -- File entry --
+2026-12-23 22:34:04.993   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\osx-arm64\native\libe_sqlite3.dylib
+2026-12-23 22:34:04.993   Time stamp of our file: 2026-07-07 03:07:28.000
+2026-12-23 22:34:04.993   Installing the file.
+2026-12-23 22:34:04.993   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\osx-arm64
+2026-12-23 22:34:04.994   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\osx-arm64\native
+2026-12-23 22:34:05.045   Successfully installed the file.
+2026-12-23 22:34:05.046   -- File entry --
+2026-12-23 22:34:05.046   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\osx-x64\native\libe_sqlite3.dylib
+2026-12-23 22:34:05.047   Time stamp of our file: 2026-07-07 03:07:14.000
+2026-12-23 22:34:05.047   Installing the file.
+2026-12-23 22:34:05.047   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\osx-x64
+2026-12-23 22:34:05.047   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\osx-x64\native
+2026-12-23 22:34:05.110   Successfully installed the file.
+2026-12-23 22:34:05.110   -- File entry --
+2026-12-23 22:34:05.111   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\win-arm64\native\e_sqlite3.dll
+2026-12-23 22:34:05.111   Time stamp of our file: 2026-07-07 03:12:18.000
+2026-12-23 22:34:05.111   Installing the file.
+2026-12-23 22:34:05.111   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\win-arm64
+2026-12-23 22:34:05.113   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\win-arm64\native
+2026-12-23 22:34:05.245   Successfully installed the file.
+2026-12-23 22:34:05.245   -- File entry --
+2026-12-23 22:34:05.246   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\win-x64\native\e_sqlite3.dll
+2026-12-23 22:34:05.247   Time stamp of our file: 2026-07-07 03:11:30.000
+2026-12-23 22:34:05.247   Installing the file.
+2026-12-23 22:34:05.247   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\win-x64
+2026-12-23 22:34:05.247   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\win-x64\native
+2026-12-23 22:34:05.359   Successfully installed the file.
+2026-12-23 22:34:05.359   -- File entry --
+2026-12-23 22:34:05.359   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\win-x86\native\e_sqlite3.dll
+2026-12-23 22:34:05.359   Time stamp of our file: 2026-07-07 03:10:06.000
+2026-12-23 22:34:05.359   Installing the file.
+2026-12-23 22:34:05.359   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\win-x86
+2026-12-23 22:34:05.359   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\runtimes\win-x86\native
+2026-12-23 22:34:05.390   Successfully installed the file.
+2026-12-23 22:34:05.390   -- File entry --
+2026-12-23 22:34:05.390   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\sr-Latn-RS\InventorExport.UI.resources.dll
+2026-12-23 22:34:05.390   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:05.390   Installing the file.
+2026-12-23 22:34:05.390   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\sr-Latn-RS
+2026-12-23 22:34:05.392   Successfully installed the file.
+2026-12-23 22:34:05.392   -- File entry --
+2026-12-23 22:34:05.392   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\zh-CN\InventorExport.UI.resources.dll
+2026-12-23 22:34:05.392   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:05.393   Installing the file.
+2026-12-23 22:34:05.393   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\zh-CN
+2026-12-23 22:34:05.398   Successfully installed the file.
+2026-12-23 22:34:05.398   -- File entry --
+2026-12-23 22:34:05.399   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\zh-TW\InventorExport.UI.resources.dll
+2026-12-23 22:34:05.399   Time stamp of our file: 2026-12-23 09:12:50.000
+2026-12-23 22:34:05.399   Installing the file.
+2026-12-23 22:34:05.400   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\zh-TW
+2026-12-23 22:34:05.405   Successfully installed the file.
+2026-12-23 22:34:05.406   -- File entry --
+2026-12-23 22:34:05.407   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\ExpertExport.Inventor.addin
+2026-12-23 22:34:05.407   Time stamp of our file: 2026-12-18 21:19:58.000
+2026-12-23 22:34:05.407   Installing the file.
+2026-12-23 22:34:05.409   Successfully installed the file.
+2026-12-23 22:34:05.409   -- File entry --
+2026-12-23 22:34:05.411   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-2027\ExpertExport.version
+2026-12-23 22:34:05.411   Time stamp of our file: 2026-12-23 09:01:06.000
+2026-12-23 22:34:05.411   Installing the file.
+2026-12-23 22:34:05.420   Successfully installed the file.
+2026-12-23 22:34:05.420   -- File entry --
+2026-12-23 22:34:05.421   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-installer\ExpertExport.ico
+2026-12-23 22:34:05.421   Time stamp of our file: 2026-12-18 21:19:56.000
+2026-12-23 22:34:05.421   Installing the file.
+2026-12-23 22:34:05.421   Creating directory: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-installer
+2026-12-23 22:34:05.424   Successfully installed the file.
+2026-12-23 22:34:05.424   -- File entry --
+2026-12-23 22:34:05.424   Dest filename: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\ExpertExport-installer\README.md
+2026-12-23 22:34:05.425   Time stamp of our file: 2026-12-22 17:51:06.000
+2026-12-23 22:34:05.425   Installing the file.
+2026-12-23 22:34:05.428   Successfully installed the file.
+2026-12-23 22:34:05.428   -- File entry --
+2026-12-23 22:34:05.428   Dest filename: C:\Users\iddj2\AppData\Local\Temp\is-AJENS1Y1IX.tmp\ExpertExport-RemovePreviousVersions.ps1
+2026-12-23 22:34:05.429   Time stamp of our file: 2026-12-20 19:42:10.000
+2026-12-23 22:34:05.429   Installing the file.
+2026-12-23 22:34:05.435   Successfully installed the file.
+2026-12-23 22:34:05.435   -- Icon entry --
+2026-12-23 22:34:05.435   Dest filename: C:\Users\iddj2\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Expert Export\Expert Export on GitHub.url
+2026-12-23 22:34:05.436   Creating directory: C:\Users\iddj2\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Expert Export
+2026-12-23 22:34:05.464   Creating the icon.
+2026-12-23 22:34:05.465   Successfully created the icon.
+2026-12-23 22:34:05.477   -- Icon entry --
+2026-12-23 22:34:05.477   Dest filename: C:\Users\iddj2\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Expert Export\Uninstall Expert Export.lnk
+2026-12-23 22:34:05.477   Creating the icon.
+2026-12-23 22:34:05.576   Successfully created the icon.
+2026-12-23 22:34:05.589   -- Registry entry --
+2026-12-23 22:34:05.589   Key: HKEY_CURRENT_USER\Software\ExpertExport\276FEC40-6B5C-4F67-984E-4E536FFD31E7
+2026-12-23 22:34:05.589   Value name: InstalledVersion
+2026-12-23 22:34:05.589   Creating or opening the key.
+2026-12-23 22:34:05.589   Creating or setting the value.
+2026-12-23 22:34:05.590   Successfully created or set the value.
+2026-12-23 22:34:05.590   -- Registry entry --
+2026-12-23 22:34:05.590   Key: HKEY_CURRENT_USER\Software\ExpertExport\276FEC40-6B5C-4F67-984E-4E536FFD31E7
+2026-12-23 22:34:05.590   Value name: InstallScope
+2026-12-23 22:34:05.590   Creating or opening the key.
+2026-12-23 22:34:05.590   Creating or setting the value.
+2026-12-23 22:34:05.590   Successfully created or set the value.
+2026-12-23 22:34:05.590   -- Registry entry --
+2026-12-23 22:34:05.590   Key: HKEY_CURRENT_USER\Software\ExpertExport\276FEC40-6B5C-4F67-984E-4E536FFD31E7
+2026-12-23 22:34:05.590   Value name: InstallRoot
+2026-12-23 22:34:05.590   Creating or opening the key.
+2026-12-23 22:34:05.590   Creating or setting the value.
+2026-12-23 22:34:05.590   Successfully created or set the value.
+2026-12-23 22:34:05.590   Saving uninstall information.
+2026-12-23 22:34:05.590   Writing uninstaller messages: D:\www\ExpertExport-Group5Tests-20261223_223246\ExpertExport-InstallerSmoke-20261223-223315\ApplicationPlugins\unins000.msg
+2026-12-23 22:34:05.590   Creating new uninstall key: HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\276FEC40-6B5C-4F67-984E-4E536FFD31E7_is1
+2026-12-23 22:34:05.590   Writing uninstall key values.
+2026-12-23 22:34:05.591   Detected previous administrative 64-bit install? No
+2026-12-23 22:34:05.591   Detected previous administrative 32-bit install? No
+2026-12-23 22:34:05.601   Installation process succeeded.
+2026-12-23 22:34:05.601   Need to restart Windows? No
+2026-12-23 22:34:05.607   Deinitializing Setup.
+2026-12-23 22:34:05.626   Log closed.

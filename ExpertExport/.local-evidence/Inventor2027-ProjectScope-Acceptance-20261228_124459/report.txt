@@ -1,0 +1,96 @@
+TIMESTAMP_UTC=2026-12-28T12:44:59Z
+REPOSITORY=D:\projects\Autodesk\Add-in\ExpertExport
+PLUGIN_DIR=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027
+EXPECTED_EDITION=Pro
+MODE=GUARDED_INVENTOR_2027_PROJECT_SCOPE_ACCEPTANCE
+COMMIT=NONE
+PUSH=NONE
+TAG=NONE
+RELEASE=NONE
+INSTALLER=NONE
+INVENTOR_RUNTIME=NOT_RUN
+HEAD=714c9612cabd0b035df3fd3c180bc98a45bef786
+BRANCH=security/harden-sec11-bounds-20261228_123310
+SOURCE_CONTRACT=PASS | async collector, Project scope collector and Cancel automation ID verified
+OS=Microsoft Windows 11 Home
+WINDOWS_11_HOME=PASS | Microsoft Windows 11 Home
+BUILD=PASS | Release
+BUILD_HASHES=PASS | MainAddIn=0B4F4127FC832E98359E8A871E400712A777522F2FAAFC3CFA9A77AB173B0567
+PLUGIN_DIR=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027
+PLUGIN_BACKUP_ZIP=D:\www\ExpertExport-Plugin-Backup-20261228_124459.zip
+PLUGIN_BACKUP_SHA256=4A82F497A45C45E5CC70F13610D94A4484088C21F43B94C86C25718EA79103E3
+PLUGIN_BACKUP=PASS | D:\www\ExpertExport-Plugin-Backup-20261228_124459.zip
+BUILD_DLL_SHA256=InventorExport.MainAddIn.dll|0B4F4127FC832E98359E8A871E400712A777522F2FAAFC3CFA9A77AB173B0567
+BUILD_DLL_SHA256=InventorExport.UI.dll|224734E66D05EA5118604B83C9EE782158CAF9DB7827A8F072021F9EFD521C36
+BUILD_DLL_SHA256=InventorExport.Engines.dll|CDAEE0DDD26923EF7E011E651A294530ACE9BB44B208B69CC6E7D5EB820D4FFF
+BUILD_DLL_SHA256=InventorExport.Core.dll|1713D2DB623A8949BB8191C93E37862CA4F50049C808C9102770A3D2888E8E66
+DEPLOYED_DLL_SHA256=InventorExport.MainAddIn.dll|0B4F4127FC832E98359E8A871E400712A777522F2FAAFC3CFA9A77AB173B0567
+DEPLOYED_DLL_SHA256=InventorExport.Engines.dll|CDAEE0DDD26923EF7E011E651A294530ACE9BB44B208B69CC6E7D5EB820D4FFF
+DEPLOYED_DLL_SHA256=InventorExport.UI.dll|224734E66D05EA5118604B83C9EE782158CAF9DB7827A8F072021F9EFD521C36
+DEPLOYED_DLL_SHA256=InventorExport.Core.dll|1713D2DB623A8949BB8191C93E37862CA4F50049C808C9102770A3D2888E8E66
+DEPLOYED_SQLITE_PROVIDER=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027\SQLitePCLRaw.provider.dynamic_cdecl.dll|version=2.1.12.3116|sha256=593C387DAF9028EF830BBF05087DB36F4B067E94062C60824227808027FF415C
+DEPLOYED_SQLITE_SHA256=SQLitePCLRaw.core.dll|AF340AC9EB9195795660D7FC1114F486B6AB63998F33176E2F24C8E0ACB9AA84
+DEPLOYED_SQLITE_SHA256=SQLitePCLRaw.batteries_v2.dll|815CE410C9EAB531DD219318E3BA16C5E38E83D361CFBBDBB4BBCA222C497B0B
+DEPLOYED_SQLITE_SHA256=SQLitePCLRaw.provider.dynamic_cdecl.dll|593C387DAF9028EF830BBF05087DB36F4B067E94062C60824227808027FF415C
+DEPLOYED_SQLITE_SHA256=runtimes\win-x64\native\e_sqlite3.dll|B7385D722C83FB52142A00477A726723745916D22A555711EE89834C1111FB2E
+SQLITE_RUNTIME_FILES=PASS | provider, batteries, core and native e_sqlite3 are deployed
+PLUGIN_MANIFEST=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027\ExpertExport.Inventor.addin|sha256=3BAE3C5E27F16790455E1AF4C7BDB8120857442A4D9236FE17CFB506B1F7307E|root=Addin|namespace=|addInNodes=1
+DEPLOYED_MANIFEST=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027\ExpertExport.Inventor.addin|sha256=3BAE3C5E27F16790455E1AF4C7BDB8120857442A4D9236FE17CFB506B1F7307E|UseInventorAssemblyContext=0
+DEPLOYED_MAINADDIN_SHA256=0B4F4127FC832E98359E8A871E400712A777522F2FAAFC3CFA9A77AB173B0567
+DEPLOY=PASS | plugin=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027, sha256=0B4F4127FC832E98359E8A871E400712A777522F2FAAFC3CFA9A77AB173B0567
+INVENTOR_PROCESS_ID=28412
+INVENTOR_START=PASS | pid=28412
+PROJECT_FILE_SAVE=PASS | Project file persisted through SetCustomSection
+PROJECT_WORKSPACE_PATH=D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_124459\Workspace
+PROJECT_FILE_EXISTS=True
+PROJECT_WORKSPACE_PATH=PASS | Runtime project workspace is configured
+PROJECT_FILE=D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_124459\Workspace\ExpertExportRuntimeAcceptance.ipj
+FIXTURE_TEMPLATE_COPY=PASS | C:\Program Files\Autodesk\Inventor 2027\Design Accelerator\models\FD-BellSpring-in.ipt -> D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_124459\Workspace\RuntimeSheetMetalPart.ipt
+FIXTURE_TEMPLATE_COPY=PASS | C:\Program Files\Autodesk\Inventor 2027\Design Accelerator\models\FDCalcTemplIN.iam -> D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_124459\Workspace\RuntimeSheetMetalSubassembly.iam
+FIXTURE_TEMPLATE_COPY=PASS | C:\Program Files\Autodesk\Inventor 2027\Design Accelerator\models\FDCalcTemplIN.iam -> D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_124459\Workspace\RuntimeSheetMetalAssembly.iam
+BULK_FILES=2500 | path=D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_124459\Workspace\Bulk
+FIXTURES=PASS | part=D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_124459\Workspace\RuntimeSheetMetalPart.ipt, assembly=D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_124459\Workspace\RuntimeSheetMetalAssembly.iam
+ADDIN_COUNT=73
+ADDIN= Professional batch export for Inventor. Expert Export|activated=True
+ADDIN_LOADED=PASS | ExpertExport add-in registered, activated and no activation failure was logged
+LAUNCHER=ExpertExportTab|Expert Export|ControlType.Button
+SETTINGS_COM_EXECUTE=PASS | ExpertExport_RunBtn
+EXPORT_MAIN_WINDOW=|Expert Export 0.8.16|ControlType.Window
+EDITION_ABOUT_HELPER_INIT=PASS | Win32 helper initialized before About
+EDITION_MAIN_WINDOW=Expert Export 0.8.16
+EDITION_ABOUT_USE_PASSED_WINDOW=PASS | main window reused from Open-ExpertExportWindow
+EDITION_VALUE=Pro
+EDITION_PRO=PASS | About window displayed Pro
+EDITION_ABOUT_WINDOW=PASS | About window edition verified
+EDITION_ABOUT_AFTER_MAIN=PASS | edition verification inserted after MainWindow
+SCOPE_BUTTON=ExpertExport_ExportScopeBtn|Open export scope selector and preview|ControlType.Button
+SCOPE_BUTTON_STATE=enabled=True|offscreen=False|rect=1720,839,203,51
+SCOPE_KEYBOARD_INVOKE=PASS | Ctrl+Shift+E
+SCOPE_WIN32_WINDOW=1640662
+SCOPE_WINDOW=ExpertExport_ExportScopeWindow|Export scope selector and preview|ControlType.Window
+PROJECT_SCOPE_INITIAL_SELECTION=Active Assembly Tree
+PROJECT_SCOPE_SELECTED_ITEMS=Active Project
+PROJECT_SCOPE_SELECT=PASS | ExpertExport_ScopeRootKind|Active Project
+PROJECT_SCOPE_UIA_SELECT=PASS | Active Project selection verified
+PROJECT_STATUS=Active Inventor project status
+CANCEL_INITIAL_STATE=enabled=False|offscreen=False
+CANCEL_TIGHT_POLL=PASS | 1 ms polling configured
+PREVIEW_START=PASS | ExpertExport_ScopePreviewBtn|Preview export scope
+CANCEL_OBSERVED_STATE=enabled=True
+CANCEL_RESPONSE_MS=104
+PROJECT_SCOPE_CANCEL=PASS | response_ms=104
+PROJECT_SCOPE_RESPONSIVENESS=PASS | Cancel enabled during preview and handled within threshold
+RUNTIME_ACCEPTANCE=PASS | Project scope cancellation, responsiveness, edition and rollback path completed
+FREE_EDITION_ISOLATION_RESTORE=PASS
+INVENTOR_EXIT=PASS | pid=28412
+PLUGIN_ROLLBACK=PASS | restored from backup ZIP
+PLUGIN_ROLLBACK_SQLITE=SQLitePCLRaw.core.dll|PRESENT
+PLUGIN_ROLLBACK_SQLITE=SQLitePCLRaw.batteries_v2.dll|PRESENT
+PLUGIN_ROLLBACK_SQLITE=SQLitePCLRaw.provider.dynamic_cdecl.dll|MISSING
+PLUGIN_ROLLBACK_SQLITE=runtimes\win-x64\native\e_sqlite3.dll|PRESENT
+INVENTOR_RUNTIME=PASS
+EVIDENCE_DIR=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261228_124459
+FIXTURE_DIR=D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_124459
+PLUGIN_ROLLBACK=ATTEMPTED
+CLIPBOARD_READBACK=PASS
+RUNTIME_FLOW=PASS

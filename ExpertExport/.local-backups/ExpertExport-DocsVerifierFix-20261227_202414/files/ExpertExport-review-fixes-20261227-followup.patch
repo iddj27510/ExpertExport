@@ -1,0 +1,43 @@
+--- a/scripts/docs/verify_documentation.ps1
++++ b/scripts/docs/verify_documentation.ps1
+@@ -96,12 +96,18 @@
+         $content = Read-Text $path
+         if ($content.Length -eq 0) { continue }
+         Assert-Contains $path $content @($marker, $expectedHead, $expectedBranch, $mainAddInHash, $uiHash, $enginesHash, $coreHash, '982', '182', '386', 'NOT_RUN', 'Project scope', 'Cancel') 'CURRENT_DOC'
+-        $encodingMarkers = @('├', 'Ä', '┼', '╦', 'ś', 'Ž', 'â€', 'Ã', 'Ð', 'Ñ', 'Ĺ', 'ˇ', '�')
++        $encodingMarkers = @(
++            ([char]0x251C).ToString(), ([char]0x00C4).ToString(), ([char]0x253C).ToString(), ([char]0x2566).ToString(),
++            ([char]0x015B).ToString(), ([char]0x017D).ToString(),
++            (([char]0x00E2).ToString() + ([char]0x20AC).ToString()),
++            ([char]0x00C3).ToString(), ([char]0x00D0).ToString(), ([char]0x00D1).ToString(),
++            ([char]0x0129).ToString(), ([char]0x02C7).ToString(), ([char]0xFFFD).ToString()
++        )
+         $foundEncodingMarkers = @($encodingMarkers | Where-Object { $content.Contains($_) })
+         if ($foundEncodingMarkers.Count -gt 0) {
+             Add-Failure ('Mojibake markers found: ' + ($foundEncodingMarkers -join ', ') + ' | file=' + $path)
+         }
+-        # EXPERTEXPORT_DOCUMENTATION_VERIFIER_DIRTY_MOJIBAKE_GUARD_V20_20261227
++        # EXPERTEXPORT_DOCUMENTATION_VERIFIER_ASCII_GUARD_V21_20261227
+         $finalPassMarker = 'EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_ACCEPTANCE_PASS_V18_20261227_060400'
+         $finalEvidence = 'Inventor2027-ProjectScope-Acceptance-20261227_055935'
+         if ($content -match '(?i)(INVENTOR_RUNTIME=PASS|RUNTIME_ACCEPTANCE=PASS)') {
+--- a/scripts/verification/inventor_2027_project_scope_acceptance.ps1
++++ b/scripts/verification/inventor_2027_project_scope_acceptance.ps1
+@@ -8,7 +8,7 @@
+ )
+ 
+ # Guarded Inventor 2027 Project scope acceptance harness.
+-# EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_HARNESS_V17_20261227
++# EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_HARNESS_V18_20261227
+ # Inventor COM runs on the STA UI thread. Deployment and rollback require -RunRuntime.
+ # Expected source contract: IAsyncDocumentCollector, CollectFromProjectScopeAsync,
+ # ExpertExport_ScopeCancelPreviewBtn and Windows 11 Home compatibility evidence.
+@@ -635,7 +635,7 @@
+     do {
+         $all = $ScopeWindow.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+         foreach ($element in $all) {
+-            if ($element.Current.Name -match '(?i)(Preview cancelled|Pregled je otkazan|OtkaÄąÄľeno|Canceled)') { $statusFound = $true; break }
++            if ($element.Current.Name -match '(?i)(Preview cancelled|Pregled je otkazan|Otka\u017Eano|Canceled)') { $statusFound = $true; break }
+         }
+         if ($statusFound) { break }
+         [System.Threading.Thread]::Sleep(50)

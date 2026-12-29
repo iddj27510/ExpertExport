@@ -1,0 +1,18 @@
+Timestamp: 2026-12-14T07:42:25.8288335+01:00
+HEAD=039a17df2c0ba73aeff96b7cb5dd5b671252c4b5
+INVENTOR_PID=16300
+SAMPLE=D:\ExpertExport-CleanVM-Kit\models\TestPackage\Printer-Sheet-Metal\SheetMetalBracket.ipt
+ADDIN_WINDOW=Expert Export 0.3.1
+SUPPORT_BUTTON_ENABLED=True
+SUPPORT_WINDOW=PASS
+SUPPORT_PREVIEW=PASS
+SUPPORT_ZIP=C:\Users\iddj2\AppData\Local\Temp\ExpertExport-Support-20261214-074236-888.zip
+SUPPORT_ZIP_SHA256=69403AF42FE6E54220AF84144EC497534DCCA6E7CA35F1C68B514BD167F7BAA3
+SUPPORT_ZIP_HASH=PASS
+ZIP_ENTRIES=environment.txt,manifest.csv,settings-summary.txt,support-report.txt,logs/ExpertExport_Activate.log,logs/ExpertExport_Collect.log,logs/ExpertExport_Export.log,logs/ExpertExport_Summary.log,logs/ExpertExport_Support.log,logs/ExpertExport_Verify.log,manifests/ExpertExport-2027/ExpertExport.Inventor.addin
+ZIP_CONTENT=PASS
+SUPPORT_EMAIL_CLIPBOARD=PASS
+ROTATION_FILES=ExpertExport_RotationRuntime.log,ExpertExport_RotationRuntime.log.1,ExpertExport_RotationRuntime.log.2
+LOG_ROTATION=PASS
+RESULT=PASS
+CLIPBOARD=PASS

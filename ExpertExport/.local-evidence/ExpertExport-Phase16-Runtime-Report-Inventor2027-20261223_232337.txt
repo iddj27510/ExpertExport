@@ -1,0 +1,96 @@
+EXPERT EXPORT - PHASE 16 DEPLOY AND INVENTOR 2027 RUNTIME VERIFICATION
+TIMESTAMP_UTC=2026-12-23T22:23:37.0327469Z
+EXPECTED_FRAMEWORK=net10.0-windows
+REPOSITORY=D:\projects\Autodesk\Add-in\ExpertExport
+EVIDENCE=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_232337
+SCRIPT_SHA256=7DAB3969A4ADA11598D4EC90A1D53FAD55DBA9D2A8AE63F0D6A816AA9B8C153B
+FRAMEWORK_YEAR_MAPPING=PASS | year=2027 framework=net10.0-windows expected=net10.0-windows
+POSITIVE_FIXTURE=PASS | D:\projects\Autodesk\- samples\Autodesk\inventor-sheet-metal-punchtool-new-ide-files\Metric\DimpleSimple_Metric.ipt
+ASSEMBLY_TEMPLATE=PASS | C:\Users\Public\Documents\Autodesk\Inventor 2027\Templates\en-US\Standard.iam
+INVENTOR_EXECUTABLE=PASS | C:\Program Files\Autodesk\Inventor 2027\Bin\Inventor.exe
+INVENTOR_PROCESSES=1
+PUBLISH=PASS | exit=0 log=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_232337\Publish.log
+PUBLISH_FILE_InventorExport.MainAddIn.dll=PASS | InventorExport.MainAddIn.dll
+PUBLISH_FILE_InventorExport.Core.dll=PASS | InventorExport.Core.dll
+PUBLISH_FILE_InventorExport.UI.dll=PASS | InventorExport.UI.dll
+PUBLISH_FILE_InventorExport.Engines.dll=PASS | InventorExport.Engines.dll
+PUBLISH_FILE_InventorExport.MainAddIn.deps.json=PASS | InventorExport.MainAddIn.deps.json
+PUBLISH_FILE_ExpertExport.Inventor.addin=PASS | ExpertExport.Inventor.addin
+BUILT_MAINADDIN_SHA256=30FC955124944414320CFB42CB82F1AEB0FEB31F079BDA53AB444FE037D50C23
+DEPLOYED_MAINADDIN_SHA256=30FC955124944414320CFB42CB82F1AEB0FEB31F079BDA53AB444FE037D50C23
+MISSING_DEPLOYED_FILES=
+DEPLOYED_HASH_MISMATCHES=0
+INVENTOR_STOP_REQUESTED processes=1
+INVENTOR_QUIT_TIMEOUT=44956
+INVENTOR_FORCE_STOP_REQUESTED=only test documents were open
+INVENTOR_STOPPED_FOR_DEPLOY=PASS
+INVENTOR_CLOSED_BEFORE_RUNTIME=PASS | running=0
+DEPLOYMENT_REUSED=PASS | all required deployed files match the new build
+AUTOMATION_CLI=PASS | D:\projects\Autodesk\Add-in\ExpertExport\src\Automation\ExpertExport.Automation.Cli\bin\Release\net8.0\ExpertExport.Automation.Cli.dll
+ACTIVATION_LOG_PATH=C:\Users\iddj2\AppData\Local\ExpertExport\logs\ExpertExport-2026-12-23.log
+INVENTOR_STARTED_BY_SCRIPT=True
+INVENTOR_COM_READY=PASS | System.__ComObject
+SYSTEM_DETECTION_LOG=FAIL
+INVENTOR_2027_DETECTED=FAIL | expected=2027 year=0
+VAULT_DETECTED=UNKNOWN
+VAULT_STATE=FAIL | expected=NOT_INSTALLED actual=UNKNOWN
+INVENTOR_SILENT_OPERATION=PASS | previous=False
+AUTOMATION_V1_COMMANDS=PASS | missing=
+POSITIVE_EXPORT_WARMUP=BEGIN | seconds=10
+POSITIVE_EXPORT_WARMUP=PASS
+JOB_POLL id=62c72f1e69124b7eb7e48c4b12363734 status=Pending error= elapsed=0s
+JOB_POLL id=62c72f1e69124b7eb7e48c4b12363734 status=Processing error= elapsed=2s
+JOB_POLL id=62c72f1e69124b7eb7e48c4b12363734 status=Processing error= elapsed=5s
+JOB_POLL id=62c72f1e69124b7eb7e48c4b12363734 status=Processing error= elapsed=7s
+JOB_POLL id=62c72f1e69124b7eb7e48c4b12363734 status=Processing error= elapsed=9s
+JOB_POLL id=62c72f1e69124b7eb7e48c4b12363734 status=Processing error= elapsed=11s
+JOB_POLL id=62c72f1e69124b7eb7e48c4b12363734 status=Processing error= elapsed=13s
+JOB_POLL id=62c72f1e69124b7eb7e48c4b12363734 status=Processing error= elapsed=16s
+JOB_POLL id=62c72f1e69124b7eb7e48c4b12363734 status=Processing error= elapsed=18s
+JOB_POLL id=62c72f1e69124b7eb7e48c4b12363734 status=Processing error= elapsed=20s
+JOB_POLL id=62c72f1e69124b7eb7e48c4b12363734 status=Processing error= elapsed=22s
+JOB_POLL id=62c72f1e69124b7eb7e48c4b12363734 status=Succeeded error= elapsed=25s
+POSITIVE_DXF=PASS | id=62c72f1e69124b7eb7e48c4b12363734 status=Succeeded error=
+POSITIVE_DXF_FILE=PASS | files=1
+JOB_POLL id=a64ef8c697634b02aac0a5d45395ac66 status=Pending error= elapsed=0s
+JOB_POLL id=a64ef8c697634b02aac0a5d45395ac66 status=Processing error= elapsed=2s
+JOB_POLL id=a64ef8c697634b02aac0a5d45395ac66 status=Succeeded error= elapsed=5s
+POSITIVE_STEP=PASS | id=a64ef8c697634b02aac0a5d45395ac66 status=Succeeded error=
+POSITIVE_STEP_FILE=PASS | files=1
+JOB_POLL id=8e58e1223eb94f279e58399d97fa8ffd status=Pending error= elapsed=0s
+JOB_POLL id=8e58e1223eb94f279e58399d97fa8ffd status=Processing error= elapsed=2s
+JOB_POLL id=8e58e1223eb94f279e58399d97fa8ffd status=Processing error= elapsed=5s
+JOB_POLL id=8e58e1223eb94f279e58399d97fa8ffd status=Succeeded error= elapsed=7s
+POSITIVE_PDF=PASS | id=8e58e1223eb94f279e58399d97fa8ffd status=Succeeded error=
+POSITIVE_PDF_FILE=PASS | files=1
+MISSING_PDF_REFERENCE_FILE_ABSENT=PASS | D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_232337\Fixtures\PDF-MissingPart.ipt
+JOB_POLL id=e646459040d0466aa590102be6fbc7de status=Pending error= elapsed=0s
+JOB_POLL id=e646459040d0466aa590102be6fbc7de status=Processing error= elapsed=2s
+JOB_POLL id=e646459040d0466aa590102be6fbc7de status=Processing error= elapsed=5s
+JOB_POLL id=e646459040d0466aa590102be6fbc7de status=Processing error= elapsed=7s
+JOB_POLL id=e646459040d0466aa590102be6fbc7de status=Failed error=E_MISSING_REFERENCES: The source document has missing references. Resolve them in Inventor before export. elapsed=9s
+MISSING_PDF_BLOCKED=PASS | id=e646459040d0466aa590102be6fbc7de status=Failed error=E_MISSING_REFERENCES: The source document has missing references. Resolve them in Inventor before export.
+MISSING_PDF_NO_OUTPUT=PASS | files=0
+MISSING_STEP_REFERENCE_FILE_ABSENT=PASS | D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_232337\Fixtures\STEP-MissingPart.ipt
+JOB_POLL id=5a1435149ee74969af71d9b75fde248c status=Pending error= elapsed=0s
+JOB_POLL id=5a1435149ee74969af71d9b75fde248c status=Processing error= elapsed=2s
+JOB_POLL id=5a1435149ee74969af71d9b75fde248c status=Processing error= elapsed=5s
+JOB_POLL id=5a1435149ee74969af71d9b75fde248c status=Failed error=E_MISSING_REFERENCES: The source document has missing references. Resolve them in Inventor before export. elapsed=7s
+MISSING_STEP_BLOCKED=PASS | id=5a1435149ee74969af71d9b75fde248c status=Failed error=E_MISSING_REFERENCES: The source document has missing references. Resolve them in Inventor before export.
+MISSING_STEP_NO_OUTPUT=PASS | files=0
+DEPENDENCY_LAST_DXF=
+DEPENDENCY_LOG_DXF_POSITIVE=FAIL
+DEPENDENCY_LAST_STEP=
+DEPENDENCY_LOG_STEP_POSITIVE=FAIL
+DEPENDENCY_LAST_PDF=
+DEPENDENCY_LOG_PDF_POSITIVE=FAIL
+DEPENDENCY_LOG_STEP_MISSING=FAIL
+DEPENDENCY_SAFETY_STEP=FAIL
+DEPENDENCY_LOG_PDF_MISSING=FAIL
+DEPENDENCY_SAFETY_PDF=FAIL
+NEXT: review evidence for Inventor 2027 and continue the compatibility matrix.
+INVENTOR_UI_STATE_RESTORED=Pass | SilentOperation=False; ScreenUpdating=False
+
+RESULT=FAIL
+EVIDENCE=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_232337
+UTC=2026-12-23T22:27:25.6819645Z

@@ -1,0 +1,27 @@
+{
+  "timestampUtc": "2026-12-24T17:28:50.2059217+00:00",
+  "result": "PASS",
+  "evidenceDirectory": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-V0815-Resume-20261224_182827\\ExpertExport-ApprenticeAssistantUiSmoke-20261224_182832",
+  "inventorProcessId": 14824,
+  "launchedInventor": true,
+  "inventorProcesses": [],
+  "apprenticeModulesBefore": [],
+  "apprenticeModulesDelta": [],
+  "moduleCheckStatus": "PASS",
+  "steps": [
+    "ENVIRONMENT=PASS | Windows=Microsoft Windows NT 10.0.26300.0; PowerShell=7.6.11",
+    "UIAUTOMATION_MODULE=PASS | D:\\projects\\Autodesk\\Add-in\\ExpertExport\\scripts\\verification\\..\\lib\\InventorUiAutomation.psm1",
+    "INVENTOR_PROCESS=PASS | pid=14824; launched=True",
+    "APPRENTICE_MODULE_BASELINE=PASS | count=0",
+    "EXPERT_EXPORT_WINDOW=PASS | Expert Export 0.8.15",
+    "ABOUT_WINDOW=PASS | About Expert Export",
+    "APPRENTICE_ASSISTANT_WINDOW=PASS | Apprentice Server installation assistant",
+    "APPRENTICE_ASSISTANT_AUTOMATION_ID=PASS | ExpertExport_ApprenticeServerInstallWindow",
+    "APPRENTICE_PROBE_DISABLED=PASS | Current Apprentice Server status",
+    "APPRENTICE_VERSION_DISABLED=PASS | Version text checked in UI Automation snapshot.",
+    "APPRENTICE_INSTALL_DISABLED_BEFORE_VERIFY=PASS | IsEnabled=False",
+    "APPRENTICE_COM_MODULE_DELTA=PASS | No new Apprentice module loaded.",
+    "UI_CLEANUP=PASS | Assistant and About closed; Inventor left open."
+  ],
+  "nextStep": "Update documents with PASS, then run UI tests, documentation verifier, release consistency and Apprentice V1 boundary gate."
+}

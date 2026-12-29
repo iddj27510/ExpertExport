@@ -1,0 +1,18 @@
+EXPERT EXPORT - DXF NO GEOMETRY RUNTIME
+INVENTOR_ALREADY_RUNNING=PID=18872
+ADDIN_STARTUP_WAIT=20s
+MODULE=D:\projects\Autodesk\Add-in\ExpertExport\scripts\automation\ExpertExport.Automation.psd1
+CLI=D:\projects\Autodesk\Add-in\ExpertExport\src\Automation\ExpertExport.Automation.Cli\bin\Release\net8.0\ExpertExport.Automation.Cli.dll
+DOCTOR_READY=PASS
+[1/3] Positive control
+POSITIVE_SUCCEEDED=PASS | status=Succeeded error=
+POSITIVE_VERIFIED=PASS | Geometric sanity PASS
+[2/3] Empty Motor Bracket fixture
+NEGATIVE_FAILED_AS_EXPECTED=PASS | status=Failed
+NEGATIVE_ERROR_CODE=PASS | E_DXF_NO_GEOMETRY: The sheet-metal part contains no body geometry. Open the source in Inventor and verify that its model is present before exporting DXF.
+NEGATIVE_NO_DXF=PASS
+[3/3] Add-in log assertions
+EMPTY_GEOMETRY_PROBE_LOGGED=PASS
+NO_UNFOLD_AFTER_PROBE=PASS
+RESULT=PASS
+REPORT=D:\www\ExpertExport-Dxf-NoGeometry-Runtime-20261217-001247-082.txt

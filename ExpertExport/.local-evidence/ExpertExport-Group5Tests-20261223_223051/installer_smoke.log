@@ -1,0 +1,39 @@
+EXPERT EXPORT - SMART INSTALLER LIFECYCLE SMOKE TEST
+Timestamp: 2026-12-23T22:31:30.6210992+01:00
+
+  EXPERT EXPORT INSTALLATION CLEANUP - SELF TEST
+  
+  Name                           Result Detail
+  ----                           ------ ------
+  VERSION_NUMERIC_ORDER          PASS   0.10.0 > 0.9.9
+  VERSION_FOUR_PART              PASS   1.2.3.4
+  VERSION_INVALID                PASS   invalid -> null
+  NEWEST_BY_VERSION_NOT_PATH     PASS   0.10.0
+  COMMANDLINE_QUOTES             PASS   C:\Program Files\Expert Export\unins000.exe | /VERYSILENT | /NORESTART
+  SAFE_PATH_ACCEPT               PASS   plugin folder accepted
+  SAFE_PATH_REJECT_ROOT          PASS   shared root rejected
+  SAFE_PATH_REJECT_PROGRAM_FILES PASS   Program Files rejected
+  PATH_OVERLAP                   PASS   same path overlaps
+  REGISTRY_VIEWS                 PASS   4 hive/view combinations; open=4
+  
+  
+  RESULT=PASS
+  FAILED=0
+PREINSTALL_HELPER_SELFTEST=PASS | exit=0
+EVIDENCE: D:\www\ExpertExport-Group5Tests-20261223_223051\ExpertExport-InstallerSmoke-20261223-223131
+  EXPERT EXPORT - SMART SIGNED INSTALLER BUILD
+Timestamp: 2026-12-23T22:31:31.4466650+01:00
+
+VERSION: 0.8.13 (consistency PASS)
+INNO_SETUP: C:\Users\iddj2\AppData\Local\Programs\Inno Setup 6\ISCC.exe
+SIGNTOOL_MODE: PowerShell fallback
+SIGNTOOL_FALLBACK: D:\projects\Autodesk\Add-in\ExpertExport\installer\signing\Invoke-SignTool.ps1
+
+RESULT: FAIL
+ERROR: The script 'New-DevCertificate.ps1' cannot be run because it contained a "#requires" statement for Windows PowerShell 7.0. The version of Windows PowerShell that is required by the script does not match the currently running version of Windows PowerShell 5.1.26100.10068.
+TEST_INSTALLER_BUILD=FAIL | exit=1
+TEST_INSTALLER_EXISTS=FAIL | D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.8.13-Smoke-20261223-223131.exe
+
+RESULT: FAIL
+ERROR: Test installer was not created.
+EVIDENCE: D:\www\ExpertExport-Group5Tests-20261223_223051\ExpertExport-InstallerSmoke-20261223-223131

@@ -1,0 +1,192 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>InventorExport.Engines</name>
+    </assembly>
+    <members>
+        <member name="T:InventorExport.Engines.AutomationJobFactory">
+            <summary>Creates queue snapshots from automation profiles without Inventor dependencies.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.AutomationProfile">
+            <summary>Local-first automation profile. All paths are explicit and user-controlled.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.AutomationProfileStore">
+            <summary>Atomic JSON store for local automation profiles.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.AutomationRuleEngine">
+            <summary>Deterministic include/exclude rules for local automation profiles.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.DeliveryPackagingService">
+            <summary>Creates deterministic local ZIP delivery packages without deleting source outputs.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.PrioritySupportService">
+            <summary>Creates a local support handoff artifact without licence or account requirements.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ScheduledExportDefinition">
+            <summary>Persistent local schedule. Recurrence is evaluated in UTC.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ScheduledExportService">
+            <summary>Pure due-schedule evaluation and recurrence advancement.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ScheduledExportStore">
+            <summary>Atomic JSON store for scheduled exports.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.BatchRenameOptions">
+            <summary>
+            Session-only literal find/replace options used by naming preview and export.
+            The find text is never interpreted as a regular expression.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Engines.BatchRenameResult">
+            <summary>Result of one literal, non-overlapping find/replace pass.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.BatchRenameService">
+            <summary>Literal batch find/replace with deterministic match counting.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.Diagnostics.LocalLogService">
+            <summary>
+            Local-only diagnostic logging with a bounded in-memory pre-buffer, daily files and retention.
+            Logging failures are contained and never change the result of the user operation.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Engines.DocumentUnitSnapshot">
+            <summary>
+            Source-unit metadata read from Inventor. Database lengths are always centimetres; the
+            document length unit is the display/default unit and must not be confused with database units.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Engines.DxfExportOptions">
+            <summary>Builds Inventor flat-pattern DXF DataIO options with validated layer names.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ExportBatchManifestService">
+            <summary>Writes a local per-batch export manifest with output hashes and verification state.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ExportDiagnosticsSnapshot">
+            <summary>
+            Holds only coarse, privacy-safe export outcome context for local crash and feedback reports.
+            It never stores exception messages, stack traces, paths, file names or user content.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Engines.ExportFileTransaction">
+            <summary>Shared output-path, staging and verification transaction for Inventor export engines.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ExportStagingPath">
+            <summary>Reserved final path and the temporary path used by an Inventor export transaction.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ExportFileVerifier">
+            <summary>Read-only structural and basic geometric-sanity verification. It is not a full CAD-kernel validator.</summary>
+        </member>
+        <member name="M:InventorExport.Engines.ExportFileVerifier.VerifyAsync(System.String,InventorExport.Engines.ExportFormat,System.Threading.CancellationToken,System.Nullable{InventorExport.Engines.DocumentLengthUnit})">
+            <summary>Verifies an export file using the asynchronous API contract.</summary>
+        </member>
+        <member name="M:InventorExport.Engines.ExportFileVerifier.Verify(System.String,InventorExport.Engines.ExportFormat,System.Threading.CancellationToken,System.Nullable{InventorExport.Engines.DocumentLengthUnit})">
+            <summary>Verifies an export file synchronously on the caller's thread.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ExportQueueItem">
+            <summary>Persistent export job. Settings are snapshotted when the job is queued.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ExportQueueStore">
+            <summary>UI queue facade over the canonical SQLite automation inbox.</summary>
+        </member>
+        <member name="P:InventorExport.Engines.ExportRequest.OutputPath">
+            <summary>Exact path reserved by OutputPathPlanner. Prevents a second name-resolution pass during export.</summary>
+        </member>
+        <member name="P:InventorExport.Engines.ExportRequest.TargetLengthUnit">
+            <summary>Null preserves document/source units, except STL which defaults to millimetres.</summary>
+        </member>
+        <member name="P:InventorExport.Engines.ExportRequest.ModelState">
+            <summary>Inventor model state to activate before export. Empty means the current state.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ExportScope.ExportScopePolicy">
+            <summary>Validates and normalizes export-scope requests without touching Inventor.</summary>
+        </member>
+        <member name="M:InventorExport.Engines.ExportScope.ExportScopePolicy.CreatePlan(InventorExport.Engines.ExportScope.ExportScopeRequest)">
+            <summary>Creates a validated plan, or an invalid plan containing actionable errors.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ExportScope.ProjectScopePathPolicy">
+            <summary>Path and file rules shared by Inventor project collection and its tests.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ExportUnitPlan">
+            <summary>Resolved, explicit unit decision for one export. Factor multiplies source numeric values.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ExportWorkflowService">
+            <summary>Shared per-item export workflow used by Expert Export and Quick Export automation.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.FilenameTemplateEngine">
+            <summary>Resolves supported template tokens without Inventor types or geometry dependencies.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.IExportEngine">
+            <summary>Host adapter contract. Implementations containing Inventor API belong only in MainAddIn.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.LogNames">
+            <summary>Canonical application folder, log and export artifact names.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ModelStatePlan">
+            <summary>
+            Pure model-state transition decision. Inventor-specific activation stays in the add-in engine,
+            while this class keeps no-op and restore rules deterministic and unit-testable.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Engines.NamingPreviewItem">
+            <summary>One non-mutating filename reservation result.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.NamingPreviewService">
+            <summary>
+            Builds the same ordered path reservations used by export without creating files or folders.
+            A single shared reservation set guarantees unique names inside one preview or export run.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Engines.OutputPathPlanner">
+            <summary>Shared reservation algorithm for preview and export. Reserved paths never collide.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ProductInfo">
+            <summary>Canonical product identity and public contact values.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.RuntimeLimits">
+            <summary>Shared runtime limits and timing values used by engines and UI services.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.StepExportOptions">
+            <summary>Validated STEP translator option values. AP214 uses Inventor protocol value 3.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.StlExportOptions">
+            <summary>Stable Inventor STL translator option values from the Autodesk translator contract.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ThicknessRangeFilter">
+            <summary>
+            Parses optional user-entered canonical millimetre bounds and applies them to candidate thickness values.
+            Invalid or non-finite bounds are ignored so a partially typed filter never hides data unexpectedly.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Engines.CapabilityState">
+            <summary>Truthful runtime state for one export format.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.ExportFormatCapability">
+            <summary>Runtime capability result for one export format.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.TranslatorCapabilitySnapshot">
+            <summary>Immutable snapshot of translator capabilities captured from the live Inventor host.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.TranslatorAddInInfo">
+            <summary>Non-sensitive information about one Inventor TranslatorAddIn.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.Verification.IndependentStepParser">
+            <summary>
+            Independent ASCII STEP AP214 sanity parser. It validates exchange syntax, entity references,
+            finite geometry coordinates and the presence of a solid/surface representation. It is not a
+            full CAD-kernel BRep validator and does not prove manufacturing suitability.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Engines.Verification.IndependentStlParser">
+            <summary>
+            Independent binary/ASCII STL sanity parser. It validates structure, triangle count and finite
+            coordinates. It is not a mesh repair or printability validator.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Engines.WatchFolderMonitor">
+            <summary>Local-only watch-folder monitor with stability debounce and duplicate suppression.</summary>
+        </member>
+        <member name="T:InventorExport.Engines.WatchFolderPolicy">
+            <summary>Watch-folder input policy. Drawings are excluded until a drawing exporter exists.</summary>
+        </member>
+    </members>
+</doc>

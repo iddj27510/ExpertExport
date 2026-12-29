@@ -1,0 +1,13 @@
+# Expert Export Installer Strategy
+
+Updated: 2026-12-19
+Status: CURRENT
+
+- Inno Setup EXE is the primary end-user installer.
+- WiX MSI remains a secondary package for users who require MSI deployment.
+- Both packages use the same product version and Inventor 2022-2027 target mapping.
+- The EXE installer includes mandatory previous-version cleanup before install.
+- Cleanup failure aborts installation; no partial parallel installation is allowed.
+- Same-version repair and update are verified by the isolated lifecycle test.
+- Development signing uses a local self-signed certificate; production signing is not claimed.
+- Published release assets are immutable.

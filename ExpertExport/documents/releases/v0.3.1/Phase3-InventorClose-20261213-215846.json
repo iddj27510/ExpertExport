@@ -1,0 +1,10 @@
+{
+  "Product": "Expert Export",
+  "Version": "0.3.1",
+  "Phase": 3,
+  "Suite": "InventorClosesDuringExport",
+  "Timestamp": "2026-12-13T21:59:31.7480888+01:00",
+  "Head": "f6d7cefecbb79963be1e71fc11cb85dee88ef837",
+  "Pass": true,
+  "HookRemoved": true
+}

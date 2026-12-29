@@ -1,0 +1,152 @@
+EXPERT EXPORT - PHASE 16 DEPLOY AND INVENTOR 2027 RUNTIME VERIFICATION
+TIMESTAMP_UTC=2026-12-23T22:07:06.6394847Z
+EXPECTED_FRAMEWORK=net10.0-windows
+REPOSITORY=D:\projects\Autodesk\Add-in\ExpertExport
+EVIDENCE=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_230706
+SCRIPT_SHA256=9965A5245A2D70BBD926249B065DCC5E810CEC53CC5092C6B8843506D3DABCC1
+FRAMEWORK_YEAR_MAPPING=PASS | year=2027 framework=net10.0-windows expected=net10.0-windows
+POSITIVE_FIXTURE=PASS | D:\projects\Autodesk\- samples\Autodesk\inventor-sheet-metal-punchtool-new-ide-files\Metric\DimpleSimple_Metric.ipt
+ASSEMBLY_TEMPLATE=PASS | C:\Users\Public\Documents\Autodesk\Inventor 2027\Templates\en-US\Standard.iam
+INVENTOR_EXECUTABLE=PASS | C:\Program Files\Autodesk\Inventor 2027\Bin\Inventor.exe
+INVENTOR_PROCESSES=3
+PUBLISH=PASS | exit=0 log=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_230706\Publish.log
+PUBLISH_FILE_InventorExport.MainAddIn.dll=PASS | InventorExport.MainAddIn.dll
+PUBLISH_FILE_InventorExport.Core.dll=PASS | InventorExport.Core.dll
+PUBLISH_FILE_InventorExport.UI.dll=PASS | InventorExport.UI.dll
+PUBLISH_FILE_InventorExport.Engines.dll=PASS | InventorExport.Engines.dll
+PUBLISH_FILE_InventorExport.MainAddIn.deps.json=PASS | InventorExport.MainAddIn.deps.json
+PUBLISH_FILE_ExpertExport.Inventor.addin=PASS | ExpertExport.Inventor.addin
+BUILT_MAINADDIN_SHA256=30FC955124944414320CFB42CB82F1AEB0FEB31F079BDA53AB444FE037D50C23
+DEPLOYED_MAINADDIN_SHA256=C990C3B3553C31D483AED2CE9E90839F1FB94FC1B9FD815552B38EC2E395172D
+MISSING_DEPLOYED_FILES=
+DEPLOYED_HASH_MISMATCHES=4
+DEPLOYED_HASH_MISMATCH=InventorExport.MainAddIn.dll | built=30FC955124944414320CFB42CB82F1AEB0FEB31F079BDA53AB444FE037D50C23 | deployed=C990C3B3553C31D483AED2CE9E90839F1FB94FC1B9FD815552B38EC2E395172D
+DEPLOYED_HASH_MISMATCH=InventorExport.Core.dll | built=6D6BA47A0566EC89BCD94F04F5DF1BDCD0AD497E7D36CA6C2ACB3133DA0F5B59 | deployed=0D4B6C5DE8FF7106DDC55A9565D4B947F982D15FBA1AB84C4028D01243B99AB7
+DEPLOYED_HASH_MISMATCH=InventorExport.UI.dll | built=BD5AFE5AF241B86B2ED73BD463D81A8240DF1CC9FDCDC13E5CAA3002B9D63623 | deployed=6F65B12B0AC7DDFE6CD19EF771359133EAEA92016FC90FF033ABB7688F74E476
+DEPLOYED_HASH_MISMATCH=InventorExport.Engines.dll | built=4FF4568A2030B5244F961CDAC65E66C167D677570763EA1911E5787381112D63 | deployed=560459CDD40770F87F2A98BB14258FA30C7D2F46E059D8A898DD3151BA387113
+INVENTOR_STOP_REQUESTED processes=3
+INVENTOR_QUIT_TIMEOUT=22756,33516,33588
+INVENTOR_FORCE_STOP_REQUESTED=only test documents were open
+INVENTOR_STOPPED_FOR_DEPLOY=PASS
+INVENTOR_CLOSED_BEFORE_DEPLOY=PASS | running=0
+PLUGIN_BACKUP=PASS | D:\www\ExpertExport-Phase16-PluginBackup-Inventor2027-20261223_230706.zip
+DEPLOY_FILE_InventorExport.MainAddIn.dll=PASS | InventorExport.MainAddIn.dll
+DEPLOYED_HASH_InventorExport.MainAddIn.dll=PASS | built=30FC955124944414320CFB42CB82F1AEB0FEB31F079BDA53AB444FE037D50C23 deployed=30FC955124944414320CFB42CB82F1AEB0FEB31F079BDA53AB444FE037D50C23
+DEPLOY_FILE_InventorExport.Core.dll=PASS | InventorExport.Core.dll
+DEPLOYED_HASH_InventorExport.Core.dll=PASS | built=6D6BA47A0566EC89BCD94F04F5DF1BDCD0AD497E7D36CA6C2ACB3133DA0F5B59 deployed=6D6BA47A0566EC89BCD94F04F5DF1BDCD0AD497E7D36CA6C2ACB3133DA0F5B59
+DEPLOY_FILE_InventorExport.UI.dll=PASS | InventorExport.UI.dll
+DEPLOYED_HASH_InventorExport.UI.dll=PASS | built=BD5AFE5AF241B86B2ED73BD463D81A8240DF1CC9FDCDC13E5CAA3002B9D63623 deployed=BD5AFE5AF241B86B2ED73BD463D81A8240DF1CC9FDCDC13E5CAA3002B9D63623
+DEPLOY_FILE_InventorExport.Engines.dll=PASS | InventorExport.Engines.dll
+DEPLOYED_HASH_InventorExport.Engines.dll=PASS | built=4FF4568A2030B5244F961CDAC65E66C167D677570763EA1911E5787381112D63 deployed=4FF4568A2030B5244F961CDAC65E66C167D677570763EA1911E5787381112D63
+DEPLOY_FILE_InventorExport.MainAddIn.deps.json=PASS | InventorExport.MainAddIn.deps.json
+DEPLOYED_HASH_InventorExport.MainAddIn.deps.json=PASS | built=A0A7CDDEE1B92CA479CD3A37D727540203076D6F86E854971EE63D1B2856D953 deployed=A0A7CDDEE1B92CA479CD3A37D727540203076D6F86E854971EE63D1B2856D953
+DEPLOY_FILE_ExpertExport.Inventor.addin=PASS | ExpertExport.Inventor.addin
+DEPLOYED_HASH_ExpertExport.Inventor.addin=PASS | built=26FD82796970ADBD4F15F057621A39D6F85D8D610DE266EB767C9589386C6DEE deployed=26FD82796970ADBD4F15F057621A39D6F85D8D610DE266EB767C9589386C6DEE
+DEPLOYED_MAINADDIN_SHA256=30FC955124944414320CFB42CB82F1AEB0FEB31F079BDA53AB444FE037D50C23
+DEPLOYED_HASH_MATCHES_BUILD=PASS
+AUTOMATION_CLI=PASS | D:\projects\Autodesk\Add-in\ExpertExport\src\Automation\ExpertExport.Automation.Cli\bin\Release\net8.0\ExpertExport.Automation.Cli.dll
+INVENTOR_STARTED_BY_SCRIPT=True
+INVENTOR_COM_READY=PASS | System.__ComObject
+SYSTEM_DETECTION_LOG=PASS | 23.12.2026 0:05:52 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.8; Apprentice=NOT_INSTALLED
+INVENTOR_2027_DETECTED=PASS | expected=2027 year=2027
+VAULT_DETECTED=NOT_INSTALLED
+VAULT_STATE=PASS | expected=NOT_INSTALLED actual=NOT_INSTALLED
+INVENTOR_SILENT_OPERATION=PASS | previous=False
+AUTOMATION_V1_COMMANDS=PASS | missing=
+POSITIVE_EXPORT_WARMUP=BEGIN | seconds=10
+POSITIVE_EXPORT_WARMUP=PASS
+JOB_POLL id=651069b608414360938293ec7871f735 status=Pending error= elapsed=0s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=2s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=5s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=7s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=9s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=11s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=13s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=16s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=18s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=20s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=22s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=24s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=27s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=29s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=31s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=33s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=35s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=38s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=40s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=42s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=44s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=46s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=49s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=51s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=53s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=55s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=57s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=60s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=62s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=64s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=66s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=68s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=70s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=73s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=75s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Processing error= elapsed=77s
+JOB_POLL id=651069b608414360938293ec7871f735 status=Succeeded error= elapsed=79s
+POSITIVE_DXF=PASS | id=651069b608414360938293ec7871f735 status=Succeeded error=
+POSITIVE_DXF_FILE=PASS | files=1
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Pending error= elapsed=0s
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Processing error= elapsed=2s
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Processing error= elapsed=5s
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Processing error= elapsed=7s
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Processing error= elapsed=9s
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Processing error= elapsed=11s
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Processing error= elapsed=13s
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Processing error= elapsed=16s
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Processing error= elapsed=18s
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Processing error= elapsed=20s
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Processing error= elapsed=22s
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Processing error= elapsed=25s
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Processing error= elapsed=27s
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Processing error= elapsed=29s
+JOB_POLL id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Succeeded error= elapsed=31s
+POSITIVE_STEP=PASS | id=e53bcd8f6b684c4eb04a3f1a9a7a0b21 status=Succeeded error=
+POSITIVE_STEP_FILE=PASS | files=1
+JOB_POLL id=ab6ae1ac8f224386a76a44a04fb496f8 status=Pending error= elapsed=0s
+JOB_POLL id=ab6ae1ac8f224386a76a44a04fb496f8 status=Processing error= elapsed=2s
+JOB_POLL id=ab6ae1ac8f224386a76a44a04fb496f8 status=Processing error= elapsed=5s
+JOB_POLL id=ab6ae1ac8f224386a76a44a04fb496f8 status=Processing error= elapsed=7s
+JOB_POLL id=ab6ae1ac8f224386a76a44a04fb496f8 status=Succeeded error= elapsed=9s
+POSITIVE_PDF=PASS | id=ab6ae1ac8f224386a76a44a04fb496f8 status=Succeeded error=
+POSITIVE_PDF_FILE=PASS | files=1
+MISSING_PDF_REFERENCE_FILE_ABSENT=PASS | D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_230706\Fixtures\PDF-MissingPart.ipt
+JOB_POLL id=00d7fc2b944f49f18ee790a05a7b2908 status=Pending error= elapsed=0s
+JOB_POLL id=00d7fc2b944f49f18ee790a05a7b2908 status=Processing error= elapsed=2s
+JOB_POLL id=00d7fc2b944f49f18ee790a05a7b2908 status=Processing error= elapsed=5s
+JOB_POLL id=00d7fc2b944f49f18ee790a05a7b2908 status=Processing error= elapsed=7s
+JOB_POLL id=00d7fc2b944f49f18ee790a05a7b2908 status=Failed error=E_MISSING_REFERENCES: The source document has missing references. Resolve them in Inventor before export. elapsed=9s
+MISSING_PDF_BLOCKED=PASS | id=00d7fc2b944f49f18ee790a05a7b2908 status=Failed error=E_MISSING_REFERENCES: The source document has missing references. Resolve them in Inventor before export.
+MISSING_PDF_NO_OUTPUT=PASS | files=0
+MISSING_STEP_REFERENCE_FILE_ABSENT=PASS | D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_230706\Fixtures\STEP-MissingPart.ipt
+JOB_POLL id=320b6e69f89d4702adf939c215d55def status=Pending error= elapsed=0s
+JOB_POLL id=320b6e69f89d4702adf939c215d55def status=Processing error= elapsed=2s
+JOB_POLL id=320b6e69f89d4702adf939c215d55def status=Processing error= elapsed=5s
+JOB_POLL id=320b6e69f89d4702adf939c215d55def status=Processing error= elapsed=7s
+JOB_POLL id=320b6e69f89d4702adf939c215d55def status=Failed error=E_MISSING_REFERENCES: The source document has missing references. Resolve them in Inventor before export. elapsed=9s
+MISSING_STEP_BLOCKED=PASS | id=320b6e69f89d4702adf939c215d55def status=Failed error=E_MISSING_REFERENCES: The source document has missing references. Resolve them in Inventor before export.
+MISSING_STEP_NO_OUTPUT=PASS | files=0
+DEPENDENCY_LAST_DXF=
+DEPENDENCY_LOG_DXF_POSITIVE=FAIL
+DEPENDENCY_LAST_STEP=
+DEPENDENCY_LOG_STEP_POSITIVE=FAIL
+DEPENDENCY_LAST_PDF=
+DEPENDENCY_LOG_PDF_POSITIVE=FAIL
+DEPENDENCY_LOG_STEP_MISSING=FAIL
+DEPENDENCY_SAFETY_STEP=FAIL
+DEPENDENCY_LOG_PDF_MISSING=FAIL
+DEPENDENCY_SAFETY_PDF=FAIL
+NEXT: review evidence for Inventor 2027 and continue the compatibility matrix.
+INVENTOR_UI_STATE_RESTORED=Pass | SilentOperation=False; ScreenUpdating=True
+
+RESULT=FAIL
+EVIDENCE=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_230706
+UTC=2026-12-23T22:11:50.8766147Z

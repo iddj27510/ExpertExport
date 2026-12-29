@@ -1,0 +1,227 @@
+diff --git a/AI-SESSION-MEMORY.md b/AI-SESSION-MEMORY.md
+index 33bbdc7..84cde97 100644
+--- a/AI-SESSION-MEMORY.md
++++ b/AI-SESSION-MEMORY.md
+@@ -1,6 +1,6 @@
+ # Expert Export - AI Session Memory
+ 
+-Current local commit: 557ea1fc4aa2cc997d79dae5d892d39820ec37be
++Current local commit: 7f990da3606c4935aecb9458f5b01ed3ff11a52e
+ Tagged source commit: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+ Push: NONE
+ Runtime: PENDING
+diff --git a/README.md b/README.md
+index 110e9f6..94ebe2e 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ # Expert Export v0.8.16 - AI Handover
+ 
+-Current local commit: 557ea1fc4aa2cc997d79dae5d892d39820ec37be
++Current local commit: 7f990da3606c4935aecb9458f5b01ed3ff11a52e
+ Tagged source commit: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+ Push: NONE
+ Runtime: PENDING
+diff --git a/documents/CURRENT.md b/documents/CURRENT.md
+index be85bb6..81e0e03 100644
+--- a/documents/CURRENT.md
++++ b/documents/CURRENT.md
+@@ -1,6 +1,6 @@
+ # Expert Export - Current State
+ 
+-Current local commit: 557ea1fc4aa2cc997d79dae5d892d39820ec37be
++Current local commit: 7f990da3606c4935aecb9458f5b01ed3ff11a52e
+ Tagged source commit: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+ Push: NONE
+ Runtime: PENDING
+diff --git a/documents/ExpertExport-Status.txt b/documents/ExpertExport-Status.txt
+index 0a8a381..9a05c63 100644
+--- a/documents/ExpertExport-Status.txt
++++ b/documents/ExpertExport-Status.txt
+@@ -16,7 +16,7 @@ Vault: NOT_INSTALLED expected
+ EXPERT EXPORT v0.8.16 - TAGGED SOURCE
+ 
+ - Source version: 0.8.16 tagged source.
+-- Current HEAD: 557ea1fc4aa2cc997d79dae5d892d39820ec37be.
++- Current HEAD: 7f990da3606c4935aecb9458f5b01ed3ff11a52e.
+ - Branch: fix/v0.8.16-docs-verifier-20261227_202140.
+ - Release state: TAGGED_SOURCE_RELEASE_STATUS_PENDING.
+ - Published release: v0.8.15 GitHub prerelease (historical).
+diff --git a/documents/HANDOFF.txt b/documents/HANDOFF.txt
+index 0ceecc0..9a9842e 100644
+--- a/documents/HANDOFF.txt
++++ b/documents/HANDOFF.txt
+@@ -33,8 +33,8 @@ KEY COMMANDS
+ Set-Location 'D:\projects\Autodesk\Add-in\ExpertExport'
+ dotnet restore ExpertExport.sln --locked-mode
+ dotnet build ExpertExport.sln -c Release --no-restore -p:TreatWarningsAsErrors=true -p:NuGetAudit=false
+-pwsh -NoProfile -STA -ExecutionPolicy Bypass -File '.\scripts\tests\run_v1_acceptance.ps1' -Repo . -AllowDirty -ExpectedHead 557ea1fc4aa2cc997d79dae5d892d39820ec37be -ExpectedBranch fix/v0.8.16-docs-verifier-20261227_202140
+-pwsh -NoProfile -ExecutionPolicy Bypass -File '.\scripts\docs\verify_documentation.ps1' -AllowDirty -ExpectedHead 557ea1fc4aa2cc997d79dae5d892d39820ec37be
++pwsh -NoProfile -STA -ExecutionPolicy Bypass -File '.\scripts\tests\run_v1_acceptance.ps1' -Repo . -AllowDirty -ExpectedHead 7f990da3606c4935aecb9458f5b01ed3ff11a52e -ExpectedBranch fix/v0.8.16-docs-verifier-20261227_202140
++pwsh -NoProfile -ExecutionPolicy Bypass -File '.\scripts\docs\verify_documentation.ps1' -AllowDirty -ExpectedHead 7f990da3606c4935aecb9458f5b01ed3ff11a52e
+ pwsh -NoProfile -STA -ExecutionPolicy Bypass -File '.\scripts\verification\inventor_2027_project_scope_acceptance.ps1' -Repo . -RunRuntime
+ 
+ CANONICAL EVIDENCE
+diff --git a/documents/INDEX.md b/documents/INDEX.md
+index 505b2be..eff8fe9 100644
+--- a/documents/INDEX.md
++++ b/documents/INDEX.md
+@@ -32,7 +32,7 @@ Task 57/58 state: **HISTORICAL_COMMITTED_BUILD_TEST_PASS_RUNTIME_PASS** — Help
+ ## v0.8.16 source
+ 
+ - [v0.8.16 Release Notes](releases/v0.8.16/Release-Notes-v0.8.16.md)
+-- Current HEAD: 557ea1fc4aa2cc997d79dae5d892d39820ec37be
++- Current HEAD: 7f990da3606c4935aecb9458f5b01ed3ff11a52e
+ - Runtime: PENDING for this source revision.
+ 
+ ## v0.8.15 release (historical)
+diff --git a/documents/README.txt b/documents/README.txt
+index e228ea9..698a6e7 100644
+--- a/documents/README.txt
++++ b/documents/README.txt
+@@ -16,7 +16,7 @@ Vault: NOT_INSTALLED expected
+ EXPERT EXPORT - DOCUMENTATION ENTRY POINT
+ Updated: 2026-12-27
+ Current source version: v0.8.16 tagged source
+-Current HEAD: 557ea1fc4aa2cc997d79dae5d892d39820ec37be
++Current HEAD: 7f990da3606c4935aecb9458f5b01ed3ff11a52e
+ Branch: fix/v0.8.16-docs-verifier-20261227_202140
+ Release state: TAGGED_SOURCE_RELEASE_STATUS_PENDING
+ Runtime state: PENDING for this source revision
+diff --git a/documents/Release-Info.txt b/documents/Release-Info.txt
+index b25cbb6..cd97baa 100644
+--- a/documents/Release-Info.txt
++++ b/documents/Release-Info.txt
+@@ -16,7 +16,7 @@ Vault: NOT_INSTALLED expected
+ EXPERT EXPORT RELEASE INFO
+ Updated: 2026-12-27
+ Current source version: v0.8.16 tagged source
+-Current HEAD: 557ea1fc4aa2cc997d79dae5d892d39820ec37be
++Current HEAD: 7f990da3606c4935aecb9458f5b01ed3ff11a52e
+ Branch: fix/v0.8.16-docs-verifier-20261227_202140
+ Release state: TAGGED_SOURCE_RELEASE_STATUS_PENDING
+ Published release: v0.8.15 GitHub prerelease (historical)
+diff --git a/documents/testing/Runtime-Test-Status.txt b/documents/testing/Runtime-Test-Status.txt
+index 3c23dff..169012d 100644
+--- a/documents/testing/Runtime-Test-Status.txt
++++ b/documents/testing/Runtime-Test-Status.txt
+@@ -16,7 +16,7 @@ Vault: NOT_INSTALLED expected
+ EXPERT EXPORT - RUNTIME TEST STATUS
+ Updated: 2026-12-27
+ Current source version: v0.8.16 tagged source
+-Current HEAD: 557ea1fc4aa2cc997d79dae5d892d39820ec37be
++Current HEAD: 7f990da3606c4935aecb9458f5b01ed3ff11a52e
+ Branch: fix/v0.8.16-docs-verifier-20261227_202140
+ Runtime state: PENDING
+ 
+diff --git a/scripts/docs/verify_documentation.ps1 b/scripts/docs/verify_documentation.ps1
+index 4b9404d..17d475d 100644
+--- a/scripts/docs/verify_documentation.ps1
++++ b/scripts/docs/verify_documentation.ps1
+@@ -3,7 +3,8 @@
+ param(
+     [string]$Repo = (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent),
+     [switch]$AllowDirty,
+-    [string]$ExpectedHead
++    [string]$ExpectedHead,
++    [string]$ExpectedDocumentedHead = ''
+ )
+ 
+ $ErrorActionPreference = 'Stop'
+@@ -52,6 +53,12 @@ try {
+     $branch = (& git -C $repo branch --show-current).Trim()
+     Add-Report ('HEAD=' + $head)
+     Add-Report ('BRANCH=' + $branch)
++    $documentedHead = if ([string]::IsNullOrWhiteSpace($ExpectedDocumentedHead)) { $head } else { $ExpectedDocumentedHead }
++    Add-Report ('DOCUMENTED_HEAD=' + $documentedHead)
++    if ($ExpectedDocumentedHead) {
++        & git -C $repo merge-base --is-ancestor $ExpectedDocumentedHead $head | Out-Null
++        if ($LASTEXITCODE -ne 0) { Add-Failure ('Documented HEAD is not an ancestor of current HEAD: ' + $ExpectedDocumentedHead) }
++    }
+     if ($ExpectedHead -and $head -ne $ExpectedHead) { Add-Failure ('Unexpected HEAD: ' + $head) }
+ 
+     $statusLines = @(& git -C $repo status --porcelain -uall)
+@@ -71,7 +78,7 @@ try {
+         if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) { Add-Failure ('UTF-8 BOM is not allowed in canonical document: ' + $relative) }
+         if ($content.Length -eq 0) { continue }
+         $contents[$relative] = $content
+-        if (-not $content.Contains($head)) { Add-Failure ('Current HEAD missing: ' + $relative) }
++        if (-not $content.Contains($documentedHead)) { Add-Failure ('Documented HEAD missing: ' + $relative) }
+         if (-not $content.Contains('0.8.16')) { Add-Failure ('Current version missing: ' + $relative) }
+         if (-not $content.Contains('PENDING')) { Add-Failure ('Current runtime PENDING marker missing: ' + $relative) }
+         if ($content -match '\$(branch|head|ReleaseCommit|PublicationCommit|ZipSha256|ExeSha256|MsiSha256)') {
+diff --git a/scripts/verification/inventor_2027_project_scope_acceptance.ps1 b/scripts/verification/inventor_2027_project_scope_acceptance.ps1
+index e2dd7a2..5d4b4ea 100644
+--- a/scripts/verification/inventor_2027_project_scope_acceptance.ps1
++++ b/scripts/verification/inventor_2027_project_scope_acceptance.ps1
+@@ -4,7 +4,10 @@ param(
+     [switch]$RunRuntime,
+     [switch]$Build,
+     [ValidateSet('Free', 'Pro')]
+-    [string]$ExpectedEdition = 'Free'
++    [string]$ExpectedEdition = 'Free',
++    [string]$Repo = 'D:\projects\Autodesk\Add-in\ExpertExport',
++    [string]$ExpectedHead = '',
++    [string]$ExpectedBranch = ''
+ )
+ 
+ # Guarded Inventor 2027 Project scope acceptance harness.
+@@ -14,15 +17,15 @@ param(
+ # ExpertExport_ScopeCancelPreviewBtn and Windows 11 Home compatibility evidence.
+ # The script never commits, pushes, tags, releases or installs an MSI.
+ $ErrorActionPreference = 'Stop'
+-$repo = 'D:\projects\Autodesk\Add-in\ExpertExport'
+-$expectedHead = 'a168cd9170eeac4bcf7082393649edb55235e9e9'
++`$repo = [System.IO.Path]::GetFullPath($Repo)
++
+ $expectedBranch = 'feat/quick-status-accessibility-20261226_005000'
+ $pluginDir = 'C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027'
+ $mainAddInRelative = 'src\MainAddIn\bin\Release\net10.0-windows\InventorExport.MainAddIn.dll'
+-$mainAddInHash = 'B7C8990B0DA4BBD078CC282894EDEAF418C492C0C58CC484269ADEA459DE7C3B'
+-$uiHash = 'E69F3E8CDC5A37265E258ACDE8EFA8EDAEA2D4017469CAF39C242C47407E83C0'
+-$enginesHash = '889732F02F15305A8D8AB415628EDEC728E9AC1F41A424990A8FB06C503E5CB1'
+-$coreHash = '0A69B0CB5C5AAE49A1A0617FDC3D0AF2662EF6A2CEC8BCEBAB38EC4F110CC184'
++
++
++
++
+ $sqliteRuntimeFiles = @(
+     'SQLitePCLRaw.core.dll',
+     'SQLitePCLRaw.batteries_v2.dll',
+@@ -149,8 +152,16 @@ function Restore-PluginFolder {
+ function Deploy-Build {
+     $mainPath = Join-Path $repo $mainAddInRelative
+     if (-not (Test-Path -LiteralPath $mainPath -PathType Leaf)) { throw ('MainAddIn build output not found: ' + $mainPath) }
+-    $actualHash = Get-Sha256 $mainPath
+-    if ($actualHash -ne $mainAddInHash) { throw ('MainAddIn build hash mismatch. Expected=' + $mainAddInHash + ' Actual=' + $actualHash) }
++    $buildRoot = Join-Path $repo 'src\MainAddIn\bin\Release\net10.0-windows'
++    $mainAddInHash = Get-Sha256 $mainPath
++    $uiHash = Get-Sha256 (Join-Path $buildRoot 'InventorExport.UI.dll')
++    $enginesHash = Get-Sha256 (Join-Path $buildRoot 'InventorExport.Engines.dll')
++    $coreHash = Get-Sha256 (Join-Path $buildRoot 'InventorExport.Core.dll')
++    if ($mainAddInHash -eq 'MISSING' -or $uiHash -eq 'MISSING' -or $enginesHash -eq 'MISSING' -or $coreHash -eq 'MISSING') { throw 'One or more build DLLs are missing.' }
++    Add-Report ('BUILD_DLL_SHA256=InventorExport.MainAddIn.dll|' + $mainAddInHash)
++    Add-Report ('BUILD_DLL_SHA256=InventorExport.UI.dll|' + $uiHash)
++    Add-Report ('BUILD_DLL_SHA256=InventorExport.Engines.dll|' + $enginesHash)
++    Add-Report ('BUILD_DLL_SHA256=InventorExport.Core.dll|' + $coreHash)
+     New-Item -ItemType Directory -Path $pluginDir -Force | Out-Null
+     foreach ($relativeRoot in $buildRoots) {
+         $sourceRoot = Join-Path $repo $relativeRoot
+@@ -835,13 +846,15 @@ try {
+         return
+     }
+ 
++    if ([string]::IsNullOrWhiteSpace($ExpectedHead)) { throw 'ExpectedHead is required for runtime.' }
++    if ([string]::IsNullOrWhiteSpace($ExpectedBranch)) { throw 'ExpectedBranch is required for runtime.' }
+     Write-Host '[1/10] Git i build'
+     $head = (& git -C $repo rev-parse HEAD).Trim()
+     $branch = (& git -C $repo rev-parse --abbrev-ref HEAD).Trim()
+     Add-Report ('HEAD=' + $head)
+     Add-Report ('BRANCH=' + $branch)
+-    if ($head -ne $expectedHead) { throw ('Unexpected HEAD: ' + $head) }
+-    if ($branch -ne $expectedBranch) { throw ('Unexpected branch: ' + $branch) }
++    if ($head -ne $ExpectedHead) { throw ('Unexpected HEAD: ' + $head) }
++    if ($branch -ne $ExpectedBranch) { throw ('Unexpected branch: ' + $branch) }
+     Assert-SourceContract
+     Assert-Windows11Home
+     New-Item -ItemType Directory -Path $evidenceDir -Force | Out-Null

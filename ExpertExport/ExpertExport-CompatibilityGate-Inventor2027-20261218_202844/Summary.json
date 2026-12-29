@@ -1,0 +1,13 @@
+{
+  "timestampUtc": "2026-12-18T19:35:46.8394925Z",
+  "repository": "D:\\projects\\Autodesk\\Add-in\\ExpertExport",
+  "inventorYear": 2027,
+  "framework": "net10.0-windows",
+  "inventorExecutable": "C:\\Program Files\\Autodesk\\Inventor 2027\\Bin\\Inventor.exe",
+  "pluginRoot": "C:\\ProgramData\\Autodesk\\ApplicationPlugins\\ExpertExport-2027",
+  "expectedVaultState": "NOT_INSTALLED",
+  "runtimeExportAndDependency": "PASS",
+  "ribbonRuntime": "PASS",
+  "result": "PASS",
+  "evidenceDirectory": "D:\\www\\ExpertExport-CompatibilityGate-Inventor2027-20261218_202844"
+}

@@ -1,0 +1,147 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    name: Static and source-only checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install workflow YAML validator
+        run: python -m pip install PyYAML==6.0.2
+
+      - name: Validate workflow YAML
+        run: python ./scripts/security/validate_workflows.py
+
+      - name: Run PowerShell static validation
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/security/validate_ci_static.ps1
+
+      - name: Verify test isolation
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/tests/verify_test_isolation.ps1 -Repo .
+
+      - name: Verify licensing policy
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/verification/verify_licensing_policy.ps1
+
+  security:
+    name: Security, secrets, lock files and vulnerabilities
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore with lock files
+        run: dotnet restore ExpertExport.sln --locked-mode --verbosity minimal
+
+      - name: Run security validation
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/security/validate_ci_security.ps1
+
+  build-test:
+    name: Build all TFMs and run unit tests
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Fetch Autodesk Inventor 2027 interop for compile-only CI
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/installer/ci_fetch_interop.ps1
+
+      - name: Restore
+        run: dotnet restore ExpertExport.sln --locked-mode --verbosity minimal
+
+      - name: Build all target frameworks
+        run: dotnet build ExpertExport.sln --configuration Release --no-restore --verbosity minimal -p:TreatWarningsAsErrors=true -p:NuGetAudit=false
+
+      - name: Verify Roslyn analyzer and code-style baseline
+        run: dotnet format analyzers ExpertExport.sln --verify-no-changes --no-restore --severity warn --verbosity minimal
+
+      - name: Engine required V1 tests
+        run: >-
+          dotnet test tests/InventorExport.Engines.Tests/InventorExport.Engines.Tests.csproj
+          --configuration Release --no-build --no-restore
+          --filter "Category!=Later&Category!=Performance&Category!=InventorRuntime&Category!=UIAutomation&Category!=OutOfScope"
+          --collect:"XPlat Code Coverage"
+          --results-directory ./TestResults/Engines
+          --logger "trx;LogFileName=engine-v1.trx"
+
+      - name: UI required V1 tests
+        run: >-
+          dotnet test tests/InventorExport.UI.Tests/InventorExport.UI.Tests.csproj
+          --configuration Release --no-build --no-restore
+          --filter "Category!=Later&Category!=Performance&Category!=InventorRuntime&Category!=UIAutomation&Category!=OutOfScope"
+          --collect:"XPlat Code Coverage"
+          --results-directory ./TestResults/UI
+          --logger "trx;LogFileName=ui-v1.trx"
+
+      - name: UI automation tests
+        run: >-
+          dotnet test tests/InventorExport.UI.Tests/InventorExport.UI.Tests.csproj
+          --configuration Release --no-build --no-restore
+          --filter "Category=UIAutomation"
+          --results-directory ./TestResults/UI-Automation
+          --logger "trx;LogFileName=ui-automation.trx"
+
+      - name: Reject skipped or empty required test runs
+        shell: pwsh
+        run: |
+          $engine = Get-ChildItem ./TestResults/Engines -Recurse -Filter *.trx | Select-Object -First 1
+          $ui = Get-ChildItem ./TestResults/UI -Recurse -Filter *.trx | Select-Object -First 1
+          $uiAutomation = Get-ChildItem ./TestResults/UI-Automation -Recurse -Filter *.trx | Select-Object -First 1
+          if (-not $engine -or -not $ui -or -not $uiAutomation) { throw 'Required TRX files are missing.' }
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/tests/assert_required_trx.ps1 -TrxPath $engine.FullName
+          if ($LASTEXITCODE -ne 0) { throw 'Engine required test assertion failed.' }
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/tests/assert_required_trx.ps1 -TrxPath $ui.FullName
+          if ($LASTEXITCODE -ne 0) { throw 'UI required test assertion failed.' }
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/tests/assert_required_trx.ps1 -TrxPath $uiAutomation.FullName
+          if ($LASTEXITCODE -ne 0) { throw 'UI automation test assertion failed.' }
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            TestResults/**/*.trx
+            TestResults/**/coverage.cobertura.xml
+          if-no-files-found: warn

@@ -1,0 +1,31 @@
+EXPERT EXPORT - HANDOFF PACKAGE INFO
+Updated: 2026-12-12
+Release baseline: v0.0.13
+
+CONTENTS
+- Complete source tree: src/
+- Automation scripts: scripts/
+- Current canonical documentation: documents/
+- Historical archives are excluded from the source-only package.
+- Installer sources and manifests: installer/
+- Solution, README, .gitignore and GitHub Actions workflows.
+
+EXCLUDED
+- bin/, obj/, artifacts/, backups/, TestResults/
+- Interop binaries, PDBs, installers and generated WiX harvest files.
+- Release binaries remain available only from GitHub Releases and the local releases folder.
+- Generated documentation checksum manifests are package artifacts and may be ignored by git.
+- HANDOVER-MANIFEST.txt records every included source file and its SHA256.
+- The outer package SHA256 must be distributed separately and verified before extraction.
+
+START HERE
+1. Read README.md.
+2. Read documents/HANDOFF.txt.
+3. Read documents/Release-Info.txt for final asset hashes.
+4. Use scripts/README.md to identify canonical automation.
+5. Use .github/workflows/ci.yml, codeql.yml and release.yml for automation.
+
+VERIFICATION
+- Source packages may include a SHA256 manifest for included files.
+- Inventor 2022-2026 runtime remains unverified because those versions are not installed.
+- Structural DXF verification does not prove geometric validity.

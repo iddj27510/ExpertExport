@@ -1,0 +1,10 @@
+# Expert Export Support Log Collector
+
+Updated: 2026-12-19
+Status: CURRENT
+
+- Canonical script: `scripts/support/collect_support_logs.ps1`.
+- Collects local `%TEMP%\ExpertExport_*.log`, installed-version information and optional support bundle metadata.
+- Does not upload anything automatically.
+- Review paths and diagnostics before sharing.
+- Never include source drawings or confidential models unless explicitly approved.

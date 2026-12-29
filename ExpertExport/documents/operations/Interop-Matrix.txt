@@ -1,0 +1,16 @@
+# Expert Export Interop Matrix
+
+Updated: 2026-12-19
+
+| Inventor | Target framework | Plugin root | Runtime status |
+|---|---|---|---|
+| 2022 | net48 | ExpertExport-2022 | Build target only |
+| 2023 | net48 | ExpertExport-2023 | Build target only |
+| 2024 | net48 | ExpertExport-2024 | Build target only |
+| 2025 | net8.0-windows | ExpertExport-2025 | Build target only |
+| 2026 | net8.0-windows | ExpertExport-2026 | Build target only |
+| 2027 | net10.0-windows | ExpertExport-2027 | Runtime-verified on Windows 11 |
+
+Plugin roots are under `C:\ProgramData\Autodesk\ApplicationPlugins\`.
+
+The release owner waived the Inventor 2022-2026 clean-VM runtime matrix for this release cycle. Build success is not runtime proof.

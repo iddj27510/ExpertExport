@@ -1,0 +1,227 @@
+{
+  "file": "SheetMetalBracket.dxf",
+  "reader": "ezdxf",
+  "reader_version": "1.4.5",
+  "layers": [
+    {
+      "layer": "0",
+      "entity_count": 53,
+      "graph_vertices": 46,
+      "graph_edges": 46,
+      "circles": 7,
+      "points": 0,
+      "components": [
+        {
+          "vertices": 46,
+          "edges": 46,
+          "cycle_rank": 1,
+          "all_even": true,
+          "closed": true,
+          "degrees": {
+            "2": 46
+          }
+        }
+      ],
+      "closed_components": 1,
+      "open_components": 0,
+      "extmin": [
+        0.2071069226079025,
+        9.99999994e-08,
+        0.0
+      ],
+      "extmax": [
+        62.76710692260792,
+        66.52591070553618,
+        0.0
+      ]
+    },
+    {
+      "layer": "IV_ARC_CENTERS",
+      "entity_count": 21,
+      "graph_vertices": 0,
+      "graph_edges": 0,
+      "circles": 0,
+      "points": 21,
+      "components": [],
+      "closed_components": 0,
+      "open_components": 0,
+      "extmin": [
+        1.207106922607903,
+        3.272640253649874,
+        0.0
+      ],
+      "extmax": [
+        61.76710692260791,
+        63.65855085918603,
+        0.0
+      ]
+    },
+    {
+      "layer": "IV_BEND",
+      "entity_count": 4,
+      "graph_vertices": 8,
+      "graph_edges": 4,
+      "circles": 0,
+      "points": 0,
+      "components": [
+        {
+          "vertices": 2,
+          "edges": 1,
+          "cycle_rank": 0,
+          "all_even": false,
+          "closed": false,
+          "degrees": {
+            "1": 2
+          }
+        },
+        {
+          "vertices": 2,
+          "edges": 1,
+          "cycle_rank": 0,
+          "all_even": false,
+          "closed": false,
+          "degrees": {
+            "1": 2
+          }
+        },
+        {
+          "vertices": 2,
+          "edges": 1,
+          "cycle_rank": 0,
+          "all_even": false,
+          "closed": false,
+          "degrees": {
+            "1": 2
+          }
+        },
+        {
+          "vertices": 2,
+          "edges": 1,
+          "cycle_rank": 0,
+          "all_even": false,
+          "closed": false,
+          "degrees": {
+            "1": 2
+          }
+        }
+      ],
+      "closed_components": 0,
+      "open_components": 4,
+      "extmin": [
+        20.1671069226079,
+        6.483238925692025,
+        0.0
+      ],
+      "extmax": [
+        40.76710692260791,
+        60.24267187984413,
+        0.0
+      ]
+    },
+    {
+      "layer": "IV_TANGENT",
+      "entity_count": 8,
+      "graph_vertices": 16,
+      "graph_edges": 8,
+      "circles": 0,
+      "points": 0,
+      "components": [
+        {
+          "vertices": 2,
+          "edges": 1,
+          "cycle_rank": 0,
+          "all_even": false,
+          "closed": false,
+          "degrees": {
+            "1": 2
+          }
+        },
+        {
+          "vertices": 2,
+          "edges": 1,
+          "cycle_rank": 0,
+          "all_even": false,
+          "closed": false,
+          "degrees": {
+            "1": 2
+          }
+        },
+        {
+          "vertices": 2,
+          "edges": 1,
+          "cycle_rank": 0,
+          "all_even": false,
+          "closed": false,
+          "degrees": {
+            "1": 2
+          }
+        },
+        {
+          "vertices": 2,
+          "edges": 1,
+          "cycle_rank": 0,
+          "all_even": false,
+          "closed": false,
+          "degrees": {
+            "1": 2
+          }
+        },
+        {
+          "vertices": 2,
+          "edges": 1,
+          "cycle_rank": 0,
+          "all_even": false,
+          "closed": false,
+          "degrees": {
+            "1": 2
+          }
+        },
+        {
+          "vertices": 2,
+          "edges": 1,
+          "cycle_rank": 0,
+          "all_even": false,
+          "closed": false,
+          "degrees": {
+            "1": 2
+          }
+        },
+        {
+          "vertices": 2,
+          "edges": 1,
+          "cycle_rank": 0,
+          "all_even": false,
+          "closed": false,
+          "degrees": {
+            "1": 2
+          }
+        },
+        {
+          "vertices": 2,
+          "edges": 1,
+          "cycle_rank": 0,
+          "all_even": false,
+          "closed": false,
+          "degrees": {
+            "1": 2
+          }
+        }
+      ],
+      "closed_components": 0,
+      "open_components": 8,
+      "extmin": [
+        20.16710692260789,
+        5.160000100000001,
+        0.0
+      ],
+      "extmax": [
+        40.76710692260791,
+        61.56591070553616,
+        0.0
+      ]
+    }
+  ],
+  "total_closed_components": 1,
+  "total_circles": 7,
+  "total_open_components": 12
+}

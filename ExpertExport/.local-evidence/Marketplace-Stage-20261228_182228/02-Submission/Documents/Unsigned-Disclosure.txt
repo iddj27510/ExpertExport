@@ -1,0 +1,5 @@
+UNSIGNED DISCLOSURE - EXPERT EXPORT v0.8.16
+The AppBundle and DLL payload are unsigned. No production Authenticode trust is claimed.
+Historical unsigned installer acceptance: APS Support request 36147.
+Final bundle acceptance remains subject to Autodesk Marketplace review.
+Windows or Inventor may display trust warnings; disclose this clearly.

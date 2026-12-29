@@ -1,0 +1,13 @@
+BACKUP=D:\projects\Autodesk\Add-in\ExpertExport\backups\v08x-crash-recovery-20261217-071741-070\AutomationJobStoreTests.cs
+CRASH_RECOVERY_TESTS_ADDED=PASS
+DIFF=warning: in the working copy of 'documents/automation/Automation-Architecture-v1.0.0.md', LF will be replaced by CRLF the next time Git touches it
+DIFF=warning: in the working copy of 'documents/automation/JSON-Workflows-v1.0.0.md', LF will be replaced by CRLF the next time Git touches it
+DIFF=warning: in the working copy of 'documents/automation/PowerShell-Module-v1.0.0.md', LF will be replaced by CRLF the next time Git touches it
+DIFF=warning: in the working copy of 'scripts/README.md', LF will be replaced by CRLF the next time Git touches it
+TEST=Test run for D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.Engines.Tests\bin\Release\net8.0\InventorExport.Engines.Tests.dll (.NETCoreApp,Version=v8.0)
+TEST=Passed!  - Failed:     0, Passed:   451, Skipped:     0, Total:   451, Duration: 1 s - InventorExport.Engines.Tests.dll (net8.0)
+DIFF_CHECK=PASS | exit=0
+TEST_SUITE=PASS | exit=0
+EXPECTED_451_TESTS=PASS
+RESULT=PASS
+REPORT=D:\www\ExpertExport-V08x-Crash-Recovery-20261217-071741-070.txt

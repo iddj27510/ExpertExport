@@ -1,0 +1,20 @@
+SOURCE_CONTRACT=PASS | async collector, Project scope collector and Cancel automation ID verified
+WINDOWS_11_HOME=PASS | Microsoft Windows 11 Home
+BUILD=PASS | Release
+BUILD_HASHES=PASS | MainAddIn=0B4F4127FC832E98359E8A871E400712A777522F2FAAFC3CFA9A77AB173B0567
+PLUGIN_BACKUP=PASS | D:\www\ExpertExport-Plugin-Backup-20261228_124459.zip
+SQLITE_RUNTIME_FILES=PASS | provider, batteries, core and native e_sqlite3 are deployed
+DEPLOY=PASS | plugin=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027, sha256=0B4F4127FC832E98359E8A871E400712A777522F2FAAFC3CFA9A77AB173B0567
+INVENTOR_START=PASS | pid=28412
+FIXTURE_TEMPLATE_COPY=PASS | C:\Program Files\Autodesk\Inventor 2027\Design Accelerator\models\FD-BellSpring-in.ipt -> D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_124459\Workspace\RuntimeSheetMetalPart.ipt
+FIXTURE_TEMPLATE_COPY=PASS | C:\Program Files\Autodesk\Inventor 2027\Design Accelerator\models\FDCalcTemplIN.iam -> D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_124459\Workspace\RuntimeSheetMetalSubassembly.iam
+FIXTURE_TEMPLATE_COPY=PASS | C:\Program Files\Autodesk\Inventor 2027\Design Accelerator\models\FDCalcTemplIN.iam -> D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_124459\Workspace\RuntimeSheetMetalAssembly.iam
+FIXTURES=PASS | part=D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_124459\Workspace\RuntimeSheetMetalPart.ipt, assembly=D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_124459\Workspace\RuntimeSheetMetalAssembly.iam
+ADDIN_LOADED=PASS | ExpertExport add-in registered, activated and no activation failure was logged
+EDITION_PRO=PASS | About window displayed Pro
+PROJECT_SCOPE_SELECT=PASS | ExpertExport_ScopeRootKind|Active Project
+PREVIEW_START=PASS | ExpertExport_ScopePreviewBtn|Preview export scope
+PROJECT_SCOPE_CANCEL=PASS | response_ms=104
+PROJECT_SCOPE_RESPONSIVENESS=PASS | Cancel enabled during preview and handled within threshold
+RUNTIME_ACCEPTANCE=PASS | Project scope cancellation, responsiveness, edition and rollback path completed
+PLUGIN_ROLLBACK=PASS | restored from backup ZIP

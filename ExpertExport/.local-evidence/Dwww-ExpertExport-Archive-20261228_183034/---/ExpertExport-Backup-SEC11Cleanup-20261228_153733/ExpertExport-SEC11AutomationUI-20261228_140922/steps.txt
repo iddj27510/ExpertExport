@@ -1,0 +1,2 @@
+REQUIRED_FILES=PASS | repository and UI test project
+SEC11_AUTOMATION_UI_RUNTIME=FAIL | Worktree contains unexpected changes: scripts/verification/sec11_automation_ui_runtime_verify.ps1

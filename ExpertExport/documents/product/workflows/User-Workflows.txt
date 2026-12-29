@@ -1,0 +1,52 @@
+EXPERT EXPORT - USER WORKFLOWS
+Updated: 2026-12-24
+Current release: v0.8.15
+Commercial model: FREE 0 USD; Pro 45 USD one-time; Pro V1 uses only ProAutomation.
+
+NAMING PREVIEW
+- Implemented and validated.
+- Non-mutating preview of planned output paths.
+- Preview and export share the same naming plan.
+- Occurrence-aware tokens: {occ:Path}, {occ:Name}, {qty}, {scope:Root}.
+
+BATCH FIND/REPLACE
+- Literal Find/Replace for candidate names and/or output filename template.
+- Case-sensitive option, empty replacement, Undo and Reset.
+- Session-only; source documents are never renamed.
+
+PRESETS
+- JSON-backed presets under %APPDATA%\ExpertExport\presets.json.
+- Explicit Save, Apply and Delete workflow.
+- Validation, atomic storage, corrupt-file backup and copy isolation.
+- Apply restores output, filename, collision, format, source and flat-pattern settings.
+
+PRO PERSISTENT QUEUE
+- Persistent local queue with pause, resume, cancel, retry, remove and clear.
+- Pro V1 uses one entitlement, ProAutomation.
+- ProAutomation unlocks the persistent queue, CLI submit/status/cancel and ZIP delivery.
+- Queue inspection and cancellation are available locally; new automation submission and ZIP delivery require Pro.
+- Watch Folder, scheduling and automation profiles are Later and are not V1 features.
+
+DXF AND STEP
+- DXF remains the default format.
+- STEP AP214 uses AUTOMOTIVE_DESIGN schema.
+- Structural verification is not geometric validation.
+- Inventor 2027 runtime evidence is version-specific and does not prove fresh v0.8.15 runtime.
+
+SESSION HISTORY
+- Optional local SQLite history, OFF by default.
+- Save Current, Refresh, Export JSON, Delete, Delete All, Backup and Restore.
+- History is readable, exportable and deletable without Pro.
+
+TELEMETRY
+- OFF by default.
+- Optional anonymous aggregate telemetry remains in memory only.
+- Network delivery is disabled.
+
+FEEDBACK AND SUPPORT
+- Feedback ZIP is created locally after explicit consent.
+- Support bundle is created locally and shared only by the user.
+- No automatic upload is performed.
+
+EVIDENCE RULE
+Workflow descriptions are current only when supported by source, build or runtime evidence. Planned enhancements remain PLANNED. Build PASS is not runtime proof.

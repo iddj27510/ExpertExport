@@ -1,0 +1,31 @@
+<Project>
+  <PropertyGroup>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IncludeSourceRevisionInInformationalVersion>true</IncludeSourceRevisionInInformationalVersion>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+    <CodeAnalysisRuleSet>$(MSBuildThisFileDirectory)ExpertExport.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RuntimeAcceptanceHooks)' == 'true'">
+    <DefineConstants>$(DefineConstants);EXPERTEXPORT_RUNTIME_ACCEPTANCE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- SQLitePCLRaw 2.1.12 has a broken win-arm buildTransitive content reference.
+         Expert Export is x64-only; keep runtime assets but exclude those targets globally. -->
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.12" ExcludeAssets="buildTransitive" />
+  </ItemGroup>
+  <Target Name="AddNet48SqliteNative" BeforeTargets="AssignTargetPaths" Condition="'$(TargetFramework)' == 'net48'">
+    <ItemGroup>
+      <Content Include="$(NuGetPackageRoot)sqlitepclraw.lib.e_sqlite3\2.1.12\runtimes\win-x64\native\e_sqlite3.dll">
+        <Link>runtimes\win-x64\native\e_sqlite3.dll</Link>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </Content>
+    </ItemGroup>
+  </Target>
+</Project>

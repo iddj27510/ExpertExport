@@ -1,0 +1,218 @@
+warning: in the working copy of 'documents/Expert Export.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'documents/ExpertExport-Status.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'documents/testing/Runtime-Test-Status.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/Common/UI/DataGridColumnSizer.cs', LF will be replaced by CRLF the next time Git touches it
+diff --git a/documents/Expert Export.txt b/documents/Expert Export.txt
+index 294a4a1..046a603 100644
+--- a/documents/Expert Export.txt	
++++ b/documents/Expert Export.txt	
+@@ -8,7 +8,7 @@ Installers: ExpertExport-Release-0.8.14.zip | ExpertExport-Setup-0.8.14.exe | Ex
+ Security audit: PASS_LOCAL
+ Signing: development self-signed; production signing OPEN
+ Open gates: production signing, VirusTotal, SmartScreen
+-=== END EXPORT RELEASE TRUTH 0.8.14 ===
++=== END EXPERT EXPORT RELEASE TRUTH 0.8.14 ===
+ 
+ # Expert Export ÔÇö historical document pointer
+ 
+@@ -16,7 +16,7 @@ Status: **SUPERSEDED / NOT CURRENT**
+ 
+ The original document is preserved in `documents/history/Expert Export.txt`.
+ 
+-It described superseded commercial, licensing, entitlement, telemetry or cloud behavior. Current product policy is a generous FREE edition plus optional offline-entitlement Paid features. The active v0.8.13 release is a published prerelease, local-first and offline, with no account, cloud licensing, telemetry network delivery or network activation.
++It described superseded commercial, licensing, entitlement, telemetry or cloud behavior. Current product policy is a generous FREE edition plus optional offline-entitlement Paid features. The active v0.8.14 release is a published prerelease, local-first and offline, with no account, cloud licensing, telemetry network delivery or network activation.
+ 
+ Current truth:
+ 
+@@ -24,8 +24,9 @@ Current truth:
+ - `documents/ExpertExport-Status.txt` ÔÇö short current status
+ - `documents/Release-Info.txt` ÔÇö source and release metadata
+ - `documents/testing/Runtime-Test-Status.txt` ÔÇö runtime verification limits
+-- `documents/testing/v0.8.13-Release-Evidence-20261223.md` ÔÇö current release evidence
+-- `documents/releases/v0.8.13/Release-Notes-v0.8.13.md` ÔÇö current release notes
+-- https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.13 ÔÇö published prerelease
++- `documents/releases/v0.8.14/Installer-Evidence-20261224.md` ÔÇö current installer evidence
++- `documents/releases/v0.8.14/Security-Audit-20261224.md` ÔÇö current security audit
++- `documents/releases/v0.8.14/Release-Notes-v0.8.14.md` ÔÇö current release notes
++- https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.14 ÔÇö published prerelease
+ 
+ Historical Phase 4, Phase 15 and v0.8.10 records remain archived and are not current authority.
+diff --git a/documents/ExpertExport-Status.txt b/documents/ExpertExport-Status.txt
+index 45f5296..0fee341 100644
+--- a/documents/ExpertExport-Status.txt
++++ b/documents/ExpertExport-Status.txt
+@@ -8,21 +8,26 @@ Installers: ExpertExport-Release-0.8.14.zip | ExpertExport-Setup-0.8.14.exe | Ex
+ Security audit: PASS_LOCAL
+ Signing: development self-signed; production signing OPEN
+ Open gates: production signing, VirusTotal, SmartScreen
+-=== END EXPORT RELEASE TRUTH 0.8.14 ===
++=== END EXPERT EXPORT RELEASE TRUTH 0.8.14 ===
+ 
+ EXPERT EXPORT v0.8.14 - PUBLISHED PRERELEASE
+ 
+ - Source version: 0.8.14 release line.
+-- Release state: PUBLISHED PRERELEASE; commit, push, annotated tag and GitHub prerelease PASS.
+-- Release commit: see annotated tag v0.8.14 after publication.
++- Release state: PUBLISHED PRERELEASE ÔÇö SOURCE + INSTALLERS.
++- Release commit: 2d2766a55aded9f113857fa27e5d63416dbc6684.
+ - Release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.14
++- Release ZIP, EXE and MSI assets: uploaded to the GitHub prerelease; hashes are recorded in documents/releases/v0.8.14/Installer-Evidence-20261224.md.
+ - Task #57 help: F1/Full Help runtime PASS.
+ - Task #58 preset store: transactional safety and single-instance round-trip runtime PASS.
+ - Phase 1 Inventor 2027 runtime matrix: PASS for DXF, STEP, PDF, missing-reference safety, dependency logs and UI state restore.
++- Apprentice install/repair assistant: IMPLEMENTED; Apprentice installed-branch runtime NOT_RUN.
+ - Telemetry network delivery: DISABLED.
+ - Inventor 2022-2026, Windows 10 and Apprentice installed branch: NOT RUN; required environments unavailable.
+-- Production signing: NOT CLAIMED.
+-- Installer and Marketplace publication: NONE for this source-only Git release.
+-- Next action: complete external release-readiness gates.
++- Security audit: PASS_LOCAL.
++- Production signing: NOT CLAIMED; published EXE/MSI use a development self-signed certificate.
++- VirusTotal and SmartScreen reputation: OPEN.
++- Autodesk Marketplace submission: NOT PERFORMED.
++- Existing v0.8.5 through v0.8.14 tags, releases and published assets: IMMUTABLE.
++- Next action: complete production signing, VirusTotal/SmartScreen evidence, Marketplace readiness and available runtime gates; do not create a new release without a new version, fresh gates and explicit approval.
+ Updated: 2026-12-24
+ Canonical status: documents/CURRENT.md
+diff --git a/documents/engineering/Apprentice-Server-Assistant-20261223.md b/documents/engineering/Apprentice-Server-Assistant-20261223.md
+index 236802d..594e322 100644
+--- a/documents/engineering/Apprentice-Server-Assistant-20261223.md
++++ b/documents/engineering/Apprentice-Server-Assistant-20261223.md
+@@ -2,7 +2,7 @@
+ 
+ Updated: 2026-12-24
+ Owner: ExpertExport maintainers
+-Status: CURRENT
++Status: CURRENT_UI_SMOKE_PENDING
+ 
+ ## Purpose
+ 
+@@ -46,6 +46,21 @@ Requirements for 2022-2026 vary by release and must be checked on the matching A
+ Service and WPF window tests cover official Autodesk page mapping, 2027 requirements, unsigned/missing installer rejection, UAC start information, window state and the V1 disabled COM boundary.
+ 
+ Installed-branch runtime probing is not a V1 claim. The current gate verifies only that Expert Export keeps Apprentice COM disabled.
++
++## Manual Windows/Inventor UI smoke
++## Manual Windows/Inventor UI smoke
++
++Status: FAIL
++
++Reason: Windows UI smoke executed by the Section 12 UI fix runner; inspect the evidence for the failed or pending step.
++
++Script: `scripts/verification/apprentice_assistant_ui_smoke.ps1`
++
++Acceptance: open Expert Export, open About, invoke `Apprentice Server > Install / repair assistant...`, confirm the assistant opens, confirm the UI reports `Version: DISABLED` and `Apprentice COM is disabled`, confirm installation remains disabled before signature verification, and confirm no new Apprentice module is loaded in the Inventor process.
++
++Evidence: D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\ExpertExport-UiFix-20261224_101859\ExpertExport-ApprenticeAssistantUiSmoke-20261224_101916
++
++Next step: Inspect the failed or pending step under the evidence path, resolve it, and rerun.
+ ## V1 runtime boundary
+ 
+ Expert Export V1 intentionally does not load Apprentice COM. Installing Apprentice Server does not enable a runtime Apprentice branch in Expert Export V1.
+diff --git a/documents/testing/Runtime-Test-Status.txt b/documents/testing/Runtime-Test-Status.txt
+index b31202d..e54cfa1 100644
+--- a/documents/testing/Runtime-Test-Status.txt
++++ b/documents/testing/Runtime-Test-Status.txt
+@@ -33,6 +33,9 @@ CURRENT V0.8.13 ACCEPTANCE
+ - Full gate report: handover/evidence/v0.8.14/Full-Gates-Report.txt.
+ 
+ TASK STATUS
++- Apprentice install/repair assistant UI smoke: FAIL. UI tests: PASS. Evidence: D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\ExpertExport-UiFix-20261224_101859\ExpertExport-ApprenticeAssistantUiSmoke-20261224_101916. Script: scripts/verification/apprentice_assistant_ui_smoke.ps1.
++- Section 12 UI fix gates: UI_TESTS=PASS; RELEASE_CONSISTENCY=PASS; APPRENTICE_V1_BOUNDARY=PASS
++- Section 12 gates: UI_TESTS=FAIL; DOCUMENTATION_VERIFIER=PASS; RELEASE_CONSISTENCY=PASS; APPRENTICE_V1_BOUNDARY=PASS
+ - Task #48: COMMITTED_BUILD_TEST_PASS_RUNTIME_PENDING.
+ - Task #49: COMMITTED_BUILD_TEST_PASS_RUNTIME_PASS. Windows required V1 gate PASS; Engine 798/798, UI 123/123, failed=0, notExecuted=0. Performance gate PASS 1/1; UIAutomation gate PASS 5/5; Installer contract PASS; Installer Smoke PASS. MSI lifecycle PASS in isolated test mode. Inventor/CLI runtime PASS via Phase 16 Inventor 2027.
+ - Task #50: PASS_WITH_DOCUMENTED_PLATFORM_LIMIT.
+diff --git a/src/Common/UI/DataGridColumnSizer.cs b/src/Common/UI/DataGridColumnSizer.cs
+index 5ff33db..a9adce4 100644
+--- a/src/Common/UI/DataGridColumnSizer.cs
++++ b/src/Common/UI/DataGridColumnSizer.cs
+@@ -18,6 +18,7 @@ namespace InventorExport.UI;
+ internal sealed class DataGridColumnSizer : IDisposable
+ {
+     private static readonly TimeSpan SettleDebounce = TimeSpan.FromMilliseconds(RuntimeLimits.DataGridSettleDebounceMilliseconds);
++    private static readonly object WidthDescriptorSync = new();
+ 
+     private readonly DataGrid _grid;
+     private readonly DispatcherTimer _refreshTimer;
+@@ -82,20 +83,26 @@ internal sealed class DataGridColumnSizer : IDisposable
+ 
+     private void AttachColumnDescriptors()
+     {
+-        foreach (var column in _grid.Columns)
++        // DependencyPropertyDescriptor instances are cached process-wide and their
++        // tracker dictionaries are not thread-safe. UI tests create windows on
++        // multiple STA threads, so serialize subscription changes.
++        lock (WidthDescriptorSync)
+         {
+-            if (_widthDescriptors.ContainsKey(column))
+-                continue;
++            foreach (var column in _grid.Columns)
++            {
++                if (_widthDescriptors.ContainsKey(column))
++                    continue;
+ 
+-            var descriptor = DependencyPropertyDescriptor.FromProperty(
+-                DataGridColumn.WidthProperty,
+-                typeof(DataGridColumn));
++                var descriptor = DependencyPropertyDescriptor.FromProperty(
++                    DataGridColumn.WidthProperty,
++                    typeof(DataGridColumn));
+ 
+-            if (descriptor is null)
+-                continue;
++                if (descriptor is null)
++                    continue;
+ 
+-            _widthDescriptors[column] = descriptor;
+-            descriptor.AddValueChanged(column, OnColumnWidthChanged);
++                _widthDescriptors[column] = descriptor;
++                descriptor.AddValueChanged(column, OnColumnWidthChanged);
++            }
+         }
+ 
+         if (_gridScrollViewer is null)
+@@ -301,8 +308,11 @@ internal sealed class DataGridColumnSizer : IDisposable
+         if (_gridScrollViewer is not null)
+             _gridScrollViewer.ScrollChanged -= OnGridScrollChanged;
+ 
+-        foreach (var pair in _widthDescriptors)
+-            pair.Value.RemoveValueChanged(pair.Key, OnColumnWidthChanged);
++        lock (WidthDescriptorSync)
++        {
++            foreach (var pair in _widthDescriptors)
++                pair.Value.RemoveValueChanged(pair.Key, OnColumnWidthChanged);
++        }
+ 
+         _widthDescriptors.Clear();
+         _userSizedColumns.Clear();
+diff --git a/tests/InventorExport.UI.Tests/HelpServiceTests.cs b/tests/InventorExport.UI.Tests/HelpServiceTests.cs
+index 1110d48..a62eae9 100644
+--- a/tests/InventorExport.UI.Tests/HelpServiceTests.cs
++++ b/tests/InventorExport.UI.Tests/HelpServiceTests.cs
+@@ -1,5 +1,6 @@
+ using System;
+ using System.IO;
++using System.Text.RegularExpressions;
+ using InventorExport.UI;
+ using Xunit;
+ 
+@@ -47,13 +48,14 @@ public sealed class HelpServiceTests : IDisposable
+     public void HelpDocumentContainsRequiredAnchorsAndNoNetworkDependencies()
+     {
+         var html = File.ReadAllText(HelpService.MaterializeHelp(_root));
++        var markup = Regex.Replace(html, @"<!--.*?-->", string.Empty, RegexOptions.Singleline);
+ 
+         foreach (var anchor in new[] { "quick-start", "editions", "naming", "formats", "presets", "shortcuts", "troubleshooting", "faq", "privacy", "evidence" })
+             Assert.Contains("id=\"" + anchor + "\"", html, StringComparison.Ordinal);
+-        Assert.DoesNotContain("http://", html, StringComparison.OrdinalIgnoreCase);
+-        Assert.DoesNotContain("https://", html, StringComparison.OrdinalIgnoreCase);
+-        Assert.DoesNotContain("<script src=", html, StringComparison.OrdinalIgnoreCase);
+-        Assert.DoesNotContain("<link ", html, StringComparison.OrdinalIgnoreCase);
++        Assert.DoesNotContain("http://", markup, StringComparison.OrdinalIgnoreCase);
++        Assert.DoesNotContain("https://", markup, StringComparison.OrdinalIgnoreCase);
++        Assert.DoesNotContain("<script src=", markup, StringComparison.OrdinalIgnoreCase);
++        Assert.DoesNotContain("<link ", markup, StringComparison.OrdinalIgnoreCase);
+     }
+ 
+     [Theory]

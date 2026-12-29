@@ -1,0 +1,1060 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=" (attempt " space="preserve">
+    <value>(попытка</value>
+  </data>
+  <data name="(none)" space="preserve">
+    <value>(нет)</value>
+  </data>
+  <data name="/" space="preserve">
+    <value>/</value>
+  </data>
+  <data name="A job id is required." space="preserve">
+    <value>Требуется идентификатор вакансии.</value>
+  </data>
+  <data name="About" space="preserve">
+    <value>О</value>
+  </data>
+  <data name="Add selected candidates to the persistent export queue" space="preserve">
+    <value>Добавить выбранных кандидатов в постоянную очередь экспорта</value>
+  </data>
+  <data name="Add to Queue" space="preserve">
+    <value>Добавить в очередь</value>
+  </data>
+  <data name="Advanced: batch/folder, queue, automation and history tools." space="preserve">
+    <value>Расширенные возможности: инструменты пакета/папки, очереди, автоматизации и истории.</value>
+  </data>
+  <data name="Applies to Feedback, Support and delivery ZIP packages." space="preserve">
+    <value>Применяется к пакетам обратной связи, поддержки и доставки ZIP.</value>
+  </data>
+  <data name="Applies to Feedback, Support and delivery ZIP packages. Standard is the recommended default." space="preserve">
+    <value>Применяется к пакетам обратной связи, поддержки и доставки ZIP. Стандартный — рекомендуемый вариант по умолчанию.</value>
+  </data>
+  <data name="Apply" space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="Apply batch find and replace" space="preserve">
+    <value>Применить пакетный поиск и замену</value>
+  </data>
+  <data name="Apply batch rename to candidate names" space="preserve">
+    <value>Применить пакетное переименование к именам кандидатов</value>
+  </data>
+  <data name="Apply batch rename to output filename template" space="preserve">
+    <value>Применить пакетное переименование к шаблону имени выходного файла</value>
+  </data>
+  <data name="Apply selected preset" space="preserve">
+    <value>Применить выбранный пресет</value>
+  </data>
+  <data name="Apply settings" space="preserve">
+    <value>Применить настройки</value>
+  </data>
+  <data name="Assemblies" space="preserve">
+    <value>Сборки</value>
+  </data>
+  <data name="Auto Collect" space="preserve">
+    <value>Автоматический сбор</value>
+  </data>
+
+  <data name="AUTOMATION" space="preserve">
+    <value>АВТОМАТИЗАЦИЯ</value>
+  </data>
+  <data name="Basic: essential output settings with refresh, export, cancel and verify." space="preserve">
+    <value>Базовый: основные настройки вывода с обновлением, экспортом, отменой и проверкой.</value>
+  </data>
+  <data name="Batch find text" space="preserve">
+    <value>Пакетный поиск текста</value>
+  </data>
+  <data name="Batch Rename" space="preserve">
+    <value>Пакетное переименование</value>
+  </data>
+  <data name="Batch replacement text" space="preserve">
+    <value>Текст пакетной замены</value>
+  </data>
+  <data name="BOM CSV" space="preserve">
+    <value>BOM CSV</value>
+  </data>
+  <data name="BOM JSON" space="preserve">
+    <value>BOM JSON</value>
+  </data>
+  <data name="BOM report save failed: " space="preserve">
+    <value>Не удалось сохранить отчет о спецификации:</value>
+  </data>
+  <data name="BOM report save failed: {0}" space="preserve">
+    <value>Не удалось сохранить отчет о спецификации: {0}</value>
+  </data>
+  <data name="BOM report saved: " space="preserve">
+    <value>Отчет о спецификации сохранен:</value>
+  </data>
+  <data name="BOM report saved: {0}" space="preserve">
+    <value>Отчет о спецификации сохранен: {0}.</value>
+  </data>
+  <data name="BOM report saved: {path}" space="preserve">
+    <value>Отчет о спецификации сохранен: {path}</value>
+  </data>
+  <data name="BOM report: choose an existing output folder before saving." space="preserve">
+    <value>Отчет о спецификации: перед сохранением выберите существующую папку вывода.</value>
+  </data>
+  <data name="BOM report: no candidates." space="preserve">
+    <value>Отчет о спецификации: кандидатов нет.</value>
+  </data>
+  <data name="BOM total quantity: " space="preserve">
+    <value>Общее количество спецификации:</value>
+  </data>
+  <data name="BOM total quantity: {0}" space="preserve">
+    <value>Общее количество спецификации: {0}</value>
+  </data>
+  <data name="BOM total quantity: {bom.TotalQuantity}" space="preserve">
+    <value>Общее количество спецификации: {bom.TotalQuantity}</value>
+  </data>
+  <data name="BY MATERIAL" space="preserve">
+    <value>ПО МАТЕРИАЛУ</value>
+  </data>
+  <data name="BY SCOPE ROOT" space="preserve">
+    <value>ПО ОБЛАСТИ КОРНЯ</value>
+  </data>
+  <data name="BY SOURCE FOLDER" space="preserve">
+    <value>ПО ИСХОДНОЙ ПАПКЕ</value>
+  </data>
+  <data name="Cancel" space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Cancel export" space="preserve">
+    <value>Отменить экспорт</value>
+  </data>
+  <data name="Cancel requested. Waiting for the current Inventor operation to finish..." space="preserve">
+    <value>Отменить запрос. Ожидание завершения текущей операции Inventor...</value>
+  </data>
+  <data name="Candidate names" space="preserve">
+    <value>Имена кандидатов</value>
+  </data>
+  <data name="Candidates" space="preserve">
+    <value>Кандидаты</value>
+  </data>
+  <data name="Candidates: " space="preserve">
+    <value>Кандидаты:</value>
+  </data>
+  <data name="Candidates: {0}" space="preserve">
+    <value>Кандидаты: {0}</value>
+  </data>
+  <data name="Canonical (mm)" space="preserve">
+    <value>Канонический (мм)</value>
+  </data>
+  <data name="Case sensitive" space="preserve">
+    <value>С учетом регистра</value>
+  </data>
+  <data name="Case sensitive batch find and replace" space="preserve">
+    <value>Пакетный поиск и замена с учетом регистра</value>
+  </data>
+  <data name="Choose the workspace mode that fits the current task." space="preserve">
+    <value>Выберите режим рабочей области, соответствующий текущей задаче.</value>
+  </data>
+  <data name="Clear candidate selection" space="preserve">
+    <value>Четкий выбор кандидата</value>
+  </data>
+  <data name="Close" space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Close Expert Export" space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Close session summary" space="preserve">
+    <value>Закрыть сводку сеанса</value>
+  </data>
+  <data name="Close Summary" space="preserve">
+    <value>Закрыть сводку</value>
+  </data>
+  <data name="Collect the selected Smart document" space="preserve">
+    <value>Соберите выбранный смарт-документ</value>
+  </data>
+  <data name="Collision" space="preserve">
+    <value>Столкновение</value>
+  </data>
+  <data name="Collision: " space="preserve">
+    <value>Столкновение:</value>
+  </data>
+  <data name="CollisionMode" space="preserve">
+    <value>Режим столкновения</value>
+  </data>
+  <data name="Copy" space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="Copy session summary to clipboard" space="preserve">
+    <value>Скопировать сводку сеанса в буфер обмена</value>
+  </data>
+  <data name="Create local support handoff for this profile" space="preserve">
+    <value>Создать передачу местной поддержки для этого профиля.</value>
+  </data>
+  <data name="Create Local Support Request" space="preserve">
+    <value>Создать запрос на местную поддержку</value>
+  </data>
+  <data name="Create support bundle" space="preserve">
+    <value>Создать пакет поддержки</value>
+  </data>
+
+  <data name="Creates a local JSON/text support request that can be attached to an email." space="preserve">
+    <value>Создает локальный JSON/текстовый запрос поддержки, который можно прикрепить к электронному письму.</value>
+  </data>
+  <data name="Creates a timestamped ZIP in the selected output folder. Source files remain untouched." space="preserve">
+    <value>Создает ZIP с отметкой времени в выбранной выходной папке. Исходные файлы остаются нетронутыми.</value>
+  </data>
+  <data name="csv" space="preserve">
+    <value>csv</value>
+  </data>
+  <data name="Delete" space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Delete Profile" space="preserve">
+    <value>Удалить профиль</value>
+  </data>
+  <data name="Delete Schedule" space="preserve">
+    <value>Удалить расписание</value>
+  </data>
+  <data name="Delete selected preset" space="preserve">
+    <value>Удалить выбранную предустановку</value>
+  </data>
+  <data name="Delivery" space="preserve">
+    <value>Доставка</value>
+  </data>
+  <data name="Delivery and local support" space="preserve">
+    <value>Доставка и местная поддержка</value>
+  </data>
+  <data name="Description" space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Dry-run diff is shown in Naming Preview: NEW, UNCHANGED or SOURCE_NEWER." space="preserve">
+    <value>Разница при пробном запуске отображается в предварительном просмотре именования: NEW, UNCHANGED или SOURCE_NEWER.</value>
+  </data>
+  <data name="DXF flat pattern, STEP AP214, PDF or binary STL in millimetres. DXF remains the default." space="preserve">
+    <value>Развертка DXF, STEP AP214, PDF или двоичный STL в миллиметрах. DXF остается значением по умолчанию.</value>
+  </data>
+  <data name="DXF layer name for interior profiles. Default: 0." space="preserve">
+    <value>DXF Имя слоя для внутренних профилей. По умолчанию: 0.</value>
+  </data>
+  <data name="DXF layer name for the outer profile. Default: 0." space="preserve">
+    <value>DXF Имя слоя внешнего профиля. По умолчанию: 0.</value>
+  </data>
+  <data name="DXF layers" space="preserve">
+    <value>Слои DXF</value>
+  </data>
+  <data name="DXF version" space="preserve">
+    <value>Версия DXF</value>
+  </data>
+  <data name="DxfVersion" space="preserve">
+    <value>DxfVersion</value>
+  </data>
+  <data name="EE.Accent" space="preserve">
+    <value>ЭЭ.Акцент</value>
+  </data>
+  <data name="EE.Border" space="preserve">
+    <value>EE.Граница</value>
+  </data>
+  <data name="EE.Error" space="preserve">
+    <value>EE.Ошибка</value>
+  </data>
+  <data name="EE.Foreground" space="preserve">
+    <value>EE.Передний план</value>
+  </data>
+  <data name="EE.MutedForeground" space="preserve">
+    <value>EE.MutedForeground</value>
+  </data>
+  <data name="EE.SecondaryBackground" space="preserve">
+    <value>EE.SecondaryBackground</value>
+  </data>
+  <data name="EE.Success" space="preserve">
+    <value>ЭЭ.Успех</value>
+  </data>
+  <data name="Eligible open document" space="preserve">
+    <value>Приемлемый открытый документ</value>
+  </data>
+  <data name="Enabled" space="preserve">
+    <value>Включено</value>
+  </data>
+  <data name="Exclude pattern" space="preserve">
+    <value>Исключить шаблон</value>
+  </data>
+  <data name="EXPERT EXPORT" space="preserve">
+    <value>ЭКСПЕРТНЫЙ ЭКСПОРТ</value>
+  </data>
+  <data name="Expert Export - Quick Export" space="preserve">
+    <value>Expert Export – Быстрый экспорт</value>
+  </data>
+  <data name="EXPERT EXPORT - SESSION SUMMARY" space="preserve">
+    <value>ЭКСПЕРТНЫЙ ЭКСПОРТ – РЕЗЮМЕ СЕССИИ</value>
+  </data>
+  <data name="Expert Export 0.8.10" space="preserve">
+    <value>Expert Export 0.8.10</value>
+  </data>
+  <data name="Expert Export Automation" space="preserve">
+    <value>Expert Export Автоматизация</value>
+  </data>
+  <data name="Export " space="preserve">
+    <value>Экспорт</value>
+  </data>
+  <data name="Export duration: " space="preserve">
+    <value>Продолжительность экспорта:</value>
+  </data>
+  <data name="Export duration: {0}" space="preserve">
+    <value>Продолжительность экспорта: {0}</value>
+  </data>
+  <data name="Export duration: {_lastExportDuration.Value:c}" space="preserve">
+    <value>Продолжительность экспорта: {_lastExportDuration.Value:c}</value>
+  </data>
+  <data name="Export Expert Export settings to a local JSON file" space="preserve">
+    <value>Экспортируйте настройки Expert Export в локальный файл JSON.</value>
+  </data>
+  <data name="Export filename template" space="preserve">
+    <value>Экспорт шаблона имени файла</value>
+  </data>
+  <data name="Export format" space="preserve">
+    <value>Формат экспорта</value>
+  </data>
+  <data name="Export manifest could not be opened: " space="preserve">
+    <value>Манифест экспорта не удалось открыть:</value>
+  </data>
+  <data name="Export manifest could not be opened: {0}" space="preserve">
+    <value>Не удалось открыть экспортный манифест: {0}.</value>
+  </data>
+  <data name="Export manifest opened in File Explorer." space="preserve">
+    <value>Манифест экспорта открыт в проводнике.</value>
+  </data>
+  <data name="Export manifest: " space="preserve">
+    <value>Экспортировать манифест:</value>
+  </data>
+  <data name="Export manifest: {0}" space="preserve">
+    <value>Экспортный манифест: {0}</value>
+  </data>
+  <data name="Export output folder" space="preserve">
+    <value>Экспортировать выходную папку</value>
+  </data>
+  <data name="Export preset" space="preserve">
+    <value>Экспортировать пресет</value>
+  </data>
+  <data name="Export progress" space="preserve">
+    <value>Прогресс экспорта</value>
+  </data>
+  <data name="Export Result" space="preserve">
+    <value>Экспортировать результат</value>
+  </data>
+  <data name="Export result: " space="preserve">
+    <value>Результат экспорта:</value>
+  </data>
+  <data name="Export result: {0}" space="preserve">
+    <value>Результат экспорта: {0}</value>
+  </data>
+  <data name="Export result: {ExportSummary}" space="preserve">
+    <value>Результат экспорта: {ExportSummary}</value>
+  </data>
+  <data name="Export Settings" space="preserve">
+    <value>Экспорт настроек</value>
+  </data>
+  <data name="Export Status" space="preserve">
+    <value>Статус экспорта</value>
+  </data>
+  <data name="Export succeeded, but verification could not run: " space="preserve">
+    <value>Экспорт выполнен успешно, но проверку выполнить не удалось:</value>
+  </data>
+  <data name="Export succeeded, but verification failed: " space="preserve">
+    <value>Экспорт выполнен успешно, но проверка не удалась:</value>
+  </data>
+  <data name="Export succeeded. Verifying output..." space="preserve">
+    <value>Экспорт удался. Проверка вывода...</value>
+  </data>
+  <data name="Export {0}" space="preserve">
+    <value>Экспортировать {0}</value>
+  </data>
+  <data name="Exported: " space="preserve">
+    <value>Экспортировано:</value>
+  </data>
+  <data name="Exported: {0}" space="preserve">
+    <value>Экспортировано: {0}</value>
+  </data>
+  <data name="Exported: {exported}" space="preserve">
+    <value>Экспортировано: {экспортировано}</value>
+  </data>
+  <data name="ExportFormat" space="preserve">
+    <value>ЭкспортФормат</value>
+  </data>
+  <data name="Failed: " space="preserve">
+    <value>Не удалось:</value>
+  </data>
+  <data name="Failed: {0}" space="preserve">
+    <value>Не удалось: {0}</value>
+  </data>
+  <data name="Failed: {failed}" space="preserve">
+    <value>Не удалось: {не удалось}</value>
+  </data>
+  <data name="Fast" space="preserve">
+    <value>Быстро</value>
+  </data>
+  <data name="Filename" space="preserve">
+    <value>Имя файла</value>
+  </data>
+  <data name="Filename collision mode" space="preserve">
+    <value>Режим коллизии имен файлов</value>
+  </data>
+  <data name="Filename template" space="preserve">
+    <value>Шаблон имени файла</value>
+  </data>
+  <data name="Find" space="preserve">
+    <value>Найти</value>
+  </data>
+  <data name="Flat writes to one folder. Mirror source folders preserves source subfolders. Per assembly folder groups outputs by parent assembly." space="preserve">
+    <value>Плоская пишет в одну папку. Зеркальное отображение исходных папок сохраняет исходные подпапки. В каждой папке сборки выходные данные группируются по родительской сборке.</value>
+  </data>
+  <data name="Format" space="preserve">
+    <value>Формат</value>
+  </data>
+  <data name="Format: " space="preserve">
+    <value>Формат:</value>
+  </data>
+  <data name="Generate session summary" space="preserve">
+    <value>Создать сводку сеанса</value>
+  </data>
+  <data name="Generated: " space="preserve">
+    <value>Сгенерировано:</value>
+  </data>
+  <data name="Generated: {0}" space="preserve">
+    <value>Сгенерировано: {0}</value>
+  </data>
+  <data name="Generated: {DateTime.Now:O}" space="preserve">
+    <value>Сгенерировано: {DateTime.Now:O}</value>
+  </data>
+  <data name="Help ▾" space="preserve">
+    <value>Помогите ▾</value>
+  </data>
+  <data name="Import Expert Export settings from a local JSON file" space="preserve">
+    <value>Импортируйте настройки Expert Export из локального файла JSON.</value>
+  </data>
+  <data name="Import Settings" space="preserve">
+    <value>Импортировать настройки</value>
+  </data>
+  <data name="Include pattern" space="preserve">
+    <value>Включить шаблон</value>
+  </data>
+  <data name="Include subfolders" space="preserve">
+    <value>Включить подпапки</value>
+  </data>
+  <data name="IncludeAssemblies" space="preserve">
+    <value>Включить сборки</value>
+  </data>
+  <data name="IncludeSubfolders" space="preserve">
+    <value>Включить подпапки</value>
+  </data>
+  <data name="Input folder" space="preserve">
+    <value>Входная папка</value>
+  </data>
+  <data name="Interior profiles layer" space="preserve">
+    <value>Слой внутренних профилей</value>
+  </data>
+  <data name="InteriorProfilesLayer" space="preserve">
+    <value>ИнтерьерПрофилиСлой</value>
+  </data>
+  <data name="Issues" space="preserve">
+    <value>Проблемы</value>
+  </data>
+  <data name="Issues ({0})" space="preserve">
+    <value>Проблемы ({0})</value>
+  </data>
+  <data name="Job was not found." space="preserve">
+    <value>Работа не найдена.</value>
+  </data>
+  <data name="json" space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="Keep created flat pattern in open document" space="preserve">
+    <value>Сохраните созданный развертку в открытом документе.</value>
+  </data>
+  <data name="KeepFlatPattern" space="preserve">
+    <value>KeepFlatPattern</value>
+  </data>
+  <data name="Keyboard Shortcuts" space="preserve">
+    <value>Сочетания клавиш</value>
+  </data>
+  <data name="Language" space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Last run" space="preserve">
+    <value>Последний запуск</value>
+  </data>
+  <data name="Literal text. Regular-expression characters have no special meaning." space="preserve">
+    <value>Буквальный текст. Символы регулярных выражений не имеют особого значения.</value>
+  </data>
+  <data name="Local support handoff" space="preserve">
+    <value>Передача местной поддержки</value>
+  </data>
+  <data name="Material" space="preserve">
+    <value>Материал</value>
+  </data>
+  <data name="Maximum thickness in millimetres" space="preserve">
+    <value>Максимальная толщина в миллиметрах</value>
+  </data>
+  <data name="Minimum thickness in millimetres" space="preserve">
+    <value>Минимальная толщина в миллиметрах</value>
+  </data>
+  <data name="Mode" space="preserve">
+    <value>Режим</value>
+  </data>
+  <data name="Model State" space="preserve">
+    <value>Модельное государство</value>
+  </data>
+  <data name="Name" space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Name used when saving the current settings as a preset." space="preserve">
+    <value>Имя, используемое при сохранении текущих настроек в качестве предустановки.</value>
+  </data>
+  <data name="Naming Preview" space="preserve">
+    <value>Предварительный просмотр именования</value>
+  </data>
+  <data name="No compression" space="preserve">
+    <value>Без сжатия</value>
+  </data>
+  <data name="No error detail was provided." space="preserve">
+    <value>Никаких подробностей об ошибке не было предоставлено.</value>
+  </data>
+  <data name="Off by default. When off, a newly created flat pattern is rolled back after export; the source file is never saved." space="preserve">
+    <value>По умолчанию выключено. Если этот параметр отключен, после экспорта выполняется откат вновь созданного развертки; исходный файл никогда не сохраняется.</value>
+  </data>
+  <data name="Open About" space="preserve">
+    <value>Открыть О нас</value>
+  </data>
+  <data name="Open batch find and replace" space="preserve">
+    <value>Открытый пакетный поиск и замена</value>
+  </data>
+  <data name="Open Expert Export logs folder" space="preserve">
+    <value>Откройте папку журналов Expert Export.</value>
+  </data>
+  <data name="Open export output folder" space="preserve">
+    <value>Открыть папку вывода экспорта</value>
+  </data>
+  <data name="Open export scope selector and preview" space="preserve">
+    <value>Открыть выбор области экспорта и просмотреть</value>
+  </data>
+  <data name="Open feedback window" space="preserve">
+    <value>Открыть окно обратной связи</value>
+  </data>
+  <data name="Open Help menu" space="preserve">
+    <value>Открыть меню справки</value>
+  </data>
+  <data name="Open keyboard shortcuts" space="preserve">
+    <value>Открытие сочетаний клавиш</value>
+  </data>
+  <data name="Open Logs Folder" space="preserve">
+    <value>Открыть папку журналов</value>
+  </data>
+  <data name="Open Manifest" space="preserve">
+    <value>Открыть манифест</value>
+  </data>
+  <data name="Open Output Folder" space="preserve">
+    <value>Открыть выходную папку</value>
+  </data>
+  <data name="Open Quick Start help" space="preserve">
+    <value>Открыть справку по быстрому запуску</value>
+  </data>
+  <data name="Open Support menu" space="preserve">
+    <value>Открыть меню поддержки</value>
+  </data>
+  <data name="Open system diagnostics" space="preserve">
+    <value>Открытая диагностика системы</value>
+  </data>
+  <data name="Open the latest export manifest in File Explorer" space="preserve">
+    <value>Откройте последний манифест экспорта в проводнике.</value>
+  </data>
+  <data name="Open the persistent export queue and watch folder controls" space="preserve">
+    <value>Откройте постоянную очередь экспорта и просмотрите элементы управления папками.</value>
+  </data>
+  <data name="Open troubleshooting help" space="preserve">
+    <value>Открыть справку по устранению неполадок</value>
+  </data>
+  <data name="Outer / interior profile layer names" space="preserve">
+    <value>Имена слоев внешнего/внутреннего профиля</value>
+  </data>
+  <data name="Outer profile layer" space="preserve">
+    <value>Внешний слой профиля</value>
+  </data>
+  <data name="OuterProfileLayer" space="preserve">
+    <value>Внешний профильный слой</value>
+  </data>
+  <data name="Output filename template" space="preserve">
+    <value>Шаблон имени выходного файла</value>
+  </data>
+  <data name="OUTPUT FILES" space="preserve">
+    <value>ВЫХОДНЫЕ ФАЙЛЫ</value>
+  </data>
+  <data name="Output folder" space="preserve">
+    <value>Выходная папка</value>
+  </data>
+  <data name="Output folder layout" space="preserve">
+    <value>Макет выходной папки</value>
+  </data>
+  <data name="Output layout" space="preserve">
+    <value>Расположение вывода</value>
+  </data>
+  <data name="Output: " space="preserve">
+    <value>Выход:</value>
+  </data>
+  <data name="OutputLayoutMode" space="preserve">
+    <value>ВыходнойLayoutMode</value>
+  </data>
+  <data name="Package Completed Outputs" space="preserve">
+    <value>Пакет завершенных результатов</value>
+  </data>
+  <data name="Package completed queue outputs" space="preserve">
+    <value>Выходные данные очереди завершенных пакетов</value>
+  </data>
+  <data name="Package name" space="preserve">
+    <value>Имя пакета</value>
+  </data>
+  <data name="Path" space="preserve">
+    <value>Путь</value>
+  </data>
+  <data name="Pause" space="preserve">
+    <value>Пауза</value>
+  </data>
+  <data name="Pause export" space="preserve">
+    <value>Приостановить экспорт</value>
+  </data>
+  <data name="Pre-Flight: select at least one candidate." space="preserve">
+    <value>Подготовка к полету: выберите хотя бы одного кандидата.</value>
+  </data>
+  <data name="Pre-Flight: {0} candidate(s) valid and ready for DXF export." space="preserve">
+    <value>Подготовка к полету: кандидат(ы) {0} действительны и готовы к экспорту DXF.</value>
+  </data>
+  <data name="Pre-Flight: {0} selected candidate(s) failed validation." space="preserve">
+    <value>Предполетная подготовка: выбранные кандидаты {0} не прошли проверку.</value>
+  </data>
+  <data name="Pre-Flight: {invalid.Count} selected candidate(s) failed validation." space="preserve">
+    <value>Предполетная подготовка: {invalid.Count} выбранных кандидатов не прошли проверку.</value>
+  </data>
+  <data name="Pre-Flight: {selected.Count} candidate(s) valid and ready for DXF export." space="preserve">
+    <value>Подготовка к полету: {selected.Count} кандидатов действительны и готовы к экспорту DXF.</value>
+  </data>
+  <data name="Preset" space="preserve">
+    <value>Предустановка</value>
+  </data>
+  <data name="Preset name" space="preserve">
+    <value>Имя предустановки</value>
+  </data>
+  <data name="Preview Names" space="preserve">
+    <value>Предварительный просмотр имен</value>
+  </data>
+  <data name="Preview planned export filenames" space="preserve">
+    <value>Предварительный просмотр запланированных имен файлов экспорта</value>
+  </data>
+  <data name="Profile" space="preserve">
+    <value>Профиль</value>
+  </data>
+  <data name="Profile name" space="preserve">
+    <value>Имя профиля</value>
+  </data>
+  <data name="Profiles and rules" space="preserve">
+    <value>Профили и правила</value>
+  </data>
+  <data name="Qty" space="preserve">
+    <value>Кол-во</value>
+  </data>
+  <data name="Queue / Watch" space="preserve">
+    <value>Очередь/Просмотр</value>
+  </data>
+  <data name="Queue paused." space="preserve">
+    <value>Очередь остановилась.</value>
+  </data>
+  <data name="Queued..." space="preserve">
+    <value>В очереди...</value>
+  </data>
+  <data name="QueuePaused" space="preserve">
+    <value>ОчередьПриостановлено</value>
+  </data>
+  <data name="Quick Export" space="preserve">
+    <value>Быстрый экспорт</value>
+  </data>
+  <data name="Quick Export output" space="preserve">
+    <value>Быстрый вывод экспорта</value>
+  </data>
+  <data name="QUICK EXPORT SETTINGS" space="preserve">
+    <value>QUICK НАСТРОЙКИ ЭКСПОРТА</value>
+  </data>
+  <data name="Quick Export uses these Expert Export settings: " space="preserve">
+    <value>Быстрый экспорт использует следующие настройки Expert Export:</value>
+  </data>
+  <data name="Quick Export uses these Expert Export settings: {0} | {1} | {2} | {3}" space="preserve">
+    <value>Для быстрого экспорта используются следующие настройки экспертного экспорта: {0} | {1} | {2} | {3}</value>
+  </data>
+  <data name="Quick Start" space="preserve">
+    <value>Быстрый старт</value>
+  </data>
+  <data name="Ready." space="preserve">
+    <value>Готов.</value>
+  </data>
+  <data name="Recurrence" space="preserve">
+    <value>Повторение</value>
+  </data>
+  <data name="Refresh" space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="Refresh candidates" space="preserve">
+    <value>Обновить кандидатов</value>
+  </data>
+  <data name="Rename" space="preserve">
+    <value>Переименовать</value>
+  </data>
+  <data name="Replace" space="preserve">
+    <value>Заменить</value>
+  </data>
+  <data name="Replacement may be empty to remove the find text." space="preserve">
+    <value>Замена может быть пустой, чтобы удалить текст поиска.</value>
+  </data>
+  <data name="Reset" space="preserve">
+    <value>Сброс</value>
+  </data>
+  <data name="Reset all Expert Export settings and local data to defaults" space="preserve">
+    <value>Сбросьте все настройки Expert Export и локальные данные к значениям по умолчанию.</value>
+  </data>
+  <data name="Reset batch find and replace" space="preserve">
+    <value>Сбросить пакетный поиск и замену</value>
+  </data>
+  <data name="Reset settings, presets, history and local usage data after confirmation." space="preserve">
+    <value>Сбросьте настройки, пресеты, историю и локальные данные об использовании после подтверждения.</value>
+  </data>
+  <data name="Reset to Defaults" space="preserve">
+    <value>Сброс к настройкам по умолчанию</value>
+  </data>
+  <data name="Resume" space="preserve">
+    <value>Резюме</value>
+  </data>
+  <data name="Resume export" space="preserve">
+    <value>Возобновить экспорт</value>
+  </data>
+  <data name="Retry failed exports" space="preserve">
+    <value>Повторить неудачный экспорт</value>
+  </data>
+  <data name="Run at (local time)" space="preserve">
+    <value>Запуск в (местное время)</value>
+  </data>
+  <data name="Run at UTC" space="preserve">
+    <value>Запустите на UTC</value>
+  </data>
+  <data name="Run Due Now" space="preserve">
+    <value>Срок выполнения сейчас</value>
+  </data>
+  <data name="Run Now" space="preserve">
+    <value>Беги сейчас</value>
+  </data>
+  <data name="Save" space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Save as TXT" space="preserve">
+    <value>Сохранить как TXT</value>
+  </data>
+  <data name="Save BOM report as CSV" space="preserve">
+    <value>Сохранить отчет о спецификации как CSV</value>
+  </data>
+  <data name="Save BOM report as JSON" space="preserve">
+    <value>Сохранить отчет о спецификации как JSON</value>
+  </data>
+  <data name="Save current settings as preset" space="preserve">
+    <value>Сохранить текущие настройки как предустановленные</value>
+  </data>
+  <data name="Save Profile" space="preserve">
+    <value>Сохранить профиль</value>
+  </data>
+  <data name="Save Schedule" space="preserve">
+    <value>Сохранить расписание</value>
+  </data>
+  <data name="Save session summary as text file" space="preserve">
+    <value>Сохранить сводку сеанса в виде текстового файла</value>
+  </data>
+  <data name="Scan Configured Folder" space="preserve">
+    <value>Сканировать настроенную папку</value>
+  </data>
+  <data name="Scan the configured source folder" space="preserve">
+    <value>Сканировать настроенную исходную папку</value>
+  </data>
+  <data name="Schedule name" space="preserve">
+    <value>Название расписания</value>
+  </data>
+  <data name="Scheduled export" space="preserve">
+    <value>Запланированный экспорт</value>
+  </data>
+  <data name="Scheduled export · advanced rules · delivery · local support" space="preserve">
+    <value>Экспорт по расписанию · расширенные правила · доставка · локальная поддержка</value>
+  </data>
+  <data name="Scope Preview" space="preserve">
+    <value>Предварительный просмотр области</value>
+  </data>
+  <data name="Select a preset, then choose Apply to load its settings." space="preserve">
+    <value>Выберите набор настроек, затем нажмите «Применить», чтобы загрузить его настройки.</value>
+  </data>
+  <data name="Select All" space="preserve">
+    <value>Выбрать все</value>
+  </data>
+  <data name="Select all candidates" space="preserve">
+    <value>Выбрать всех кандидатов</value>
+  </data>
+  <data name="Select None" space="preserve">
+    <value>Выберите Нет</value>
+  </data>
+  <data name="Selected candidates" space="preserve">
+    <value>Отобранные кандидаты</value>
+  </data>
+  <data name="Selected: " space="preserve">
+    <value>Выбрано:</value>
+  </data>
+  <data name="Selected: {0}" space="preserve">
+    <value>Выбрано: {0}</value>
+  </data>
+  <data name="Selected: {selected}" space="preserve">
+    <value>Выбрано: {выбрано}</value>
+  </data>
+  <data name="Send Feedback" space="preserve">
+    <value>Отправить отзыв</value>
+  </data>
+  <data name="SESSION SUMMARY" space="preserve">
+    <value>РЕЗЮМЕ СЕССИИ</value>
+  </data>
+  <data name="Session-only transform. Preview and export use the same active options." space="preserve">
+    <value>Преобразование только для сеанса. Предварительный просмотр и экспорт используют одни и те же активные параметры.</value>
+  </data>
+  <data name="Show canonical thickness column" space="preserve">
+    <value>Показать столбец канонической толщины</value>
+  </data>
+  <data name="Skipped" space="preserve">
+    <value>Пропущено</value>
+  </data>
+  <data name="Skipped: " space="preserve">
+    <value>Пропущено:</value>
+  </data>
+  <data name="Skipped: {0}" space="preserve">
+    <value>Пропущено: {0}</value>
+  </data>
+  <data name="Skipped: {skipped}" space="preserve">
+    <value>Пропущено: {пропущено}</value>
+  </data>
+  <data name="Smart sheet-metal discovery | Collect + Pre-Flight + Export + Verify" space="preserve">
+    <value>Умное открытие листового металла | Сбор + предполетная подготовка + экспорт + проверка</value>
+  </data>
+  <data name="Smart source choices" space="preserve">
+    <value>Разумный выбор источника</value>
+  </data>
+  <data name="Smart uses the active part/assembly, then the only eligible open document, then the configured or most recent valid folder. It never guesses between multiple eligible documents." space="preserve">
+    <value>Smart использует активную деталь/сборку, затем единственный подходящий открытый документ, а затем настроенную или самую последнюю действительную папку. Он никогда не делает выбор между несколькими подходящими документами.</value>
+  </data>
+  <data name="Smart: active part/assembly first; sole eligible open document second; configured/recent folder last. Ambiguous open documents require explicit activation." space="preserve">
+    <value>Разумно: сначала активная деталь/сборка; единственный правомочный открытый документ второй; настроенная/последняя папка последняя. Неоднозначные открытые документы требуют явной активации.</value>
+  </data>
+  <data name="Source file is never saved" space="preserve">
+    <value>Исходный файл никогда не сохраняется</value>
+  </data>
+  <data name="Source folder" space="preserve">
+    <value>Исходная папка</value>
+  </data>
+  <data name="Source mode" space="preserve">
+    <value>Исходный режим</value>
+  </data>
+  <data name="Source: " space="preserve">
+    <value>Источник:</value>
+  </data>
+  <data name="SourceMode" space="preserve">
+    <value>Исходный режим</value>
+  </data>
+  <data name="Standard: source selection, presets, naming, validation and retry controls." space="preserve">
+    <value>Стандартно: выбор источника, предустановки, именование, проверка и элементы управления повтором.</value>
+  </data>
+  <data name="Status refresh failed: " space="preserve">
+    <value>Обновление статуса не удалось:</value>
+  </data>
+  <data name="Status refresh failed: {0}" space="preserve">
+    <value>Не удалось обновить статус: {0}.</value>
+  </data>
+  <data name="Subject" space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Succeeded and verified: " space="preserve">
+    <value>Успешно и проверено:</value>
+  </data>
+  <data name="Summary" space="preserve">
+    <value>Резюме</value>
+  </data>
+  <data name="Support â–ľ" space="preserve">
+    <value>Поддержка â–ľ</value>
+  </data>
+  <data name="Support ▾" space="preserve">
+    <value>Поддержка ▾</value>
+  </data>
+  <data name="System Diagnostics" space="preserve">
+    <value>Диагностика системы</value>
+  </data>
+  <data name="Template: " space="preserve">
+    <value>Шаблон:</value>
+  </data>
+  <data name="Test resize Name column" space="preserve">
+    <value>Тестирование изменения размера столбца имени</value>
+  </data>
+  <data name="Thickness" space="preserve">
+    <value>Толщина</value>
+  </data>
+  <data name="Thickness (mm)" space="preserve">
+    <value>Толщина (мм)</value>
+  </data>
+  <data name="Time (HH:mm)" space="preserve">
+    <value>Время (HH:mm)</value>
+  </data>
+  <data name="Tokens: {doc:Name}, {prop:PartNumber}, {custom:PropertyName}, {date:yyyy-MM-dd}, {time:HH-mm-ss}, {counter:000}, {user}, {machine}." space="preserve">
+    <value>Токены: {doc:Name}, {PartNumber} or {prop:PartNumber}, {Revision}, {Description}, {Material}, {Thickness}, {Length}, {Width}, {Format}, {Author}, {custom:PropertyName}, {date:yyyy-MM-dd}, {time:HH-mm-ss}, {counter:000}, {sheet:Number}, {sheet:Name}, {user}, {machine}.</value>
+  </data>
+  <data name="Troubleshooting" space="preserve">
+    <value>Устранение неполадок</value>
+  </data>
+  <data name="Undo" space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="Undo batch find and replace" space="preserve">
+    <value>Отменить пакетный поиск и замену</value>
+  </data>
+  <data name="Use" space="preserve">
+    <value>Использование</value>
+  </data>
+  <data name="Use Selected" space="preserve">
+    <value>Использовать выбранное</value>
+  </data>
+  <data name="Used by Quick Export and normal Expert Export. Export files are written to this folder. Temporary files stay in the output folder for normal paths and in the system temp folder for long paths, then are removed after verification." space="preserve">
+    <value>Используется при быстром экспорте и обычном Expert Export. В эту папку записываются файлы экспорта. Временные файлы остаются в выходной папке для обычных путей и в системной папке temp для длинных путей, а затем удаляются после проверки.</value>
+  </data>
+  <data name="Validate" space="preserve">
+    <value>Подтвердить</value>
+  </data>
+  <data name="Validate selected candidates" space="preserve">
+    <value>Проверка выбранных кандидатов</value>
+  </data>
+  <data name="Verified" space="preserve">
+    <value>Проверено</value>
+  </data>
+  <data name="Verified: " space="preserve">
+    <value>Проверено:</value>
+  </data>
+  <data name="Verified: {0}" space="preserve">
+    <value>Проверено: {0}</value>
+  </data>
+  <data name="Verified: {verified}" space="preserve">
+    <value>Проверено: {проверено}</value>
+  </data>
+  <data name="Verify " space="preserve">
+    <value>Проверить</value>
+  </data>
+  <data name="Verify duration: " space="preserve">
+    <value>Проверьте продолжительность:</value>
+  </data>
+  <data name="Verify duration: {0}" space="preserve">
+    <value>Продолжительность проверки: {0}</value>
+  </data>
+  <data name="Verify duration: {_lastVerifyDuration.Value:c}" space="preserve">
+    <value>Продолжительность проверки: {_lastVerifyDuration.Value:c}</value>
+  </data>
+  <data name="Verify Result" space="preserve">
+    <value>Проверить результат</value>
+  </data>
+  <data name="Verify result: " space="preserve">
+    <value>Проверьте результат:</value>
+  </data>
+  <data name="Verify result: {0}" space="preserve">
+    <value>Проверьте результат: {0}</value>
+  </data>
+  <data name="Verify result: {VerifySummary}" space="preserve">
+    <value>Проверьте результат: {VerifySummary}</value>
+  </data>
+  <data name="Verify Status" space="preserve">
+    <value>Проверить статус</value>
+  </data>
+  <data name="Verify {0}" space="preserve">
+    <value>Проверить {0}</value>
+  </data>
+  <data name="Version creates _v0001 suffixes. Skip leaves existing files untouched." space="preserve">
+    <value>Версия создает суффиксы _v0001. Пропустить оставляет существующие файлы нетронутыми.</value>
+  </data>
+  <data name="WatchFolder" space="preserve">
+    <value>WatchFolder</value>
+  </data>
+  <data name="WatchSubfolders" space="preserve">
+    <value>СмотретьПодпапки</value>
+  </data>
+  <data name="Workspace mode" space="preserve">
+    <value>Режим рабочей области</value>
+  </data>
+  <data name="ZIP compression" space="preserve">
+    <value>ZIP сжатие</value>
+  </data>
+  <data name="ZIP compression level" space="preserve">
+    <value>ZIP уровень сжатия</value>
+  </data>
+  <data name="ZipCompression" space="preserve">
+    <value>Zip-сжатие</value>
+  </data>
+  <data name="{0} (attempt {1})" space="preserve">
+    <value>{0} (попытка {1})</value>
+  </data>
+  <data name="{0} | candidates={1} | quantity={2}" space="preserve">
+    <value>{0} | кандидаты={1} | количество={2}</value>
+  </data>
+  <data name="{DateTime.Now:O} | SMART_DECISION | code={result.Decision?.ReasonCode} | source={result.Decision?.SourceMode} | document={result.Decision?.DocumentPath} | folder={result.Decision?.FolderPath} | recent={result.Decision?.UsedRecentFolder}" space="preserve">
+    <value>{DateTime.Now:O} | SMART_DECISION | code={result.Decision?.ReasonCode} | источник = {result.Decision?.SourceMode} | документ={result.Decision?.DocumentPath} | папка = {result.Decision?.FolderPath} | недавний = {result.Decision?.UsedRecentFolder}</value>
+  </data>
+  <data name="{DateTime.Now:O} | START | mode={mode} | folder={folder}" space="preserve">
+    <value>{DateTime.Now:O} | СТАРТ | режим={режим} | папка={папка}</value>
+  </data>
+  <data name="{group.Key} | candidates={group.CandidateCount} | quantity={group.TotalQuantity}" space="preserve">
+    <value>{group.Key} | кандидаты={group.CandidateCount} | количество = {group.TotalQuantity}</value>
+  </data>
+<data name="Copy Info" xml:space="preserve"><value>Copy Info</value></data><data name="Sys" xml:space="preserve"><value>Sys</value></data><data name="System information" xml:space="preserve"><value>System information</value></data><data name="Copy Report" xml:space="preserve"><value>Copy Report</value></data><data name="Copy Colors" xml:space="preserve"><value>Copy Colors</value></data><data name="Back" xml:space="preserve"><value>Back</value></data><data name="Publisher" xml:space="preserve"><value>Publisher</value></data><data name="Copyright" xml:space="preserve"><value>Copyright</value></data><data name="Host application" xml:space="preserve"><value>Host application</value></data><data name="License" xml:space="preserve"><value>License</value></data><data name="Website" xml:space="preserve"><value>Website</value></data><data name="Support" xml:space="preserve"><value>Support</value></data><data name="Support page" xml:space="preserve"><value>Support page</value></data>  <data name="Expert Export - Crash / Error Report" xml:space="preserve"><value>Expert Export - Отчет о сбое / ошибке</value></data>
+  <data name="Crash / Error Report" xml:space="preserve"><value>Отчет о сбое / ошибке</value></data>
+  <data name="Local only. This report contains coarse technical context and no document content, paths, names or exception text. Nothing is uploaded automatically." xml:space="preserve"><value>Только локально. Этот отчет содержит общий технический контекст и не содержит содержимого документа, путей, имен или текстов исключений. Ничего не отправляется автоматически.</value></data>
+  <data name="Continue" xml:space="preserve"><value>Продолжить</value></data>
+  <data name="Close Application" xml:space="preserve"><value>Закрыть приложение</value></data>
+  <data name="Add Screenshot" xml:space="preserve"><value>Добавить снимок экрана</value></data>
+  <data name="Remove Screenshot" xml:space="preserve"><value>Удалить снимок экрана</value></data>
+  <data name="Screenshot" xml:space="preserve"><value>Снимок экрана</value></data>
+  <data name="A screenshot is optional and is captured only after you press Add Screenshot. Review it before sharing." xml:space="preserve"><value>Снимок экрана необязателен и создается только после нажатия «Добавить снимок экрана». Проверьте его перед отправкой.</value></data>
+  <data name="Local report" xml:space="preserve"><value>Локальный отчет</value></data>
+  <data name="A local report was saved. Nothing was uploaded." xml:space="preserve"><value>Локальный отчет сохранен. Ничего не отправлено.</value></data>
+  <data name="The local report could not be saved. You can still copy it." xml:space="preserve"><value>Не удалось сохранить локальный отчет. Его все еще можно скопировать.</value></data>
+  <data name="Screenshot captured and metadata removed, but the local file could not be saved." xml:space="preserve"><value>Снимок экрана создан, метаданные удалены, но не удалось сохранить локальный файл.</value></data>
+  <data name="Screenshot captured, metadata removed and saved locally." xml:space="preserve"><value>Снимок экрана создан, метаданные удалены и файл сохранен локально.</value></data>
+  <data name="Screenshot capture failed. You can still copy or continue." xml:space="preserve"><value>Не удалось создать снимок экрана. Вы все еще можете скопировать отчет или продолжить.</value></data>
+  <data name="Screenshot removed." xml:space="preserve"><value>Снимок экрана удален.</value></data>
+  <data name="Screenshot removed from this report, but the local file could not be deleted." xml:space="preserve"><value>Снимок экрана удален из этого отчета, но не удалось удалить локальный файл.</value></data>
+  <data name="The application could not be closed." xml:space="preserve"><value>Не удалось закрыть приложение.</value></data>
+  <data name="Report copied to clipboard." xml:space="preserve"><value>Отчет скопирован в буфер обмена.</value></data>
+  <data name="Clipboard unavailable. You can still continue or close the application." xml:space="preserve"><value>Буфер обмена недоступен. Вы все еще можете продолжить или закрыть приложение.</value></data>
+  <data name="ACTIVE INVENTOR PROJECT" xml:space="preserve"><value>ACTIVE INVENTOR PROJECT</value></data>
+  <data name="Active Inventor project detected." xml:space="preserve"><value>Active Inventor project detected.</value></data>
+  <data name="Active Inventor project information" xml:space="preserve"><value>Active Inventor project information</value></data>
+  <data name="Active Inventor project is not accessible: " xml:space="preserve"><value>Active Inventor project is not accessible: </value></data>
+  <data name="Active Inventor project status" xml:space="preserve"><value>Active Inventor project status</value></data>
+  <data name="Active Project" xml:space="preserve"><value>Active Project</value></data>
+  <data name="Active project has no workspace path." xml:space="preserve"><value>Active project has no workspace path.</value></data>
+  <data name="Active project workspace is a network path." xml:space="preserve"><value>Active project workspace is a network path.</value></data>
+  <data name="Include project library and workgroup paths" xml:space="preserve"><value>Include project library and workgroup paths</value></data>
+  <data name="Include project library/workgroup paths" xml:space="preserve"><value>Include project library/workgroup paths</value></data>
+  <data name="No active Inventor project." xml:space="preserve"><value>No active Inventor project.</value></data>
+  <data name="Project" xml:space="preserve"><value>Project</value></data>
+  <data name="Project file" xml:space="preserve"><value>Project file</value></data>
+  <data name="Project paths" xml:space="preserve"><value>Project paths</value></data>
+  <data name="Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable." xml:space="preserve"><value>Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable.</value></data>
+  <data name="Refresh active Inventor project information" xml:space="preserve"><value>Refresh active Inventor project information</value></data>
+  <data name="Refresh project" xml:space="preserve"><value>Refresh project</value></data>
+  <data name="Workspace" xml:space="preserve"><value>Workspace</value></data>
+  <data name="Preview cancelled." space="preserve">
+    <value>Preview cancelled.</value>
+  </data>
+</root>

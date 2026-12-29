@@ -1,0 +1,5 @@
+BACKUP=D:\projects\Autodesk\Add-in\ExpertExport\backups\v08x-step-unit-test-fix-20261217-064705-979
+PATCHED_TEST_FIXTURE=PASS
+TESTS=PASS | passed=445 failed=0 exit=0
+RESULT=PASS
+REPORT=D:\www\ExpertExport-V08x-Step-Unit-Test-Fix-20261217-064705-979.txt

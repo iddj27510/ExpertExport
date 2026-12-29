@@ -1,0 +1,233 @@
+<Window x:Class="InventorExport.UI.AutomationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Expert Export Automation"
+        AutomationProperties.AutomationId="ExpertExport_AutomationWindow"
+        Width="920" Height="660" MinWidth="780" MinHeight="560"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource EE.WindowBackground}" Foreground="{DynamicResource EE.Foreground}"
+        xmlns:ui="clr-namespace:InventorExport.UI">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource EE.SecondaryBackground}" />
+            <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="Margin" Value="4,0" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource EE.ControlBackground}" />
+            <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+            <Setter Property="CaretBrush" Value="{DynamicResource EE.Foreground}" />
+            <Setter Property="Padding" Value="6,4" />
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="{DynamicResource EE.ControlBackground}" />
+            <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+            <Setter Property="Padding" Value="6,4" />
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+    <Border Background="{DynamicResource EE.SecondaryBackground}" Margin="8" CornerRadius="10" Padding="16" BorderBrush="{DynamicResource EE.Border}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="AUTOMATION" FontSize="22" FontWeight="SemiBold" />
+                    <TextBlock Text="Scheduled export · advanced rules · delivery · local support" Foreground="{DynamicResource EE.Border}" Margin="0,4,0,0" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" x:Name="TierText" VerticalAlignment="Center" Foreground="{DynamicResource EE.Success}" AutomationProperties.AutomationId="ExpertExport_AutomationTierText" />
+            </Grid>
+            <TabControl Grid.Row="1" Margin="0,12,0,12" Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.DisabledBackground}">
+                <TabItem Header="Profiles and rules">
+                    <Grid Margin="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="250" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ListBox x:Name="ProfilesList" AutomationProperties.AutomationId="ExpertExport_AutomationProfiles" Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.DisabledBackground}" DisplayMemberPath="Name" SelectionChanged="ProfilesList_SelectionChanged" />
+                        <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                            <TextBlock Text="Profile name" Foreground="{DynamicResource EE.Border}" />
+                            <TextBox x:Name="ProfileName" AutomationProperties.AutomationId="ExpertExport_AutomationProfileName" />
+                            <TextBlock Text="Input folder" Foreground="{DynamicResource EE.Border}" Margin="0,8,0,0" />
+                            <TextBox x:Name="InputFolder" AutomationProperties.AutomationId="ExpertExport_AutomationInputFolder" />
+                            <TextBlock Text="Output folder" Foreground="{DynamicResource EE.Border}" Margin="0,8,0,0" />
+                            <TextBox x:Name="OutputFolder" AutomationProperties.AutomationId="ExpertExport_AutomationOutputFolder" />
+                            <CheckBox x:Name="IncludeSubfolders" Content="{x:Static ui:UiText.IncludeSubfolders}" AutomationProperties.AutomationId="ExpertExport_AutomationIncludeSubfolders" Margin="0,8,0,0" />
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Include pattern" Foreground="{DynamicResource EE.Border}" />
+                                    <TextBox x:Name="IncludePattern" Text="*" AutomationProperties.AutomationId="ExpertExport_AutomationIncludePattern" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="Exclude pattern" Foreground="{DynamicResource EE.Border}" />
+                                    <TextBox x:Name="ExcludePattern" AutomationProperties.AutomationId="ExpertExport_AutomationExcludePattern" />
+                                </StackPanel>
+                            </Grid>
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="{x:Static ui:UiText.Format}" Foreground="{DynamicResource EE.Border}" />
+                                    <ComboBox x:Name="Format" AutomationProperties.AutomationId="ExpertExport_AutomationFormat" SelectedIndex="0">
+                                        <ComboBoxItem Content="DXF" />
+                                        <ComboBoxItem Content="STEP" />
+                                        <ComboBoxItem Content="PDF" />
+                                        <ComboBoxItem Content="STL" />
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="Filename template" Foreground="{DynamicResource EE.Border}" />
+                                    <TextBox x:Name="FileTemplate" Text="{}{doc:Name}" AutomationProperties.AutomationId="ExpertExport_AutomationFileTemplate" />
+                                </StackPanel>
+                            </Grid>
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Target length unit" Foreground="{DynamicResource EE.Border}" />
+                                    <ComboBox x:Name="TargetLengthUnit" AutomationProperties.AutomationId="ExpertExport_AutomationTargetLengthUnit" SelectedIndex="0">
+                                        <ComboBoxItem Content="Document units" />
+                                        <ComboBoxItem Content="Millimeter" />
+                                        <ComboBoxItem Content="Centimeter" />
+                                        <ComboBoxItem Content="Meter" />
+                                        <ComboBoxItem Content="Inch" />
+                                        <ComboBoxItem Content="Foot" />
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="STL is unitless; DXF/STEP preserve source units; PDF is visual." Foreground="{DynamicResource EE.Border}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Grid>
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Delivery" Foreground="{DynamicResource EE.Border}" />
+                                    <ComboBox x:Name="DeliveryMode" AutomationProperties.AutomationId="ExpertExport_AutomationDeliveryMode" SelectedIndex="0">
+                                        <ComboBoxItem Content="NONE" />
+                                        <ComboBoxItem Content="ZIP" />
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="Package name" Foreground="{DynamicResource EE.Border}" />
+                                    <TextBox x:Name="PackageName" Text="ExpertExport-Package" AutomationProperties.AutomationId="ExpertExport_AutomationPackageName" />
+                                </StackPanel>
+                            </Grid>
+                            <CheckBox x:Name="PrioritySupport" Content="Create local support handoff for this profile" AutomationProperties.AutomationId="ExpertExport_AutomationPrioritySupport" Margin="0,8,0,0" />
+                            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                <Button Content="Save Profile" x:Name="SaveProfileButton" Click="SaveProfile_Click" AutomationProperties.AutomationId="ExpertExport_AutomationSaveProfile" />
+                                <Button Content="Delete Profile" x:Name="DeleteProfileButton" Click="DeleteProfile_Click" AutomationProperties.AutomationId="ExpertExport_AutomationDeleteProfile" />
+                                <Button Content="Run Now" x:Name="RunProfileButton" Click="RunProfile_Click" AutomationProperties.AutomationId="ExpertExport_AutomationRunProfile" Background="{DynamicResource EE.Success}" BorderBrush="{DynamicResource EE.Success}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Scheduled export">
+                    <Grid Margin="12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="260" />
+                                    <ColumnDefinition Width="150" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Schedule name" Foreground="{DynamicResource EE.Border}" />
+                                    <TextBox x:Name="ScheduleName" AutomationProperties.AutomationId="ExpertExport_AutomationScheduleName" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,8,0">
+                                    <TextBlock Text="Profile" Foreground="{DynamicResource EE.Border}" />
+                                    <ComboBox x:Name="ScheduleProfile" AutomationProperties.AutomationId="ExpertExport_AutomationScheduleProfile" DisplayMemberPath="Name" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Margin="8,0,0,0">
+                                    <TextBlock Text="{x:Static ui:UiText.Recurrence}" Foreground="{DynamicResource EE.Border}" />
+                                    <ComboBox x:Name="ScheduleRecurrence" AutomationProperties.AutomationId="ExpertExport_AutomationScheduleRecurrence" SelectedIndex="0">
+                                        <ComboBoxItem Content="ONCE" />
+                                        <ComboBoxItem Content="DAILY" />
+                                        <ComboBoxItem Content="WEEKLY" />
+                                    </ComboBox>
+                                </StackPanel>
+                            </Grid>
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="220" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Run at (local time)" Foreground="{DynamicResource EE.Border}" />
+                                    <DatePicker x:Name="ScheduleDate" AutomationProperties.AutomationId="ExpertExport_AutomationScheduleRunAt" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="Time (HH:mm)" Foreground="{DynamicResource EE.Border}" />
+                                    <TextBox x:Name="ScheduleTime" Text="18:00" AutomationProperties.AutomationId="ExpertExport_AutomationScheduleTime" />
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <Button Content="Save Schedule" x:Name="SaveScheduleButton" Click="SaveSchedule_Click" AutomationProperties.AutomationId="ExpertExport_AutomationSaveSchedule" />
+                                <Button Content="Run Due Now" x:Name="RunDueButton" Click="RunDue_Click" AutomationProperties.AutomationId="ExpertExport_AutomationRunDue" Background="{DynamicResource EE.Success}" BorderBrush="{DynamicResource EE.Success}" />
+                                <Button Content="Delete Schedule" x:Name="DeleteScheduleButton" Click="DeleteSchedule_Click" AutomationProperties.AutomationId="ExpertExport_AutomationDeleteSchedule" />
+                            </StackPanel>
+                        </StackPanel>
+                        <DataGrid x:Name="SchedulesGrid" Grid.Row="1" Margin="0,12,0,0" ItemsSource="{Binding}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True" Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.DisabledBackground}" GridLinesVisibility="Horizontal" AutomationProperties.AutomationId="ExpertExport_AutomationSchedules">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{x:Static ui:UiText.Name}" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="Run at UTC" Binding="{Binding RunAtUtc, StringFormat='{}{0:G}'}" Width="150" />
+                                <DataGridTextColumn Header="{x:Static ui:UiText.Recurrence}" Binding="{Binding Recurrence}" Width="100" />
+                                <DataGridCheckBoxColumn Header="Enabled" Binding="{Binding Enabled}" Width="80" />
+                                <DataGridTextColumn Header="Last run" Binding="{Binding LastRunUtc, StringFormat='{}{0:G}'}" Width="150" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Delivery and local support">
+                    <StackPanel Margin="12">
+                        <TextBlock Text="Package completed queue outputs" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Text="Creates a timestamped ZIP in the selected output folder. Source files remain untouched." Foreground="{DynamicResource EE.Border}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                        <Button Content="Package Completed Outputs" x:Name="PackageOutputsButton" Click="PackageOutputs_Click" HorizontalAlignment="Left" Margin="0,10,0,0" AutomationProperties.AutomationId="ExpertExport_AutomationPackageOutputs" Background="{DynamicResource EE.Success}" BorderBrush="{DynamicResource EE.Success}" />
+                        <Separator Margin="0,18,0,18" />
+                        <TextBlock Text="Local support handoff" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Text="Creates a local JSON/text support request that can be attached to an email." Foreground="{DynamicResource EE.Border}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Static ui:UiText.Subject}" Foreground="{DynamicResource EE.Border}" Margin="0,10,0,0" />
+                        <TextBox x:Name="SupportSubject" AutomationProperties.AutomationId="ExpertExport_AutomationSupportSubject" />
+                        <TextBlock Text="Description" Foreground="{DynamicResource EE.Border}" Margin="0,8,0,0" />
+                        <TextBox x:Name="SupportDescription" Height="100" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" AutomationProperties.AutomationId="ExpertExport_AutomationSupportDescription" />
+                        <Button Content="Create Local Support Request" x:Name="CreateSupportButton" Click="CreateSupport_Click" HorizontalAlignment="Left" Margin="0,10,0,0" AutomationProperties.AutomationId="ExpertExport_AutomationCreateSupport" Background="{DynamicResource EE.Accent}" BorderBrush="{DynamicResource EE.Accent}" />
+                    </StackPanel>
+                </TabItem>
+            </TabControl>
+            <TextBlock Grid.Row="2" x:Name="StatusText" Text="Ready." Foreground="{DynamicResource EE.Success}" TextWrapping="Wrap" AutomationProperties.AutomationId="ExpertExport_AutomationStatus" />
+        </Grid>
+    </Border>
+</Window>

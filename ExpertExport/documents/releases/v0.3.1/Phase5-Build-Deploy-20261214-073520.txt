@@ -1,0 +1,69 @@
+=== UNIT TESTS ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\netstandard2.1\InventorExport.Engines.dll
+  InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net8.0\InventorExport.Core.dll
+  InventorExport.Engines.Tests -> D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.Engines.Tests\bin\Release\net8.0\InventorExport.Engines.Tests.dll
+Test run for D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.Engines.Tests\bin\Release\net8.0\InventorExport.Engines.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    74, Skipped:     0, Total:    74, Duration: 769 ms - InventorExport.Engines.Tests.dll (net8.0)
+TEST_EXIT=0
+=== ENGINES NET48 BUILD ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\net48\InventorExport.Engines.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.21
+NET48_BUILD_EXIT=0
+=== PUBLISH ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net10.0-windows\InventorExport.Core.dll
+  InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\netstandard2.1\InventorExport.Engines.dll
+  InventorExport.UI -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\UI\bin\Release\net10.0-windows\InventorExport.UI.dll
+  InventorExport.AddIn -> D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\bin\Release\net10.0-windows\InventorExport.AddIn.dll
+  InventorExport.AddIn -> D:\projects\Autodesk\Add-in\ExpertExport\artifacts\publish\net10.0-windows\
+PUBLISH_EXIT=0
+FILE_VERSION=0.3.1.0
+PUBLISHED=InventorExport.AddIn.dll | CA89FF5F82B70D3E6E63B90C152628805E29B8649F08A9B75E82B7F68FA3C5EB
+PUBLISHED=InventorExport.Core.dll | AF822C8C05A0EC1EBE55D79236154C99BB1A7FEFF375216CB661A864028EE5A7
+PUBLISHED=InventorExport.UI.dll | 7EE1CAF8BBF0EDBF911A5F39F527EEB6DAAA93ED5F04AE8E7D2BAECD5FE07278
+PUBLISHED=InventorExport.Engines.dll | 00BA146CD0009F9CA5A54C59757A01D9125030B0F1783E742F8C3B39C23ED446
+=== DEPLOY ===
+EXPERT EXPORT - DEPLOY INTEROP MATRIX V3
+Timestamp: 2026-12-14T07:35:40.0608584+01:00
+
+INVENTOR 2022: NOT INSTALLED
+INVENTOR 2023: NOT INSTALLED
+INVENTOR 2024: NOT INSTALLED
+INVENTOR 2025: NOT INSTALLED
+INVENTOR 2026: NOT INSTALLED
+BACKUP ROOT: D:\projects\Autodesk\Add-in\ExpertExport\backups\deploy-matrix-20261214-073543
+
+DEPLOY: Inventor 2027 | net10.0-windows
+  VERIFIED: InventorExport.AddIn.dll | SHA256=CA89FF5F82B70D3E6E63B90C152628805E29B8649F08A9B75E82B7F68FA3C5EB
+  VERIFIED: InventorExport.Core.dll | SHA256=AF822C8C05A0EC1EBE55D79236154C99BB1A7FEFF375216CB661A864028EE5A7
+  VERIFIED: InventorExport.UI.dll | SHA256=7EE1CAF8BBF0EDBF911A5F39F527EEB6DAAA93ED5F04AE8E7D2BAECD5FE07278
+  VERIFIED: InventorExport.Engines.dll | SHA256=00BA146CD0009F9CA5A54C59757A01D9125030B0F1783E742F8C3B39C23ED446
+  VERIFIED: InventorExport.AddIn.deps.json | SHA256=2242D89E3FFEFF2713800104FB31D090EAE88832BA020B8BBADABE11FC2CA849
+  DESTINATION: C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027
+  MANIFEST RANGE: greater than 26.. (per-version plugin folder)
+
+RESULT: PASS
+NEXT: Otvori Inventor i pokreni runtime_check.ps1 za svaku instaliranu verziju.
+EXPERT EXPORT - DEPLOY
+Timestamp: 2026-12-14T07:35:40.0226706+01:00
+
+
+RESULT: PASS
+NEXT: Pokreni runtime_check.ps1.
+CLIPBOARD: PASS
+DEPLOY_EXIT=0
+SOURCE_SHA256=CA89FF5F82B70D3E6E63B90C152628805E29B8649F08A9B75E82B7F68FA3C5EB
+TARGET_SHA256=CA89FF5F82B70D3E6E63B90C152628805E29B8649F08A9B75E82B7F68FA3C5EB
+RESULT=PASS

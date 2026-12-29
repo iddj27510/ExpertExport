@@ -1,0 +1,19 @@
+BACKUP=D:\projects\Autodesk\Add-in\ExpertExport\backups\v08x-module-contract-fix-v2-20261217-071409-521\test_module_contract.ps1
+PATCHED_PARAMETER_DEFAULT=PASS
+CONTRACT=UNAPPROVED_VERB_WARNING_ABSENT=PASS
+CONTRACT=FUNCTION_Start-ExpertExportJob=PASS
+CONTRACT=FUNCTION_Start-ExpertExportWorkflow=PASS
+CONTRACT=FUNCTION_Stop-ExpertExportJob=PASS
+CONTRACT=FUNCTION_Test-ExpertExportJob=PASS
+CONTRACT=FUNCTION_Get-ExpertExportJob=PASS
+CONTRACT=FUNCTION_Get-ExpertExportJobList=PASS
+CONTRACT=FUNCTION_Get-ExpertExportDoctor=PASS
+CONTRACT=FUNCTION_Reset-ExpertExportInterruptedJobs=PASS
+CONTRACT=ALIAS_Submit-ExpertExportJob=PASS
+CONTRACT=ALIAS_Submit-ExpertExportWorkflow=PASS
+CONTRACT=ALIAS_Cancel-ExpertExportJob=PASS
+CONTRACT=ALIAS_Verify-ExpertExportJob=PASS
+CONTRACT=MODULE_CONTRACT_RESULT=PASS
+MODULE_CONTRACT=PASS | exit=0
+RESULT=PASS
+REPORT=D:\www\ExpertExport-V08x-Module-Contract-Fix-v2-20261217-071409-521.txt

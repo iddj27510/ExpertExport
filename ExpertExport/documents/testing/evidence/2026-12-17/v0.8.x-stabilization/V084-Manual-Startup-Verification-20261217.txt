@@ -1,0 +1,13 @@
+EXPERT EXPORT v0.8.4 - MANUAL STARTUP VERIFICATION
+Date: 2026-12-17
+Inventor: 2027 Professional Education
+Result: PASS
+
+- Fresh Inventor Home screen with no active document: PASS.
+- Expert Export window opens quickly: PASS.
+- Inventor Home ribbon / Recent Files / menus do not turn gray: PASS.
+- No-document guidance is visible in the status panel: PASS.
+- Close/reopen without a document remains fast and stable: PASS.
+- Active sheet-metal document auto-collect still works: PASS.
+
+User confirmation: PASS

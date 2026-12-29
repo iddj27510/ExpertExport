@@ -1,0 +1,37 @@
+diff --git a/tests/InventorExport.Engines.Tests/ApplicationPathsAndRuntimeLimitsTests.cs b/tests/InventorExport.Engines.Tests/ApplicationPathsAndRuntimeLimitsTests.cs
+index c5421be..e48ab85 100644
+--- a/tests/InventorExport.Engines.Tests/ApplicationPathsAndRuntimeLimitsTests.cs
++++ b/tests/InventorExport.Engines.Tests/ApplicationPathsAndRuntimeLimitsTests.cs
+@@ -29,6 +29,7 @@ public sealed class ApplicationPathsAndRuntimeLimitsTests
+         var expectedFolder = Path.Combine(local, "ExpertExport");
+         Assert.Equal(expectedFolder, ApplicationPaths.LocalProductFolder);
++        Assert.Equal(Path.Combine(expectedFolder, "logs"), ApplicationPaths.LogDirectoryPath);
+         Assert.Equal(Path.Combine(expectedFolder, "theme-state.log"), ApplicationPaths.ThemeStateLogFilePath);
+         Assert.Equal(Path.Combine(expectedFolder, "automation-jobs.db"), ApplicationPaths.AutomationJobsDatabaseFilePath);
+         Assert.Equal(Path.Combine(expectedFolder, "automation-profiles.json"), ApplicationPaths.AutomationProfilesFilePath);
+diff --git a/tests/InventorExport.Engines.Tests/LocalLogServiceTests.cs b/tests/InventorExport.Engines.Tests/LocalLogServiceTests.cs
+index 60ff0de..ecfb96d 100644
+--- a/tests/InventorExport.Engines.Tests/LocalLogServiceTests.cs
++++ b/tests/InventorExport.Engines.Tests/LocalLogServiceTests.cs
+@@ -1,6 +1,7 @@
+ using System;
+ using System.IO;
+ using System.Linq;
++using InventorExport.Core;
+ using InventorExport.Core.Diagnostics;
+ using InventorExport.Engines.Diagnostics;
+ using Xunit;
+@@ -13,6 +14,15 @@ public sealed class LocalLogServiceTests : IDisposable
+     public LocalLogServiceTests() => Directory.CreateDirectory(_root);
++    [Fact]
++    public void DefaultDirectoryUsesLocalApplicationData()
++    {
++        var service = new LocalLogService();
++
++        Assert.Equal(ApplicationPaths.LogDirectoryPath, service.LogDirectory);
++        Assert.Equal(Path.Combine(ApplicationPaths.LocalProductFolder, "logs"), service.LogDirectory);
++    }
++
+     [Fact]
+     public void DisabledServiceKeepsPrebufferWithoutCreatingFiles()
+     {

@@ -1,0 +1,8 @@
+Test run for D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.UI.Tests\bin\Release\net8.0-windows\InventorExport.UI.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Results File: D:\www\ExpertExport-Group5Tests-20261223_224404\v1\ui\ui-v1.trx
+
+Passed!  - Failed:     0, Passed:   123, Skipped:     0, Total:   123, Duration: 1 s - InventorExport.UI.Tests.dll (net8.0)
+
+Attachments:
+  D:\www\ExpertExport-Group5Tests-20261223_224404\v1\ui\c01c9260-0ef8-4682-a86d-9f01b0cbdf5c\coverage.cobertura.xml

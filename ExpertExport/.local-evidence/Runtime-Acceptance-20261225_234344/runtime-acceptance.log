@@ -1,0 +1,30 @@
+STEP=SAFE_INVENTOR_SHUTDOWN
+STEP=PATCH_RUNTIME_ACCEPTANCE_HOOKS
+PATCH_UNCHANGED=D:\Projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\DxfExportEngine.cs
+PATCH_UNCHANGED=D:\Projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\ExportFileTransaction.cs
+STEP=RESTORE
+STEP=dotnet restore D:\Projects\Autodesk\Add-in\ExpertExport\ExpertExport.sln --locked-mode --nologo
+RESTORE_LOG=D:\www\ExpertExport-Runtime-Fault-Injection-20261225_090062\restore.log
+STEP=BUILD
+STEP=dotnet build D:\Projects\Autodesk\Add-in\ExpertExport\ExpertExport.sln --configuration Release --no-restore --nologo --verbosity minimal -p:TreatWarningsAsErrors=true -p:NuGetAudit=false
+BUILD_LOG=D:\www\ExpertExport-Runtime-Fault-Injection-20261225_090062\build.log
+STEP=ENGINE_TESTS
+STEP=dotnet test D:\Projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.Engines.Tests --configuration Release --no-build --no-restore --logger trx;LogFileName=engine.trx --results-directory D:\www\ExpertExport-Runtime-Fault-Injection-20261225_090062
+ENGINE_TEST_LOG=D:\www\ExpertExport-Runtime-Fault-Injection-20261225_090062\engine-tests.log
+STEP=UI_TESTS
+STEP=dotnet test D:\Projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.UI.Tests --configuration Release --no-build --no-restore --logger trx;LogFileName=ui.trx --results-directory D:\www\ExpertExport-Runtime-Fault-Injection-20261225_090062
+UI_TEST_LOG=D:\www\ExpertExport-Runtime-Fault-Injection-20261225_090062\ui-tests.log
+STEP=DEPLOY
+DEPLOYED_BUILD_HASH=1DFC493EE8960BA2A0302E13EA0B53AB18C65D6C15C51A5A238A3000BC3B46D8
+DEPLOY_BACKUP=D:\Projects\Autodesk\Add-in\ExpertExport\backups\runtime-fault-injection-20261225_234439\ExpertExport-2027
+STEP=DECODE_REMAINING_GATES
+REMAINING_SCRIPT=D:\www\ExpertExport-Remaining-Gates-20261225_090062.ps1
+STEP=RUN_REMAINING_GATES
+REMAINING_GATES=20261225_234442
+EVIDENCE=D:\www\ExpertExport-Remaining-Gates-20261225_234442
+[FAIL] UNHANDLED_ERROR | START: System.Management.Automation.RuntimeException: RuntimeSheetMetalPart.ipt was not found under D:\www.
+ERROR=RuntimeSheetMetalPart.ipt was not found under D:\www.
+[FAIL] UNHANDLED_ERROR | START: System.Management.Automation.RuntimeException: RuntimeSheetMetalPart.ipt was not found under D:\www.
+CLIPBOARD=UPDATED
+RESULT=FAIL
+REMAINING_EXIT=2

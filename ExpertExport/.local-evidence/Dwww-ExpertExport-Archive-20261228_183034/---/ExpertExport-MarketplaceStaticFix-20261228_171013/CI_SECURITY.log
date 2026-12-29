@@ -1,0 +1,8 @@
+PASS | Source-only tracked files=1133
+PASS | Secret pattern scan
+PASS | Lock policy=PASS tracked=7 generated_smoke_tracked=0
+PASS | NuGet vulnerability scan
+PASS | No hardcoded user paths in installer
+PASS | Installer output names are version-derived
+PASS | No active runtime network client or cloud endpoint markers
+CI SECURITY VALIDATION: PASS | warnings=0

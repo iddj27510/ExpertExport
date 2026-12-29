@@ -1,0 +1,10 @@
+{
+  "Product": "Expert Export",
+  "Version": "0.3.1",
+  "Phase": 4,
+  "Suite": "VerifyWorkflow",
+  "Timestamp": "2026-12-13T22:14:06.6885176+01:00",
+  "Head": "529bbf3782c07378ccb6ddd09d3a0beb587f0487",
+  "Pass": true,
+  "Evidence": "D:\\www\\ExpertExport-v031-Phase4-Verify-20261213-221231"
+}

@@ -1,0 +1,227 @@
+=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 / CLEAN HEAD BASELINE / UI R8 BUILD_TEST_PASS / R8 RUNTIME PENDING ===
+LATEST_TIMESTAMP_UTC=2026-12-29T06:53:26Z
+DOCUMENTATION_REFRESH_TIMESTAMP=2026-12-29T06:53:26Z
+CURRENT_SOURCE_HEAD=162135791ea6ce0676ec62bbf26dd3729ed6b174
+DOCUMENTED_SOURCE_HEAD=162135791ea6ce0676ec62bbf26dd3729ed6b174
+CURRENT_BRANCH=fix/sbom-raw-nupkg-hash-20261228_231125
+TAGGED_SOURCE_COMMIT=c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+RELEASE_STATE=EXISTING_TAG / CLEAN_HEAD_BASELINE_VERIFIED / UI_R8_BUILD_TEST_PASS_RUNTIME_PENDING / SOURCE_DIRTY_PRESERVED / NOT_PUBLISHED
+V0.8.16_PUBLICATION=PENDING
+PUBLISHED_RELEASE=v0.8.15 GitHub prerelease (historical)
+COMMIT=NONE
+PUSH=NONE
+TAG=NONE
+RELEASE=NONE
+RELEASE_DEPLOY=NONE
+INSTALLER=NONE
+APPBUNDLE=NONE
+MARKETPLACE_ACTION=NONE
+MARKETPLACE_SUBMISSION=NOT_APPROVED
+PRIVATE_KEY_EXPORT=NONE
+PAID_SERVICES=NONE
+
+BASELINE_CLEAN_HEAD_BUILD_TEST=PASS | version=0.8.16 | evidence=D:\www\ExpertExport-CleanHeadRebuild-20261229_001300
+BASELINE_CLEAN_HEAD_ENGINE_FULL=PASS | total=1017 passed=1017 failed=0 not_executed=0
+BASELINE_CLEAN_HEAD_UI_FULL=PASS | total=199 passed=192 failed=0 not_executed=7
+BASELINE_CLEAN_HEAD_REQUIRED_V1=PASS | Engine 1016/1016; UI 180/180; 0 failed; 0 notExecuted
+BASELINE_INVENTOR_2027_CLEAN_HEAD_RUNTIME=PASS | evidence=D:\www\ExpertExport-Inventor2027CleanHeadRuntime-20261229_001502
+BASELINE_RUNTIME_WRAPPER_VALIDATION=FAIL_MARKER_MISMATCH_CONFIRMED | child RESULT=PASS; saved-evidence acceptance PASS
+BASELINE_PLUGIN_ROLLBACK=PASS
+
+UI_R7=SUPERSEDED_BY_R8
+UI_R8_WORKTREE=D:\www\ExpertExport-UI-Worktree-AutoCollectAlwaysOn-20261229_064809
+UI_R8_BRANCH=ui/auto-collect-always-on-20261229_064809
+UI_R8_HEAD=fdbb992d5dab4c50b7b5c1f3a23c94770f9321b6
+UI_R8_WORKTREE_STATUS=DIRTY_PRESERVED | expected_paths=48
+UI_R8_EVIDENCE=D:\www\ExpertExport-WindowsUiRefresh-WCAG-20261229_065125
+UI_R8_BUILD=PASS
+UI_R8_ENGINE_TESTS=PASS | total=1022 passed=1022 failed=0 not_executed=0
+UI_R8_UI_REQUIRED_TESTS=PASS | total=185 passed=185 failed=0 not_executed=0
+UI_R8_WCAG_AA_TESTS=PASS | total=9 passed=9 failed=0 not_executed=0
+UI_R8_UI_AUTOMATION_TESTS=PASS | total=14 passed=14 failed=0 not_executed=0
+UI_R8_PUBLISH=PASS
+UI_R8_MESSAGEBOX_COUNT=0
+UI_R8_QUICK_SETTINGS_RIBBON=PASS
+UI_R8_QUICK_EXPORT_ZERODOC=PASS
+UI_R8_AUTO_COLLECT=ALWAYS_ON | checkbox removed | manual Collect retained
+UI_R8_DEPLOY=PASS | target=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027
+UI_R8_DEPLOY_BACKUP=D:\www\ExpertExport-PluginBackup-20261229_065326
+UI_R8_DEPLOY_MAINADDIN_SHA256=47628761079dec1c980caa4feb7771e00b124d82ae404c81d64971d1b89f6774
+UI_R8_DEPLOY_CORE_SHA256=22f630b9288f51d953b5971acce2b695770fae32db78d94e8e29738b8a665e43
+UI_R8_DEPLOY_UI_SHA256=f75429d224d46b04c186af30e0e7581455ff3b944ade407e4c522f51d34bb54c
+UI_R8_DEPLOY_ENGINES_SHA256=d45a574de7d1e5f52abd8cbf26ceb4aeceb480a96cfbee9fad8a1a26de50d2c0
+UI_R8_DELIVERY_ZIP=D:\www\ExpertExport-UiExperience-QuickSettings-Compact-AutoCollectAlwaysOn-Delivery-20261229_064809.zip
+UI_R8_DELIVERY_ZIP_SHA256=df0abcf9b94aac17621be5aea3aed87def01437147dc2fddb3aa6a120dfa2657
+UI_R8_PATCH_SHA256=82baee8d28592dd98ab14f3137aba4e5c16033259625a34a03d259763a1e0870
+UI_R8_RUNTIME=PENDING_NOT_RUN
+INVENTOR_RUNTIME=PENDING_NOT_RUN | scope=R8 UI refresh
+INSTALLER_BUILD=PENDING_NOT_RUN
+
+WORKTREE=DIRTY
+DIRTY_FILES=41
+SOURCE_DIRTY_PRESERVED=true
+
+MANUAL_REVIEW=COMPLETE_FOR_COLLECTED_SCOPE
+SECURITY_AUDIT=DRAFT_NOT_PASS
+SECRETS_SCAN=PENDING_RELEASE_GATE
+SBOM_HASH_EVIDENCE=PENDING_RELEASE_GATE
+SEC01_SEC03_REMEDIATION=REMEDIATED_VERIFIED_WORKING_TREE
+SEC04_SEC15_REMEDIATION=COMMITTED_VERIFIED_WITH_OPEN_GATES
+SEC13_CERTIFICATE_CLASSIFICATION=SELF_SIGNED_DEV_TEST_ONLY
+SEC13_RECOVERY_TEST=N/A_UNSIGNED_FREE_RELEASE
+SEC13_ROTATION_POLICY=N/A_UNSIGNED_FREE_RELEASE
+PRODUCTION_SIGNING=BLOCKED_NOT_REQUIRED_FOR_UNSIGNED_RELEASE
+FORMAL_CLOSURE_SEC01_SEC03=OPEN
+VAULT_RUNTIME=OPEN
+RELEASE_CONSISTENCY=FAIL_OPEN_GATES
+PRODUCTION_READINESS=FAIL_OPEN_GATES
+VIRUSTOTAL=OPEN
+SMARTSCREEN=OPEN
+LEGAL_REVIEW=OPEN
+MARKETPLACE_LEGAL=OPEN
+GITHUB_ACTIONS=BLOCKED | account billing/spending-limit blocker remains
+TELEMETRY_NETWORK_DELIVERY=DISABLED
+EVIDENCE_COMPLETE=False
+RELEASE_READINESS=BLOCKED_OPEN_GATES
+NEXT_1=Start Inventor 2027 and verify R8 Quick Settings has no Auto Collect checkbox.
+NEXT_2=Verify document, folder, subfolder and assembly changes refresh candidates automatically and manual Collect works.
+NEXT_3=Verify Quick Export and Quick Settings in ZeroDoc, folder-only flow and unchanged document flow.
+NEXT_4=Verify consistent WPF windows and zero MessageBox usage, then record actual runtime evidence.
+NEXT_5=Keep release gates open; do not tag or release.
+NEXT=Perform R8 Inventor 2027 visual/runtime verification. Build/test PASS is not runtime proof.
+=== END LATEST CONFIRMED STATE ===
+
+# Expert Export - current document pointer
+
+Status: CURRENT v0.8.16 / CLEAN HEAD BASELINE / UI R8 BUILD_TEST_PASS / R8 RUNTIME PENDING
+
+The original document is preserved in `documents/history/Expert Export.txt`.
+
+Current product policy is approved Option A: Free includes all implemented core export capabilities without time, export-count, format, account or activation limits. Paid V1 is 45 USD one-time with no subscription and retains only ProAutomation: persistent queue, CLI submit/status/cancel and ZIP delivery. Core+ is PLANNED_UNAPPROVED and has no runtime FeatureCatalog exposure. The active worktree is local-first and offline, with no mandatory account, activation server, cloud backend, paid SDK, paid API or telemetry network delivery. Release-owner constraint: PAID_SERVICES=NONE.
+
+Current truth:
+
+- `documents/CURRENT.md` - canonical current state.
+- `documents/planning/Scope-Policy-20261228.json` - approved Option A scope and edition policy.
+- `documents/ExpertExport-Status.txt` - short current status.
+- `documents/Release-Info.txt` - source and release candidate metadata.
+- `documents/testing/Runtime-Test-Status.txt` - runtime verification limits.
+- `documents/releases/v0.8.16/Release-Notes-v0.8.16.md` - current release notes.
+- `documents/product/Add-Ins.txt` - master playbook and product appendix.
+- `documents/product/Lekcije.txt` - empirical lessons and critical checklist.
+- `ExpertExport-Manual-Security-Review-20261228.md` - manual security review for collected scope.
+- `ExpertExport-Security-Audit-Evidence-Index-v4-20261228.md` - security evidence index.
+- `ExpertExport-Security-Findings-Disposition-Register-20261228.md` - findings disposition register.
+- `D:\www\ExpertExport-Handover-20261228_222238.zip` - historical verified handover; predates the latest clean HEAD evidence.
+
+Current evidence:
+
+- Current source and documented HEAD: `162135791ea6ce0676ec62bbf26dd3729ed6b174`; branch `fix/sbom-raw-nupkg-hash-20261228_231125`; source worktree DIRTY_FILES=41 and preserved.
+- Clean HEAD build/tests: PASS; Engine 1017/1017; UI 192 passed + 7 not executed; Required V1 Engine 1016/1016 and UI 180/180.
+- Build evidence: `D:\www\ExpertExport-CleanHeadRebuild-20261229_001300`.
+- Inventor 2027 clean HEAD full export runtime: PASS; evidence `D:\www\ExpertExport-Inventor2027CleanHeadRuntime-20261229_001502`.
+- Runtime wrapper marker mismatch is documented; child report and saved-evidence acceptance are PASS.
+- Plugin rollback PASS; current plugin original hash PASS; Inventor stop PASS.
+- SEC-13 original before-backup audit: PASS; 3 files.
+- SEC13_RECOVERY_TEST=N/A_UNSIGNED_FREE_RELEASE; SEC13_ROTATION_POLICY=N/A_UNSIGNED_FREE_RELEASE.
+- Production signing: BLOCKED_NOT_REQUIRED_FOR_UNSIGNED_RELEASE; PAID_SERVICES=NONE.
+- UI R8 worktree: `D:\www\ExpertExport-UI-Worktree-AutoCollectAlwaysOn-20261229_064809`; branch `ui/auto-collect-always-on-20261229_064809`; HEAD `fdbb992d5dab4c50b7b5c1f3a23c94770f9321b6`; DIRTY_PRESERVED; 48 expected paths.
+- UI R8 applied; build/test/publish/deploy PASS; Inventor visual/runtime PENDING_NOT_RUN.
+
+Current boundaries:
+
+- Inventor Professional 2027 on Windows 11 Home x64 is the primary runtime target.
+- Inventor 2022-2026 runtime is IMPLEMENTED_NOT_RUNTIME_VERIFIED.
+- Windows 10 is OUT_OF_TARGET.
+- Vault Client Basic is a supported detection target; core export does not depend on Vault; Vault integration is Later premium and Vault runtime is OPEN.
+- Apprentice install/repair assistant is PASS; Apprentice COM remains disabled.
+- Basic redacted telemetry is limited to a legally approved allowlist; advanced telemetry is explicit opt-in; network delivery is DISABLED.
+- MANUAL_REVIEW is COMPLETE_FOR_COLLECTED_SCOPE; SECURITY_AUDIT remains DRAFT_NOT_PASS.
+- SEC-01-SEC-03 are REMEDIATED_VERIFIED_WORKING_TREE; formal closure is OPEN.
+- SEC-04-SEC-15 are COMMITTED_VERIFIED_WITH_OPEN_GATES.
+- POST_CHANGE_SECURITY_SCAN=PASS_WITH_NUGET_WARNING.
+- SEC13_ORIGINAL_BEFORE_BACKUP=PASS; SEC13_CUSTODY_EVIDENCE=PENDING.
+- Release consistency is FAIL_OPEN_GATES and is reported separately from build/test/runtime.
+- Production signing is BLOCKED_NOT_REQUIRED_FOR_UNSIGNED_RELEASE; Marketplace submission is NOT_APPROVED; production readiness is FAIL_OPEN_GATES.
+- VirusTotal vendor review, SmartScreen, legal and formal Marketplace review remain OPEN.
+- Commit, push, tag, release, release deploy, installer and Marketplace publication are disabled without new explicit approval. R8 local Inventor deploy PASS is only for runtime verification.
+
+SCOPE ALIGNMENT TRUTH - 2026-12-29 - OPTION A
+
+Edition:
+- Free: ALL_IMPLEMENTED_CORE_EXPORT_CAPABILITIES_IN_CURRENT_RELEASE.
+- Paid V1: 45 USD one-time; no subscription.
+- Paid premium capability IDs: automation.queue, automation.cli, automation.zip.
+- Additional premium capabilities: none without explicit approval.
+- Core+: PLANNED_UNAPPROVED.
+- Release-owner services: PAID_SERVICES=NONE.
+
+Platform:
+- Primary: Inventor Professional 2027 on Windows 11 Home x64.
+- Supported target range: Inventor 2022+.
+- Runtime evidence: separate per Inventor version.
+- Inventor 2022-2026 runtime: IMPLEMENTED_NOT_RUNTIME_VERIFIED.
+- Windows 10: OUT_OF_TARGET.
+- Vault Client Basic: supported detection target; core export independent of Vault.
+- Vault integration: Later premium; runtime OPEN.
+
+Telemetry:
+- Basic anonymous telemetry only from a legally approved allowlist.
+- Advanced telemetry only by explicit opt-in.
+- Network delivery: DISABLED.
+
+Repository state:
+- CURRENT_HEAD: 162135791ea6ce0676ec62bbf26dd3729ed6b174.
+- Branch: fix/sbom-raw-nupkg-hash-20261228_231125.
+- Source worktree: DIRTY; DIRTY_FILES=41; preserved.
+- UI worktree: D:\www\ExpertExport-UI-Worktree-AutoCollectAlwaysOn-20261229_064809.
+- UI branch: ui/auto-collect-always-on-20261229_064809.
+- UI R8 HEAD: fdbb992d5dab4c50b7b5c1f3a23c94770f9321b6.
+- UI R8 status: DIRTY_PRESERVED; 48 expected paths.
+- UI R8 patch: APPLIED; build/test/publish/deploy PASS.
+- UI R8 runtime: PENDING_NOT_RUN.
+
+Safety state:
+- COMMIT=NONE.
+- PUSH=NONE.
+- TAG=NONE.
+- RELEASE=NONE.
+- PERMANENT_DEPLOY=NONE.
+- R8_TEMPORARY_DEPLOY=PASS | C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027.
+- INSTALLER=NONE.
+- MARKETPLACE_ACTION=NONE.
+
+BEGIN EXPORTEXPORT_RUNTIME_UI_20261224 - HISTORICAL
+Runtime UI smoke update - 2026-12-24
+Status: UI_SMOKE=FAIL at test-harness window discovery; product window confirmed visible.
+- Version: 0.8.14; deployed MainAddIn SHA256: AB4CF0D2DB57A62C600467E75771A0073B08C647BF6A2212C2214542EFFAA80D.
+- Windows/Inventor 2027 activation: PASS; all four Expert Export modules loaded.
+- UI tests: PASS; 148 executed, 148 passed, 0 failed.
+- Apprentice assistant UI smoke: FAIL at UIA top-level window discovery.
+- Win32 window probe: PASS; Expert Export 0.8.14 exists, visible=True, enabled=True, HWND=5638088.
+- Root cause: the UIA root enumeration omitted the Inventor-owned WPF window; product window creation succeeded.
+- Apprentice V1 boundary: PASS; Apprentice COM remains disabled.
+- Next step in that historical iteration: add a Win32 top-level window fallback to scripts/lib/InventorUiAutomation.psm1 and rerun the smoke.
+- This historical update did not push, tag, publish a release, publish an installer or submit to Marketplace.
+END EXPORTEXPORT_RUNTIME_UI_20261224
+
+=== EXPORT EXPORT RELEASE TRUTH 0.8.15 - HISTORICAL ===
+Version: 0.8.15
+Status: PUBLISHED PRERELEASE
+Tag: v0.8.15
+Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15
+Release commit: d877aef967152b4b8a4d0ed82141a04e93f71b9b
+Installers: ExpertExport-Release-0.8.15.zip | ExpertExport-Setup-0.8.15.exe | ExpertExport-Setup-0.8.15.msi
+=== END EXPORT RELEASE TRUTH 0.8.15 ===
+
+=== EXPERT EXPORT RELEASE TRUTH 0.8.14 - HISTORICAL ===
+Version: 0.8.14
+Status: PUBLISHED PRERELEASE
+Tag: v0.8.14
+Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.14
+Current source HEAD at that time: 54bfe5faee9e0a895a7a078a168a2a38bb39d58c
+Installers: ExpertExport-Release-0.8.14.zip | ExpertExport-Setup-0.8.14.exe | ExpertExport-Setup-0.8.14.msi
+Security audit: PASS_LOCAL
+Signing: development self-signed; production signing OPEN
+Open gates at that time: production signing, VirusTotal, SmartScreen
+=== END EXPERT EXPORT RELEASE TRUTH 0.8.14 ===

@@ -1,0 +1,381 @@
+diff --git a/AI-SESSION-MEMORY.md b/AI-SESSION-MEMORY.md
+index 84cde97..07032e7 100644
+--- a/AI-SESSION-MEMORY.md
++++ b/AI-SESSION-MEMORY.md
+@@ -1,6 +1,32 @@
+ # Expert Export - AI Session Memory
+ 
+-Current local commit: 7f990da3606c4935aecb9458f5b01ed3ff11a52e
++=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 ===
++LATEST_TIMESTAMP_UTC=2026-12-27T20:09:00Z
++CURRENT_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++DOCUMENTED_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++CURRENT_BRANCH=fix/v0.8.16-docs-verifier-20261227_202140
++CURRENT_RUNTIME=PASS
++INVENTOR_2027_PROJECT_SCOPE_RUNTIME=PASS
++EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_ACCEPTANCE_PASS_20261227_200543
++RUNTIME_EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261227_200543
++RUNTIME_MAINADDIN_SHA256=D0AFE37DFC9E363FCBFF136C77911F1BB7230E59C0EAC28430335607D1704BCA
++RUNTIME_CANCEL_RESPONSE_MS=156
++INVENTOR_EXIT=PASS
++PLUGIN_ROLLBACK=PASS
++ROLLBACK_NOTE=dynamic_cdecl missing after rollback is expected; the prior plugin state was restored
++REQUIRED_V1=PASS | Engine 957/957; UI 173/173; 0 failed; 0 skipped
++REQUIRED_V1_EVIDENCE=D:\www\ExpertExport-V1Acceptance-20261227_210414
++LOCAL_COMMITS=557ea1f,7f990da,13039ad,0f87f0e,59fc41a,0031de6
++WORKTREE=CLEAN
++PUSH=NONE
++TAG=NONE
++RELEASE=NONE
++CLI_CONTRACT_RUNTIME=PENDING
++PRODUCTION_READINESS=FAIL
++NEXT=CLI Phase 2 runtime after explicit approval
++=== END LATEST CONFIRMED STATE ===
++
++Current local commit: 0031de63a9954f8fead6f037bfccc01f1963214a
+ Tagged source commit: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+ Push: NONE
+ Runtime: PENDING
+diff --git a/README.md b/README.md
+index 94ebe2e..5190a6e 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,32 @@
+ # Expert Export v0.8.16 - AI Handover
+ 
+-Current local commit: 7f990da3606c4935aecb9458f5b01ed3ff11a52e
++=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 ===
++LATEST_TIMESTAMP_UTC=2026-12-27T20:09:00Z
++CURRENT_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++DOCUMENTED_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++CURRENT_BRANCH=fix/v0.8.16-docs-verifier-20261227_202140
++CURRENT_RUNTIME=PASS
++INVENTOR_2027_PROJECT_SCOPE_RUNTIME=PASS
++EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_ACCEPTANCE_PASS_20261227_200543
++RUNTIME_EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261227_200543
++RUNTIME_MAINADDIN_SHA256=D0AFE37DFC9E363FCBFF136C77911F1BB7230E59C0EAC28430335607D1704BCA
++RUNTIME_CANCEL_RESPONSE_MS=156
++INVENTOR_EXIT=PASS
++PLUGIN_ROLLBACK=PASS
++ROLLBACK_NOTE=dynamic_cdecl missing after rollback is expected; the prior plugin state was restored
++REQUIRED_V1=PASS | Engine 957/957; UI 173/173; 0 failed; 0 skipped
++REQUIRED_V1_EVIDENCE=D:\www\ExpertExport-V1Acceptance-20261227_210414
++LOCAL_COMMITS=557ea1f,7f990da,13039ad,0f87f0e,59fc41a,0031de6
++WORKTREE=CLEAN
++PUSH=NONE
++TAG=NONE
++RELEASE=NONE
++CLI_CONTRACT_RUNTIME=PENDING
++PRODUCTION_READINESS=FAIL
++NEXT=CLI Phase 2 runtime after explicit approval
++=== END LATEST CONFIRMED STATE ===
++
++Current local commit: 0031de63a9954f8fead6f037bfccc01f1963214a
+ Tagged source commit: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+ Push: NONE
+ Runtime: PENDING
+diff --git a/documents/CURRENT.md b/documents/CURRENT.md
+index 81e0e03..7f6aae3 100644
+--- a/documents/CURRENT.md
++++ b/documents/CURRENT.md
+@@ -1,6 +1,32 @@
+ # Expert Export - Current State
+ 
+-Current local commit: 7f990da3606c4935aecb9458f5b01ed3ff11a52e
++=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 ===
++LATEST_TIMESTAMP_UTC=2026-12-27T20:09:00Z
++CURRENT_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++DOCUMENTED_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++CURRENT_BRANCH=fix/v0.8.16-docs-verifier-20261227_202140
++CURRENT_RUNTIME=PASS
++INVENTOR_2027_PROJECT_SCOPE_RUNTIME=PASS
++EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_ACCEPTANCE_PASS_20261227_200543
++RUNTIME_EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261227_200543
++RUNTIME_MAINADDIN_SHA256=D0AFE37DFC9E363FCBFF136C77911F1BB7230E59C0EAC28430335607D1704BCA
++RUNTIME_CANCEL_RESPONSE_MS=156
++INVENTOR_EXIT=PASS
++PLUGIN_ROLLBACK=PASS
++ROLLBACK_NOTE=dynamic_cdecl missing after rollback is expected; the prior plugin state was restored
++REQUIRED_V1=PASS | Engine 957/957; UI 173/173; 0 failed; 0 skipped
++REQUIRED_V1_EVIDENCE=D:\www\ExpertExport-V1Acceptance-20261227_210414
++LOCAL_COMMITS=557ea1f,7f990da,13039ad,0f87f0e,59fc41a,0031de6
++WORKTREE=CLEAN
++PUSH=NONE
++TAG=NONE
++RELEASE=NONE
++CLI_CONTRACT_RUNTIME=PENDING
++PRODUCTION_READINESS=FAIL
++NEXT=CLI Phase 2 runtime after explicit approval
++=== END LATEST CONFIRMED STATE ===
++
++Current local commit: 0031de63a9954f8fead6f037bfccc01f1963214a
+ Tagged source commit: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+ Push: NONE
+ Runtime: PENDING
+diff --git a/documents/ExpertExport-Status.txt b/documents/ExpertExport-Status.txt
+index 9a05c63..5029693 100644
+--- a/documents/ExpertExport-Status.txt
++++ b/documents/ExpertExport-Status.txt
+@@ -1,4 +1,30 @@
+ === EXPERT EXPORT CURRENT SOURCE TRUTH 0.8.16 ===
++
++=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 ===
++LATEST_TIMESTAMP_UTC=2026-12-27T20:09:00Z
++CURRENT_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++DOCUMENTED_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++CURRENT_BRANCH=fix/v0.8.16-docs-verifier-20261227_202140
++CURRENT_RUNTIME=PASS
++INVENTOR_2027_PROJECT_SCOPE_RUNTIME=PASS
++EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_ACCEPTANCE_PASS_20261227_200543
++RUNTIME_EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261227_200543
++RUNTIME_MAINADDIN_SHA256=D0AFE37DFC9E363FCBFF136C77911F1BB7230E59C0EAC28430335607D1704BCA
++RUNTIME_CANCEL_RESPONSE_MS=156
++INVENTOR_EXIT=PASS
++PLUGIN_ROLLBACK=PASS
++ROLLBACK_NOTE=dynamic_cdecl missing after rollback is expected; the prior plugin state was restored
++REQUIRED_V1=PASS | Engine 957/957; UI 173/173; 0 failed; 0 skipped
++REQUIRED_V1_EVIDENCE=D:\www\ExpertExport-V1Acceptance-20261227_210414
++LOCAL_COMMITS=557ea1f,7f990da,13039ad,0f87f0e,59fc41a,0031de6
++WORKTREE=CLEAN
++PUSH=NONE
++TAG=NONE
++RELEASE=NONE
++CLI_CONTRACT_RUNTIME=PENDING
++PRODUCTION_READINESS=FAIL
++NEXT=CLI Phase 2 runtime after explicit approval
++=== END LATEST CONFIRMED STATE ===
+ Version: 0.8.16
+ Source HEAD: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+ Branch: fix/v0.8.16-docs-verifier-20261227_202140
+@@ -16,7 +42,7 @@ Vault: NOT_INSTALLED expected
+ EXPERT EXPORT v0.8.16 - TAGGED SOURCE
+ 
+ - Source version: 0.8.16 tagged source.
+-- Current HEAD: 7f990da3606c4935aecb9458f5b01ed3ff11a52e.
++- Current HEAD: 0031de63a9954f8fead6f037bfccc01f1963214a.
+ - Branch: fix/v0.8.16-docs-verifier-20261227_202140.
+ - Release state: TAGGED_SOURCE_RELEASE_STATUS_PENDING.
+ - Published release: v0.8.15 GitHub prerelease (historical).
+diff --git a/documents/HANDOFF.txt b/documents/HANDOFF.txt
+index 9a9842e..006cbfb 100644
+--- a/documents/HANDOFF.txt
++++ b/documents/HANDOFF.txt
+@@ -1,4 +1,30 @@
+ === EXPERT EXPORT CURRENT SOURCE TRUTH 0.8.16 ===
++
++=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 ===
++LATEST_TIMESTAMP_UTC=2026-12-27T20:09:00Z
++CURRENT_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++DOCUMENTED_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++CURRENT_BRANCH=fix/v0.8.16-docs-verifier-20261227_202140
++CURRENT_RUNTIME=PASS
++INVENTOR_2027_PROJECT_SCOPE_RUNTIME=PASS
++EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_ACCEPTANCE_PASS_20261227_200543
++RUNTIME_EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261227_200543
++RUNTIME_MAINADDIN_SHA256=D0AFE37DFC9E363FCBFF136C77911F1BB7230E59C0EAC28430335607D1704BCA
++RUNTIME_CANCEL_RESPONSE_MS=156
++INVENTOR_EXIT=PASS
++PLUGIN_ROLLBACK=PASS
++ROLLBACK_NOTE=dynamic_cdecl missing after rollback is expected; the prior plugin state was restored
++REQUIRED_V1=PASS | Engine 957/957; UI 173/173; 0 failed; 0 skipped
++REQUIRED_V1_EVIDENCE=D:\www\ExpertExport-V1Acceptance-20261227_210414
++LOCAL_COMMITS=557ea1f,7f990da,13039ad,0f87f0e,59fc41a,0031de6
++WORKTREE=CLEAN
++PUSH=NONE
++TAG=NONE
++RELEASE=NONE
++CLI_CONTRACT_RUNTIME=PENDING
++PRODUCTION_READINESS=FAIL
++NEXT=CLI Phase 2 runtime after explicit approval
++=== END LATEST CONFIRMED STATE ===
+ Version: 0.8.16
+ Source HEAD: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+ Branch: fix/v0.8.16-docs-verifier-20261227_202140
+@@ -33,8 +59,8 @@ KEY COMMANDS
+ Set-Location 'D:\projects\Autodesk\Add-in\ExpertExport'
+ dotnet restore ExpertExport.sln --locked-mode
+ dotnet build ExpertExport.sln -c Release --no-restore -p:TreatWarningsAsErrors=true -p:NuGetAudit=false
+-pwsh -NoProfile -STA -ExecutionPolicy Bypass -File '.\scripts\tests\run_v1_acceptance.ps1' -Repo . -AllowDirty -ExpectedHead 7f990da3606c4935aecb9458f5b01ed3ff11a52e -ExpectedBranch fix/v0.8.16-docs-verifier-20261227_202140
+-pwsh -NoProfile -ExecutionPolicy Bypass -File '.\scripts\docs\verify_documentation.ps1' -AllowDirty -ExpectedHead 7f990da3606c4935aecb9458f5b01ed3ff11a52e
++pwsh -NoProfile -STA -ExecutionPolicy Bypass -File '.\scripts\tests\run_v1_acceptance.ps1' -Repo . -AllowDirty -ExpectedHead 0031de63a9954f8fead6f037bfccc01f1963214a -ExpectedBranch fix/v0.8.16-docs-verifier-20261227_202140
++pwsh -NoProfile -ExecutionPolicy Bypass -File '.\scripts\docs\verify_documentation.ps1' -AllowDirty -ExpectedHead 0031de63a9954f8fead6f037bfccc01f1963214a
+ pwsh -NoProfile -STA -ExecutionPolicy Bypass -File '.\scripts\verification\inventor_2027_project_scope_acceptance.ps1' -Repo . -RunRuntime
+ 
+ CANONICAL EVIDENCE
+diff --git a/documents/INDEX.md b/documents/INDEX.md
+index eff8fe9..1836056 100644
+--- a/documents/INDEX.md
++++ b/documents/INDEX.md
+@@ -1,5 +1,31 @@
+ # Expert Export Documentation Index
+ 
++=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 ===
++LATEST_TIMESTAMP_UTC=2026-12-27T20:09:00Z
++CURRENT_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++DOCUMENTED_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++CURRENT_BRANCH=fix/v0.8.16-docs-verifier-20261227_202140
++CURRENT_RUNTIME=PASS
++INVENTOR_2027_PROJECT_SCOPE_RUNTIME=PASS
++EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_ACCEPTANCE_PASS_20261227_200543
++RUNTIME_EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261227_200543
++RUNTIME_MAINADDIN_SHA256=D0AFE37DFC9E363FCBFF136C77911F1BB7230E59C0EAC28430335607D1704BCA
++RUNTIME_CANCEL_RESPONSE_MS=156
++INVENTOR_EXIT=PASS
++PLUGIN_ROLLBACK=PASS
++ROLLBACK_NOTE=dynamic_cdecl missing after rollback is expected; the prior plugin state was restored
++REQUIRED_V1=PASS | Engine 957/957; UI 173/173; 0 failed; 0 skipped
++REQUIRED_V1_EVIDENCE=D:\www\ExpertExport-V1Acceptance-20261227_210414
++LOCAL_COMMITS=557ea1f,7f990da,13039ad,0f87f0e,59fc41a,0031de6
++WORKTREE=CLEAN
++PUSH=NONE
++TAG=NONE
++RELEASE=NONE
++CLI_CONTRACT_RUNTIME=PENDING
++PRODUCTION_READINESS=FAIL
++NEXT=CLI Phase 2 runtime after explicit approval
++=== END LATEST CONFIRMED STATE ===
++
+ <!-- EXPERT_EXPORT_RELEASE_TRUTH_0.8.16 -->
+ > **Current source truth:** Expert Export 0.8.16 (`v0.8.16`) is tagged at `c2f88be94f74e29e0c799701d3cc2c9d86f30a80`.
+ > Release publication: PENDING verification. Existing v0.8.15 and earlier releases remain immutable.
+@@ -32,7 +58,7 @@ Task 57/58 state: **HISTORICAL_COMMITTED_BUILD_TEST_PASS_RUNTIME_PASS** — Help
+ ## v0.8.16 source
+ 
+ - [v0.8.16 Release Notes](releases/v0.8.16/Release-Notes-v0.8.16.md)
+-- Current HEAD: 7f990da3606c4935aecb9458f5b01ed3ff11a52e
++- Current HEAD: 0031de63a9954f8fead6f037bfccc01f1963214a
+ - Runtime: PENDING for this source revision.
+ 
+ ## v0.8.15 release (historical)
+diff --git a/documents/README.txt b/documents/README.txt
+index 698a6e7..9145707 100644
+--- a/documents/README.txt
++++ b/documents/README.txt
+@@ -1,4 +1,30 @@
+ === EXPERT EXPORT CURRENT SOURCE TRUTH 0.8.16 ===
++
++=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 ===
++LATEST_TIMESTAMP_UTC=2026-12-27T20:09:00Z
++CURRENT_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++DOCUMENTED_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++CURRENT_BRANCH=fix/v0.8.16-docs-verifier-20261227_202140
++CURRENT_RUNTIME=PASS
++INVENTOR_2027_PROJECT_SCOPE_RUNTIME=PASS
++EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_ACCEPTANCE_PASS_20261227_200543
++RUNTIME_EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261227_200543
++RUNTIME_MAINADDIN_SHA256=D0AFE37DFC9E363FCBFF136C77911F1BB7230E59C0EAC28430335607D1704BCA
++RUNTIME_CANCEL_RESPONSE_MS=156
++INVENTOR_EXIT=PASS
++PLUGIN_ROLLBACK=PASS
++ROLLBACK_NOTE=dynamic_cdecl missing after rollback is expected; the prior plugin state was restored
++REQUIRED_V1=PASS | Engine 957/957; UI 173/173; 0 failed; 0 skipped
++REQUIRED_V1_EVIDENCE=D:\www\ExpertExport-V1Acceptance-20261227_210414
++LOCAL_COMMITS=557ea1f,7f990da,13039ad,0f87f0e,59fc41a,0031de6
++WORKTREE=CLEAN
++PUSH=NONE
++TAG=NONE
++RELEASE=NONE
++CLI_CONTRACT_RUNTIME=PENDING
++PRODUCTION_READINESS=FAIL
++NEXT=CLI Phase 2 runtime after explicit approval
++=== END LATEST CONFIRMED STATE ===
+ Version: 0.8.16
+ Source HEAD: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+ Branch: fix/v0.8.16-docs-verifier-20261227_202140
+@@ -16,7 +42,7 @@ Vault: NOT_INSTALLED expected
+ EXPERT EXPORT - DOCUMENTATION ENTRY POINT
+ Updated: 2026-12-27
+ Current source version: v0.8.16 tagged source
+-Current HEAD: 7f990da3606c4935aecb9458f5b01ed3ff11a52e
++Current HEAD: 0031de63a9954f8fead6f037bfccc01f1963214a
+ Branch: fix/v0.8.16-docs-verifier-20261227_202140
+ Release state: TAGGED_SOURCE_RELEASE_STATUS_PENDING
+ Runtime state: PENDING for this source revision
+diff --git a/documents/Release-Info.txt b/documents/Release-Info.txt
+index cd97baa..8ce98b4 100644
+--- a/documents/Release-Info.txt
++++ b/documents/Release-Info.txt
+@@ -1,4 +1,30 @@
+ === EXPERT EXPORT CURRENT SOURCE TRUTH 0.8.16 ===
++
++=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 ===
++LATEST_TIMESTAMP_UTC=2026-12-27T20:09:00Z
++CURRENT_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++DOCUMENTED_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++CURRENT_BRANCH=fix/v0.8.16-docs-verifier-20261227_202140
++CURRENT_RUNTIME=PASS
++INVENTOR_2027_PROJECT_SCOPE_RUNTIME=PASS
++EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_ACCEPTANCE_PASS_20261227_200543
++RUNTIME_EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261227_200543
++RUNTIME_MAINADDIN_SHA256=D0AFE37DFC9E363FCBFF136C77911F1BB7230E59C0EAC28430335607D1704BCA
++RUNTIME_CANCEL_RESPONSE_MS=156
++INVENTOR_EXIT=PASS
++PLUGIN_ROLLBACK=PASS
++ROLLBACK_NOTE=dynamic_cdecl missing after rollback is expected; the prior plugin state was restored
++REQUIRED_V1=PASS | Engine 957/957; UI 173/173; 0 failed; 0 skipped
++REQUIRED_V1_EVIDENCE=D:\www\ExpertExport-V1Acceptance-20261227_210414
++LOCAL_COMMITS=557ea1f,7f990da,13039ad,0f87f0e,59fc41a,0031de6
++WORKTREE=CLEAN
++PUSH=NONE
++TAG=NONE
++RELEASE=NONE
++CLI_CONTRACT_RUNTIME=PENDING
++PRODUCTION_READINESS=FAIL
++NEXT=CLI Phase 2 runtime after explicit approval
++=== END LATEST CONFIRMED STATE ===
+ Version: 0.8.16
+ Source HEAD: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+ Branch: fix/v0.8.16-docs-verifier-20261227_202140
+@@ -16,7 +42,7 @@ Vault: NOT_INSTALLED expected
+ EXPERT EXPORT RELEASE INFO
+ Updated: 2026-12-27
+ Current source version: v0.8.16 tagged source
+-Current HEAD: 7f990da3606c4935aecb9458f5b01ed3ff11a52e
++Current HEAD: 0031de63a9954f8fead6f037bfccc01f1963214a
+ Branch: fix/v0.8.16-docs-verifier-20261227_202140
+ Release state: TAGGED_SOURCE_RELEASE_STATUS_PENDING
+ Published release: v0.8.15 GitHub prerelease (historical)
+diff --git a/documents/testing/Runtime-Test-Status.txt b/documents/testing/Runtime-Test-Status.txt
+index 169012d..8beedb8 100644
+--- a/documents/testing/Runtime-Test-Status.txt
++++ b/documents/testing/Runtime-Test-Status.txt
+@@ -1,4 +1,30 @@
+ === EXPERT EXPORT CURRENT SOURCE TRUTH 0.8.16 ===
++
++=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 ===
++LATEST_TIMESTAMP_UTC=2026-12-27T20:09:00Z
++CURRENT_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++DOCUMENTED_SOURCE_HEAD=0031de63a9954f8fead6f037bfccc01f1963214a
++CURRENT_BRANCH=fix/v0.8.16-docs-verifier-20261227_202140
++CURRENT_RUNTIME=PASS
++INVENTOR_2027_PROJECT_SCOPE_RUNTIME=PASS
++EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_ACCEPTANCE_PASS_20261227_200543
++RUNTIME_EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261227_200543
++RUNTIME_MAINADDIN_SHA256=D0AFE37DFC9E363FCBFF136C77911F1BB7230E59C0EAC28430335607D1704BCA
++RUNTIME_CANCEL_RESPONSE_MS=156
++INVENTOR_EXIT=PASS
++PLUGIN_ROLLBACK=PASS
++ROLLBACK_NOTE=dynamic_cdecl missing after rollback is expected; the prior plugin state was restored
++REQUIRED_V1=PASS | Engine 957/957; UI 173/173; 0 failed; 0 skipped
++REQUIRED_V1_EVIDENCE=D:\www\ExpertExport-V1Acceptance-20261227_210414
++LOCAL_COMMITS=557ea1f,7f990da,13039ad,0f87f0e,59fc41a,0031de6
++WORKTREE=CLEAN
++PUSH=NONE
++TAG=NONE
++RELEASE=NONE
++CLI_CONTRACT_RUNTIME=PENDING
++PRODUCTION_READINESS=FAIL
++NEXT=CLI Phase 2 runtime after explicit approval
++=== END LATEST CONFIRMED STATE ===
+ Version: 0.8.16
+ Source HEAD: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+ Branch: fix/v0.8.16-docs-verifier-20261227_202140
+@@ -16,7 +42,7 @@ Vault: NOT_INSTALLED expected
+ EXPERT EXPORT - RUNTIME TEST STATUS
+ Updated: 2026-12-27
+ Current source version: v0.8.16 tagged source
+-Current HEAD: 7f990da3606c4935aecb9458f5b01ed3ff11a52e
++Current HEAD: 0031de63a9954f8fead6f037bfccc01f1963214a
+ Branch: fix/v0.8.16-docs-verifier-20261227_202140
+ Runtime state: PENDING
+ 

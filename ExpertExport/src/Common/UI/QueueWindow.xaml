@@ -1,0 +1,155 @@
+<Window x:Class="InventorExport.UI.QueueWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Expert Export Pro Queue" AutomationProperties.AutomationId="ExpertExport_QueueWindow" Width="980" Height="620" MinWidth="820" MinHeight="520"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource EE.WindowBackground}" Foreground="{DynamicResource EE.Foreground}"
+        xmlns:ui="clr-namespace:InventorExport.UI">
+    <Window.Resources>
+        <ControlTemplate x:Key="DarkComboBoxToggleTemplate" TargetType="ToggleButton">
+            <Border x:Name="ToggleBorder" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="3">
+                <Path x:Name="Arrow" Data="M 0 0 L 4 4 L 8 0" Stroke="{DynamicResource EE.Foreground}" StrokeThickness="1.5"
+                      HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="ToggleBorder" Property="Background" Value="{DynamicResource EE.DisabledBackground}" />
+                    <Setter TargetName="ToggleBorder" Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+                    <Setter TargetName="Arrow" Property="Stroke" Value="{DynamicResource EE.MutedForeground}" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <ControlTemplate x:Key="DarkComboBoxTemplate" TargetType="ComboBox">
+            <Grid>
+                <ToggleButton x:Name="ToggleButton" Focusable="False" ClickMode="Press"
+                              IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                              Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                              BorderThickness="{TemplateBinding BorderThickness}"
+                              Template="{StaticResource DarkComboBoxToggleTemplate}" />
+                <ContentPresenter Margin="8,4,28,4" VerticalAlignment="Center" IsHitTestVisible="False"
+                                  Content="{TemplateBinding SelectionBoxItem}" />
+                <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}"
+                       AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                    <Border Background="{DynamicResource EE.ControlBackground}" BorderBrush="{DynamicResource EE.Border}" BorderThickness="1"
+                            MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                            MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                        <ScrollViewer>
+                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                        </ScrollViewer>
+                    </Border>
+                </Popup>
+            </Grid>
+        </ControlTemplate>
+        <ControlTemplate x:Key="DarkComboBoxItemTemplate" TargetType="ComboBoxItem">
+            <Border x:Name="ItemBorder" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
+                    Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsHighlighted" Value="True">
+                    <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource EE.SecondaryBackground}" />
+                    <Setter Property="Foreground" Value="{DynamicResource EE.AccentForeground}" />
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource EE.Accent}" />
+                    <Setter Property="Foreground" Value="{DynamicResource EE.AccentForeground}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource EE.DisabledBackground}" />
+                    <Setter Property="Foreground" Value="{DynamicResource EE.MutedForeground}" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <Style x:Key="DarkComboBoxItemStyle" TargetType="ComboBoxItem">
+            <Setter Property="Template" Value="{StaticResource DarkComboBoxItemTemplate}" />
+            <Setter Property="Background" Value="{DynamicResource EE.ControlBackground}" />
+            <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+            <Setter Property="Padding" Value="6,4" />
+        </Style>
+        <ControlTemplate x:Key="DarkButtonTemplate" TargetType="Button">
+            <Border x:Name="RootBorder" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="4">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  RecognizesAccessKey="True" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="RootBorder" Property="Opacity" Value="0.88" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter TargetName="RootBorder" Property="Opacity" Value="0.72" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="RootBorder" Property="Background" Value="{DynamicResource EE.DisabledBackground}" />
+                    <Setter TargetName="RootBorder" Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+                    <Setter TargetName="RootBorder" Property="Opacity" Value="1" />
+                    <Setter Property="Foreground" Value="{DynamicResource EE.MutedForeground}" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <Style TargetType="Button">
+            <Setter Property="Template" Value="{StaticResource DarkButtonTemplate}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource EE.ControlBackground}" />
+            <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+            <Setter Property="CaretBrush" Value="{DynamicResource EE.Foreground}" />
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
+        </Style>
+    </Window.Resources>
+    <Border Background="{DynamicResource EE.SecondaryBackground}" Margin="8" CornerRadius="10" Padding="16" BorderBrush="{DynamicResource EE.Border}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="PRO EXPORT QUEUE" FontSize="22" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding QueueSummary}" Foreground="{DynamicResource EE.Border}" Margin="0,4,0,0" AutomationProperties.AutomationId="ExpertExport_QueueSummary"/>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="{Binding QueueStatusText}" VerticalAlignment="Center" Foreground="{DynamicResource EE.Success}" AutomationProperties.AutomationId="ExpertExport_QueueStatusText"/>
+            </Grid>
+            <DataGrid x:Name="QueueGrid" Grid.Row="2" ItemsSource="{Binding QueueItems}" SelectedItem="{Binding SelectedQueueItem}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="False" CanUserResizeRows="False" IsReadOnly="True" Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.DisabledBackground}" GridLinesVisibility="Horizontal" HeadersVisibility="Column" RowBackground="{DynamicResource EE.ControlBackground}" AlternatingRowBackground="{DynamicResource EE.AlternatingRowBackground}" AutomationProperties.AutomationId="ExpertExport_QueueGrid">
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="{DynamicResource EE.HeaderBackground}" />
+                            <Setter Property="Foreground" Value="{DynamicResource EE.MutedForeground}" />
+                            <Setter Property="Padding" Value="9,7" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource EE.DisabledBackground}" />
+                            <Setter Property="BorderThickness" Value="0,0,1,1" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Source" Binding="{Binding SourcePath}" Width="Auto" MinWidth="180" MaxWidth="360"/>
+                    <DataGridTextColumn Header="{x:Static ui:UiText.Format}" Binding="{Binding Format}" Width="Auto" MinWidth="70" MaxWidth="110"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="Auto" MinWidth="80" MaxWidth="140"/>
+                    <DataGridTextColumn Header="Attempts" Binding="{Binding Attempts}" Width="Auto" MinWidth="60" MaxWidth="90"/>
+                    <DataGridTextColumn Header="Error" Binding="{Binding LastError}" Width="Auto" MinWidth="160" MaxWidth="360"/>
+                    <DataGridTextColumn Header="Updated" Binding="{Binding UpdatedUtc, StringFormat=HH:mm:ss}" Width="Auto" MinWidth="90" MaxWidth="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                <Button Content="Cancel Current" Command="{Binding CancelQueueCommand}" Width="112" Margin="4,0" Padding="8,6" Background="{DynamicResource EE.Error}" Foreground="{DynamicResource EE.AccentForeground}" BorderBrush="{DynamicResource EE.Border}" AutomationProperties.AutomationId="ExpertExport_CancelQueueBtn"/>
+                <Button Content="{x:Static ui:UiText.Pause}" Command="{Binding PauseQueueCommand}" Width="80" Margin="4,0" Padding="8,6" Background="{DynamicResource EE.SecondaryBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.Border}" AutomationProperties.AutomationId="ExpertExport_PauseQueueBtn"/>
+                <Button Content="{x:Static ui:UiText.Resume}" Command="{Binding ResumeQueueCommand}" Width="80" Margin="4,0" Padding="8,6" Background="{DynamicResource EE.Accent}" Foreground="{DynamicResource EE.AccentForeground}" BorderBrush="{DynamicResource EE.Accent}" AutomationProperties.AutomationId="ExpertExport_ResumeQueueBtn"/>
+                <Button Content="{x:Static ui:UiText.RetryFailed}" Command="{Binding RetryQueueFailedCommand}" Width="100" Margin="4,0" Padding="8,6" Background="{DynamicResource EE.SecondaryBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.Border}" AutomationProperties.AutomationId="ExpertExport_RetryQueueBtn"/>
+                <Button Content="{x:Static ui:UiText.Remove}" Command="{Binding RemoveQueueItemCommand}" Width="80" Margin="4,0" Padding="8,6" Background="{DynamicResource EE.SecondaryBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.Border}" AutomationProperties.AutomationId="ExpertExport_RemoveQueueBtn"/>
+                <Button Content="Clear Completed" Command="{Binding ClearQueueCompletedCommand}" Width="124" Margin="4,0" Padding="8,6" Background="{DynamicResource EE.SecondaryBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.Border}" AutomationProperties.AutomationId="ExpertExport_ClearQueueBtn"/>
+                <Button Content="Package Outputs" Command="{Binding PackageQueueOutputsCommand}" Width="132" Margin="4,0" Padding="8,6" Background="{DynamicResource EE.Accent}" Foreground="{DynamicResource EE.AccentForeground}" BorderBrush="{DynamicResource EE.Accent}" AutomationProperties.AutomationId="ExpertExport_PackageQueueOutputsBtn"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

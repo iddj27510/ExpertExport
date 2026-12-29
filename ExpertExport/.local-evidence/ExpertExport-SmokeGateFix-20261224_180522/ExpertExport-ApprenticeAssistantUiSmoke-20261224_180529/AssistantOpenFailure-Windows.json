@@ -1,0 +1,402 @@
+[
+  {
+    "name": "Autodesk Inventor Professional 2027 - EDUCATION (NON COMMERCIAL)",
+    "automation_id": "",
+    "class_name": "AfxMDIFrame140u",
+    "control_type": "ControlType.Window",
+    "is_enabled": false,
+    "is_offscreen": false,
+    "native_window_handle": 787546,
+    "text": ""
+  },
+  {
+    "name": "Apprentice Server installation assistant",
+    "automation_id": "ExpertExport_ApprenticeServerInstallWindow",
+    "class_name": "Window",
+    "control_type": "ControlType.Window",
+    "is_enabled": true,
+    "is_offscreen": false,
+    "native_window_handle": 198996,
+    "text": "Expert Export - Apprentice Server Assistant | System Menu Bar | System | Minimize | Maximize | Close | APPRENTICE SERVER ASSISTANT | Optional read-only Inventor file access for standalone tools and diagnostics. Full Inventor remains required for sheet-metal unfold and DXF export. | Current status | Current Apprentice Server status | Version: DISABLED | Apprentice COM is disabled in Expert Export V1. | Registration tool: NOT_FOUND | Inventor version | Inventor version for Apprentice Server | System and disk requirements | What it provides | Apprentice Server provides native read-only access to Inventor documents without an Inventor licence. Expert Export V1 does not activate its COM component; this assistant only installs, registers and checks installation status. | Assisted installation | Installation steps | Open the official Autodesk Apprentice Server download page | Open official Autodesk download | Open the Apprentice Server installation folder | Open install folder | Downloaded Autodesk installer path | Select the downloaded Autodesk installer | Select installer... | Installer signature verification result | Verify the installer Authenticode signature | Verify installer | Run the verified Autodesk installer with administrator rights | Install with UAC | Run ApprenticeRegSvr.exe install with administrator rights | Register / repair | Verify Apprentice Server COM registration and installation status; V1 runtime probing remains disabled | Verify installation | Installation progress | Installation action status | Autodesk licensing terms apply. Expert Export does not bundle the installer, bypass the EULA or hide UAC. Nothing is uploaded automatically. | Copy the Apprentice Server installation report | Copy report | Close the Apprentice Server assistant | Close"
+  },
+  {
+    "name": "About Expert Export",
+    "automation_id": "",
+    "class_name": "Window",
+    "control_type": "ControlType.Window",
+    "is_enabled": true,
+    "is_offscreen": false,
+    "native_window_handle": 6030240,
+    "text": "Apprentice Server installation assistant | Expert Export - Apprentice Server Assistant | System Menu Bar | System | Minimize | Maximize | Close | APPRENTICE SERVER ASSISTANT | Optional read-only Inventor file access for standalone tools and diagnostics. Full Inventor remains required for sheet-metal unfold and DXF export. | Current status | Current Apprentice Server status | Version: DISABLED | Apprentice COM is disabled in Expert Export V1. | Registration tool: NOT_FOUND | Inventor version | Inventor version for Apprentice Server | System and disk requirements | What it provides | Apprentice Server provides native read-only access to Inventor documents without an Inventor licence. Expert Export V1 does not activate its COM component; this assistant only installs, registers and checks installation status. | Assisted installation | Installation steps | Open the official Autodesk Apprentice Server download page | Open official Autodesk download | Open the Apprentice Server installation folder | Open install folder | Downloaded Autodesk installer path | Select the downloaded Autodesk installer | Select installer... | Installer signature verification result | Verify the installer Authenticode signature | Verify installer | Run the verified Autodesk installer with administrator rights | Install with UAC | Run ApprenticeRegSvr.exe install with administrator rights | Register / repair | Verify Apprentice Server COM registration and installation status; V1 runtime probing remains disabled | Verify installation | Installation progress | Installation action status | Autodesk licensing terms apply. Expert Export does not bundle the installer, bypass the EULA or hide UAC. Nothing is uploaded automatically. | Copy the Apprentice Server installation report | Copy report | Close the Apprentice Server assistant | Close | About Expert Export | System Menu Bar | System | Minimize | Maximize | Close | EE | Expert Export | Version 0.8.14 (Build 0.8.14.0) | Advanced export tools for Autodesk Inventor. | Create consistent DXF and STEP exports with a focused, local workflow. | Free: 0 USD. Pro: 45 USD one-time. Pro includes the persistent queue, CLI submit/status/cancel and ZIP delivery. | Publisher | Jugoslav Ilić | Copyright | © 2026 Jugoslav Ilić. All rights reserved. | Host application | Autodesk® Inventor® 2027 | License | Website | Support | Support page | Apprentice Server | Optional. Expert Export V1 keeps Apprentice COM disabled. | Open the Apprentice Server installation and repair assistant | Install / repair assistant... | Edition | Pro | Licence status | Pro licence is valid. | Runtime support | Runtime verified: Inventor 2027 on Windows 11. Inventor 2022-2026 are build targets only. Windows 10 and Apprentice are not runtime-verified. | Expert Export is an independent add-in. It is not developed, endorsed, certified or supported by Autodesk, Inc. | Autodesk and Inventor are trademarks or registered trademarks of Autodesk, Inc. | System information | Inventor, Windows, UI theme, language, fonts, regional settings, runtime inventory and live color swatches. | LOCAL DIAGNOSTIC ONLY — this report is not uploaded automatically. | System inventory report | Resize report and colors panels | Copy product information to clipboard | Copy Info | Open licence and upgrade window | Licence | Open system information | Sys | Close About | Close | Copy the full system inventory report to clipboard | Copy all color names and values to clipboard | Refresh the system inventory report and colors | Return to product information | Close About"
+  },
+  {
+    "name": "Expert Export 0.8.14",
+    "automation_id": "",
+    "class_name": "Window",
+    "control_type": "ControlType.Window",
+    "is_enabled": true,
+    "is_offscreen": false,
+    "native_window_handle": 1573802,
+    "text": "About Expert Export | Apprentice Server installation assistant | Expert Export - Apprentice Server Assistant | System Menu Bar | System | Minimize | Maximize | Close | APPRENTICE SERVER ASSISTANT | Optional read-only Inventor file access for standalone tools and diagnostics. Full Inventor remains required for sheet-metal unfold and DXF export. | Current status | Current Apprentice Server status | Version: DISABLED | Apprentice COM is disabled in Expert Export V1. | Registration tool: NOT_FOUND | Inventor version | Inventor version for Apprentice Server | System and disk requirements | What it provides | Apprentice Server provides native read-only access to Inventor documents without an Inventor licence. Expert Export V1 does not activate its COM component; this assistant only installs, registers and checks installation status. | Assisted installation | Installation steps | Open the official Autodesk Apprentice Server download page | Open official Autodesk download | Open the Apprentice Server installation folder | Open install folder | Downloaded Autodesk installer path | Select the downloaded Autodesk installer | Select installer... | Installer signature verification result | Verify the installer Authenticode signature | Verify installer | Run the verified Autodesk installer with administrator rights | Install with UAC | Run ApprenticeRegSvr.exe install with administrator rights | Register / repair | Verify Apprentice Server COM registration and installation status; V1 runtime probing remains disabled | Verify installation | Installation progress | Installation action status | Autodesk licensing terms apply. Expert Export does not bundle the installer, bypass the EULA or hide UAC. Nothing is uploaded automatically. | Copy the Apprentice Server installation report | Copy report | Close the Apprentice Server assistant | Close | About Expert Export | System Menu Bar | System | Minimize | Maximize | Close | EE | Expert Export | Version 0.8.14 (Build 0.8.14.0) | Advanced export tools for Autodesk Inventor. | Create consistent DXF and STEP exports with a focused, local workflow. | Free: 0 USD. Pro: 45 USD one-time. Pro includes the persistent queue, CLI submit/status/cancel and ZIP delivery. | Publisher | Jugoslav Ilić | Copyright | © 2026 Jugoslav Ilić. All rights reserved. | Host application | Autodesk® Inventor® 2027 | License | Website | Support | Support page | Apprentice Server | Optional. Expert Export V1 keeps Apprentice COM disabled. | Open the Apprentice Server installation and repair assistant | Install / repair assistant... | Edition | Pro | Licence status | Pro licence is valid. | Runtime support | Runtime verified: Inventor 2027 on Windows 11. Inventor 2022-2026 are build targets only. Windows 10 and Apprentice are not runtime-verified. | Expert Export is an independent add-in. It is not developed, endorsed, certified or supported by Autodesk, Inc. | Autodesk and Inventor are trademarks or registered trademarks of Autodesk, Inc. | System information | Inventor, Windows, UI theme, language, fonts, regional settings, runtime inventory and live color swatches. | LOCAL DIAGNOSTIC ONLY — this report is not uploaded automatically. | System inventory report | Resize report and colors panels | Copy product information to clipboard | Copy Info | Open licence and upgrade window | Licence | Open system information | Sys | Close About | Close | Copy the full system inventory report to clipboard | Copy all color names and values to clipboard | Refresh the system inventory report and colors | Return to product information | Close About | Expert Export 0.8.14 | System Menu Bar | System | Minimize | Maximize | Close | EXPERT EXPORT | Smart sheet-metal discovery | Collect + Pre-Flight + Export + Verify | Standard: source selection, presets, naming, validation and retry controls. | Queue (Pro) | Add to Queue (Pro) | AUTO COLLECT | QUICK EXPORT SETTINGS | Quick Export uses these Expert Export settings: STL | C:\\Users\\iddj2\\AppData\\Local\\Temp\\ExpertExport-PresetRoundTrip-20261224_080307 | RT_20261224_080307_{doc:Name} | Version | Mode | Workspace mode | Source folder | Source mode | Include subfolders | Include subfolders | Assemblies | Assemblies | AUTO COLLECT | AUTO COLLECT | Quick Export output | Export output folder | Format | Export format | Filename | Export filename template | Collision | Filename collision mode | DXF version | DXF version | Keep created flat pattern in open document | Keep created flat pattern in open document | Source file is never saved | Preset | Export preset | Preset name | Save current settings as preset | Save | Apply selected preset | Apply | Delete selected preset | Delete | DXF layers | Outer profile layer | Interior profiles layer | Outer / interior profile layer names | Output layout | Output folder layout | Dry-run diff is shown in Naming Preview: NEW, UNCHANGED or SOURCE_NEWER. | ZIP compression | ZIP compression level | Applies to Feedback, Support and delivery ZIP packages. | Find | Batch find text | Replace | Batch replacement text | Apply batch rename to candidate names | Apply batch rename to output filename template | Case sensitive batch find and replace | Apply batch find and replace | Undo batch find and replace | Reset batch find and replace | No batch rename applied. | Refresh candidates | Refresh | Select all candidates | Select All | Clear candidate selection | Select None | Validate selected candidates | Validate | Open batch find and replace | Preview planned export filenames | Preview Names | Export Expert Export settings to a local JSON file | Export Settings | Import Expert Export settings from a local JSON file | Import Settings | Open export scope selector and preview | Scope Preview | Export STL | Export STL | Retry failed exports | Retry failed exports | Pause export | Pause | Resume export | Resume | Save BOM report as CSV | Save BOM report as JSON | Cancel export | Cancel | Candidates | 0 | / | 0 | Issues | 0 | Thickness (mm) | Minimum thickness in millimetres | – | Maximum thickness in millimetres | Show canonical thickness column | Canonical (mm) | Naming preview: not generated. | Open the latest export manifest in File Explorer | Open Manifest | Verify STL | Verify STL | Export progress | Eligible open document | Collect the selected Smart document | Scan the configured source folder | Use | Use | Name | Name | Material | Material | Thickness | Thickness | Canonical (mm) | Canonical (mm) | Qty | Qty | Model State | Model State | Naming Preview | Naming Preview | Rename | Rename | Export Status | Export Status | Export Result | Export Result | Verify Status | Verify Status | Verify Result | Verify Result | Path | Path | Issues (0) | Issues (0) | Issues (0) | LOCAL USAGE SUGGESTIONS | Local usage suggestions | PRIVACY & TELEMETRY | Privacy and telemetry | PRIVACY & TELEMETRY | PRIVACY & TELEMETRY | LOCAL LOGGING | Local logging | LOCAL LOGGING | LOCAL LOGGING | Ready. Open a document to auto-collect, or choose Collect to scan the configured folder. | Not scanned yet | No DXF export run yet. | No DXF verification run yet. | Smart preview: not collected. | Language | Language | Open Help menu | Help ▾ | Open Support menu | Support ▾ | Open About | About | Generate session summary | Summary | Apply settings | Apply | Reset all Expert Export settings and local data to defaults | Reset to Defaults | Close Expert Export | Close | SESSION SUMMARY | Close session summary | Copy session summary to clipboard | Save session summary as text file | Loading..."
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "tooltips_class32",
+    "control_type": "ControlType.ToolTip",
+    "is_enabled": false,
+    "is_offscreen": true,
+    "native_window_handle": 854146,
+    "text": ""
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "FWxWindowButtons",
+    "control_type": "ControlType.Pane",
+    "is_enabled": false,
+    "is_offscreen": false,
+    "native_window_handle": 919172,
+    "text": ""
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "tooltips_class32",
+    "control_type": "ControlType.ToolTip",
+    "is_enabled": false,
+    "is_offscreen": true,
+    "native_window_handle": 1115094,
+    "text": ""
+  },
+  {
+    "name": "AdApplicationButton",
+    "automation_id": "",
+    "class_name": "AdApplicationButton",
+    "control_type": "ControlType.Pane",
+    "is_enabled": true,
+    "is_offscreen": false,
+    "native_window_handle": 264502,
+    "text": ""
+  },
+  {
+    "name": "AdApplicationButton",
+    "automation_id": "",
+    "class_name": "AdApplicationButton",
+    "control_type": "ControlType.Pane",
+    "is_enabled": true,
+    "is_offscreen": false,
+    "native_window_handle": 1507684,
+    "text": ""
+  },
+  {
+    "name": "AdApplicationButton",
+    "automation_id": "",
+    "class_name": "AdApplicationButton",
+    "control_type": "ControlType.Pane",
+    "is_enabled": true,
+    "is_offscreen": false,
+    "native_window_handle": 1901194,
+    "text": ""
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "tooltips_class32",
+    "control_type": "ControlType.ToolTip",
+    "is_enabled": false,
+    "is_offscreen": true,
+    "native_window_handle": 2951454,
+    "text": ""
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "tooltips_class32",
+    "control_type": "ControlType.ToolTip",
+    "is_enabled": false,
+    "is_offscreen": true,
+    "native_window_handle": 460496,
+    "text": ""
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "tooltips_class32",
+    "control_type": "ControlType.ToolTip",
+    "is_enabled": false,
+    "is_offscreen": true,
+    "native_window_handle": 1115806,
+    "text": ""
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "tooltips_class32",
+    "control_type": "ControlType.ToolTip",
+    "is_enabled": false,
+    "is_offscreen": true,
+    "native_window_handle": 1507754,
+    "text": ""
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "tooltips_class32",
+    "control_type": "ControlType.ToolTip",
+    "is_enabled": false,
+    "is_offscreen": true,
+    "native_window_handle": 1050788,
+    "text": ""
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "tooltips_class32",
+    "control_type": "ControlType.ToolTip",
+    "is_enabled": false,
+    "is_offscreen": true,
+    "native_window_handle": 853544,
+    "text": ""
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "tooltips_class32",
+    "control_type": "ControlType.ToolTip",
+    "is_enabled": false,
+    "is_offscreen": true,
+    "native_window_handle": 526044,
+    "text": ""
+  },
+  {
+    "name": "Autodesk Assistant",
+    "automation_id": "",
+    "class_name": "Afx:MiniFrame:d1760000:8:10003:10",
+    "control_type": "ControlType.Window",
+    "is_enabled": false,
+    "is_offscreen": true,
+    "native_window_handle": 2492592,
+    "text": ""
+  },
+  {
+    "name": "Hidden Window",
+    "automation_id": "",
+    "class_name": "HwndWrapper[DefaultDomain;;5451bcbb-a791-4761-9476-f237219e83e5]",
+    "control_type": "ControlType.Window",
+    "is_enabled": true,
+    "is_offscreen": true,
+    "native_window_handle": 3408782,
+    "text": ""
+  },
+  {
+    "name": "Hidden Window",
+    "automation_id": "",
+    "class_name": "HwndWrapper[DefaultDomain;;0a737027-c32b-4cbd-9cf9-7247d3e86cb1]",
+    "control_type": "ControlType.Window",
+    "is_enabled": true,
+    "is_offscreen": true,
+    "native_window_handle": 1508430,
+    "text": ""
+  },
+  {
+    "name": "Hidden Window",
+    "automation_id": "",
+    "class_name": "HwndWrapper[DefaultDomain;;b0081c67-ba57-4046-8794-9f3f49dbfe60]",
+    "control_type": "ControlType.Window",
+    "is_enabled": true,
+    "is_offscreen": true,
+    "native_window_handle": 720960,
+    "text": ""
+  },
+  {
+    "name": ".NET-BroadcastEventWindow.1e86a4a.0",
+    "automation_id": "",
+    "class_name": ".NET-BroadcastEventWindow.1e86a4a.0",
+    "control_type": "ControlType.Pane",
+    "is_enabled": true,
+    "is_offscreen": false,
+    "native_window_handle": 983424,
+    "text": ""
+  },
+  {
+    "name": "GDI+ Window (Inventor.exe)",
+    "automation_id": "",
+    "class_name": "GDI+ Hook Window Class",
+    "control_type": "ControlType.Pane",
+    "is_enabled": true,
+    "is_offscreen": false,
+    "native_window_handle": 919126,
+    "text": ""
+  },
+  {
+    "name": "MediaContextNotificationWindow",
+    "automation_id": "",
+    "class_name": "HwndWrapper[DefaultDomain;;03b1270b-f497-4cc4-9878-bf4850235d4b]",
+    "control_type": "ControlType.Pane",
+    "is_enabled": true,
+    "is_offscreen": false,
+    "native_window_handle": 1640044,
+    "text": ""
+  },
+  {
+    "name": "SystemResourceNotifyWindow",
+    "automation_id": "",
+    "class_name": "HwndWrapper[DefaultDomain;;dabf076d-2fa0-4163-815c-856814a2b82b]",
+    "control_type": "ControlType.Pane",
+    "is_enabled": false,
+    "is_offscreen": false,
+    "native_window_handle": 853504,
+    "text": ""
+  },
+  {
+    "name": "NotificationWindowHelper",
+    "automation_id": "",
+    "class_name": "adpsdknotification",
+    "control_type": "ControlType.Window",
+    "is_enabled": true,
+    "is_offscreen": true,
+    "native_window_handle": 591816,
+    "text": ""
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "Qt683ScreenChangeObserverWindow",
+    "control_type": "ControlType.Window",
+    "is_enabled": true,
+    "is_offscreen": true,
+    "native_window_handle": 1638754,
+    "text": ""
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "HwndWrapper[DefaultDomain;;8461d005-d4b2-47d7-b884-07e85d1303bc]",
+    "control_type": "ControlType.Window",
+    "is_enabled": true,
+    "is_offscreen": true,
+    "native_window_handle": 2033870,
+    "text": ""
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "MsoStdCompMgr",
+    "control_type": "ControlType.Pane",
+    "is_enabled": true,
+    "is_offscreen": false,
+    "native_window_handle": 1443366,
+    "text": ""
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "ThunderMain",
+    "control_type": "ControlType.Pane",
+    "is_enabled": true,
+    "is_offscreen": false,
+    "native_window_handle": 721298,
+    "text": ""
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "class_name": "F3 Global 4ea50000",
+    "control_type": "ControlType.Pane",
+    "is_enabled": true,
+    "is_offscreen": false,
+    "native_window_handle": 1443710,
+    "text": ""
+  },
+  {
+    "name": "DDE Server Window",
+    "automation_id": "",
+    "class_name": "OleDdeWndClass",
+    "control_type": "ControlType.Pane",
+    "is_enabled": true,
+    "is_offscreen": false,
+    "native_window_handle": 918846,
+    "text": ""
+  },
+  {
+    "name": "Inventor DDE",
+    "automation_id": "",
+    "class_name": "Afx:00007FF7D1760000:0",
+    "control_type": "ControlType.Pane",
+    "is_enabled": true,
+    "is_offscreen": false,
+    "native_window_handle": 853066,
+    "text": ""
+  },
+  {
+    "name": "CiceroUIWndFrame",
+    "automation_id": "",
+    "class_name": "CiceroUIWndFrame",
+    "control_type": "ControlType.Pane",
+    "is_enabled": false,
+    "is_offscreen": false,
+    "native_window_handle": 787946,
+    "text": ""
+  },
+  {
+    "name": "MSCTFIME UI",
+    "automation_id": "",
+    "class_name": "MSCTFIME UI",
+    "control_type": "ControlType.Pane",
+    "is_enabled": false,
+    "is_offscreen": false,
+    "native_window_handle": 330162,
+    "text": ""
+  },
+  {
+    "name": "Default IME",
+    "automation_id": "",
+    "class_name": "IME",
+    "control_type": "ControlType.Pane",
+    "is_enabled": false,
+    "is_offscreen": false,
+    "native_window_handle": 917908,
+    "text": ""
+  },
+  {
+    "name": "CiceroUIWndFrame",
+    "automation_id": "",
+    "class_name": "CiceroUIWndFrame",
+    "control_type": "ControlType.Pane",
+    "is_enabled": false,
+    "is_offscreen": false,
+    "native_window_handle": 461098,
+    "text": ""
+  },
+  {
+    "name": "Default IME",
+    "automation_id": "",
+    "class_name": "IME",
+    "control_type": "ControlType.Pane",
+    "is_enabled": false,
+    "is_offscreen": false,
+    "native_window_handle": 2951378,
+    "text": ""
+  },
+  {
+    "name": "Default IME",
+    "automation_id": "",
+    "class_name": "IME",
+    "control_type": "ControlType.Pane",
+    "is_enabled": false,
+    "is_offscreen": false,
+    "native_window_handle": 722650,
+    "text": ""
+  },
+  {
+    "name": "Default IME",
+    "automation_id": "",
+    "class_name": "IME",
+    "control_type": "ControlType.Pane",
+    "is_enabled": false,
+    "is_offscreen": false,
+    "native_window_handle": 1508258,
+    "text": ""
+  }
+]

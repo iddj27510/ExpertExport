@@ -1,0 +1,80 @@
+EXPERT EXPORT - PHASE 16 DEPLOY AND INVENTOR 2027 RUNTIME VERIFICATION
+TIMESTAMP_UTC=2026-12-23T22:18:16.2981718Z
+EXPECTED_FRAMEWORK=net10.0-windows
+REPOSITORY=D:\projects\Autodesk\Add-in\ExpertExport
+EVIDENCE=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_231816
+SCRIPT_SHA256=1B015C73B3EAFABCC439F0009433DA4F27B23A53D963A75F4E69C6DB18A25FBB
+FRAMEWORK_YEAR_MAPPING=PASS | year=2027 framework=net10.0-windows expected=net10.0-windows
+POSITIVE_FIXTURE=PASS | D:\projects\Autodesk\- samples\Autodesk\inventor-sheet-metal-punchtool-new-ide-files\Metric\DimpleSimple_Metric.ipt
+ASSEMBLY_TEMPLATE=PASS | C:\Users\Public\Documents\Autodesk\Inventor 2027\Templates\en-US\Standard.iam
+INVENTOR_EXECUTABLE=PASS | C:\Program Files\Autodesk\Inventor 2027\Bin\Inventor.exe
+INVENTOR_PROCESSES=2
+PUBLISH=PASS | exit=0 log=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_231816\Publish.log
+PUBLISH_FILE_InventorExport.MainAddIn.dll=PASS | InventorExport.MainAddIn.dll
+PUBLISH_FILE_InventorExport.Core.dll=PASS | InventorExport.Core.dll
+PUBLISH_FILE_InventorExport.UI.dll=PASS | InventorExport.UI.dll
+PUBLISH_FILE_InventorExport.Engines.dll=PASS | InventorExport.Engines.dll
+PUBLISH_FILE_InventorExport.MainAddIn.deps.json=PASS | InventorExport.MainAddIn.deps.json
+PUBLISH_FILE_ExpertExport.Inventor.addin=PASS | ExpertExport.Inventor.addin
+BUILT_MAINADDIN_SHA256=30FC955124944414320CFB42CB82F1AEB0FEB31F079BDA53AB444FE037D50C23
+DEPLOYED_MAINADDIN_SHA256=30FC955124944414320CFB42CB82F1AEB0FEB31F079BDA53AB444FE037D50C23
+MISSING_DEPLOYED_FILES=
+DEPLOYED_HASH_MISMATCHES=0
+INVENTOR_STOP_REQUESTED processes=2
+INVENTOR_QUIT_TIMEOUT=17744,50296
+INVENTOR_FORCE_STOP_REQUESTED=only test documents were open
+INVENTOR_STOPPED_FOR_DEPLOY=PASS
+INVENTOR_CLOSED_BEFORE_RUNTIME=PASS | running=0
+DEPLOYMENT_REUSED=PASS | all required deployed files match the new build
+AUTOMATION_CLI=PASS | D:\projects\Autodesk\Add-in\ExpertExport\src\Automation\ExpertExport.Automation.Cli\bin\Release\net8.0\ExpertExport.Automation.Cli.dll
+INVENTOR_STARTED_BY_SCRIPT=True
+INVENTOR_COM_READY=PASS | System.__ComObject
+SYSTEM_DETECTION_LOG=FAIL
+INVENTOR_2027_DETECTED=FAIL | expected=2027 year=0
+VAULT_DETECTED=UNKNOWN
+VAULT_STATE=FAIL | expected=NOT_INSTALLED actual=UNKNOWN
+INVENTOR_SILENT_OPERATION=PASS | previous=False
+AUTOMATION_V1_COMMANDS=PASS | missing=
+POSITIVE_EXPORT_WARMUP=BEGIN | seconds=10
+POSITIVE_EXPORT_WARMUP=PASS
+JOB_POLL id=b470ce4490f348e6a3c2b7d5dd1516f2 status=Pending error= elapsed=0s
+JOB_POLL id=b470ce4490f348e6a3c2b7d5dd1516f2 status=Processing error= elapsed=2s
+JOB_POLL id=b470ce4490f348e6a3c2b7d5dd1516f2 status=Processing error= elapsed=5s
+JOB_POLL id=b470ce4490f348e6a3c2b7d5dd1516f2 status=Processing error= elapsed=7s
+JOB_POLL id=b470ce4490f348e6a3c2b7d5dd1516f2 status=Processing error= elapsed=9s
+JOB_POLL id=b470ce4490f348e6a3c2b7d5dd1516f2 status=Processing error= elapsed=11s
+JOB_POLL id=b470ce4490f348e6a3c2b7d5dd1516f2 status=Processing error= elapsed=13s
+JOB_POLL id=b470ce4490f348e6a3c2b7d5dd1516f2 status=Processing error= elapsed=16s
+JOB_POLL id=b470ce4490f348e6a3c2b7d5dd1516f2 status=Processing error= elapsed=18s
+JOB_POLL id=b470ce4490f348e6a3c2b7d5dd1516f2 status=Processing error= elapsed=20s
+JOB_POLL id=b470ce4490f348e6a3c2b7d5dd1516f2 status=Processing error= elapsed=22s
+JOB_POLL id=b470ce4490f348e6a3c2b7d5dd1516f2 status=Succeeded error= elapsed=24s
+POSITIVE_DXF=PASS | id=b470ce4490f348e6a3c2b7d5dd1516f2 status=Succeeded error=
+POSITIVE_DXF_FILE=PASS | files=1
+JOB_POLL id=86041098f9d34525a57b6290d4f3bfb8 status=Pending error= elapsed=0s
+JOB_POLL id=86041098f9d34525a57b6290d4f3bfb8 status=Processing error= elapsed=2s
+JOB_POLL id=86041098f9d34525a57b6290d4f3bfb8 status=Succeeded error= elapsed=5s
+POSITIVE_STEP=PASS | id=86041098f9d34525a57b6290d4f3bfb8 status=Succeeded error=
+POSITIVE_STEP_FILE=PASS | files=1
+JOB_POLL id=777dcfe1a6f44c10ac1b7f7520d2f1b6 status=Pending error= elapsed=0s
+JOB_POLL id=777dcfe1a6f44c10ac1b7f7520d2f1b6 status=Processing error= elapsed=2s
+JOB_POLL id=777dcfe1a6f44c10ac1b7f7520d2f1b6 status=Failed error=E_PDF_EXPORT: Unexpected HRESULT has been returned from a call to a COM component. elapsed=5s
+POSITIVE_PDF=FAIL | id=777dcfe1a6f44c10ac1b7f7520d2f1b6 status=Failed error=E_PDF_EXPORT: Unexpected HRESULT has been returned from a call to a COM component.
+POSITIVE_PDF_FILE=FAIL | files=0
+MISSING_PDF_REFERENCE_FILE_ABSENT=PASS | D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_231816\Fixtures\PDF-MissingPart.ipt
+JOB_POLL id=fd78ec720e9c4e6095fa71dc4959d6c1 status=Pending error= elapsed=0s
+JOB_POLL id=fd78ec720e9c4e6095fa71dc4959d6c1 status=Processing error= elapsed=3s
+JOB_POLL id=fd78ec720e9c4e6095fa71dc4959d6c1 status=Failed error=E_MISSING_REFERENCES: The source document has missing references. Resolve them in Inventor before export. elapsed=5s
+MISSING_PDF_BLOCKED=PASS | id=fd78ec720e9c4e6095fa71dc4959d6c1 status=Failed error=E_MISSING_REFERENCES: The source document has missing references. Resolve them in Inventor before export.
+MISSING_PDF_NO_OUTPUT=PASS | files=0
+ERROR=System.Management.Automation.PSInvalidOperationException: Cannot move item because the item at 'D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_231816\Fixtures\STEP-MissingPart.ipt' does not exist.
+SCRIPT_STACK=at <ScriptBlock>, D:\projects\Autodesk\Add-in\ExpertExport\scripts\verification\phase16_runtime_matrix_verify.ps1: line 356
+at <ScriptBlock>, D:\www\ExpertExport_RunPhase16WithProLicenseAndLogging_20261223_2213.ps1: line 144
+POSITION=At D:\projects\Autodesk\Add-in\ExpertExport\scripts\verification\phase16_runtime_matrix_verify.ps1:356 char:9
++         Move-Item -LiteralPath $missingPart -Destination ($missingPar …
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INVENTOR_UI_STATE_RESTORED=Pass | SilentOperation=False; ScreenUpdating=False
+
+RESULT=FAIL
+EVIDENCE=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_231816
+UTC=2026-12-23T22:21:48.7852539Z

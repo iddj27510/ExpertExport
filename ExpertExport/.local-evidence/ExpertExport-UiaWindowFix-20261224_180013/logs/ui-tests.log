@@ -1,0 +1,19 @@
+  InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net8.0-windows\InventorExport.Core.dll
+  InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\netstandard2.1\InventorExport.Core.dll
+  InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\netstandard2.1\InventorExport.Engines.dll
+  InventorExport.UI -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\UI\bin\Release\net8.0-windows\InventorExport.UI.dll
+  InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\bin\Release\net8.0-windows\InventorExport.MainAddIn.dll
+  InventorExport.UI.Tests -> D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.UI.Tests\bin\Release\net8.0-windows\InventorExport.UI.Tests.dll
+Test run for D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.UI.Tests\bin\Release\net8.0-windows\InventorExport.UI.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:04.93]     InventorExport.UI.Tests.InventorRuntimeIntegrationTests.SampleSheetMetalCanBeExportedToDxf [SKIP]
+[xUnit.net 00:00:04.93]     InventorExport.UI.Tests.InventorRuntimeIntegrationTests.SampleDocumentCanBeOpenedAndCollected [SKIP]
+[xUnit.net 00:00:04.93]     InventorExport.UI.Tests.InventorRuntimeIntegrationTests.InventorApplicationActivatesOnStaThread [SKIP]
+[xUnit.net 00:00:04.93]     InventorExport.UI.Tests.InventorRuntimePerformanceTests.AddInStartupComponentsAreMeasured [SKIP]
+  Skipped InventorExport.UI.Tests.InventorRuntimeIntegrationTests.SampleSheetMetalCanBeExportedToDxf [1 ms]
+  Skipped InventorExport.UI.Tests.InventorRuntimeIntegrationTests.SampleDocumentCanBeOpenedAndCollected [1 ms]
+  Skipped InventorExport.UI.Tests.InventorRuntimeIntegrationTests.InventorApplicationActivatesOnStaThread [1 ms]
+  Skipped InventorExport.UI.Tests.InventorRuntimePerformanceTests.AddInStartupComponentsAreMeasured [1 ms]
+Results File: D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\ExpertExport-UiaWindowFix-20261224_180013\ui-tests\ui-tests.trx
+
+Passed!  - Failed:     0, Passed:   148, Skipped:     4, Total:   152, Duration: 4 s - InventorExport.UI.Tests.dll (net8.0)

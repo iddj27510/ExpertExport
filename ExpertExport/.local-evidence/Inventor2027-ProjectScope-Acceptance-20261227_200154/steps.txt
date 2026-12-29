@@ -1,0 +1,6 @@
+SOURCE_CONTRACT=PASS | async collector, Project scope collector and Cancel automation ID verified
+WINDOWS_11_HOME=PASS | Microsoft Windows 11 Home
+BUILD=PASS | Release
+BUILD_HASHES=PASS | MainAddIn=351BC2EC7DE73D18B1D316CB160B9E9FDCEA9712D58C373F9EF9FBD86702B698
+PLUGIN_BACKUP=PASS | D:\www\ExpertExport-Plugin-Backup-20261227_200154.zip
+RUNTIME_ACCEPTANCE=FAIL | Required SQLite runtime file was not deployed: SQLitePCLRaw.provider.dynamic_cdecl.dll

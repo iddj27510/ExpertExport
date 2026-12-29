@@ -1,0 +1,19 @@
+# Expert Export CI/CD Architecture
+
+Updated: 2026-12-19
+Status: CURRENT LOCAL GATES; REMOTE ACTIONS BLOCKED
+
+## Local gates
+
+- Restore, build, analyzers, Engine tests and UI tests.
+- PowerShell parser and no-Read-Host/pause/>> policy.
+- Installer contract tests and isolated lifecycle tests.
+- Inventor compatibility/runtime gate.
+- Release packaging, hash verification and immutable-release checks.
+
+## Remote status
+
+- PR #2 is open but not merged.
+- GitHub Actions jobs did not start because recent account payments failed and the spending limit blocked execution.
+- No spending-limit increase or paid service is authorized.
+- Local evidence remains valid; remote CI must not be reported as PASS until jobs actually run.
