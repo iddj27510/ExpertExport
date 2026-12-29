@@ -1,0 +1,65 @@
+EXPERT EXPORT - CODE SIGNING CERTIFICATE PROCUREMENT
+Updated: 2026-12-14
+Publisher: Jugoslav Ilić
+Country: Serbia
+Publisher type: Individual
+
+RECOMMENDED PURCHASE
+- Initial public release: OV code signing certificate if the selected CA supports individual publishers in Serbia.
+- Higher assurance and faster SmartScreen reputation: EV code signing certificate, usually delivered on a hardware token or HSM.
+- Do not use the current self-signed ExpertExport Dev certificate for public distribution.
+
+CERTIFICATE REQUIREMENTS
+- Authenticode code signing.
+- RSA 3072-bit or stronger where available.
+- SHA256 signing support.
+- Trusted timestamp authority support.
+- Must sign both EXE and MSI files.
+- Subject identity must match the publisher identity used in release documentation.
+
+CA SELECTION CRITERIA
+- Supports individual publishers from Serbia.
+- Allows Authenticode EXE and MSI signing.
+- Provides a trusted timestamp URL.
+- Clear validation requirements in Serbian or English.
+- Clear renewal and revocation process.
+- Secure private-key storage options.
+
+COMMON PROVIDERS TO COMPARE
+- DigiCert
+- Sectigo
+- GlobalSign
+- SSL.com
+- Local authorized resellers
+
+VALIDATION DATA TO PREPARE
+- Legal name: Jugoslav Ilić
+- Address: Mihaila Milovanovića 78a
+- Postal code: 11400
+- City: Mladenovac
+- Country: Serbia
+- Email: iddjiddj1@gmail.com
+- Phone: [TO BE PROVIDED TO CA]
+- Identity document: [TO BE PROVIDED TO CA]
+- Organization registration: not applicable unless a company is used as publisher
+
+POST-PURCHASE CHECKLIST
+1. Complete CA validation.
+2. Receive and install the certificate with its private key.
+3. Confirm HasPrivateKey=True.
+4. Confirm the certificate is not expired.
+5. Record the thumbprint.
+6. Run scripts/release/sign_release.ps1 without -AllowUntrustedForTest.
+7. Confirm Get-AuthenticodeSignature returns Valid for EXE and MSI.
+8. Confirm timestamp data is present.
+9. Repeat clean application-state install and runtime tests.
+10. Tag and publish only after all gates pass.
+
+COMMAND AFTER TRUSTED CERTIFICATE INSTALLATION
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\release\sign_release.ps1 -Version 0.3.1 -Thumbprint '<TRUSTED_CERTIFICATE_THUMBPRINT>' -StoreLocation CurrentUser
+
+RELEASE POLICY
+- Never publish artifacts signed only with the self-signed development certificate.
+- Do not use -AllowUntrustedForTest for a public release.
+- Keep unsigned and signed hashes for audit comparison.
+

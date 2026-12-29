@@ -1,0 +1,68 @@
+HISTORICAL MARKET-READINESS SNAPSHOT. Current gates are in documents/planning/Marketplace-Readiness-Audit-v1.0.0.md.
+
+CURRENT STATUS - 2026-12-13
+Status: PLANNED; v0.1.0 is internal only and does not close v1.0.0 market gates.
+
+EXPERT EXPORT - v1.0.0 MARKET READINESS
+Updated: 2026-12-12
+Status: PLANNED - not released
+
+DECISION REGISTER
+- documents/planning/v1.0.0-Privacy-Licensing-Signing-Decisions.txt
+- Recommendations are not approvals. Legal, signing and channel decisions require explicit user confirmation.
+GOAL
+Prepare Expert Export for a sustainable market release with clear support, distribution, signing and compliance decisions.
+
+REQUIRED WORKSTREAMS
+1. User documentation
+- Quick start, installation, upgrade, uninstall and troubleshooting.
+- Verify, Summary, Preset, Naming and Batch Cancel guides.
+- Initial User-Guide.txt IMPLEMENTED; screenshots and accessibility notes remain PLANNED.
+
+2. Installation experience
+- Clean-VM install/upgrade/uninstall validation.
+- Signed EXE/MSI decision and publisher identity.
+- Repair behavior and stale-version handling.
+- Clear error messages and support logs.
+
+3. Runtime compatibility
+- Clean-VM runtime plan defined; execution for 2022-2026 is PLANNED / NOT STARTED.
+- Do not infer runtime support from multi-target build success.
+
+4. Store submission package
+- Choose target store/channel.
+- Prepare listing text, screenshots, icon assets and package manifests.
+- Validate store-specific signing and packaging requirements.
+
+5. Legal and privacy
+- License and third-party notices.
+- Privacy policy.
+- Telemetry decision and opt-in model if implemented.
+
+6. Support and operations
+- Support contact and issue template.
+- Support log collector IMPLEMENTED; execution validation and support contact remain PENDING.
+- Release rollback and incident process.
+
+ESTIMATE
+- Internal preparation: approximately 2-4 working days, depending on signing and store decisions.
+- Store review: approximately 2-7 working days after submission.
+- Signing/publisher account setup may add 1-3 working days.
+This is an estimate, not a commitment.
+
+RELEASE GATE
+No v1.0.0 tag or publication until all required workstreams are accepted and the user explicitly confirms publication.
+
+CURRENT DEVELOPMENT STATUS - PHASE 4 EXPORT SCOPE - 2026-12-16
+
+Status: PASS and committed locally.
+Commit: 096818a163b1f5862ee000b3ee44ab57c73485c3 (not pushed).
+Validation: 245/245 unit tests; Release build 0 warnings/0 errors; Inventor 2027 UI runtime PASS with 7 exported, 0 skipped, 0 failed and 7 unique DXF files; CI static, security, staged-diff and documentation gates PASS.
+Delivered: EveryOccurrence scope apply, occurrence-aware filename tokens {occ:Path}, {occ:Name}, {qty}, {scope:Root}, BOM CSV/JSON reports, scope/source-folder/material summary groups, retry-failed validation, pause/resume, deterministic runtime delay, safe visible reopen for invisible Inventor documents, and an accessible SessionSummary UI Automation name binding.
+Evidence: D:\www\ExpertExport-ExportScopeUiRuntimePhase4-20261215-175234
+Product constraints: v1.0.0 remains free-only, local and offline. No paid service, cloud backend, AI API, additional Inventor license, mandatory account, telemetry or publishing cost is introduced. No signing certificate is purchased and nothing is published.
+Next: v1.0 format expansion and the Inventor/Windows compatibility matrix. Older Inventor versions remain unverified for Phase 4 until their runtime gates pass.
+PHASE 4 COMPLETION AND NEXT GATE - 2026-12-16
+
+Phase 4 export scope, occurrence naming, BOM reporting and batch controls are complete and committed as 096818a163b1f5862ee000b3ee44ab57c73485c3. The next implementation gate is v1.0 format expansion, followed by Inventor/Windows compatibility validation. Phase 4 is proven only on Inventor 2027; do not claim older-version support until the corresponding clean-VM runtime matrix passes.
+

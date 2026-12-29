@@ -1,0 +1,37 @@
+EXPERT EXPORT - MARKETPLACE READINESS SUMMARY
+Last reviewed: 2026-12-15
+
+Verdict:
+- Core DXF functionality is strong and tested.
+- The complete product is not yet Marketplace-ready.
+
+Critical gaps:
+- Feedback with image/screenshot attachments.
+- Privacy Policy coverage for local history and feedback files.
+- Real translations or removal of multilingual claims.
+- v0.5.0 MSI lifecycle validation.
+- Inventor 2022-2026 and Windows 10 runtime evidence.
+- Signing/Autodesk acceptance.
+- Final EULA, governing law and third-party notices.
+
+Free/Pro recommendation:
+- Ship the first Marketplace version as a complete Free product.
+- Keep local history Free.
+- Introduce Pro only after licence activation and meaningful paid features exist.
+
+Full audit:
+../ExpertExport/documents/planning/Marketplace-Readiness-Audit-v1.0.0.md
+
+CURRENT DEVELOPMENT STATUS - PHASE 4 EXPORT SCOPE - 2026-12-16
+
+Status: PASS and committed locally.
+Commit: 096818a163b1f5862ee000b3ee44ab57c73485c3 (not pushed).
+Validation: 245/245 unit tests; Release build 0 warnings/0 errors; Inventor 2027 UI runtime PASS with 7 exported, 0 skipped, 0 failed and 7 unique DXF files; CI static, security, staged-diff and documentation gates PASS.
+Delivered: EveryOccurrence scope apply, occurrence-aware filename tokens {occ:Path}, {occ:Name}, {qty}, {scope:Root}, BOM CSV/JSON reports, scope/source-folder/material summary groups, retry-failed validation, pause/resume, deterministic runtime delay, safe visible reopen for invisible Inventor documents, and an accessible SessionSummary UI Automation name binding.
+Evidence: D:\www\ExpertExport-ExportScopeUiRuntimePhase4-20261215-175234
+Product constraints: v1.0.0 remains free-only, local and offline. No paid service, cloud backend, AI API, additional Inventor license, mandatory account, telemetry or publishing cost is introduced. No signing certificate is purchased and nothing is published.
+Next: v1.0 format expansion and the Inventor/Windows compatibility matrix. Older Inventor versions remain unverified for Phase 4 until their runtime gates pass.
+PHASE 4 MARKETPLACE READINESS IMPACT - 2026-12-16
+
+Phase 4 adds local-only occurrence naming, BOM reports and batch controls without changing the free/offline product model. This is development progress only: no Marketplace publication, tag, release or push was performed. Signing remains deferred until proven mandatory and revenue exists. Compatibility claims remain limited to the validated Inventor 2027 environment until the matrix is complete.
+

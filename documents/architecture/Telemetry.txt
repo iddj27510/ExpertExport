@@ -1,0 +1,34 @@
+EXPERT EXPORT - TELEMETRY
+Updated: 2026-12-13
+Status: IMPLEMENTED; local queue/analyzer VERIFIED; Worker deployed (KV); client upload NOT ACTIVE
+
+CURRENT BEHAVIOR
+- Telemetry default is OFF; collection starts only after explicit opt-in. Inventor 2027 runtime PASS at HEAD=a5eb06dd8d75bdc69682de944407ebd59fc070e5 (20/20).
+- Privacy UI can toggle telemetry OFF/ON and the setting persists across Inventor restarts.
+- When enabled, events are written to a local queue and processed by the telemetry analyzer.
+- Workflow instrumentation records collect.start, export.start, verify.start and summary.generate without paths or document content.
+- The production Worker is https://expert-export-telemetry.iddj27510.workers.dev; GET /health returned HTTP 200 on 2026-12-13.
+- TelemetryUploader now includes retry logic (max 3 attempts with exponential backoff and Retry-After header support).
+- HTTPS-only enforcement uses the UriSchemeHttps guard. The desktop client still uses the safe example.invalid placeholder, so no production upload is active.
+- Production upload, retry, retention and deletion behavior are NOT VERIFIED.
+
+DATA BOUNDARY
+Collected: app version, target framework, Inventor version/product, OS version/architecture, DPI bucket, UI language, command/option/error/message codes, durations and aggregate counts.
+Not collected: file names, document names, model content, queue JSON content, raw exceptions, stack traces, user identifiers, machine/session/installation IDs or IP addresses.
+
+COMPONENTS
+- src/Common/Telemetry: codes, collector, queue, file system, JSON serializer, options, uploader and bootstrap.
+- src/Common/Privacy: settings model/store and telemetry service host.
+- src/Common/UI: Privacy settings window and view model.
+- tools/telemetry-analyzer: validation, aggregation, CSV/JSON/HTML report and ZIP output.
+- scripts/telemetry/run_inventor_telemetry_runtime_suite.ps1: UI/privacy/workflow/queue evidence.
+- scripts/telemetry/collect_inventor_telemetry_evidence.ps1: privacy-first evidence collector.
+
+RELEASE GATES
+- Legal/privacy approval.
+- Legal/privacy approval before any future default-ON change.
+- KV write/read, retention and explicit client endpoint activation.
+- Upload/retry/offline/deletion evidence.
+- Inventor 2022-2026 clean-VM runtime evidence.
+- Signed installer and publisher identity for v1.0.0.
+

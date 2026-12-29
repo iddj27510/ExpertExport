@@ -1,0 +1,5 @@
+Inventor year: 2024
+Assembly version: 28.0.0.0
+SHA256: 231C28375DB535E727A6171B39339D7D97A17691AD77B75ADDE425D9260CD8F2
+Source: official Autodesk Inventor 2024 installer
+Usage: build reference only; do not deploy with Expert Export.

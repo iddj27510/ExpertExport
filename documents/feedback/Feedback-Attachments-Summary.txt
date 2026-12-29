@@ -1,0 +1,14 @@
+EXPERT EXPORT - FEEDBACK ATTACHMENTS SUMMARY
+Status: implemented; unit, build, Feedback UI Automation/privacy/ZIP and Inventor 2027 runtime verification PASS. Remaining compatibility and MSI lifecycle gates are pending.
+
+Canonical specification:
+D:\projects\Autodesk\Add-in\ExpertExport\documents\planning\Feedback-Attachments-Spec-v1.0.0.md
+
+Combined requirements:
+D:\projects\Autodesk\Add-in\ExpertExport\documents\planning\Feedback-Units-SmartDefaults-Requirements-v1.0.0.md
+
+Privacy Policy:
+D:\projects\Autodesk\Add-in\ExpertExport\documents\legal\Privacy-Policy.md
+
+This folder is a navigation/summary hub. Canonical documents are not copied here.
+

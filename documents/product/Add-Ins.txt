@@ -1,0 +1,169 @@
+MASTER PLAYBOOK ZA RAZVOJ AUTODESK INVENTOR DODATAKA
+Version: 2.2
+Updated: 2026-12-12
+Scope: Expert Export and shared Inventor add-in engineering rules.
+
+0. SVRHA I AUTORITET
+Ovaj dokument je master za arhitekturu, build, test, security, release i dokumentaciju. Product-specific documents own their domain:
+- Release-Info.txt: current release, assets, hashes.
+- Runtime-Test-Status.txt: runtime evidence.
+- Interop-Matrix.txt: TFM and Inventor mapping.
+- Installer-Info.txt: installer behavior.
+- planning/Lessons-Learned.txt: empirical lessons.
+Ako se dokumenti razlikaju, aktuelni evidence u nadleznom domenu ima prioritet.
+
+1. EVIDENCE LABELS
+- IMPLEMENTED: postoji u source-u.
+- VERIFIED: postoji zabelezen test rezultat.
+- PLANNED: nije implementirano ili nije prihvaceno.
+- HISTORICAL: istorijski dokaz, nije current authority.
+Nikada ne mesati ove labele.
+
+2. SOURCE-ONLY POLITIKA
+Repository sadrzi source, konfiguraciju i dokumentaciju. Ne commitovati:
+- bin/obj output
+- DLL, EXE, MSI, ZIP, PDB
+- Autodesk interop assembly artefakte
+- test output i privremene fajlove
+Build i release artefakti idu u odvojene release/artifact lokacije.
+
+3. INVENTOR HOST I THREADING
+- Inventor COM radi na host STA/UI threadu.
+- Task.Run nije blanket zabrana; koristi se za CPU-bound posao koji ne dira Inventor COM.
+- UI izmene idu kroz Dispatcher.
+- Ne koristiti async/await oko Inventor COM poziva na background threadu.
+- Inventor moze da proguta exception-e iz Activate i command handler-a.
+
+4. COM ZIVOTNI CIKLUS
+- Release COM objekata item-by-item na tacno odredjenom mestu.
+- Ne primenjivati globalni aggressive-release pattern.
+- Ne pozivati Marshal.ReleaseComObject vise puta nad istim objektom.
+- FinalReleaseComObject nije default.
+- COM cleanup ne sme da sakrije originalnu gresku.
+
+5. TRANSAKCIJE I ERROR HANDLING
+- Document changes koriste transakciju kada je primenjivo.
+- Rollback na failure.
+- Osetljive COM operacije imaju specifican catch.
+- Neocekivane exception-e se ne gube.
+- Logovi sadrze timestamp, verziju, korak i relevantni kontekst.
+
+6. BUILD KONFIGURACIJA
+Aktivne TFM grupe:
+- net48: Inventor 2022-2024.
+- net8.0-windows: Inventor 2025-2026.
+- net10.0-windows: Inventor 2027+.
+Build svih TFM je obavezan. Build jedne grupe nije dokaz za druge.
+
+7. INTEROP
+- stdole.dll moze biti build reference za net48; nije deploy artefakt ako nije dokazano potreban.
+- Moderni .NET publish mora sadrzati potrebne .deps.json fajlove.
+- Koristiti System.IO.Path/File/Environment kvalifikacije pri konfliktu sa Inventor tipovima.
+- Interop izvori iz odgovarajuce installed Inventor Public Assemblies lokacije.
+
+8. ARHITEKTURA
+- Core: domain i export logika bez UI zavisnosti.
+- UI: WPF view modeli i korisnicki workflow.
+- Engines: Inventor i translator integracija.
+- Delivery: publish/install artefakti.
+- Testovi: automation i regression evidence.
+Ne praviti circular zavisnosti.
+
+9. SECURITY
+- Validacija putanja i inputa.
+- Sprečiti path traversal i nezeljeno brisanje.
+- Atomic write pattern: temp -> validate -> replace -> rollback.
+- Ne logovati sensitive korisnicke podatke.
+- Signing je v1.0.0 odluka; v0.0.13 nije signed release.
+
+10. OBFUSCATION
+- ConfuserEx ili slicno rastvoranje je ODLOZENO.
+- Ne uvoditi obfuscator pre signing/store odluke i potpunog regression test-a.
+
+11. UI/UX
+- Jedna vidljiva Inventor instanca u testovima.
+- WPF prozor se trazi pod Inventor main window Descendants.
+- Dugmad, checkboxovi i output folder se testiraju preko UI Automation.
+- Progress i cancel moraju biti responsivni.
+- ProgressBar.Value binding koristi Mode=OneWay gde je read-only.
+
+12. AUTOMATSKI TESTOVI
+- Svaki ponovljiv Inventor/UI test ima PowerShell/UI Automation skriptu.
+- Cekati log marker ili UI state.
+- DXF export bez cancel-a je obavezan.
+- Deterministic cancel koristi 24 reda i TestExportDelayMs hook.
+- Cancel PASS: success=0, skipped=24, failed=0, zero output files.
+
+13. INSTALLERI
+- EXE: Inno Setup 6.
+- MSI: WiX 3.14.
+- Verzija je dinamicka iz project/release inputa.
+- Output guard sprečava stale ili pogresno postavljene artefakte.
+- Novi ProductCode po MSI build-u.
+- Repair preko embedded MSI-a.
+- Install, upgrade, uninstall i restore moraju proveriti single addin manifest.
+
+14. DEPLOYMENT
+- Deployment folder: C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027.
+- Manifest: ExpertExport.Inventor.addin.
+- Provera deployment hash-a je obavezna.
+- Nakon smoke testa vratiti originalni deployment.
+
+15. RELEASE GATES
+- Clean source-only working tree.
+- Version/date/TFM/Inventor range consistency.
+- Build i static validation PASS.
+- CI i CodeQL PASS.
+- Candidate hash i SHA256SUMS PASS.
+- EXE/MSI/UPGRADE smoke PASS.
+- Runtime, DXF i deterministic cancel PASS.
+- Original deployment restored PASS.
+- Explicit user confirmation pre publikacije.
+
+16. CODEQL
+- Privatan repo nema Code scanning prikaz; SARIF se cuva kao Actions artifact codeql-results.
+- Koristiti apsolutnu runner.temp putanju za SARIF output.
+- CodeQL mora biti PASS pre release-a.
+
+17. POWERSHELL PROTOKOL
+- Svaka skripta ima finally blok sa Set-Clipboard.
+- Clipboard izvestaj sadrzi ACTION, VERIFY, RESULT, ERROR ako postoji, BACKUP ako postoji i NEXT.
+- Ako clipboard nije dostupan, zapisati CLIPBOARD: UNAVAILABLE.
+- Write-Host je dodatni prikaz, ne jedini kanal.
+
+18. DOKUMENTACIJA
+- Current canonical dokumenti imaju stabilna, undated imena.
+- Dated snapshotovi idu u _archive/YYYYMMDD/.
+- Release hashes se ne dupliraju van Release-Info.txt i SHA256SUMS.txt.
+- Runtime evidence se ne duplira van Runtime-Test-Status.txt.
+- Planned stavke ostaju PLANNED.
+
+19. GIT I TAGOVI
+- Ne menjati postojece tagove i objavljene assete.
+- Source-only commit-i.
+- Novi tag i release zahtevaju explicit user confirmation.
+- v0.0.13 tag i assets su zatvoreni i immutable.
+
+20. MARKET READINESS
+- v1.0.0 zahteva user docs, signing/publisher odluku, store paket, privacy/licensing i support tok.
+- Telemetrija je u current source optional i default OFF; Worker/KV health je PASS, ali client upload i retention nisu VERIFIED.
+
+21. LESSONS I KONFLIKTI
+- planning/Lessons-Learned.txt je empirijski knowledge base.
+- Noviji specificni evidence nadjačava starije generic savete.
+- Duplikati se uklanjaju; istorijski relevantni dokazi se arhiviraju.
+
+22. ZAVRSNA PRAVILA
+- Ne tvrditi runtime kompatibilnost na osnovu build-a.
+- Ne publishovati bez potvrde.
+- Ne brisati jedinstvene istorijske dokaze.
+- Ne unositi generisane artefakte u source repository.
+
+KRAJ - Add-Ins.txt - Version 2.2 - 2026-12-14
+
+CANONICAL DOCUMENT AND SCRIPT LOCATIONS
+- Repository documents/ is the source-controlled canonical documentation.
+- The former parent documents mirror was retired to an external timestamped ZIP backup; ExpertExport/documents is canonical.
+- Repository scripts/ is canonical; D:\projects\Autodesk\Add-in\script-archive\YYYYMMDD\ stores obsolete one-off automation.
+- D:\www is temporary staging only and must not contain the only copy of a canonical script.
+- User-facing PowerShell scripts require the full clipboard protocol. Helper modules and CI-only scripts may emit structured logs instead, but must be classified in scripts/README.md.

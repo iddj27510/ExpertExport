@@ -1,0 +1,39 @@
+CURRENT STATUS - 2026-12-13
+Status: IMPLEMENTED; accepted v0.1.0 analyzer evidence valid=1 invalid=0.
+
+Expert Export offline telemetry analyzer
+
+Status: source-only local tool. No network access and no deployment.
+
+Input:
+- Directory, JSON, JSONL or ZIP export.
+
+Validation:
+- Strict anonymous daily telemetry allow-list.
+- User-initiated feedback schema.
+- Rejects identifiers, IP fields, timestamps, click order, paths, raw exceptions, stack traces, screenshots and attachments.
+
+Output:
+- Standalone offline HTML report.
+- summary.json.
+- telemetry.jsonl and feedback.jsonl.
+- telemetry-daily.csv, telemetry-totals.csv and feedback.csv.
+- warnings.txt.
+- Optional ZIP containing all outputs.
+
+Verification:
+- Python standard library only.
+- 5 unit tests passed in sandbox.
+- Sample analysis passed with telemetry=1 feedback=1 invalid=0.
+
+Privacy:
+- Feedback text and contact details may be present in reports.
+- Reports and ZIP files are owner-only and must not be published without review.
+- HTML output escapes feedback text.
+
+Release blockers remain:
+- Privacy policy publication, publisher details and final market review.
+- Production endpoint and hosting region.
+- Admin access design and retention automation.
+- No legal or Autodesk approval is claimed.
+

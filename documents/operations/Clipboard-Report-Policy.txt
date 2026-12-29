@@ -1,0 +1,14 @@
+EXPERT EXPORT - CLIPBOARD REPORT POLICY
+Updated: 2026-12-13
+
+Every user-facing PowerShell script must place the complete report in the clipboard on success and failure.
+The report must contain, as applicable:
+ACTION / VERIFY / RESULT / ERROR / BACKUP / NEXT / CLIPBOARD.
+
+RULES
+- Clipboard copy belongs in a finally-safe path or a single finalization function that cannot be skipped by an earlier error.
+- The clipboard text itself must include CLIPBOARD: PASS or CLIPBOARD: UNAVAILABLE.
+- If Set-Clipboard is missing or fails, print CLIPBOARD: UNAVAILABLE and still print the complete report.
+- CI-only scripts and helper modules may emit structured logs, but their classification must be documented in scripts/README.md.
+- A script must not claim PASS when a required step was SKIPPED or when expected evidence was not produced.
+

@@ -1,0 +1,111 @@
+CURRENT STATUS - 2026-12-13
+Status: IMPLEMENTED; accepted v0.1.0 run PASS; stronger workflow evidence and result IDs require rerun.
+
+EXPERT EXPORT AUTOMATED INVENTOR TELEMETRY RUNTIME SUITE
+Status: SOURCE-ONLY AUTOMATION - NO MANUAL UI CLICKS REQUIRED
+Last updated: 2026-12-12
+
+PURPOSE
+Runs the telemetry/privacy runtime lifecycle through PowerShell, Inventor COM and UI Automation:
+- build the add-in for the installed Inventor year;
+- optionally run the EXE/MSI installer silently;
+- start Inventor and open a document;
+- open Expert Export and Privacy automatically;
+- verify default OFF and explicit opt-in;
+- deploy current publish output and verify SHA256 for every required file;
+- latest accepted run: Inventor 2027 PASS | HEAD=a5eb06dd8d75bdc69682de944407ebd59fc070e5 | 20/20 result IDs.
+- toggle OFF and verify persistence after restart;
+- re-enable and verify persistence after restart;
+- invoke Collect, Export, Verify and Summary when available;
+- close Inventor;
+- validate the local queue with the offline analyzer;
+- collect environment evidence;
+- write suite-result.json and suite-results.csv.
+
+REQUIREMENTS
+- Windows with Inventor 2022-2026 installed.
+- Repository at a clean commit.
+- .NET SDK and Python 3.
+- UIAutomationClient and UIAutomationTypes, included with Windows.
+- Either an existing ExpertExport.Inventor.addin deployment or -InstallerPath.
+- Interactive desktop session. UI Automation cannot drive a locked or headless session.
+
+BASIC USAGE
+powershell -NoProfile -ExecutionPolicy Bypass -File "D:\www\run_inventor_telemetry_runtime_suite.ps1"
+
+WITH INSTALLER
+powershell -NoProfile -ExecutionPolicy Bypass -File "D:\www\run_inventor_telemetry_runtime_suite.ps1" -InstallerPath "D:\installers\ExpertExport-1.0.0.exe"
+
+WITH KNOWN-GOOD FIXTURE
+powershell -NoProfile -ExecutionPolicy Bypass -File "D:\www\run_inventor_telemetry_runtime_suite.ps1" -InstallerPath "D:\installers\ExpertExport-1.0.0.msi" -FixturePath "D:\fixtures\sheet-metal.ipt"
+
+PARAMETERS
+-InventorYear <2022-2026>
+  Optional strict override. Auto-detection checks release registry keys, uninstall registry entries, Program Files, a running Inventor process and Inventor COM.
+
+-InstallerPath <exe|msi>
+  Runs the installer silently. EXE uses Inno Setup silent switches; MSI uses /qn.
+
+-FixturePath <ipt|iam|idw>
+  Opens a known-good fixture. Without it, the suite opens a blank part and skips disabled workflow buttons.
+
+-ExpectedHead <commit>
+  Optional strict HEAD check.
+
+-SkipBuild
+  Uses the existing deployment without building.
+
+-SkipInstall
+  Uses the existing ExpertExport.Inventor.addin deployment.
+
+-KeepState
+  Preserves existing privacy settings and queue. By default, state is backed up, reset for the test and restored afterwards.
+
+-OutputRoot <path>
+  Changes the evidence output root.
+
+-TimeoutSeconds <seconds>
+  Changes UI wait timeouts.
+
+OUTPUT
+- suite-result.json
+- suite-results.csv
+- analysis/report.html
+- analysis/summary.json
+- analysis/expert-export.zip
+- collector/evidence.json
+- failure-ui-snapshot.json when a UI step fails
+
+AUTOMATION COVERAGE
+PASS can be recorded automatically for:
+- build;
+- deployment discovery and DLL hash;
+- add-in/window activation;
+- Privacy default OFF;
+- Privacy toggle OFF;
+- OFF persistence after restart;
+- Privacy toggle ON;
+- ON persistence after restart;
+- workflow button invocation when enabled;
+- queue creation;
+- schema validation and zero invalid records;
+- environment evidence collection.
+
+LIMITS
+- A blank part cannot prove full DXF correctness, 24-candidate collection, layers, Model States, token replacement or cancel behavior. Use -FixturePath and inspect successful workflow results for those claims.
+- Successful upload/retry requires an isolated reachable HTTPS test Worker endpoint. The current client still uses the reserved example.invalid placeholder, so the suite proves offline queue creation and shutdown behavior, not production delivery.
+- UI Automation requires an unlocked interactive desktop.
+- The suite does not tag, release, deploy Cloudflare resources or submit to Autodesk.
+
+CURRENT PACKAGE NOTE - 2026-12-14
+- The accepted telemetry-suite evidence above is historical.
+- Current source HEAD: 6acdfb1799279073524637ec7b7ef392a1b4eb04
+- Phase 6 UX/runtime passed on Inventor 2027, but the full telemetry suite has not been rerun at this HEAD.
+
+AUTOMATED INVENTOR LAUNCH NOTE (2026-12-16):
+- Do not pass a document path directly to Inventor.exe in automated tests.
+- Inventor 2027 reproduced Design Data/Backgrounds warnings with that launch pattern.
+- Use New-Object -ComObject Inventor.Application, wait for initialization, then Documents.Open(path, true).
+- Start-Process -WorkingDirectory and SymbolLibPath changes were tested and rejected as fixes.
+- Reference: testing/Inventor-Automated-Launch-COM-20261216.md
+

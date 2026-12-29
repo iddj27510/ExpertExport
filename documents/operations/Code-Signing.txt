@@ -1,0 +1,30 @@
+EXPERT EXPORT - CODE SIGNING
+Updated: 2026-12-16
+Status: NOT SIGNED; OPTIONAL FUTURE IMPROVEMENT
+
+CURRENT DECISION
+- v0.6.0 EXE and MSI are NotSigned.
+- Autodesk confirmed unsigned installer acceptance in APS Support request 36147.
+- The Marketplace listing retains the unsigned-installer disclosure.
+- No certificate has been purchased and no signature is claimed.
+
+IF SIGNING IS ADDED LATER
+- Use an OV or EV code signing certificate issued to the legal publisher identity.
+- Use RSA 3072-bit or stronger, SHA256 signing and a trusted timestamp authority.
+- Sign EXE and MSI after final packaging.
+- Verify with signtool.exe /pa /v and Get-AuthenticodeSignature.
+- Store credentials in GitHub Secrets or an equivalent secure store; never in source.
+
+COMMAND PATTERN
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\release\sign_release.ps1 -Version 0.7.0 -Thumbprint '<CERTIFICATE_THUMBPRINT>' -StoreLocation CurrentUser
+
+RELEASE POLICY
+- Do not replace published assets silently.
+- Keep unsigned artifacts for audit comparison.
+- Never use -AllowUntrustedForTest for a public release.
+
+
+CODE_SIGNING_UPDATE_20261216
+Current MSI and EXE are NotSigned.
+Production certificate acquisition, signing and signature verification remain PENDING.
+Do not claim signed installers until Authenticode status is Valid and the signer is verified.

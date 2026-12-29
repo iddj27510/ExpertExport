@@ -1,0 +1,38 @@
+EXPERT EXPORT - GIT AND RELEASE POLICY
+Updated: 2026-12-12
+Status: CURRENT CANONICAL POLICY
+
+AUTHORIZATION
+- Explicit user confirmation is required before commit, tag, push, GitHub Release or store submission.
+- Historical v0.0.9-v0.0.11 autonomous-publish policies are superseded and archived.
+
+SOURCE-ONLY POLICY
+Allowed in source commits:
+- src/
+- scripts/
+- documents/
+- installer source and build scripts
+- README.md, solution and workflow files
+- release evidence text/JSON/checksum files when explicitly intended
+
+Never commit:
+- DLL, EXE, MSI, PDB, ZIP
+- Autodesk interop binaries
+- build/publish/output artifacts
+- local backups and quarantine folders
+
+MANDATORY GATES
+- Clean source-only working tree.
+- Version/date/TFM/Inventor consistency.
+- Build, unit tests and static validation PASS.
+- CI and CodeQL PASS.
+- Release ZIP and SHA256SUMS PASS.
+- EXE/MSI/upgrade installer smoke PASS.
+- Runtime, DXF and deterministic cancel PASS.
+- Original deployment restored PASS.
+
+PUBLICATION
+- Release assets are uploaded to GitHub Releases, not committed as source binaries.
+- Existing tags and published assets are immutable.
+- No public announcement before an actual verified release.
+

@@ -1,0 +1,65 @@
+EXPERT EXPORT - AUTOMATION TEST PLAYBOOK
+Updated: 2026-12-12
+Applies to: Inventor UI, DXF export, Verify, Summary, Preset, Batch Cancel and installer smoke.
+
+MANDATORY RULES
+- Use one visible Inventor instance.
+- Attach with Windows PowerShell 5.1 and Marshal.GetActiveObject where required.
+- Use UI Automation for ribbon tab, run button and owned WPF window.
+- Search the WPF window under the Inventor main window Descendants.
+- Wait for log markers or UI Automation state, never arbitrary long sleeps alone.
+- Every script ends with a complete Set-Clipboard report in finally.
+- Clipboard report contains ACTION, VERIFY, RESULT, ERROR if any, BACKUP if any and NEXT.
+- If Set-Clipboard is unavailable, report CLIPBOARD: UNAVAILABLE.
+
+TEST HOOK
+- %TEMP%\ExpertExport_TestExportDelayMs.txt
+- Used only by automation to make batch cancellation deterministic.
+- Remove or restore the hook after the test.
+
+DXF EXPORT WITHOUT CANCEL
+- Open a known sheet-metal sample.
+- Wait for Auto Collect.
+- Select candidate and output folder through UI Automation.
+- Run export.
+- Require BATCH_RESULT=PASS with success=1, skipped=0, failed=0.
+- Require structural DXF verification PASS.
+- Structural verification does not prove geometric correctness.
+
+DETERMINISTIC BATCH CANCEL
+- Prepare 24 rows with long names.
+- Require candidates=24 and selected=24.
+- Set TestExportDelayMs=1000.
+- Wait for BATCH_START, then invoke Cancel.
+- Require BATCH_RESULT=CANCELED with success=0, skipped=24, failed=0.
+- Require zero output files and temp cleanup PASS.
+
+INSTALLER SMOKE
+- Run as Administrator.
+- Verify installer SHA256 before execution.
+- Back up ExpertExport-2027 and ExpertExport-installer deployment folders.
+- Install target EXE or MSI.
+- Verify file version, deployment hashes and single manifest.
+- Start Inventor and run DXF export plus deterministic cancel.
+- Uninstall target.
+- Restore original deployment.
+- Require ORIGINAL DEPLOYMENT RESTORED: PASS.
+- Repeat for upgrade v0.0.12 -> v0.0.13.
+
+DPI POLICY
+- Development: targeted regression for the changed behavior.
+- UI/layout/SmartSizing change: at least one targeted DPI smoke.
+- Final release candidate: full 150%/200% matrix, Summary, layout/WCAG and FullPrepare.
+- A later UI change invalidates the previous full matrix.
+
+EVIDENCE LOCATION
+- Runtime evidence: Runtime-Test-Status.txt.
+- Release hashes: Release-Info.txt and SHA256SUMS.txt only.
+- Historical raw logs may be kept outside canonical current documents.
+
+POST-RELEASE REGRESSION CHECKS
+- Model State: activate a named state before export and verify restoration afterwards.
+- iProperty tokens: export with {prop:PartNumber}_{custom:ExpertExportTest} and verify the resolved filename.
+- DXF layers: set distinct outer/interior layer names through UI Automation; verify both names in the LAYER table and code 8 references.
+- Runtime evidence must name the tested source commit and deployed hash; CI PASS alone is not runtime proof.
+

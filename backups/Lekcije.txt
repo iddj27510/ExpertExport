@@ -1,0 +1,1393 @@
+LEKCIJE - EXPERT EXPORT DEVELOPMENT
+Jedini izvor istine (SSOT) za sve empirijske lekcije.
+Lokacija: D:\Projects\Autodesk\Add-in\documents\Lekcije.txt
+Azurirano: 2026-12-09
+Online audit: 2026-12-07 - kljucne spoljne tvrdnje proverene
+Numeracija je kanonska i ne sme se menjati; nove lekcije se dodaju na kraj.
+
+DEO 1: Inventor API i Export (lekcije 1-13)
+
+1. Document.SaveAs() umesto TranslatorAddIn
+Problem: TranslatorAddIn za PDF/STEP/STL/DXF - komplikovan kod, mnogo GUID-ova.
+Resenje: Document.SaveAs(outPath, true) za PDF, STEP, STL. Za DXF se koristi TranslatorAddIn.SaveCopyAs.
+Zasto: SaveCopyAs=true ne menja originalni dokument, Inventor automatski bira prevodioca po ekstenziji.
+Kada NE koristiti: za napredna podesavanja (mapiranje slojeva, AP242) potreban je TranslatorAddIn.
+
+2. Inventor namespace konflikti sa System.IO
+Problem: Inventor.Path i Inventor.File konfliktuju sa System.IO -> CS0104.
+Resenje: Koristiti kvalifikovane tipove: System.IO.Path.Combine(...), System.IO.File.AppendAllText(...).
+
+3. IOMechanismEnum cast
+Problem: ctx.Type = kIOMechanismEnum ne kompajlira.
+Resenje: integer cast. ctx.Type = (IOMechanismEnum)13059;
+
+4. HasSaveCopyAsOptions je indexer, ne metod
+Problem: translator.HasSaveCopyAsOptions(doc, ctx, opts) - greska kompajliranja.
+Resenje: Koristiti [] sintaksu. if (translator.HasSaveCopyAsOptions[doc, ctx, opts]) { }
+
+5. TranslationContext.Interactive NE POSTOJI
+Problem: Pokusali smo da potisnemo Inventor dijaloge sa ctx.Interactive = kFalseInteractor.
+Resenje: Property ne postoji. Document.SaveAs() ne otvara dijaloge za poznate formate.
+
+6. InteractionTypeEnum NE POSTOJI
+Problem: InteractionTypeEnum.kFalseInteractor - tip ne postoji.
+Resenje: Ukloniti ceo pristup. SaveAs je dovoljan.
+
+7. DocumentTypeEnum.ToString() vraca integer
+Problem: docType.ToString() vraca "12289" umesto "kPartDocumentObject".
+Resenje: Koristiti ekstenziju fajla za detekciju tipa.
+
+8. iProperties nazivi sa razmacima
+Problem: Sablon {prop:PartNumber} ne radi jer se svojstvo zove "Part Number" (sa razmakom).
+Resenje: Alias mapping u FilenameTemplateEngine.
+
+9. Tri nivoa rezolucije tokena
+Direktno podudaranje (case-sensitive)
+Alias mapping (PartNumber -> Part Number)
+Normalizovano (bez razmaka, case-insensitive)
+
+10. Sanitizacija imena datoteke
+Problem: iProperties mogu sadrzati karaktere nedozvoljene u imenu fajla.
+Resenje: Zamena nedozvoljenih karaktera underscore-om.
+
+11. Fallback logika za sablon
+Ceo sablon prazan -> koristi {doc:Name}
+Svojstvo ne postoji -> prazan string (NE _MISSING_)
+Visestruki underscore-i se kolapsuju
+Vodeci/zavrsni underscore-i se trimuju
+
+12. SaveAs za razlicite tipove dokumenata
+PDF: Part, Assembly, Drawing
+DXF: Drawing (najbolje), Sheet Metal flat pattern
+STEP: Part / Assembly - NE Drawing
+STL: Part / Assembly - NE Drawing
+
+13. Custom dictionary greska u Inventoru
+Problem: "Custom dictionary \Design Data\Dictionaries\Custom\Custom.cus doesn't exist."
+Resenje: NE kreirati fajl rucno. Pustiti Inventor da sam kreira kroz UI.
+DEO 2: C# i .NET (lekcije 14-20)
+
+14. WF alias za System.Windows.Forms
+Problem: System.Windows.Forms konfliktuje sa WPF System.Windows.
+Resenje: alias.
+using WF = System.Windows.Forms;
+var dlg = new WF.FolderBrowserDialog();
+if (dlg.ShowDialog() == WF.DialogResult.OK) { }
+Napomena: na .NET 8/10 preferirati Microsoft.Win32.OpenFolderDialog.
+
+15. MethodInfo zahteva using System.Reflection
+Problem: error CS0246: The type or namespace name 'MethodInfo' could not be found
+Resenje: using System.Reflection;
+
+16. CancellationTokenSource zahteva using System.Threading
+Problem: error CS0246: The type or namespace name 'CancellationTokenSource' could not be found
+Resenje: using System.Threading;
+
+17. Environment zahteva using System
+Problem: error CS0103: The name 'Environment' does not exist in the current context
+Resenje: using System;
+
+18. Nullable anotacije za PropertyChangedEventHandler
+Problem: warning CS8612 o nullability mismatch.
+Resenje: public event PropertyChangedEventHandler? PropertyChanged;
+
+19. Reflection za pozivanje ExportHelper iz UI assembly-ja
+Problem: UI assembly ne moze direktno da referencira AddIn assembly (circular dependency).
+Resenje: reflection za pronalazenje i pozivanje metoda.
+Type helperType = Type.GetType("InventorExport.AddIn.ExportHelper, InventorExport.AddIn");
+if (helperType == null)
+    foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+    {
+        helperType = asm.GetType("InventorExport.AddIn.ExportHelper");
+        if (helperType != null) break;
+    }
+MethodInfo exportMethod = helperType.GetMethod("ExportFormat");
+string result = (string)exportMethod.Invoke(null, new object[] { _app, folder, fmt.Ext, template });
+Zasto: drzi UI prenosivim i bez Inventor reference. Kesirati MethodInfo jednom.
+
+20. Partial success pattern
+Problem: ako jedan format ne uspe (npr. STL na Drawing-u), ne treba prekinuti ceo export.
+Resenje: iteracija sa individualnim try/catch, brojanje uspesnih.
+int successCount = 0;
+var failures = new List<string>();
+foreach (var fmt in formats)
+{
+    try
+    {
+        string result = (string)exportMethod.Invoke(null, args);
+        if (result.StartsWith("OK:")) successCount++;
+        else failures.Add(fmt.Name);
+    }
+    catch (Exception ex) { failures.Add($"{fmt.Name}: {ex.Message}"); }
+}
+DEO 4: PowerShell i Build (lekcije 29-33)
+
+29. PowerShell here-stringovi: single vs double quotes
+Problem: @"..."@ interpretira $ i {} kao PowerShell varijable - C# kod biva pokvaren.
+Resenje: @'...'@ (single-quote) za C# kod koji sadrzi $ ili {}.
+
+30. UTF-8 bez BOM za C# fajlove
+Problem: PowerShell podrazumevani encoding dodaje BOM.
+Resenje: [System.IO.File]::WriteAllText($path, $content, [System.Text.UTF8Encoding]::new($false))
+Pravilo: .ps1 -> UTF-8 sa BOM; .cs, .json, .md, .xml -> UTF-8 bez BOM.
+
+31. Jedan fajl = jedna klasa (Single Responsibility)
+Problem: SettingsManager.cs sadrzao i UserSettings i SettingsManager -> CS0101 duplikat.
+Resenje: razdvojiti.
+
+32. SettingsWindow konstruktor - parameterless
+Problem: StandardAddInServer kreirao new SettingsWindow(app) ali klasa nema takav konstruktor.
+Resenje: SettingsWindow ucitava podesavanja samostalno.
+
+33. netDxf NuGet warning NU1701 - TFM-conditional paket
+Problem: netDxf 3.0.1 nema native netstandard2.1 asset.
+Resenje: izabrati pravi paket po TFM-u.
+Zasto: ovo uklanja uzrok warning-a, ne samo njegov prikaz.
+
+DEO 5: Arhitektura i Deploy (lekcije 34-39)
+
+34. Struktura projekta
+ExpertExport/
+  src/
+    MainAddIn/ - Inventor Add-In entry point
+    Common/Core/ - Shared library
+    Common/UI/ - WPF prozori
+    Features/ExportEngines/ - net48; netstandard2.1
+  installer/ - Inno Setup script
+  lib/ - Autodesk.Inventor.Interop.dll
+  docs/ - README.md, TOKENS.md
+
+35. Deploy lokacija
+C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport\
+Sadrzi: InventorExport.AddIn.dll, InventorExport.UI.dll, InventorExport.Core.dll, InventorExport.Engines.dll, ExpertExport.Inventor.addin
+Alternativa: %APPDATA%\Autodesk\ApplicationPlugins (po korisniku)
+
+36. Build komande
+# Inventor 2027+
+dotnet publish src/MainAddIn/InventorExport.AddIn.csproj -c Release -f net10.0-windows
+# Inventor 2025-2026
+dotnet publish src/MainAddIn/InventorExport.AddIn.csproj -c Release -f net8.0-windows
+# Inventor 2022-2024
+dotnet publish src/MainAddIn/InventorExport.AddIn.csproj -c Release -f net48
+# UI build (posebno, PRE AddIn publish-a)
+dotnet build src/Common/UI/InventorExport.UI.csproj -c Release
+
+37. Logovanje
+Svi logovi idu u %TEMP%\ExpertExport_Export.log.
+Dodatno: %TEMP%\{AddInName}_Activate.log je kljucni dijagnosticki signal.
+
+38. Batch export - aktivacija dokumenata
+Problem: Inventor exportuje samo aktivni dokument.
+Resenje: obavezno d.Activate() pre svakog export-a u batch modu.
+
+39. CancellationTokenSource za prekidanje batch-a
+private CancellationTokenSource? _cts;
+public void BatchExport(List<DocItem> documents, string[] formats) {
+    _cts = new CancellationTokenSource();
+    try {
+        foreach (var doc in documents) {
+            if (_cts.IsCancellationRequested) break;
+            doc.Status = "[~]";
+            doc.StatusColor = "#FFA500";
+            try {
+                ActivateDocument(doc.FullName);
+                string result = ExportMultiple(formats, doc.OutputFolder, doc.Template);
+                doc.Status = result.StartsWith("OK:") ? "[OK]" : "[X]";
+                doc.StatusColor = result.StartsWith("OK:") ? "#00FF00" : "#FF4444";
+            } catch (Exception ex) {
+                doc.Status = "[X]";
+                doc.StatusColor = "#FF4444";
+                doc.ErrorMessage = ex.Message;
+            }
+        }
+    } finally {
+        ProgressBar.Value = 0;
+        CancelBtn.Content = "Close";
+    }
+}
+
+DEO 6: GitHub Actions CI/CD (lekcije 40-56)
+
+40. GitHub Actions workflow YAML struktura
+Problem: Pogresna YAML indentacija.
+Resenje: YAML | (literal block scalar) za viseliniske vrednosti.
+
+41. permissions: contents: write za kreiranje release-a
+Problem: softprops/action-gh-release vraca 403 Forbidden.
+Resenje: na nivou workflow-a: permissions: contents: write
+
+42. Tag caching - GitHub ne triggeruje ponovo isti tag
+Problem: kada obrises i ponovo kreira tag sa istim imenom, GitHub Actions ga ne triggeruje.
+Resenje: uvek NOVI tag (v0.1.0, v0.2.0...), nikada recikliranje.
+
+43. Workflow koristi fajl sa tag commit-a, ne sa main-a
+Problem: tag pokazuje na commit bez permissions ispravke -> workflow pada sa 403.
+Resenje: tag mora pokazivati na commit koji sadrzi ispravan workflow fajl.
+
+44. gh workflow run za rucno pokretanje
+gh workflow run "Build and Release" --ref v0.1.0
+Uslov: workflow_dispatch mora biti u workflow YAML-u.
+
+45. GitHub Actions runner putanje
+Problem: hardkodovane putanje ne rade.
+Resenje: dinamicko pronalazenje sa output varijablom.
+
+46. winget instalacija na GitHub runner-u
+Problem: runner nema Inno Setup instaliran.
+Resenje: winget install -e --id JRSoftware.InnoSetup --accept-package-agreements --accept-source-agreements
+
+47. Inno Setup .iss struktura
+[Setup]
+AppId={{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}
+AppName={#MyAppName}
+DefaultDirName={commonappdata}\Autodesk\ApplicationPlugins\ExpertExport
+PrivilegesRequired=admin
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+WizardStyle=modern
+
+48. Inno Setup [Files] sekcija
+[Files]
+Source: "..\src\MainAddIn\bin\Release\net8.0-windows\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+49. Inno Setup [Code] sekcija za post-install poruku
+[Code]
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+  begin
+    MsgBox('Expert Export installed successfully!' + #13#10 +
+           'Please restart Autodesk Inventor to use the add-in.',
+           mbInformation, MB_OK);
+  end;
+end;
+
+50. Artifact vs Release asset
+Artifact: actions/upload-artifact@v4, privremeno (30 dana), za debug
+Release asset: softprops/action-gh-release@v3, trajno, za distribuciju
+
+51. softprops/action-gh-release - verzija v3
+Resenje: softprops/action-gh-release@v3 - v3 je aktuelni major i radi na Node 24.
+
+52. PowerShell u YAML-u
+- name: Verify Interop DLL
+  run: |
+    if (-not (Test-Path 'lib/Autodesk.Inventor.Interop.dll')) { throw 'Interop DLL not found' }
+    Write-Host "Found: $((Get-Item 'lib/Autodesk.Inventor.Interop.dll').Length) bytes"
+  shell: pwsh
+
+53. GitHub Actions if: uslovi
+- name: Create Release (on tag push)
+  if: startsWith(github.ref, 'refs/tags/v')
+
+54. GitHub Actions env: za secrets
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+55. Dinamicka verzija instalera iz tag-a
+Problem: .iss fajl ima hardkodovanu verziju.
+Resenje: #ifndef podrazumevano + proslediti verziju iz tag-a.
+
+56. .gitignore za installer output
+installer/output/
+*.exe
+
+DEO 7: Verzionisanje (SemVer)
+
+57. SemVer - pocinjemo od 0.0.0, ne od 1.0.0
+Pravilo: proizvod koji jos nije na trzistu koristi 0.x.x. Tek prvi stabilni release za korisnike postaje 1.0.0.
+
+58. Tag-ovi su immutable - ne recikliraj ime
+Pravilo: jednom kreiran tag se nikada ne brise i ne reciklira.
+
+59. Changelog za svaku verziju
+Pravilo: svaka verzija mora imati jasno definisane promene.
+DEO 8: Rezime CI/CD pipeline-a
+Kompletan zivotni ciklus:
+1. Developer radi lokalno
+2. git commit + git push origin main
+3. GitHub Actions automatski pokrece workflow
+4. Checkout -> .NET Setup -> Restore -> Build -> Inno Setup -> Upload artifacts
+5. Ako je tag push (v*): Create Release sa asset-ima
+6. Release dostupan na GitHub Releases stranici
+
+Komande za svakodnevni rad:
+# Push koda (trigger-uje build, NE release)
+git add .
+git commit -m "feat: ..."
+git push origin main
+
+# Novi release (trigger-uje build + release)
+git tag -a v0.2.0 -m "..."
+git push origin v0.2.0
+
+# Rucno pokretanje (bez tag-a)
+gh workflow run "Build and Release" --ref main
+
+# Provera statusa
+gh run list --limit 5
+gh run view <run-id>
+
+# Preuzimanje artifact-a
+gh run download <run-id> --name ExpertExport-Release
+
+DEO 9: Git workflow i GitHub CLI (lekcije 60-65)
+
+60. Conventional Commits format
+Problem: nejasne commit poruke otezavaju citanje istorije i automatsko generisanje changelog-a.
+Resenje: format type: description.
+feat: Add batch document type filters
+fix: Correct HintPath for Interop DLL
+docs: Update Lekcije.md with CI/CD lessons
+refactor: Extract ShouldIncludeType method
+chore: Update .gitignore for installer output
+
+Tipovi:
+feat - Nova funkcionalnost (MINOR)
+fix - Ispravka greske (PATCH)
+docs - Promene u dokumentaciji
+refactor - Refaktorisanje bez promene ponasanja
+chore - Odrzavanje, build, dependencies
+BREAKING CHANGE u footer-u - Prelomna izmena (MAJOR)
+
+61. Annotated vs lightweight tag-ovi
+Problem: git tag v0.1.0 kreira lightweight tag bez metapodataka.
+Resenje: uvek annotated sa -a.
+git tag -a v0.1.0 -m "Expert Export v0.1.0 - Initial development release"
+
+Razlika:
+Lightweight: samo pointer na commit, bez poruke/autora/datuma
+Annotated: pun Git objekat sa metapodacima, GPG potpis moguc
+
+62. GitHub CLI (gh) - autentifikacija i osnovne komande
+Problem: Git push trazi lozinku - GitHub ne podrzava password auth od 2021.
+Resenje: gh auth login ili Personal Access Token.
+gh auth login
+gh auth status
+gh repo view iddj27510/ExpertExport --json name,visibility,url
+gh release list --limit 5
+gh release view v0.1.0 --json assets
+gh run list --limit 5
+gh workflow run "Build and Release" --ref v0.1.0
+
+63. Personal Access Token (PAT) - kada gh ne radi
+Problem: gh nije dostupan ili je potrebna automatizacija.
+Resenje: PAT sa repo scope-om.
+GitHub -> Settings -> Developer settings -> Personal access tokens -> Generate new token (classic)
+Scopes: repo (Full control of private repositories)
+Kopirati token - pokazuje se SAMO JEDNOM
+
+64. git rm --cached - uklanjanje commitovanog fajla
+Problem: fajl je commitovan, ali treba da bude ignorisan (npr. installer .exe).
+Resenje: git rm --cached uklanja iz tracking-a, cuva lokalnu kopiju.
+git rm --cached installer/output/ExpertExport-Setup-1.0.4.exe
+git commit -m "chore: remove installer from tracking"
+
+Razlika:
+git rm - brise iz Git i sa diska
+git rm --cached - brise iz Git, cuva na disku
+git rm --cached -r - brise rekurzivno iz Git, cuva na disku
+
+65. Tagovi su immutable - ne reciklirati ime
+Pravilo: jednom kreiran tag se nikada ne brise i ne reciklira. Ako treba ispravka, koristi se nova verzija.
+Zasto: GitHub Actions kesira tagove, drugi developeri mogu da imaju pull-ovan tag, a release vezan za tag postaje neispravan ako se tag obriše ili premesti.
+
+DEO 10: Markdown i dokumentacija (lekcije 66-70)
+
+66. PowerShell here-stringovi NE smeju sadrzati fenced code blokove
+Problem: @'...'@ sa fenced blokovima unutar se renderuje kao zasebni blokovi u chat interfejsu - korisnik ne moze da kopira kao celinu.
+Resenje: u here-stringovima koristiti indentirane blokove (4 razmaka).
+
+67. Markdown fenced code blokovi - jezicka anotacija
+Problem: bez jezicke anotacije syntax highlighting ne radi.
+Resenje: uvek dodaj jezik nakon otvarajucih backtick-ova: csharp, powershell, yaml, xml, ini, pascal, bash, json, markdown, text.
+
+68. Specijalni karakteri u here-stringovima
+Problem: $, backtick i @ mogu izazvati neocekivano ponasanje.
+Resenje: single-quote here-string @'...'@ tretira SVE kao literalni tekst.
+
+69. Dvostruki navodnici u XML Condition atributima
+Problem: regex zamena u .csproj generise Condition=""'...'"" umesto Condition="'...'".
+Resenje: [xml] parser umesto regex-a.
+
+70. YAML indentacija - razmaci, ne tabovi
+Problem: YAML ne dozvoljava tabove -> error: found character that cannot start any token.
+Resenje: uvek 2 razmaka.
+
+DEO 11: .NET Framework i NuGet (lekcije 71-75)
+
+71. Ciljni okviri - uskladjeno sa master
+Problem: WPF zahteva net8.0-windows, ali shared library moze biti portabilna.
+Resenje:
+Core: net48; net8.0-windows; net10.0-windows
+UI: net48; net8.0-windows; net10.0-windows + <UseWPF>true</UseWPF>
+Engines: net48; netstandard2.1
+AddIn: net48; net8.0-windows; net10.0-windows
+
+Kljucna cinjenica: .NET Standard 2.1 NIJE podrzan u .NET Framework 4.8. Zato net48 grana postoji obavezno.
+
+72. NuGet warning NU1701 - proveriti asset, ne sakrivati poruku
+Problem: Warning je tumacen kao sopstvena mana netDxf paketa, pa je resenje bilo NoWarn.
+Resenje: pregledati stvarne asset-e paketa i izabrati odgovarajucu NuGet referencu po TFM-u.
+Zasto: ispravan asset daje i cist build i jasniju zavisnost. NoWarn ne popravlja neusklađenost izmedju paketa i runtime-a.
+
+73. Release vs Debug konfiguracija u .csproj
+Problem: Release build ne radi jer konfiguracija nije definisana.
+Resenje: <PropertyGroup> sa Condition.
+<PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+  <Optimize>true</Optimize>
+  <OutputPath>bin\Release\</OutputPath>
+  <DefineConstants>TRACE</DefineConstants>
+  <DebugType>pdbonly</DebugType>
+  <DebugSymbols>true</DebugSymbols>
+</PropertyGroup>
+
+74. AssemblyInfo.cs - automatsko generisanje
+Problem: rucno napisan AssemblyInfo.cs konfliktuje sa automatski generisanim -> CS0579.
+Resenje: ukloniti rucni fajl, koristiti <GenerateAssemblyInfo>true</GenerateAssemblyInfo>.
+
+75. HintPath - relativna putanja do lokalne DLL
+Problem: reference na DLL van NuGet-a zahtevaju ispravnu relativnu putanju.
+Resenje: <HintPath> je relativan na .csproj fajl, ne na root projekta.
+<Reference Include="Autodesk.Inventor.Interop">
+  <HintPath>..\..\lib\Autodesk.Inventor.Interop.dll</HintPath>
+  <Private>True</Private>
+  <SpecificVersion>False</SpecificVersion>
+</Reference>
+
+Private True - kopira DLL u output folder
+SpecificVersion False - ne proverava tacnu verziju
+
+DEO 12: Autodesk Add-In specifičnosti (lekcije 76-80)
+
+76. ApplicationPlugins folder - deployment konvencija
+Problem: Inventor ne prepoznaje add-in ako nije u pravom folderu.
+Resenje: C:\ProgramData\Autodesk\ApplicationPlugins\<AddInName>\
+
+ProgramData: zahteva admin prava za pisanje
+Alternativa: %APPDATA%\Autodesk\ApplicationPlugins (po korisniku) - takodje radi, ne zahteva admin
+Inno Setup konstant: {commonappdata} - ne {autopf}
+
+77. Manifest .addin fajl format
+Problem: add-in se ne pojavljuje u ribbon-u.
+Resenje: uskladiti format sa radnim primerima.
+
+<?xml version="1.0" encoding="utf-8"?>
+<Addin Type="Standard">
+  <ClassId>{7D4A3E2C-9B11-4D6A-8F45-2C3D4E5F6A7B}</ClassId>
+  <ClientId>{7D4A3E2C-9B11-4D6A-8F45-2C3D4E5F6A7B}</ClientId>
+  <DisplayName Language="1033">Expert Export</DisplayName>
+  <Description>Batch export with verification and auto-fix.</Description>
+  <Assembly>InventorExport.AddIn.dll</Assembly>
+  <SupportedSoftwareVersionGreaterThan>28..</SupportedSoftwareVersionGreaterThan>
+  <LoadAutomatically>0</LoadAutomatically>
+  <LoadOnStartUp>1</LoadOnStartUp>
+  <LoadBehavior>0</LoadBehavior>
+  <UserUnloadable>1</UserUnloadable>
+  <Hidden>0</Hidden>
+</Addin>
+
+GUID: generisati u Visual Studio ili New-Guid u PowerShell-u. Mora biti sa zagradama.
+Encoding: UTF-8 bez BOM.
+
+78. Ribbon kreiranje - tab, panel, button
+Problem: dugmad se ne pojavljuju u Inventor ribbon-u.
+Resenje: kreirati preko CommandManager u Activate().
+
+CommandManager cm = _app.CommandManager;
+ControlDefinitions cds = cm.ControlDefinitions;
+Tab tab = cm.RibbonTabPanels.Add("ExpertExportTab_Part", "Expert Export", Guid.NewGuid());
+Panel panel = tab.RibbonTabPanels.Add("MainPanel", "Export", Guid.NewGuid());
+ButtonDefinition exportBtn = cds.AddButtonDefinition(
+    "Run Export", "ExpertExport_RunBtn",
+    CommandTypesEnum.kShapeBasedCommandType, Guid.NewGuid());
+
+Kljucno:
+Tabovi po okruzenju: Ribbons["Part"], ["Assembly"], ["Drawing"], ["Presentation"]
+"Unknown" ribbon ne postoji
+Deljenje GUID-a izmedju tabova = odbijanje
+
+79. Interop DLL - GAC vs lokalna kopija
+Problem: Autodesk.Inventor.Interop.dll NIJE u GAC-u - empirijski potvrdeno 2026-12-01.
+Resenje: kopirati DLL u lib/ i referencirati lokalno.
+
+Copy-Item "C:\Program Files\Autodesk\Inventor 2027\Bin\Public Assemblies\Autodesk.Inventor.Interop.dll" "lib\"
+
+Dve moguce putanje:
+...\Bin\Public Assemblies\Autodesk.Inventor.Interop.dll (primarno)
+...\Bin\Autodesk.Inventor.Interop.dll (alternativno)
+
+Zasto lokalna kopija: CI runner nema Inventor instaliran, pa ne moze da nadje GAC reference.
+
+80. Inventor.ActiveDocument - nullable u dynamic
+Problem: _app.ActiveDocument moze biti null ako nema otvorenog dokumenta.
+Resenje: null-check pre koriscenja.
+
+dynamic doc = _app.ActiveDocument;
+if (doc == null)
+{
+    StatusText.Text = "No active document";
+    return;
+}
+
+Zasto: dynamic ne proverava null na compile-time -> runtime exception.
+DEO 13: Threading i performanse (lekcije 81-83)
+
+81. UI thread blokacija tokom batch operacija
+Pravilo: UI se azurira izmedju stavki, a COM pozivi ostaju na STA niti.
+Ne koristiti Task.Run za Inventor COM - vidi #82.
+
+82. COM interop - single-threaded apartment (STA)
+Problem: Inventor COM objekti zahtevaju STA thread.
+Resenje: WPF UI thread je vec STA - ne koristiti Task.Run za COM pozive.
+// LOSE - COM na MTA thread-u
+await Task.Run(() => doc.SaveAs(path, true));
+// DOBRO - COM na STA thread-u (UI thread)
+Dispatcher.Invoke(() => doc.SaveAs(path, true));
+Zasto: Inventor COM je ApartmentState.STA. Cross-thread COM pozivi failuju.
+Posledica: batch metod nije async Task. Responsivnost se postize dispatcher pozivima, ne thread pool-om.
+
+83. Reflection performance - kesiraj MethodInfo
+Problem: Type.GetType() i GetMethod() u petlji su spori.
+Resenje: kesirati jednom, pozivati u petlji.
+Mere: reflection poziv ~100 ns, Type.GetType ~1 μs. Za 1000 dokumenata: 1 ms vs 100 ms.
+
+DEO 14: Debug i troubleshooting (lekcije 84-88)
+
+84. Logovanje u %TEMP% - bez debuggera
+Problem: Inventor add-in se ne moze lako debug-ovati (COM host).
+Resenje: tekstualni log u %TEMP%\ExpertExport_Export.log.
+Pravila:
+- Loguj SVE korake: START, svaki format, svaki dokument, END
+- try/catch oko logovanja (disk full, permissions)
+- Dodatno: %TEMP%\{AddInName}_Activate.log je kljucni dijagnosticki signal
+
+85. Debug mode za copy-paste poruka
+Problem: MessageBox.Show() blokira i ne moze se kopirati.
+Resenje: u debug modu Debug.WriteLine() ili log fajl.
+
+86. Zombie state - prozor ostaje otvoren posle cancel
+Problem: Cancel prekida batch, ali prozor ostaje "visi" sa disabled dugmadima.
+Resenje: uvek resetovati UI stanje u finally.
+Pravilo: finally garantuje cleanup cak i ako exception nastane.
+
+87. ESC key za zatvaranje prozora
+Problem: Inventor modalni dijalozi ne reaguju na ESC.
+Resenje: override OnKeyDown.
+
+88. ShowInTaskbar = False - Inventor dijalozi
+Problem: add-in prozor stvara zaseban taskbar entry - zbunjuje korisnika.
+Resenje: ShowInTaskbar="False" i WindowStartupLocation="CenterOwner".
+Pravilo: Inventor add-in dijalozi se ponasaju kao child prozori, ne kao nezavisne aplikacije.
+
+DEO 15: Bezbednost i kvalitet (lekcije 89-94)
+
+89. .gitignore - sta NIKADA ne commitovati
+Pravilo: build output, secrets, IDE fajlovi, lokalni logovi.
+Izuzetak: .addin manifest MORA biti u Git-u (lekcija #108) - ne spada u build output.
+
+90. AppId GUID u Inno Setup - mora biti jedinstven
+Problem: dva installera sa istim AppId - Windows misli da je ista aplikacija.
+Resenje: generisati novi GUID za svaki installer.
+STATUS: OTVORENO. Trenutni .iss koristi placeholder - treba generisati pravi New-Guid.
+
+91. PrivilegesRequired=admin - pisanje u ProgramData
+Problem: installer ne moze da pise u ProgramData bez admin prava.
+Resenje: PrivilegesRequired=admin u .iss.
+Alternativa: instalirati u %APPDATA%\Autodesk\ApplicationPlugins sa PrivilegesRequired=lowest.
+
+92. Silent install flag-ovi za automatizaciju
+Problem: installer trazi klikove - ne moze se koristiti u skriptama.
+Resenje: Inno Setup podrzava /SILENT i /VERYSILENT.
+
+93. Error handling - nikada ne gutaj exception-e
+Problem: catch { } skriva greske - tesko debug-ovati.
+Resenje: uvek loguj exception.
+Jedini izuzetak: samo logovanje (#84) - tu catch { } je OK jer ne sme da rusi app.
+
+94. Null-check za dynamic COM objekte + 1-based indeksiranje
+Problem: dynamic tipovi ne proveravaju null na compile-time.
+Resenje: eksplicitni null-check pre svakog poziva.
+Pravilo: Inventor COM je 1-based indeksiranje (ne 0-based kao C# array). docs.Item(0) baca IndexOutOfRangeException.
+
+DEO 16: Profesionalne prakse (lekcije 95-100)
+
+95. MVP iterativni razvoj - fajl po fajl
+Princip: ne pisati sve odjednom. Minimalan funkcionalan proizvod, pa dodavati.
+Zasto: svaka iteracija je testabilna. Greska se nalazi brzo.
+
+96. Konstante na jednom mestu
+Problem: magicni brojevi i stringovi rasuti po kodu.
+Resenje: centralizovane konstante.
+Pravilo: promena boje = 1 linija, ne 50.
+
+97. Event-driven UI - centralizovani handler-i
+Problem: duplicirana logika u vise event handler-a.
+Resenje: jedan handler koji poziva zajednicku metodu.
+
+98. Version tracking u fajlovima
+Princip: svaki output fajl nosi verziju u imenu.
+Zasto: korisnik vidi koju verziju ima; rollback moguc.
+
+99. State persistence - registry i JSON
+Problem: podesavanja se gube izmedju sesija.
+Resenje: JSON je kanonski izvor konfiguracije. Registry je opciona alternativa.
+Pravilo: registry za "gde je bio poslednji put", JSON za "sta je konfigurisano".
+
+100. Dokumentacija kao kod - Lekcije.md u Git-u
+Princip: dokumentacija se commituje, verzionira, review-a kao kod.
+Pravilo: ako nije u Git-u, ne postoji. Ako nije dokumentovano, nije gotovo.
+
+DEO 17: Dodatne lekcije (101-110)
+
+101. .addin manifest - case-sensitive XML format
+Problem: Expert Export se nije pojavljivao u Add-In Manager-u.
+Uzrok - 6 gresaka u formatu:
+1. <AddIn> (veliko I) -> <Addin> (malo n)
+2. <Name> -> <DisplayName>
+3. ./InventorExport.AddIn.dll -> InventorExport.AddIn.dll
+4. <LoadOnStartup> (malo u) -> <LoadOnStartUp> (veliko U)
+5. <FullClassName> tag -> ukloniti iz legacy formata
+6. nedostaje <UserUnloadable> -> <UserUnloadable>1</UserUnloadable>
+Resenje: uskladiti format sa radnim primerima.
+Lekcija: Inventor koristi case-sensitive XML parsing za .addin fajlove.
+
+102. Custom.cus fajl - definicije vs vrednosti
+Problem: Inventor prikazuje dijalog "Custom dictionary doesn't exist".
+Kljucna spoznaja:
+- Custom.cus sadrzi DEFINICIJE custom property-ja (za Inventor dropdown listu u UI-u)
+- VREDNOSTI su embedded u dokumentu (.iam / .ipt)
+- Nas kod cita vrednosti direktno iz dokumenta preko doc.PropertySets, ne iz Custom.cus
+Resenje: pustiti Inventor da sam kreira fajl kroz UI.
+Lekcija: dijalog je kozmeticki problem Inventora, ne nas kod.
+
+103. Pametni fallback za missing properties
+Problem: Preview je prikazivao ruzna imena kao 110-01_MISSING_Customer__2026-11-30.pdf.
+Resenje: umesto _MISSING_PropertyName_, koristiti prazan string + cleanup.
+Efekat:
+Pre: 110-01_MISSING_Customer__2026-11-30.pdf
+Posle: 110-01_2026-11-30.pdf
+Lekcija: korisnici ne vole _MISSING_ u finalnim imenima fajlova.
+
+104. PowerShell here-string problemi u terminalu
+Problem: kompleksne skripte sa here-stringovima se ne izvrsavaju kada se nalepe u PowerShell terminal.
+Resenje: jednostavne jedno-linijske komande ili .ps1 fajl.
+Lekcija: za iterativni razvoj koristiti jednostavne komande.
+
+105. Settings Preview koristi mock podatke po dizajnu
+Problem: korisnik je ocekivao da Settings Preview prikazuje stvarne vrednosti.
+Objasnjenje: UI projekat nema pristup Inventor application (_app).
+Lekcija: ovo je ispravno ponasanje po dizajnu, ne bug.
+Settings Preview = "kako bi izgledalo"
+Run Export Preview = "kako stvarno izgleda"
+
+106. Environment-Aware UI - filtriranje formata po tipu dokumenta
+Zahtev: formati se filtriraju po tipu aktivnog dokumenta.
+Matrica (kanonska):
+Assembly (.iam): PDF, DXF, STEP, STL, OBJ
+Part (.ipt): PDF, DXF, STEP, STL, OBJ
+Drawing (.idw/.dwg): PDF, DXF, DWG
+Presentation (.ipn): PDF, STL
+Lekcija: Environment-Aware UI cini add-in profesionalnijim i spreca korisnicke greske.
+
+107. Environment-Aware UI - trenutna implementacija (v0.10.0)
+Problem: Drawing dokumenti su prikazivali STEP i STL checkbox-ove.
+Resenje: UpdateFormatVisibility() cita ActiveDocument.FullFileName.
+Lekcija: koristiti dynamic tip za Inventor COM objekte u UI projektu.
+
+108. .addin fajl u source control-u (v0.5.0)
+Problem: .addin manifest fajl nikada nije bio deo Git repozitorijuma.
+Resenje: kreiran u source folderu, commitovan u Git.
+Lekcija: .addin fajl MORA biti u source control-u.
+Kanonsko ime: ExpertExport.Inventor.addin
+
+109. Recent Folders - pamcenje poslednjih 5 foldera (v0.6.0)
+Problem: korisnik mora svaki put da bira isti output folder.
+Resenje: RecentFolders lista u UserSettings.cs.
+Lekcija: Recent Folders treba da budu zajednicki za sve prozore.
+
+110. Novi filename tokeni: {time:*}, {user}, {machine} (v0.6.0)
+Problem: korisnici su zeleli vise kontrolnih tokena.
+Resenje: dodati tokeni u FilenameTemplateEngine.cs.
+KRITICNA ISPRAVKA: Dvotacka je nedozvoljena u Windows imenu fajla.
+{time:iso} -> HH-mm-ss (ne HH:mm:ss)
+Lekcija: tokeni treba da budu intuitivni, ali svaki token koji ulazi u ime fajla mora proci sanitizaciju.
+
+DEO 18: v0.6.1 - Rucni unos, ComboBox tema, Layout (lekcije 111-115)
+
+111. FolderText editabilan - rucni unos putanje (v0.6.1)
+Problem: Korisnik nije mogao rucno da unese putanju.
+Resenje: uklonjen IsReadOnly, dodat TextChanged handler.
+Lekcija: TextBox za putanju treba da bude editabilan.
+
+112. PowerShell 5.1: [System.IO.File]::ReadAllText ignorise Set-Location
+Problem: Set-Location menja $PWD, ali NE menja [Environment]::CurrentDirectory.
+Resenje: uvek koristiti APSOLUTNE putanje.
+Lekcija: Set-Location menja samo PowerShell kontekst, ne .NET Environment.
+
+113. WPF: TextChanged se okida UNUTAR InitializeComponent()
+Problem: XAML Text + TextChanged handler -> handler se okida PRE nego sto se izvrsi kod.
+Resenje: prva linija handlera: if (_settings == null) return;
+Lekcija: WPF event handleri moraju biti defanzivni prema delimicno inicijalizovanom stanju.
+
+114. WPF ComboBox: Background se ignorise bez eksplicitnog ControlTemplate-a
+Problem: Postavljanje Background="#2D2D2D" na ComboBox NE menja izgled.
+Resenje: definisati ComboBox.Template sa ControlTemplate.
+Lekcija: WPF kontrola Background radi samo kod kontrola koje ga koriste u svom ControlTemplate-u.
+
+115. WPF Grid: vise dece u istom Grid.Column/Row se preklapaju
+Problem: Ako dva elementa imaju Grid.Column="0" i Grid.Row="0", oni se crtaju jedan preko drugog.
+Resenje: za vertikalno slaganje koristiti StackPanel.
+Lekcija: Za vertikalni layout sa ComboBox + TextBox + Button, StackPanel sa Grid-om za horizontalni red je cistiji.
+
+DEO 19: Integracija forumskih uvida (lekcije 116-117)
+
+116. Built-in iProperties za Mark as Ready (WCrihfield forum feedback)
+Problem: Specifikacija je koristila custom iProperty EXPORT_READY.
+WCrihfield korekcija: Inventor vec ima built-in iProperties - Design Status (PropID 40) i User Status (PropID 17).
+Resenje: koristiti built-in Design Status kao primarni filter.
+Izvor: WCrihfield, Autodesk Inventor forum, Message 14 (2026-12-01).
+
+117. Drawing kao najvisi nivo referenciranja (WCrihfield forum feedback)
+Problem: Structural Batch nije imao strategiju za pronalazenje drawing-a.
+WCrihfield uvid: Drawing je najvisi nivo referenciranja u Inventoru.
+Resenje: Drawing je najprirodniji pocetni kontekst.
+Izvor: WCrihfield, Autodesk Inventor forum, Message 14 (2026-12-01).
+
+DEO 20: Audit izvoda i integritet podataka (lekcije 118-132)
+
+118. Build uspeh nije dokaz da Inventor koristi novi DLL
+Problem: pokrenuti Inventor je i dalje prikazivao stare stavke.
+Resenje: proveriti identitet fajlova koje je host proces zaista uceo.
+Pravilo: Kod -> build -> deploy -> loaded module identity -> runtime test.
+
+119. Preview i export moraju da dele isti algoritam rezervacije imena
+Problem: motor je pravio jedinstvena imena, ali preview je i dalje prikazivao duplikate.
+Resenje: OutputPathPlanner dobija zajednicki ISet<string> rezervisanih putanja.
+Zasto: Ako preview i export koriste razlicite algoritme, korisnik vidi jedan raspored, a sistem kreira drugi.
+
+120. Dijagnostika tokena mora da bude odvojena od finalnog imena
+Problem: UI je pokusavao da prepozna nedostajuca svojstva pretragom teksta _MISSING_.
+Resenje: ResolveWithDiagnostics(...) vraca posebna polja.
+Zasto: Finalno ime je korisnicka vrednost koja se sanitizuje. Njegov tekst nije pouzdan transport za stanje motora.
+
+121. Document fallback ne sme da "pokvari" email subject ili body
+Problem: isti resolver se koristio i za ime fajla i za email temu/tekst.
+Resenje: dodat ResolveText(...) za email subject/body.
+Zasto: Razliciti konteksti zahtevaju razlicite pravila.
+
+122. Jedinstveno ime nije dovoljno - putanja mora biti i validna
+Problem: dovoljno je bilo da se naziv "ne prepisuje".
+Resenje: OutputPathPlanner centralizuje sve provere.
+Zasto: Validnost putanje i jedinstvenost su dve razlicite garancije.
+
+123. Dokument se identifikuje punom putanjom, ne samo imenom
+Problem: dva dokumenta sa istim FileName iz razlicitih foldera su se mesali.
+Resenje: DocItem cuva FullName.
+Zasto: Ime fajla nije jedinstven identifikator u Inventor sesiji.
+
+124. Atomarni settings zapis spreca ostecenje konfiguraciju
+Problem: pisanje direktno u settings.json moze da ostavi prazan fajl.
+Resenje: SettingsManager pise privremeni fajl, a zatim koristi File.Replace.
+Zasto: Korisnika ne treba ostaviti bez podesavanja zbog jednog prekinutog upisa.
+
+125. COM lifecycle zahteva i odjavu event handler-a
+Problem: add-in je nakon deaktivacije mogao da zadrzi referencu.
+Resenje: u Deactivate() obavezno odjaviti OnExecute handler.
+Zasto: Deaktivacija nije samo "sakrij ribbon".
+
+126. Ne ogranicavaj citanje iProperties na prvih deset
+Problem: dokumenti sa vise svojstava su mogli da izgube relevantne tokene.
+Resenje: ucitati sve relevantne property setove.
+Zasto: Proizvoljno ogranicenje broja svojstava pravi nejasan redosled prioriteta.
+
+127. Structural batch mora da preskace ne-model i library sadrzaj po API-ju
+Problem: tekstualna pravila mogu da ukljuce virtualne BOM stavke.
+Resenje: koristiti imenovane Inventor konstante.
+Zasto: Putanje i imena nisu pouzdan kriterijum za tip sadrzaja.
+
+128. Status filter je testabilna cista logika
+Problem: uslovi za Design Status i User Status bili su razasuti po UI kodu.
+Resenje: DocumentStatusMatcher je cista helper klasa.
+Zasto: Ciste testove moze da pokrene i CI bez Inventora.
+
+129. Sheet-metal dimenzije moraju biti konvertovane u milimetre
+Problem: flat-pattern extents iz Inventora su u centimetrima.
+Resenje: vrednosti za sheet-metal tokene mnoziti sa 10.
+Zasto: Token moze biti sintakticki ispravan, a ipak davati pogresnu vrednost.
+
+130. Spline u DXF Expert ne treba linearizovati kroz kontrolne tacke
+Problem: prethodna implementacija je spline zamenila polyline-om.
+Resenje: koristiti netDxf 3.0.1 Spline.ToPolyline2D(16).
+Zasto: Kontrolne tacke nisu iste kao uzorci na krivoj.
+
+131. Entity kolekcije u DXF zahtevaju potpunu enumeraciju
+Problem: rucno nabrajani tipovi entiteta su propustali sadrzaj.
+Resenje: enumerisati entity kolekcije preko reflection-a.
+Zasto: Ovo pokriva vise tipova bez dupliranja koda.
+
+132. Privremeni DXF se brise u finally
+Problem: ako DXF Expert baci exception, privremeni fajl ostaje.
+Resenje: temp putanja se kreira u kontrolisanom folderu, brisanje u finally.
+Zasto: Privremeni fajl je implementacijski detalj i ne sme da postane korisnicki otpad.
+
+DEO 21: ZIP, email, kvalitet i operativni postupci (lekcije 133-140)
+
+133. ZIP i email koriste samo fajlove iz tekuce sesije
+Problem: ako ZIP obuhvati ceo output folder, u arhivu se mogu naci stari izvozi.
+Resenje: voditi _exportedFiles listu samo za fajlove iz tekuce sesije.
+Zasto: Korisnik ocekuje da "Zip exported files" znaci tacno ono sto je trenutno izveo.
+
+134. Email validacija mora da se desi pre Outlook COM objekta
+Problem: Outlook se otvarao pre nego sto je aplikacija proverila primaoce.
+Resenje: prvo proveriti primaoce i postojanje priloga.
+Zasto: Ne treba otvarati spoljnu aplikaciju za operaciju koja je unapred nevalidna.
+
+135. Escape tokom batch-a prvo otkazuje operaciju
+Problem: stari OnKeyDown je odmah zatvarao prozor.
+Resenje: ako postoji aktivan CancellationTokenSource, Escape poziva Cancel().
+Zasto: Zatvaranje prozora tokom COM operacije moze da ostavi korisnika bez statusa.
+
+136. NU1701 se resava ispravnim paketom, ne prikrivanjem warning-a
+Pravilo: ne koristiti NoWarn kada se neusklađeni NuGet asset moze zameniti ispravnim paketom.
+
+137. LangVersion=latest je neophodan za net48 sa nullable sintaksom
+Problem: net48 build je padao sa CS8370.
+Resenje: centralno postaviti <LangVersion>latest</LangVersion>.
+Zasto: Ciljani framework ne odredjuje automatski najnoviju dostupnu C# sintaksu.
+
+138. GUID za atribut ne sme da sadrzi zagrade
+Problem: [Guid("{...}")] nije ispravna vrednost za .NET Guid atribut.
+Resenje: cuvati dve konstante: AddInGuid bez zagrada i AddInGuidBraced sa zagradama.
+Zasto: Isti tekstualni GUID ima razlicita pravila u C# atributu i XML manifestu.
+
+139. CI mora da gradi sve TFM-ove i pokrece testove
+Problem: build samo jednog TFM-a je mogao da prodje.
+Resenje: workflow instalira .NET 8 i .NET 10 SDK, gradi za sve ciljne okvire.
+Zasto: Podrska za Inventor 2022-2027 je obecanje za celu matricu.
+
+140. Verzija instalera mora da dolazi iz tag-a ili centralnih props
+Problem: hardkodovana verzija u .iss fajlu.
+Resenje: CI prosledjuje verziju iz tag-a.
+Zasto: Verzije moraju dolaziti iz jednog izvora.
+DEO 22: Structural drawing export, selekcija i verifikacija (lekcije 154-163)
+
+154. DrawingDocument.Model ne postoji u native API-ju
+Problem: pokusali smo da iz drawinga uzmemo model preko rootDoc.Model.
+Resenje: model se pronalazi kroz drawing view: DrawingView.ReferencedDocumentDescriptor.ReferencedDocument.
+Zasto: Native Inventor API izlaze model preko view-a, ne kao direktno Model svojstvo drawing dokumenta.
+
+155. UI projekat nema Inventor Interop referencu
+Problem: eksplicitni cast (Inventor.DrawingDocument)rootDoc pravi CS0246.
+Resenje: koristiti dynamic i COM reflection InvokeMember.
+Zasto: UI sloj ostaje nezavisan od Inventor Interop tipova.
+
+156. MSBuild timestamp kes moze da sakrije novi source
+Problem: source iz ZIP-a imao je stariji timestamp od DLL-a.
+Resenje: kopirati fajl, postaviti novi LastWriteTime, koristiti -t:Rebuild.
+Zasto: build status sam po sebi nije dokaz da je najnoviji source usao u artefakt.
+
+157. Verifikacija artefakta pre deploy-a
+Problem: installed i publish DLL imali su identican, ali stari hash.
+Resenje: pre deploy-a proveriti da build DLL sadrzi nove kljucne stringove.
+Zasto: hash poklapanje izmedju stare dve kopije ne dokazuje da je novi kod uopste build-ovan.
+
+158. PDFsharp ReadOnly rezim je obsolete
+Problem: PdfDocumentOpenMode.ReadOnly daje CS0618.
+Resenje: koristiti PdfDocumentOpenMode.Import.
+Zasto: Import rezim je podrzan nacin za citanje PDF dokumenta u toj verziji biblioteke.
+
+159. netDxf DrawingEntities ne izlaze Count direktno
+Problem: document.Entities.Count ne kompajlira se.
+Resenje: koristiti document.Entities.All za enumeraciju.
+Zasto: DrawingEntities je grupisani API, a All je stvarni IEnumerable pogled.
+
+160. Inventor DXF moze imati nepoznat $ACADVER
+Problem: netDxf odbija neke Inventor DXF fajlove.
+Resenje: ako parser pukne, proveriti osnovnu strukturu.
+Zasto: Verified DXF ne sme da padne samo zato sto parser ne poznaje tabelu verzije.
+
+161. STEP header ne sme da se proverava preko Contains
+Problem: END-ISO-10303-21 sadrzi podstring ISO-10303-21.
+Resenje: proveriti da fajl pocinje sa ISO-10303-21; nakon trim-a.
+Zasto: Header i footer imaju razlicitu ulogu; podstring nije dovoljan dokaz.
+
+162. Selekcija dokumenata mora da bude deo preview logike
+Problem: checkbox selekcija je vizuelno radila, ali preview i Export All nisu pratili isti izbor.
+Resenje: DocItem.IsSelected koristi INotifyPropertyChanged.
+Zasto: korisnik mora da vidi i izvozi isti skup dokumenata koji je izabrao.
+
+163. Drawing structural export zahteva view-based model discovery
+Problem: ReferencedDocuments je u testu bio prazan.
+Resenje: koristiti ReferencedDocuments kao prvi put, a zatim fallback kroz sve sheet-ove.
+Zasto: Drawing view je najpouzdaniji native API ulaz ka modelu.
+
+DEO 23: Zastita, dokumentacija i operativni postupci (lekcije 164-170)
+
+211. Visestruki .addin manifesti u ApplicationPlugins blokiraju novu verziju
+Problem: backup folderi ExpertExport-backup-* u C:\ProgramData\Autodesk\ApplicationPlugins\ sadrzali ExpertExport.Inventor.addin sa istim ClassId GUID-om.
+Resenje: premestiti backup foldere van ApplicationPlugins.
+Zasto: dupliran ClassId GUID daje nedefinisano ponasanje ucitavanja.
+
+212. String literali u .NET DLL-u su UTF-16 - ASCII search daje lazno negativan
+Problem: ASCII search je dao NO za RUNTIME PROBE.
+Resenje: koristiti Unicode dekodiranje.
+Zasto: .NET metadata string heap je UTF-16, sa 2 bajta po karakteru.
+
+213. ConfuserEx v1.0 nije pouzdan za .NET 8/WPF stack
+Problem: ConfuserEx v1.0.0 je pri obfuskaciji ucitavao .NET Framework System.Runtime iz GAC.
+Resenje: ne koristiti ConfuserEx v1.0 za ovaj projekat.
+Zasto: obfuskator moze da prodje build, ali da razbije runtime.
+
+214. Dokumentacija mora da odgovara trenutnom release-u
+Problem: sacuvani diff je opisivao v0.9.0 i 34/34 testova, dok je proizvod vec bio v0.10.0 sa 50/50 testova.
+Resenje: stare dokumentacione izmene cuvati kao patch ili arhivu.
+Zasto: dokument koji izgleda aktuelan, ali je zastareo, je opasniji od stare arhivirane verzije.
+
+215. PowerShell promenljive mogu da se sudaraju u interaktivnoj sesiji
+Problem: u interaktivnoj PowerShell sesiji promenljiva $manifest vec bila System.Xml.XmlDocument.
+Resenje: koristiti specificna imena poput $addinFile, $repoPath.
+Zasto: PowerShell sesija cuva globalne i modulske varijable.
+
+216. LF -> CRLF upozorenja nisu ostecenje fajla
+Problem: Git je pri add/commit prijavljivao LF will be replaced by CRLF.
+Resenje: ne panici. To je normalna Windows normalizacija.
+Zasto: upozorenje govori o normalizaciji krajeva linija, ne o gubitku sadrzaja.
+
+170. Artifact housekeeping mora biti deo release procesa
+Problem: D:\www i root projektnog foldera su se napunili starim deploy skriptama.
+Resenje: nakon release-a uraditi audit i podelu: Distribution, Archive, scripts, documents.
+Zasto: kada su svi fajlovi u jednom root folderu, lako je deploy-ovati pogresan DLL.
+
+DEO 24: Eksterni forumski dokazi (lekcija 171)
+
+171. WinForms UI se rusi pri .NET tranziciji - WPF biblioteka je ispravan izbor
+Problem: hollypapp65 (Autodesk forum, 2026-12-03) prijavljuje "Old Windows form doesn't work in IV2026".
+Resenje: nasa arhitektura vec primenjuje pravilo - WPF kao Library bez App.xaml.
+Zasto: eksterni dokaz iz tude produkcije da WinForms u Inventor domacinu ne prezivljava .NET tranziciju.
+
+DEO 25: v11 Arhitektura (lekcije 172-179)
+
+172. ExportSessionState lifecycle
+Problem: MainExportWindow je drzao CancellationTokenSource i HashSet exported fajlova direktno.
+Resenje: novi fajl ExportSessionState.cs centralizuje IsRunning, IsCancellationRequested, ExportedFiles.
+Zasto: jedan izvor istine za lifecycle.
+
+173. ExportFormatCapabilities centralizacija
+Problem: vidljivost formata je bila rasprsena po UI kodu.
+Resenje: ExportFormatCapabilities helper centralizuje pravila.
+Zasto: UI racuna allowed formats iz selektovanih dokumenata.
+
+174. DocumentCollector associated drawing
+Problem: associated drawing lookup nije imao eksplicitan dynamic app argument.
+Resenje: DocumentCollector koristi eksplicitan dynamic app argument.
+Zasto: Inventor 2027 zahteva net10.0-windows.
+
+175. DxfExpertEngine: color separation opt-in + layer reuse
+Problem: color separation je prepisivala originalne layer-e by default.
+Resenje: color separation je opt-in. Postojeci Color_N layer se reuse-uje.
+Zasto: postojeći layer se reuse-uje umesto kreiranja detached layer objekta.
+
+176. ExportVerifier: fail-closed DWG + DXF fallback dijagnostika
+Problem: DWG signature read failures su mogle da prodju kroz marker-based success.
+Resenje: DWG signature read je fail-closed.
+Zasto: korisnici ne treba da overtrust-uju geometry.
+
+177. EmailHelper: COMException cleanup
+Problem: Outlook-unavailable COMException path nije zatvarao partially created mail item.
+Resenje: COMException filter sada zatvara mail item pre logovanja.
+Zasto: COM object ne sme da ostane do shutdown-a procesa.
+
+178. StandardAddInServer: InternalName reuse
+Problem: activation failures su bile silent.
+Resenje: button definitions se reuse-uju po InternalName.
+Zasto: event handler se unsubscribe pa subscribe da ne bi bilo duplih handlera.
+
+179. AddInDefinition: uklonjena n tacna tvrdnja
+Problem: description je tvrdio "auto-fix" funkcionalnost koja nije implementirana.
+Resenje: uklonjena neta cna tvrdnja iz description-a.
+Zasto: misleading product metadata moze da dovede do pogresnih ocekivanja korisnika.
+
+DEO 26: Release engineering i signing (lekcije 180-187)
+
+180. Signing infrastructure: self-signed dev test, OV deferred
+Problem: production signing zahteva OV sertifikat.
+Resenje: self-signed certifikat za dev test. OV deferred dok ne krene revenue.
+Zasto: OV je trosak koji se ne isplati dok nema revenue.
+
+181. SBOM prosirenje: 6->13 komponenti + SHA256 hash-ovi
+Problem: SBOM je imao samo 6 direktnih zavisnosti.
+Resenje: prosiren na 13 komponenti. Dodati SHA256 hash-ovi.
+Zasto: SBOM mora da reflektuje stvarno stanje dependency grafa.
+
+182. Release automation: 10/10 gates implementirano
+Problem: release script je imao 5/10 gates.
+Resenje: dodati WAE gate, test gate, signature verification, SBOM generation.
+Zasto: release mora biti reproducibilan i verifikovan.
+
+183. Data handling policy: retention, email, compliance
+Problem: nije bilo dokumentovane politike za logove i podatke.
+Resenje: docs/DATA-HANDLING.md - logovi 30 dana retention.
+Zasto: korisnici i regulatorni zahtevi zahtevaju jasnu politiku.
+
+184. Git cleanup: 4691->75 fajlova
+Problem: initial commit je ukljucivao logs/, models/, artifacts/ (4691 fajlova).
+Resenje: .gitignore azuriran, soft reset, clean commit sa samo source/test/docs (75 fajlova).
+Zasto: repo mora da sadrzi samo relevantne fajlove.
+
+185. Feature completeness: 19/19 implementirano
+Problem: nije bilo jasno koje funkcionalnosti su implementirane.
+Resenje: audit svih 19 planiranih funkcionalnosti. Sve 19/19 PASS.
+Zasto: pre release-a mora biti jasno sta je gotovo.
+
+186. Authoritative publisher: lokalni script, CI disabled
+Problem: dva release puta (lokalni script + CI) mogu da kreiraju konfliktne asset-e.
+Resenje: lokalni script je authoritative. CI release job disabled.
+Zasto: jedan izvor istine za release spre cava konfliktne verzije.
+
+187. Runtime delivery: multi-target (net48 + net8 + net10)
+Problem: jedan payload ne moze pouzdano da pokrije Inventor 2022-2027.
+Resenje: net48 za 2022-2024, net8.0-windows za 2025-2026, net10.0-windows za 2027.
+Zasto: Inventor host runtime se menja tokom generacija.
+
+DEO 27: Post-audit v0.12.0 (lekcije 188-198)
+
+188. Structural child dokumenti se eksportuju direktnim SaveAs, bez Activate()
+Problem: svaki child dokument u structural batch-u je padao na doc.Activate().
+Resenje: ukloniti Activate() i pozvati direktan SaveAs nad child dokumentom.
+Zasto: referencirani child dokumenti ne moraju da budu aktivni.
+
+189. Backup folderi ispod ApplicationPlugins mogu da ucitaju stale DLL-ove
+Problem: Inventor je ucitavao stariju verziju dodatka.
+Resenje: sve backup mape pomeriti van C:\ProgramData\Autodesk\ApplicationPlugins.
+Zasto: Inventor moze da skenira vise manifesta.
+
+190. Aggressive COM release moze da onemoguci otvaranje Export prozora
+Problem: dodavanje dodatnih Release poziva izazvalo je da se Export prozor vise ne otvara.
+Resenje: revertovati aggressive release.
+Zasto: Inventor RCW vlasnistvo nije uvek lokalno.
+
+191. Async export: file conversion van UI niti, COM ostaje na STA
+Problem: dugi export je blokirao UI.
+Resenje: export pipeline koristi Task.Run, dok se COM document resolution izvrsava na UI/STA niti.
+Zasto: Inventor COM objekti su STA-sensitive.
+
+192. Deterministic build se dokazuje poredjenjem hash-eva
+Problem: dve build-e nije bilo moguce pouzdano uporediti.
+Resenje: Directory.Build.props ukljucuje deterministic build.
+Zasto: deterministic se ne tvrdi samo po flag-u; dokazuje se poredjenjem hash-eva.
+
+193. Production logovi moraju da imaju rotaciju
+Problem: log fajlovi su mogli da rastu bez granice.
+Resenje: rotacija na 5 MB i zadrzavanje pet arhiviranih logova.
+Zasto: dijagnostika mora da ostane korisna bez da zatvori disk.
+
+194. Output path i filename sanitization su deo export boundary-a
+Problem: ne vazeci karakteri i rezervisana Windows imena mogu da sruse export.
+Resenje: IPathSanitizer, PathSanitizer i SafeOutputPathResolver.
+Zasto: validacija se radi pre pokretanja conversion-a.
+
+195. Localization kljucevi se testiraju skeniranjem Loc.T("...")
+Problem: missing resource kljucevi su se otkrivali tek u runtime-u.
+Resenje: LocalizationTests.AllLocKeysResolveToResources skenira source.
+Zasto: 113 kljuceva, 0 missing.
+
+196. UseInventorAssemblyContext=1 nije dokaz identiteta ALC-a
+Problem: manifest je imao vrednost 1, ali nije bilo eksplicitnog runtime dokaza.
+Resenje: dodati runtime dijagnostiku koja belezi ALC identitet.
+Zasto: ne tvrditi da je ALC potpuno verifikovan dok se ovo ne izmeri.
+
+197. Deploy nije uspesan dok se SHA256 ne uporedi sa buildom
+Problem: postojanje DLL-a u deployment folderu nije dokaz da je najnoviji build tu.
+Resenje: poredjenje SHA256 deployovanog InventorExport.AddIn.dll sa bin\Release hash-om.
+Zasto: folder inspection sam po sebi nije dovoljan.
+
+198. Zeleni CI ne dokazuje da je HEAD runtime-testiran
+Problem: PR #2 CI je bio zelen, ali deployment i dalje nije bio trenutni HEAD.
+Resenje: CI status i runtime status se vode odvojeno.
+Zasto: nikada ne pisati "runtime PASS" za HEAD ako je testiran stariji deploy.
+
+AZURIRANI KLJUCNI PRINCIPI
+
+Inventor API i arhitektura
+Jednostavnost: Document.SaveAs() umesto komplikovanog TranslatorAddIn pristupa (80% slucajeva)
+Robusnost: puni qualified name-ovi za konflikte namespace-ova
+Ekstenzija > Enum: za detekciju tipa dokumenta koristiti ekstenziju fajla
+Single Responsibility: jedan fajl = jedna klasa
+Engines izolovan: net48; netstandard2.1, bez Inventor reference
+Reflection: za komunikaciju izmedju assembly-ja bez circular dependency
+1-based COM indeksiranje: docs.Item(1) do docs.Item(N)
+STA thread za COM: nikada Task.Run za Inventor pozive
+Null-check za dynamic pre svakog poziva
+
+Sabloni i imena fajlova
+Alias mapping: kratka imena tokena mapirati na stvarna imena svojstava
+Tri nivoa rezolucije: direktno -> alias -> normalizovano
+Sanitizacija: uvek cistiti ime fajla od nedozvoljenih karaktera
+Fallback: prazan string umesto _MISSING_ + kolaps underscore-a + trim
+Dijagnostika odvojeno od imena: UnresolvedTokenCount, ne pretraga teksta imena
+{date:iso} i {time:iso} za imena fajlova - bezbedni karakteri
+
+WPF i UI
+ObservableCollection + INotifyPropertyChanged umesto Items.Refresh()
+Mock podaci za preview bez pristupa Inventor objektu
+Partial success: ako jedan format ne uspe, nastavi sa sledecim
+Cancel dugme uvek enabled u XAML-u
+UI updates izmedju stavki - obavezan Dispatcher.Invoke pump
+finally cleanup: reset UI stanja i ScreenUpdating
+ShowInTaskbar=False + CenterOwner: Inventor dijalozi kao child prozori
+Environment-Aware UI: filtriraj formate po tipu aktivnog dokumenta
+Event-driven UI: zajednicki handler za slicne event-e
+Recent Folders: zajednicki za Settings i Run Export
+
+Manifest i deploy
+.addin manifest: case-sensitive XML
+Kanonsko ime: ExpertExport.Inventor.addin
+Bez FullClassName u legacy formatu
+Source control: .addin fajl mora biti u Git-u
+ProgramData za add-in: {commonappdata} u Inno Setup-u
+Registry i COM nisu obavezni za Inventor 2025+
+AppId GUID jedinstven po installer-u
+/SILENT/VERYSILENT za automatizovani deployment
+
+Inno Setup
+ArchitecturesInstallIn64BitMode je PRAVO ime direktive
+ArchitecturesInstallModeIn64Mode NE POSTOJI
+ArchitecturesAllowed=x64 je dovoljno za 64-bit instalaciju
+
+CI/CD
+softprops/action-gh-release@v3 - v1 i v2 su na penzionisanom Node runtime-u
+permissions: contents: write obavezno za release kreiranje
+Tag-ovi su immutable - nikada ne recikliraj ime
+Workflow koristi fajl sa tag commit-a
+Dinamicko pronalazenje alata
+$env:GITHUB_OUTPUT - komunikacija izmedju step-ova
+Artifact != Release asset
+workflow_dispatch - sigurnosna mrez a
+Workflow verziju cita iz tag-a
+
+SemVer i Git
+0.x.x za razvoj, 1.0.0 za trziste
+Verzija dokumenta != verzija proizvoda
+Changelog je obavezan za svaku verziju
+Conventional Commits: feat:, fix:, docs:, refactor:, chore:
+Annotated tag-ovi: uvek -a flag
+gh CLI - brzi od web UI-ja
+git rm --cached - ukloni iz tracking-a, cuvaj lokalno
+.gitignore za build output - ali .addin NE spada u build output
+
+PowerShell i dokumentacija
+Single-quote here-stringovi za C# kod
+UTF-8 bez BOM za .cs, .json, .md, .xml; sa BOM za .ps1
+Multiline here-string ne radi u interaktivnom terminalu
+Fenced blokovi NE u here-stringovima
+YAML razmaci: uvek 2 razmaka, nikada tabovi
+[xml] parser umesto regex-a za XML manipulaciju
+Environment.NewLine umesto literala "\r\n"
+
+Kvalitet i proces
+MVP iterativno: fajl po fajl, testiraj svaku iteraciju
+Konstante centralizovane
+Logovanje u %TEMP%
+catch sa logovanjem - nikada prazan catch
+Version tracking u imenu output fajlova
+Dokumentacija kao kod
+Spoljne tvrdnje se proveravaju, ne pamte
+Custom.cus ne kreirati rucno
+WPF null guard: svaki event handler mora imati null guard
+WPF ComboBox tema: Background se ignorise bez ControlTemplate
+PowerShell .NET: uvek apsolutne putanje
+Runtime identity: proveriti hash i putanju DLL-a
+Preview = export: deliti algoritam i rezervaciju
+Dijagnostika odvojeno: UnresolvedTokenCount i UsedDocumentFallback
+Razliciti konteksti: ResolveText za email bez document fallback-a
+Validnost + jedinstvenost: sanitizacija, rezervisana imena i kolizije
+Puna putanja: identitet dokumenta je FullName
+Atomicki upis: temp fajl + File.Replace/File.Move
+Lifecycle: deaktivacija odjavljuje event handler-e
+Status filter: cista, testabilna logika
+ZIP/email: samo _exportedFiles iz tekuce sesije
+Email: validacija pre Outlook COM kreiranja
+Escape: prvo cancel aktivne operacije, pa close
+Ispravan NuGet asset: ne kriti se NU1701
+--no-incremental: obavezno za finalnu build verifikaciju
+Testovi sireg obima: settings, DXF, email, status i path planiranje
+Postena matrica: razlikovati potvrdjeno, dokumentovano i netestirano
+Slojevi dokaza: static audit + build + tests + scan + module hash + runtime
+Backup manifesti: backup folderi sa .addin nikada ne ostaju u ApplicationPlugins
+Obfuskacija: stari obfuskatori se ne koriste bez dokaza
+Dokumentacija: mora da odgovara trenutnom release-u
+PowerShell: specificna imena promenljivih
+Artifakti: Distribution, Archive, scripts i documents odvojeno
+
+STATUS DOKUMENTA
+Dokument je uskladen sa poslednjim stabilnim release-om. Build, testovi i runtime provere su dokumentovani u odgovarajucim lekcijama.
+
+NAPOMENA O VERZIONISANJU
+Ovaj dokument belezi lekcije iz razvoja koji je krenuo sa pogresnim verzionisanjem (v1.0.0 umesto v0.1.0). Svi stari tag-ovi (v1.0.0 -> v1.1.0) su obrisani i zamenjeni sa ispravnim v0.1.0.
+Od sada se postuje SemVer:
+0.x.x = razvoj (proizvod jos nije na trzistu)
+1.0.0 = TEK kada je spreman za prve korisnike
+2.0.0 = breaking changes nakon launch-a
+
+NAPOMENA O NUMERACIJI
+Numeracija je kanonska i ne sme se menjati. Nove lekcije se dodaju na kraj (116+).
+
+LOKACIJA DOKUMENTA
+Ovaj fajl se nalazi na: D:\Projects\Autodesk\Add-in\documents\Lekcije.txt
+Van projekta (ExpertExport\) jer je globalni dokument koji se koristi i za druge Autodesk projekte.
+
+ZAHVALNOST
+Ova dokumentacija je nastala kroz iterativni razvoj sa AI asistentom. Svaka lekcija predstavlja stvarni problem resen u produkciji.
+
+199. IL-03 Flat Pattern DXF Export - API pattern
+Problem: Kako eksportovati flat pattern kao DXF bez gubitka geometrije?
+Resenje: Koristiti SheetMetalFeatures.FlatPattern() + DataIO.WriteDataToFile().
+Zasto: Ovaj pattern je testiran u IL-03 i radi pouzdano.
+
+200. VBA Batch PDF Export - folder traversal
+Problem: Kako proci kroz sve drawings u folderu i eksportovati ih?
+Resenje: Koristiti FileSystemObject + Document.SaveAs().
+Zasto: Ovaj pattern je testiran u VBA-DR-01 i radi pouzdano.
+
+201. VBA Status Filtering - iProperty access
+Problem: Kako filtrirati dokumente po statusu (Released, Pending)?
+Resenje: Koristiti PropertySets.Item("Design Tracking Properties").
+Zasto: Ovaj pattern je testiran u VBA Default*.ivb i radi pouzdano.
+
+202. IL-03 Edge Case - missing flat pattern
+Problem: Sta raditi ako document nema flat pattern?
+Resenje: Proveriti SheetMetalFeatures.FlatPattern() pre export-a.
+Zasto: Ovaj edge case je resen u IL-03.
+
+203. VBA-DR-01 Edge Case - multi-sheet drawings
+Problem: Kako eksportovati multi-sheet drawing kao PDF?
+Resenje: Iterirati kroz DrawingDocument.Sheets i eksportovati svaki sheet.
+Zasto: Ovaj edge case je resen u VBA-DR-01.
+
+204. VBA Default Edge Case - missing iProperties
+Problem: Sta raditi ako document nema trazeni iProperty?
+Resenje: Koristiti try/catch oko PropertySets.Item() i vratiti prazan string.
+Zasto: Ovaj edge case je resen u VBA Default*.ivb.
+
+205. IL-03 Filename Template - token resolution
+Problem: Kako rezolvovati tokene kao sto su {PartNumber}, {Revision}?
+Resenje: Koristiti regex + PropertySets lookup sa alias mapiranjem.
+Zasto: Ovaj pattern je testiran u IL-03 i radi pouzdano.
+
+206. VBA-DR-01 Progress Bar - UI feedback
+Problem: Kako prikazati progress tokom batch export-a?
+Resenje: Koristiti Dispatcher.Invoke pump na Background prioritetu u WPF.
+Zasto: Modernizacija VBA UserForm pattern-a za WPF.
+
+207. VBA Default Cancel Button - user abort
+Problem: Kako omoguciti korisniku da prekine batch export?
+Resenje: CancellationToken + finally cleanup za UI stanje i ScreenUpdating.
+Zasto: Modernizacija VBA DoEvents pattern-a za C# async/await.
+
+208. IL-03 Read-Only Files - error handling
+Problem: Sta raditi ako je output folder read-only?
+Resenje: Proveriti FileAttributes pre export-a i prikazati ljudski citljivu gresku.
+Zasto: Ovaj edge case je resen u IL-03.
+
+209. VBA-DR-01 Invalid Characters - filename sanitization
+Problem: Kako sanitizovati filename od nedozvoljenih karaktera?
+Resenje: Koristiti Path.GetInvalidFileNameChars() zamenu sa _.
+Zasto: Ovaj edge case je resen u VBA-DR-01.
+
+210. VBA Default Filename Collisions - unique names
+Problem: Sta raditi ako dva dokumenta imaju isti filename?
+Resenje: Dodati numeric suffix (_2, _3) ili {counter:000} token.
+Zasto: Ovaj edge case je resen u VBA Default*.ivb.
+
+Problem: Sta raditi ako dva dokumenta imaju isti filename?
+Resenje: Dodati numeric suffix (_2, _3) ili {counter:000} token.
+Zasto: Ovaj edge case je resen u VBA Default*.ivb.
+Validacija: Inventor 2022-2027
+
+211. Inventor Add-In tiho pada (Silent Load Failure)
+Problem: Add-In se u Add-Ins meniju automatski vraća na "Unloaded" bez poruke o grešci.
+Uzrok: Activate() ili Initialize() metoda baca izuzetak (exception) koji Inventor tiho hvata.
+Rešenje: Umotati Activate() u try-catch blok koji upisuje ex.ToString() u fajl u %TEMP% folderu. Event Viewer često ne beleži ove greške.
+
+212. Ribbon API ArgumentException (E_INVALIDARG)
+Problem: ribbon.RibbonTabs["ImeTaba"] ili tab.RibbonPanels["ImePanela"] baca ArgumentException umesto da vrati null.
+Uzrok: Inventor COM API ne podržava vraćanje null vrednosti za nepostojeće indekse.
+Rešenje: Uvek koristiti try-catch blok kada se pristupa tabovima ili panelima po imenu pre nego što se pozove .Add().
+
+213. Autodesk.Inventor.Interop lokalna referenca
+Problem: Build puca sa "The type or namespace name 'Inventor' could not be found".
+Uzrok: Autodesk.Inventor.Interop.dll nije u GAC-u i standardna rezolucija ne radi.
+Rešenje: Kopirati DLL iz C:\Program Files\Autodesk\Inventor 2027\Bin\Public Assemblies\ u lokalni lib/ folder projekta i dodati <HintPath>..\..\lib\Autodesk.Inventor.Interop.dll</HintPath> u .csproj.
+
+214. Inventor namespace konflikti (Path, File)
+Problem: CS0104 "ambiguous reference between 'Inventor.Path' and 'System.IO.Path'".
+Uzrok: Inventor interop assembly definiše svoje Path i File tipove.
+Rešenje: Uvek koristiti punu kvalifikaciju System.IO.Path i System.IO.File u kodu koji koristi using Inventor;.
+
+215. MSI Deploy čistoća
+Problem: Inventor se zbuni i ne učitava add-in ispravno.
+Uzrok: U deploy folderu (ApplicationPlugins) su se našli test DLL-ovi (xunit, Moq, TestPlatform).
+Rešenje: U MSI ili deploy skripti kopirati isključivo 6 glavnih DLL-ova (MainAddIn, UI, Core, ExportEngines, Verification, Delivery) i manifest.
+
+216. CommandTypeEnum i Microsoft.CSharp referenca
+Problem: CS0234 (CommandTypeEnum ne postoji u Inventor namespace-u) i CS0656 (Missing compiler required member za dynamic).
+Uzrok: COM Interop enumeracije se ne mapiraju u novijim .NET SDK-ovima, a dynamic zahteva CSharp RuntimeBinder.
+Rešenje: Koristiti (dynamic)46657 umesto CommandTypeEnum.kShapeEditCmdType i dodati <Reference Include='Microsoft.CSharp' /> u .csproj.
+
+217. Inventor 2027 ribbon indexer baca E_FAIL za nepostojeći tab/panel
+Problem: ribbon.RibbonTabs["ImeTaba"] baca E_FAIL (0x80004005) umesto ArgumentException ili null.
+Uzrok: Inventor 2027 COM API menja tip exception-a za nepostojeće indekse.
+Rešenje: try-catch oko lookup-a, pa .Add() ako ne postoji. Isto rešenje kao lekcija 165/212, ali sa novim tipom greške.
+
+218. ProgressBar.Value zahteva Mode=OneWay za read-only property
+Problem: WPF binding na ProgressBar.Value baca exception: "Two-way binding requires Path or Converter".
+Uzrok: ProgressBar.Value je read-only property, ali default Binding mode je TwoWay.
+Rešenje: Eksplicitno postaviti Mode=OneWay u XAML-u: <ProgressBar Value="{Binding Progress.Progress, Mode=OneWay}" />.
+
+219. MSI ponovo pokrenut ulazi u maintenance mode
+Problem: Pokretanje istog MSI-ja dva puta zaredom otvara maintenance dijalog umesto clean install.
+Uzrok: Windows Installer prepoznaje ProductCode i prelazi u repair/remove mod.
+Rešenje: Za svaki build generisati novi ProductCode="*" u WiX/MSI projektu + AllowSameVersionUpgrades="yes".
+
+220. SaveAsFileFormatEnum nedostupan sa EmbedInteropTypes
+Problem: CS0234 ili CS0117 pri korišćenju SaveAsFileFormatEnum u kodu sa EmbedInteropTypes=true.
+Uzrok: EmbedInteropTypes ne ugrađuje sve enum tipove iz COM assembly-ja.
+Rešenje: Koristiti reflection + Enum.Parse: var fmt = Enum.Parse(enumType, formatName); ili proslediti integer vrednost direktno.
+
+221. Inventor guta exception iz Activate i komandi
+Problem: Exception u Activate() ili OnExecute handler-u se ne prikazuje korisniku.
+Uzrok: Inventor host tiho hvata exception-e iz COM add-in-a.
+Rešenje: Koristiti System.Diagnostics.Trace + vidljiv MessageBox.Show() u catch bloku za dijagnostiku.
+
+222. using Inventor pravi ambiguity za Environment
+Problem: CS0104 "'Environment' is an ambiguous reference between 'Inventor.Environment' and 'System.Environment'".
+Uzrok: Inventor interop definiše svoj Environment tip (za radno okruženje).
+Rešenje: Koristiti punu kvalifikaciju System.Environment.NewLine umesto Environment.NewLine.
+
+223. TranslatorAddIn.SaveCopyAs zahteva TranslationContext
+Problem: Poziv TranslatorAddIn.SaveCopyAs bez konteksta pada sa "Could not convert argument 2 for call to SaveCopyAs".
+Resenje: Kreirati TranslationContext, postaviti Type na kFileBrowseIOMechanism i proslediti kontekst kao drugi argument.
+Zasto: Inventor COM signature zahteva eksplicitni TranslationContext za PDF/STEP/STL/DXF translator pozive.
+
+224. SheetMetalComponentDefinition.HasFlatPattern
+Problem: Detekcija flat patterna se bazirala na pogresnom API pozivu ili dokument tipu.
+Resenje: Koristiti SheetMetalComponentDefinition.HasFlatPattern na sheet-metal dokumentu.
+Zasto: Ovo je direktno i pouzdano API svojstvo za postojeci flat pattern.
+
+225. Drawing DXF ne zahteva flat pattern
+Problem: Validacija je bezuslovno zahtevala flat pattern, pa je DXF export iz Drawing dokumenta padao sa "Flat pattern does not exist".
+Resenje: DXF je uvek dostupan za Drawing; requireFlatPattern se primenjuje samo na sheet-metal dokumente.
+Zasto: Drawing DXF koristi drawing entities, ne sheet-metal flat pattern.
+
+226. Repair preko embedded MSI-a
+Problem: Repair sa /f {ProductCode} padao je sa 1603/1706 jer Windows Installer nije imao cached MSI paket.
+Resenje: Repair ponovo instalira embedded MSI komandom /i "{msiPath}" /qn /norestart.
+Zasto: Bootstrapper uvek ima svoj MSI i ne zavisi od Windows Installer cache-a.
+
+227. EXE ikona radi, MSI ikona je odložena
+Problem: WiX Icon/IconRef pokusaji su davali WIX0005/WIX0107 ili MSI bez Icon table.
+Resenje: Zadrzati probanu EE ikonu na bootstrapper EXE-u; MSI ikonu odloziti. ARPPRODUCTICON bez Icon table nije funkcionalna.
+Zasto: Validan MSI i EXE ikona su vazniji od nedovrsene MSI Icon table autoracije.
+
+KRAJ DOKUMENTA - Lekcije.txt - 2026-12-09 - 227 lekcija - iddj27510 (Jugoslav Ilic) - iddjiddj1@gmail.com

@@ -1,0 +1,28 @@
+EXPERT EXPORT - TELEMETRY RELEASE GATE
+Updated: 2026-12-16
+Current release: v0.6.0
+Status: PRODUCTION UPLOAD INACTIVE; FUTURE BACKEND GATE PENDING
+
+CURRENT STATE
+- Telemetry default: OFF.
+- Production telemetry upload: INACTIVE.
+- v0.6.0 does not transmit paths, filenames, iProperty values, geometry, dimensions or PII.
+- Local history and feedback packages are user-initiated and local-only.
+
+V0.6.0 DECISION
+Telemetry backend compliance is not a blocker for the current Free-only release because no production upload is active. The listing and privacy policy must continue to say that production upload is disabled.
+
+FUTURE BACKEND GATE
+Before enabling any production telemetry backend, all of the following are required:
+- Explicit opt-in and anonymous-only payload design.
+- Local inspection, export and deletion.
+- Documented retention and deletion process.
+- Real HTTPS endpoint and authenticated upload where appropriate.
+- Upload, retry, offline and deletion evidence.
+- Legal/privacy approval.
+- Runtime evidence on supported Inventor versions.
+- Security review and signing decision.
+
+DECISION
+Do not enable production telemetry or claim backend compliance until the future gate is complete.
+

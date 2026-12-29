@@ -1,0 +1,40 @@
+EXPERT EXPORT - FREE VS PRO PRODUCT DECISION
+Updated: 2026-12-16
+Status: FINAL COMMERCIAL MODEL FOR V1.0.0 - FREE + PRO SUBSCRIPTION
+
+CURRENT RELEASE
+- v0.6.0 is Free-only.
+- v1.0.0 is approved to launch with a Free tier and a Pro subscription.
+- Basic/Standard/Advanced remain persisted preferences, not licence tiers.
+
+FREE BASELINE
+- DXF and STEP export.
+- Manual export queue.
+- Structural and geometric verification as implemented.
+- Session summaries, naming, presets and BOM CSV.
+- Optional local session history.
+- Feedback and support bundles.
+- Privacy, accessibility, bug fixes and security updates.
+- Free remains genuinely usable without an Autodesk store entitlement or paid account.
+
+PRO V1.0.0 APPROVED SCOPE
+- Watch folder monitoring and automatic queue processing.
+- Scheduled export.
+- Advanced batch rules and automation profiles.
+- Delivery and packaging automation.
+- Priority support.
+
+IMPLEMENTATION RULE
+- Watch folder automation is implemented.
+- Scheduled export, advanced batch rules/automation profiles, delivery/packaging automation and the priority support workflow are approved v1.0.0 release scope and must be implemented, tested and documented before Pro is sold or submitted.
+- Do not gate any existing Free feature to create Pro value.
+- Autodesk App Store is the merchant and subscription authority for Pro.
+- The Entitlement API is the online source of truth for store subscriptions.
+- Manual RSA Pro licences remain supported for special cases and have priority over Autodesk status.
+- Pro monthly price, yearly price and trial remain TBD until Autodesk confirms the supported listing and price structure.
+
+RELEASE RULE
+- No Pro claim may be submitted until the approved Pro scope is implemented and tested.
+- No tag, GitHub release or Autodesk submission without explicit publisher approval.
+- V1_RELEASE_READY remains FALSE until all release gates are closed with evidence.
+

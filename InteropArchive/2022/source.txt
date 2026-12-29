@@ -1,0 +1,5 @@
+Inventor year: 2022
+Assembly version: 26.0.0.0
+SHA256: 459871831CA395FA4B1AE1182EADFEFAF20EF6135A87D9A2155E355595CD7671
+Source: official Autodesk Inventor 2022 installer
+Usage: build reference only; do not deploy with Expert Export.

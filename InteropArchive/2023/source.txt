@@ -1,0 +1,5 @@
+Inventor year: 2023
+Assembly version: 27.0.0.0
+SHA256: 594C84050C7A4FB809C58B54C40E274095D6A4E4F74D34E00CC6C4E49F11072B
+Source: https://github.com/bretleasure/Inventor.AddinTemplate
+Usage: build reference only; do not deploy with Expert Export.

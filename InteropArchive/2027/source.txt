@@ -1,0 +1,5 @@
+Inventor year: 2027
+Assembly version: 31.0.19200.0
+SHA256: 6561439B836826F48FFDEEF30E9C2E300280DF620763A9275D91113A933FE373
+Source: https://www.autodesk.com/support/technical/article/caas/tsarticles/ts/1r0objlzvLJeSDzxNV8b87.html
+Usage: build reference only; do not deploy with Expert Export.

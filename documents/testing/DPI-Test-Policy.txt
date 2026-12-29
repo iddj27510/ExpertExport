@@ -1,0 +1,42 @@
+EXPERT EXPORT - DPI TEST EXECUTION POLICY
+Updated: 2026-12-16
+Scope: Inventor 2027 runtime validation and future release candidates.
+
+CORE RULE
+DPI matrix testing is release-gate work, not work repeated after every change. Run the smallest test set that proves the current change during development, then run the complete matrix once on the final release-candidate build.
+
+DEVELOPMENT ITERATION
+- Build all target frameworks.
+- Unit tests.
+- CI static/source-only validation.
+- Publish and deploy when runtime behavior is affected.
+- Publish/deploy UI DLL SHA256 equality.
+- Targeted regression for the changed behavior.
+
+UI / LAYOUT / SMARTSIZING CHANGE
+- Run at least one targeted DPI smoke test; 150% is the default.
+- Add 200% for scaling-sensitive, minimum-window, column sizing, text trimming, wrapping, margins, padding or footer changes.
+- Fix failed or incomplete targeted runs before merge.
+
+FINAL RELEASE-CANDIDATE GATE
+Run once on the final candidate:
+- Build all TFMs and unit tests.
+- CI static/source-only validation.
+- Publish all TFMs and deploy Inventor 2027.
+- Publish/deploy DLL SHA256 equality.
+- SmartSizing 150%.
+- SmartSizing 200% after restarting Inventor at 200% scaling.
+- Summary automation.
+- Layout and WCAG regressions.
+- FullPrepare.
+- High Contrast visual sign-off.
+- Screen-reader sign-off.
+- Runtime-Test-Status.txt with actual hashes and results.
+- No staged binaries.
+
+INVALIDATION RULE
+A later UI, layout, SmartSizing, Summary, AutomationId, style, resource or rendering change invalidates the previous full matrix. Re-run the affected tests and the complete matrix on the new final candidate.
+
+BACKEND-ONLY CHANGE
+A backend-only change does not automatically invalidate the matrix when it cannot affect UI layout, rendering, automation or deployed UI binaries. Record the justification in Runtime-Test-Status.txt.
+

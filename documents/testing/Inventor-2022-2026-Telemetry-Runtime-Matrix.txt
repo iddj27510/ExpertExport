@@ -1,0 +1,101 @@
+CURRENT STATUS - 2026-12-13
+Status: Inventor 2027 current-HEAD evidence PASS; Inventor 2022-2026 NOT VERIFIED.
+
+EXPERT EXPORT INVENTOR 2022-2026 TELEMETRY RUNTIME MATRIX
+Status: PENDING - NO RUNTIME TESTS HAVE BEEN RECORDED
+Last updated: 2026-12-14
+
+ENVIRONMENTS
+- Windows 10 x64
+- Windows 11 x64
+- Windows 11 ARM64 where Inventor and the add-in package support it
+- Inventor 2022
+- Inventor 2023
+- Inventor 2024
+- Inventor 2025
+- Inventor 2026
+
+PRECONDITIONS
+- Clean VM or clean Windows user profile.
+- No previous Expert Export installation.
+- No production telemetry endpoint configured; use the reserved .invalid placeholder or an isolated test Worker.
+- Network capture available for verification.
+- Local queue folder available for inspection.
+
+TEST CASES
+T01 Clean install and first activation
+- Add-in activates without error.
+- Privacy default is OFF; explicit opt-in is required.
+- No crash when the endpoint is unavailable.
+
+T02 Main window and session
+- Open the add-in window.
+- One session is counted for the local day.
+- ui.window.main.open is counted.
+
+T03 Privacy window
+- Open Settings > Privacy.
+- ui.window.settings.open is counted.
+- Policy button is disabled until a policy URL is configured.
+
+T04 Disable telemetry
+- Disable telemetry.
+- Privacy setting persists as false.
+- Unsent local queue is cleared.
+- New commands are not collected.
+
+T05 Restart and persistence
+- Restart Inventor after disabling.
+- Telemetry remains OFF.
+- Re-enable and restart again.
+- Telemetry remains ON.
+
+T06 Offline queue
+- Disconnect network.
+- Use Collect, Export, Verify and Summary.
+- Daily JSON queue is created locally.
+- No crash or UI freeze occurs.
+
+T07 Retry and shutdown
+- Reconnect network with an isolated test endpoint.
+- Queue is retried.
+- Shutdown flush is attempted.
+- Successful batches are removed.
+
+T08 Payload inspection
+- Inspect queued JSON.
+- Confirm no machine_id, session_id, user_id, installation_id, IP address, paths, file names, document names, raw errors or per-event timestamps.
+- Confirm target_framework, Inventor product, OS version and architecture match the schema.
+
+T09 Workflow counters
+- Run Collect, Export, Verify, Summary and Preset workflows.
+- Confirm stable command, option, error and group counters are aggregated.
+
+T10 Upgrade and uninstall
+- Upgrade from the previous build.
+- Privacy choice is preserved.
+- Uninstall removes add-in binaries.
+- Document whether local telemetry and privacy files remain and how the user can delete them.
+
+RESULT COLUMNS
+Environment | T01 | T02 | T03 | T04 | T05 | T06 | T07 | T08 | T09 | T10 | Evidence | Notes
+
+CURRENT RESULT
+Inventor 2027 telemetry suite historical HEAD 0edb98b: PASS | 19/19 result IDs | Evidence=D:\projects\Autodesk\Add-in\artifacts\v0.2.0\runtime-evidence-20261213-172254\inventor-2027\2027-20261213-172257\suite-result.json
+Inventor 2022-2026 cells: PENDING.
+
+RELEASE RULE
+Do not treat dotnet build PASS as runtime proof. Record evidence for every supported Inventor version and Windows/architecture combination before closing the runtime gate.
+
+PACKAGE UPDATE - 2026-12-14
+HEAD=f3d34370dd49caa849622afe137fcc78c82bdffb
+EXE_SHA256=AF3F2C14E677C243DAF3968E4B7391D9C83FB846C1C8DC27ED9AEFCBE76D83CD
+MSI_SHA256=9241EA5F51377981F94B26FDB4339FFC2C2A6A6CE17EE36ED670B11BE08C062D
+Inventor 2022-2026: PENDING / NOT VERIFIED.
+
+CURRENT PACKAGE NOTE - 2026-12-14
+- Current source HEAD: 6acdfb1799279073524637ec7b7ef392a1b4eb04
+- Phase 6 UX/runtime on Inventor 2027: PASS for recorded tests.
+- Full telemetry runtime suite has not been rerun at 6acdfb1799279073524637ec7b7ef392a1b4eb04.
+- Inventor 2022-2026 and Windows 10 remain PENDING / NOT VERIFIED.
+

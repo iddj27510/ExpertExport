@@ -1,0 +1,36 @@
+EXPERT EXPORT - TELEMETRY ARCHITECTURE
+Updated: 2026-12-13
+
+EVENT FLOW
+1. Add-in lifecycle initializes TelemetryBootstrap.
+2. UI/workflow code records coded events through the collector.
+3. TelemetryService applies privacy settings and writes daily JSON to the local queue.
+4. TelemetryUploader may send queued data only when a real HTTPS endpoint is configured.
+5. Current endpoint is example.invalid; therefore backend upload is not active.
+6. telemetry-analyzer validates queue records and produces aggregate CSV/JSON/HTML/ZIP evidence.
+
+SOURCE MAP
+- TelemetryCodes.cs: stable command/error/message/option code constants.
+- TelemetryCollector.cs: in-memory event collection and duration/count semantics.
+- TelemetryDailyPayload.cs: daily aggregate payload contract.
+- TelemetryFileSystem.cs: queue paths and atomic file writes.
+- TelemetryJsonSerializer.cs: deterministic JSON serialization.
+- TelemetryOptions.cs / TelemetryOptionsFactory.cs: endpoint, enablement and metadata options.
+- TelemetryQueue.cs: queue write/read lifecycle.
+- TelemetryUploader.cs: HTTPS transport and retry boundary; production behavior unproven.
+- TelemetryBootstrap.cs / TelemetryServiceHost.cs: lifecycle integration.
+- PrivacySettings.cs / PrivacySettingsStore.cs: persisted enablement; current default true.
+- MainWindow.xaml / PrivacySettingsWindow.xaml: user controls and visible ON/OFF state.
+
+ANALYZER CONTRACT
+- Input: local queue JSON/JSONL only.
+- Output: summary.json, telemetry-daily.csv, telemetry-totals.csv, feedback.csv/jsonl, report.html, warnings.txt and analysis ZIP.
+- Invalid records must be zero for release evidence.
+- Accepted v0.1.0 evidence: valid=1, invalid=0.
+
+BACKEND CONTRACT
+- Worker validates schema, origin/access rules and aggregate payloads.
+- KV is the durable store; persistence and retention remain unverified.
+- Worker is deployed to KV and /health passes; client upload and KV persistence are not verified.
+- See architecture/TelemetryBackend.txt and planning/Telemetry-Release-Gate.txt.
+

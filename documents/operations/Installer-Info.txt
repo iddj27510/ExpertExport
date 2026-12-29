@@ -1,0 +1,40 @@
+EXPERT EXPORT - INSTALLER INFO
+Updated: 2026-12-16
+Current release: v0.7.0
+Signature state: NotSigned; Autodesk acceptance confirmed in APS Support request 36147.
+
+TECHNOLOGY
+- EXE bootstrapper: Inno Setup 6.
+- MSI: WiX 3.14.
+- Version is derived dynamically from project/release inputs.
+- Output guard prevents stale or misplaced installer artifacts.
+
+DEPLOYMENT
+- Folder: C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-<year>
+- Manifest: ExpertExport.Inventor.addin
+- Exactly one addin manifest must remain after install, upgrade, uninstall and restore.
+- Deployment hash check must match the target release.
+- Interop DLLs, stdole.dll and PDB files are excluded.
+
+V0.6.0 LIFECYCLE
+- MSI v0.5.0 baseline to v0.6.0 upgrade: PASS.
+- MSI repair: PASS.
+- MSI uninstall: PASS.
+- EXE fresh install: PASS.
+- EXE reinstall: PASS.
+- EXE uninstall: PASS.
+- Settings preserved across lifecycle operations: PASS.
+- Original deployment and settings restored: PASS.
+
+CURRENT HASHES
+- MSI: 021AC5B9DF1063B047D148106FF20F9F07A75DB2162924114573C4EA9C8E0F17
+- EXE: C8949224D86B829047951F70B350F9B97584F08D4275624D4475C54B6299C965
+
+KNOWN DEFERRED ITEMS
+- Authenticode signing is not completed; it is optional for the current Autodesk submission.
+- MSI icon table is deferred. Do not claim MSI icon support.
+- EXE icon is retained.
+
+SOURCE-ONLY POLICY
+Do not commit generated EXE, MSI, ZIP, DLL, PDB or interop artifacts.
+

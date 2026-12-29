@@ -1,0 +1,29 @@
+EXPERT EXPORT - AUTODESK PUBLISHER SUPPORT TELEMETRY INQUIRY
+Updated: 2026-12-13
+Status: DRAFT - PLACEHOLDERS MUST BE COMPLETED - NOT APPROVAL EVIDENCE
+
+SUBJECT
+Clarification on anonymous aggregate telemetry for an Inventor add-in
+
+DRAFT BODY
+Hello Autodesk Publisher Support,
+
+We are preparing an Inventor add-in that optionally collects anonymous aggregate usage events.
+The current implementation defaults telemetry to OFF, requires explicit opt-in, provides a persistent OFF control, and excludes file names, document names, model content, raw exceptions, stack traces and user/machine/session/installation identifiers.
+A Cloudflare Worker/KV service is deployed and its health endpoint passes. The desktop client upload remains inactive while privacy, retention and legal review are pending.
+
+Please confirm:
+1. Whether this telemetry design requires additional review or disclosure for Autodesk Inventor add-ins.
+2. Whether optional opt-in usage telemetry with a visible persistent OFF control is acceptable.
+3. Any required restrictions on data fields, retention or third-party hosting.
+4. Any required publisher identity or support-contact details.
+
+Publisher legal identity: [TBD]
+Product version: v1.0.0 [PLANNED]
+Privacy policy URL: [TBD]
+Support contact: [TBD]
+Technical contact: [TBD]
+
+INTERNAL NOTE
+This file is a draft inquiry only. It is not an Autodesk response, approval or release gate PASS.
+

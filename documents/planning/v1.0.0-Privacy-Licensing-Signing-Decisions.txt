@@ -1,0 +1,54 @@
+EXPERT EXPORT - V1.0.0 PRIVACY, LICENSING, SIGNING AND PACKAGING DECISIONS
+Updated: 2026-12-16
+Status: DECISION REGISTER - CURRENT DECISIONS AND OPEN ITEMS
+
+BOUNDARY
+- Published v0.6.0 assets remain immutable.
+- No v1.0.0 tag, release or store submission is authorized by this document.
+- Source-only policy remains in force.
+
+1. PRIVACY - DECIDED
+- v0.6.0 is local-first and does not upload telemetry to a production endpoint.
+- Telemetry default is OFF.
+- Public Privacy Policy is final and effective 2026-12-16.
+- Support and feedback packages are local and user-initiated.
+- Future telemetry requires a separate approved backend gate.
+
+2. LICENSING - DECIDED
+- v0.6.0 is Free-only.
+- Pro is not advertised and no paid activation lifecycle exists.
+- Basic/Standard/Advanced remain cosmetic persisted preferences.
+- Existing DXF, STEP, verification, summary, queue/watch, history, feedback and security updates remain Free.
+
+3. SIGNING - DECIDED
+- v0.6.0 EXE and MSI are NotSigned.
+- Autodesk confirmed unsigned installer acceptance in APS Support request 36147.
+- Signing is optional future work.
+- If signing is added, use a trusted certificate and timestamp; never commit credentials.
+
+4. PACKAGING AND DISTRIBUTION - DECIDED
+- EXE, MSI, release ZIP and Autodesk bundle are built and lifecycle-tested.
+- Current submission bundle is ready for manual Publisher Center review.
+- Autodesk submission is NOT PERFORMED.
+- Inventor 2022-2026 and Windows 10 runtime claims remain blocked until clean-VM evidence passes.
+
+5. RELEASE GATE
+Do not create a v1.0.0 tag or publication until:
+- Full VM-01..VM-18 compatibility evidence passes.
+- Manual DPI, High Contrast and screen-reader checks pass.
+- SQLite multi-process evidence passes.
+- Support documentation is complete.
+- The user explicitly confirms publication.
+
+6. DECISION LOG
+Decision                         Status     Evidence
+No-telemetry v0.6.0               APPROVED   Public Privacy Policy
+Proprietary native EULA           APPROVED   Public EULA
+Free-only v0.6.0                  APPROVED   Publisher decision 2026-12-16
+No paid gating                    APPROVED   Product decision
+Unsigned installers               APPROVED   APS Support request 36147
+Authenticode signing              DEFERRED   Optional future work
+Autodesk Marketplace channel      SELECTED   Listing and bundle prepared
+Inventor 2022-2026 support claim  BLOCKED    Clean-VM evidence required
+v1.0.0 publication               NOT AUTH   Explicit release confirmation required
+

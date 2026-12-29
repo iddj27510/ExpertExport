@@ -1,0 +1,42 @@
+EXPERT EXPORT - CI/CD ARCHITECTURE
+Updated: 2026-12-12
+Status: AS-BUILT / VERIFIED in v0.0.13
+
+CI WORKFLOW
+.github/workflows/ci.yml runs:
+- PowerShell static validation.
+- Source-only and secret validation.
+- Lock-file restore and NuGet vulnerability validation.
+- All-TFM Release build with warnings as errors.
+- Unit tests with TRX upload.
+
+CODEQL WORKFLOW
+.github/workflows/codeql.yml runs C# CodeQL on pushes, pull requests and weekly schedule.
+The repository is private and Code scanning is not enabled, so csharp.sarif is uploaded as the codeql-results Actions artifact.
+
+RELEASE WORKFLOW
+.github/workflows/release.yml runs on v* tags and:
+- Restores with lock files.
+- Runs security validation, build and tests.
+- Installs Inno Setup and WiX.
+- Publishes all three TFMs.
+- Builds EXE and MSI installers.
+- Creates the release ZIP without PDB/Interop/stdole files.
+- Creates SHA256SUMS.txt, EXPECTED.json and release notes.
+- Uploads assets to a GitHub release.
+
+MANUAL GATES
+GitHub-hosted runners do not have Autodesk Inventor. The following remain manual release gates:
+- Deterministic Cancel runtime test.
+- DXF geometry validation.
+- Preset import/export validation.
+- EXE/MSI/upgrade installer smoke on a machine with Inventor.
+
+INSTALLER VERSION POLICY
+Installer output names are derived from MyAppVersion in installer/ExpertExport.iss. CI fails if a hardcoded ExpertExport-Setup-X.Y.Z.exe/msi output name is found.
+
+OPTIONAL HARDENING
+- Authenticode signing via Windows signing certificate secrets.
+- SBOM generation.
+- Self-hosted Windows runner with Inventor for installer smoke.
+

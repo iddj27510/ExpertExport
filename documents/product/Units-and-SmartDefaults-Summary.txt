@@ -1,0 +1,10 @@
+EXPERT EXPORT - DOCUMENT UNITS AND SMART DEFAULTS SUMMARY
+Status: implemented; 144/144 tests, 21 Smart policy scenarios, real active Part, COM unit mapping and 24-candidate mm Collect PASS on Inventor 2027. Rows 19/20/22 and broader compatibility remain pending.
+
+Canonical requirements:
+D:\projects\Autodesk\Add-in\ExpertExport\documents\planning\Feedback-Units-SmartDefaults-Requirements-v1.0.0.md
+
+Test catalog:
+D:\projects\Autodesk\Add-in\ExpertExport\documents\testing\Test-Catalog-and-Expansion-Plan-v1.0.0.md
+
+This folder is a navigation/summary hub. Canonical documents are not copied here.

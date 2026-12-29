@@ -1,0 +1,60 @@
+CURRENT STATUS - 2026-12-13
+Status: IMPLEMENTED; accepted v0.1.0 collector evidence PASS.
+
+EXPERT EXPORT INVENTOR TELEMETRY RUNTIME EVIDENCE COLLECTOR
+Status: SOURCE-ONLY HELPER - DOES NOT REPLACE MANUAL UI TESTS
+Last updated: 2026-12-12
+
+PURPOSE
+Collects environment and add-in evidence from an Inventor test VM without copying document names, paths, queue JSON content, raw exceptions or user identifiers.
+
+OUTPUT
+- evidence.json
+- evidence.txt
+- optional analysis/report.html
+- optional analysis/summary.json
+- optional analysis/expert-export.zip
+
+USAGE
+powershell -NoProfile -ExecutionPolicy Bypass -File "D:\www\collect_inventor_telemetry_evidence.ps1"
+
+OPTIONS
+-SkipAnalyzer
+  Collects environment data without running the offline analyzer.
+
+-OutputRoot "D:\evidence\ExpertExport"
+  Changes the evidence output root.
+
+-ExpectedHead "<commit>"
+  Optional. Requires the repository HEAD to match a specific commit. When omitted, the actual HEAD is recorded without a strict equality check.
+
+WORKFLOW
+1. Start Inventor on a clean VM and complete the manual T01-T10 tests from documents/testing/Inventor-2022-2026-Telemetry-Runtime-Matrix.txt
+2. Keep Inventor open if process evidence is required.
+3. Run the collector.
+4. Review evidence.json and optional analyzer output.
+5. Attach the evidence directory to the matching runtime matrix row.
+6. Mark the matrix row PASS only after all manual test cases pass.
+
+PRIVACY
+The collector records only:
+- OS version, build and architecture.
+- Installed Inventor release keys and product versions.
+- Running Inventor process version and start time.
+- Expert Export manifest relative paths and DLL versions.
+- Whether privacy settings exist and whether telemetry is enabled.
+- Queue file count, byte count and oldest/newest write times.
+- Offline analyzer aggregate summary when requested.
+
+It does not record:
+- User name, machine name or IP address.
+- Full plugin paths containing the user profile.
+- Document names, project names, file paths or geometry.
+- Queue JSON content, free text or raw exception messages.
+
+LIMITATIONS
+- Evidence collection is not proof that UI workflows passed.
+- Build PASS is not runtime proof.
+- The collector does not deploy or contact production services.
+- The optional analyzer report is owner-only if it contains feedback; this collector points only to the telemetry queue.
+

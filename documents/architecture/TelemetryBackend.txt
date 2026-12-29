@@ -1,0 +1,59 @@
+CURRENT STATUS - 2026-12-13
+Status: DEPLOYED to Cloudflare Workers KV; health PASS; desktop client upload NOT ACTIVE.
+
+Expert Export telemetry backend and admin export
+
+Production Worker deployment verified on 2026-12-13. KV persistence and admin routes remain unverified.
+
+Public ingestion endpoints:
+- POST /v1/telemetry/daily
+- POST /v1/feedback
+- GET /health
+
+Admin endpoints:
+- GET /admin/telemetry?from=YYYY-MM-DD&to=YYYY-MM-DD
+- GET /admin/feedback?from=YYYY-MM-DD&to=YYYY-MM-DD
+- GET /admin/export?from=YYYY-MM-DD&to=YYYY-MM-DD
+
+Admin security:
+- Cloudflare Access JWT required.
+- Worker verifies RS256 signature, issuer, audience and expiry.
+- Admin routes return 503 until ACCESS_TEAM_DOMAIN and ACCESS_AUD are configured.
+- Invalid or missing JWT returns 401.
+- Admin responses use Cache-Control: no-store.
+
+Storage:
+- Private Cloudflare KV namespace binding TELEMETRY_BUCKET.
+- Telemetry key: telemetry/YYYY-MM-DD/<sha256>.json
+- Feedback key: feedback/YYYY/MM/DD/<uuid>.json
+
+Validation:
+- Strict allow-lists from the committed schemas.
+- No machine, user, installation, session or document identifiers.
+- No per-event timestamps or click order.
+- No raw exception text, stack traces, paths, file names or screenshots.
+- Feedback is user-initiated and may contain free text and optional contact.
+
+Tests:
+- Node.js 20+.
+- npm run check.
+- npm test.
+- Expected: 14 tests passed in sandbox.
+
+Retention plan:
+- Raw telemetry: 30 days.
+- Feedback text: 12 months.
+- Feedback diagnostics: 90 days, requiring a later scheduled cleanup job if adopted.
+- KV has no native object lifecycle rules; retention requires an approved scheduled cleanup job.
+
+Export workflow:
+- Admin API returns JSON.
+- The offline Python analyzer converts JSON/JSONL/ZIP into HTML, CSV, JSON and ZIP reports.
+- Exported feedback may contain contact details and must remain owner-only.
+
+Release blockers:
+- Production Worker health is verified; KV persistence and hosting-region approval remain open.
+- Publisher legal name, support email and policy URL not finalized.
+- Cloudflare Access application and Worker variables not configured.
+- No Autodesk approval or legal compliance guarantee is claimed.
+

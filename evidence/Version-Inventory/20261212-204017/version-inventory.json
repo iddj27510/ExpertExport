@@ -1,0 +1,115 @@
+﻿{
+    "timestamp_utc":  "2026-12-12T19:41:10.9930193Z",
+    "repo_head":  "2b7b43d03bc1fb3510f353c1e5f4937230267d89",
+    "target_version":  "0.1.0",
+    "file_count":  2220,
+    "inventory":  [
+                      {
+                          "file":  "installer\\ExpertExport.iss",
+                          "line":  10,
+                          "value":  "{#MyAppVersion}",
+                          "text":  "AppVersion={#MyAppVersion}"
+                      },
+                      {
+                          "file":  "installer\\wix\\ExpertExport.wxs",
+                          "line":  3,
+                          "value":  "0.1.0.0",
+                          "text":  "\u003cProduct Id=\"*\" Name=\"Expert Export 0.1.0\" Language=\"1033\" Version=\"0.1.0.0\" Manufacturer=\"iddj27510\" UpgradeCode=\"{2B7A6F4C-7E2D-4E4F-9D8A-8F0C6D5E7A91}\"\u003e"
+                      },
+                      {
+                          "file":  "installer\\wix\\ExpertExport.wxs",
+                          "line":  4,
+                          "value":  "500",
+                          "text":  "\u003cPackage InstallerVersion=\"500\" Compressed=\"yes\" InstallScope=\"perMachine\" Platform=\"x64\" /\u003e"
+                      },
+                      {
+                          "file":  "server\\telemetry-worker\\package.json",
+                          "line":  3,
+                          "value":  "0.1.0",
+                          "text":  "\"version\": \"0.1.0\","
+                      },
+                      {
+                          "file":  "src\\Common\\Core\\InventorExport.Core.csproj",
+                          "line":  9,
+                          "value":  "0.1.0",
+                          "text":  "\u003cVersion\u003e0.1.0\u003c/Version\u003e"
+                      },
+                      {
+                          "file":  "src\\Common\\Core\\InventorExport.Core.csproj",
+                          "line":  10,
+                          "value":  "0.1.0.0",
+                          "text":  "\u003cAssemblyVersion\u003e0.1.0.0\u003c/AssemblyVersion\u003e"
+                      },
+                      {
+                          "file":  "src\\Common\\Core\\InventorExport.Core.csproj",
+                          "line":  11,
+                          "value":  "0.1.0.0",
+                          "text":  "\u003cFileVersion\u003e0.1.0.0\u003c/FileVersion\u003e"
+                      },
+                      {
+                          "file":  "src\\Common\\UI\\InventorExport.UI.csproj",
+                          "line":  10,
+                          "value":  "0.1.0",
+                          "text":  "\u003cVersion\u003e0.1.0\u003c/Version\u003e"
+                      },
+                      {
+                          "file":  "src\\Common\\UI\\InventorExport.UI.csproj",
+                          "line":  11,
+                          "value":  "0.1.0.0",
+                          "text":  "\u003cAssemblyVersion\u003e0.1.0.0\u003c/AssemblyVersion\u003e"
+                      },
+                      {
+                          "file":  "src\\Common\\UI\\InventorExport.UI.csproj",
+                          "line":  12,
+                          "value":  "0.1.0.0",
+                          "text":  "\u003cFileVersion\u003e0.1.0.0\u003c/FileVersion\u003e"
+                      },
+                      {
+                          "file":  "src\\Features\\Engines\\InventorExport.Engines.csproj",
+                          "line":  9,
+                          "value":  "0.1.0",
+                          "text":  "\u003cVersion\u003e0.1.0\u003c/Version\u003e"
+                      },
+                      {
+                          "file":  "src\\Features\\Engines\\InventorExport.Engines.csproj",
+                          "line":  10,
+                          "value":  "0.1.0.0",
+                          "text":  "\u003cAssemblyVersion\u003e0.1.0.0\u003c/AssemblyVersion\u003e"
+                      },
+                      {
+                          "file":  "src\\Features\\Engines\\InventorExport.Engines.csproj",
+                          "line":  11,
+                          "value":  "0.1.0.0",
+                          "text":  "\u003cFileVersion\u003e0.1.0.0\u003c/FileVersion\u003e"
+                      },
+                      {
+                          "file":  "src\\MainAddIn\\AddInDefinition.cs",
+                          "line":  9,
+                          "value":  "0.1.0",
+                          "text":  "public const string Version = \"0.1.0\";"
+                      },
+                      {
+                          "file":  "src\\MainAddIn\\InventorExport.AddIn.csproj",
+                          "line":  11,
+                          "value":  "0.1.0",
+                          "text":  "\u003cVersion\u003e0.1.0\u003c/Version\u003e"
+                      },
+                      {
+                          "file":  "src\\MainAddIn\\InventorExport.AddIn.csproj",
+                          "line":  12,
+                          "value":  "0.1.0.0",
+                          "text":  "\u003cAssemblyVersion\u003e0.1.0.0\u003c/AssemblyVersion\u003e"
+                      },
+                      {
+                          "file":  "src\\MainAddIn\\InventorExport.AddIn.csproj",
+                          "line":  13,
+                          "value":  "0.1.0.0",
+                          "text":  "\u003cFileVersion\u003e0.1.0.0\u003c/FileVersion\u003e"
+                      }
+                  ],
+    "changed_files":  [
+
+                      ],
+    "result":  "PASS",
+    "notes":  "Read-only inventory. No version values were changed."
+}

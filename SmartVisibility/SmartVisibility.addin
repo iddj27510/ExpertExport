@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Addin Type="Standard">
+  <ClassId>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</ClassId>
+  <ClientId>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</ClientId>
+  <DisplayName>Smart Visibility Manager</DisplayName>
+  <Description>Manage component visibility in assemblies with Simple and Advanced modes.</Description>
+  <Assembly>SmartVisibility.dll</Assembly>
+  <LoadOnStartUp>1</LoadOnStartUp>
+  <Hidden>0</Hidden>
+  <SupportedSoftwareVersionGreaterThan>31.0</SupportedSoftwareVersionGreaterThan>
+</Addin>

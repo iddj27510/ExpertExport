@@ -1,0 +1,104 @@
+<html>
+<head>
+<meta content="text/html; charset=iso-8859-1" http-equiv="Content-Type" >
+<title>
+iLogic brewing-main drawing sample Readme
+</title>
+</head>
+<body bgcolor="#FFFFFF">
+<h3>
+iLogic brewing-main drawing sample
+</h3>
+<p>
+This sample demonstrates the iLogic managed assembly and drawing functions. The assembly functions have been in Inventor since the 2019 release.
+The drawing functions are new in the 2021 release.
+</p>
+<p>
+<b>Note:</b> It's recommended that you close all other documents before opening this sample. Rules in this sample can create and open a large number of drawings.
+It also contains buttons that run rules to save all documents and close all drawing documents. These are meant to run only on documents created by this sample.
+ You probably don't want these rules to run on your own files.
+ </p>
+<p>
+ The assembly is a model of a brewing system. It provides several options that allow you to select different configurations. 
+</p>
+<h4>This sample can:</h4>
+<ul>
+<li>Generate assembly configurations dynamically using iLogic Assembly functions</li>
+<li>Create a drawing with dimensions for the top assembly</li>
+<li>Create drawing files or sheets for assembly components</li>
+<li>Set dimension style and dimension color in drawing files</li>
+<li>Save all documents (see note above)</li>
+<li>Close all drawing documents (see note above)</li>
+</ul>
+
+<h4>To see the sample in action:</h4>
+<p>
+<ul>
+ <li>Activate the project : brewing-main.ipj</li>
+ <li>Open the top-level assembly : brewing-main.iam</li>
+ <li>Show the iLogic browser in the Inventor UI (using the Manage > iLogic > iLogic Browser command)</li>
+ <li>Click on the Forms tab</li>
+ <li>Launch the Configure form</li>
+ <li>Make changes to parameters, then click the Apply button to update the model</li>
+</ul>
+</p>
+<p>
+ If the Update Assembly Drawing option is checked, an assembly drawing will be opened and updated with the changes you make. 
+ The drawing contains a rule that will add dimensions when the corresponding components are added to the assembly.
+</p>
+
+<div>
+<p>The form looks like this:</p
+<br>
+<img src= "Tab1.jpg" alt="Form tab 1" width=800/> 
+<img src= "Tab2.jpg" alt="Form tab 2" width=800/> 
+<h4>Driving parameters shown in the form: </h4>
+<table border="1" width="200">
+<tr><td width="100%">
+1. Tiers 
+</td></tr>
+<tr><td width="100%">
+2. kettleSize
+</td></tr>
+<tr><td width="100%">
+3. burnerType
+</td></tr>
+<tr><td width="100%">
+4. boilOverTrays
+</td></tr>
+<tr><td width="100%">
+5. casters
+</td></tr>
+<tr><td width="100%">
+6. UpdateAssemblyDrawing
+</td></tr>
+</table>
+</div>
+
+
+<div>
+<h4>Rules in the sample:</h4>
+<p>
+The assembly contains rules to configure both the assembly and the drawing. The rules to configure the assembly occur first in the list, 
+and they run before the drawing rules. First the assembly is updated, then the drawing.
+</p>
+<p>
+The assembly rules configure the different elements of the brewing system: frame, kettles, burners, feet, pumps, and boil-over tray. 
+They use managed assembly functions on the <a href="https://help.autodesk.com/view/INVNTOR/2021/ENU/?guid=9dbaab78-ec2c-007b-486f-0edd27aeb720">ThisAssembly</a> object.
+<p>
+The iLogic managed assembly functions don't provide a way to customize components.
+The MakeFrameAndKettles rule gets around this limitation by using custom code (in the TubeMember function) to create tube part files with different lengths. 
+Each member file is a customized copy of a factory file.
+</p>
+</p>
+<p>
+The AssemblyDrawing rule opens and configures the main drawing, which shows the assembly. It runs the CreateDimensions rule in the drawing document.
+The CreateDimensions rule uses managed drawing functions through the <a href="https://help.autodesk.com/view/INVNTOR/2021/ENU/?guid=f22a0d38-c6e2-326c-3835-e5eb4e424350">ThisDrawing</a> object.
+</p>
+<p>
+Some of the assembly rules use a class named ActiveDocumentFixer. This is a workaround for a specific problem :
+the drawing cannot be the active document while patterns are being modified (INVGEN-50563). The workaround is to activate the assembly instead. This problem is present only in the Inventor 2022 RTM release, so the code includes a version check.
+</p>
+</div>
+
+</body>

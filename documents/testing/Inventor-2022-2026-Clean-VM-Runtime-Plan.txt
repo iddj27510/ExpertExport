@@ -1,0 +1,71 @@
+EXPERT EXPORT - INVENTOR 2022-2027 CLEAN-VM RUNTIME PLAN
+Updated: 2026-12-16
+Current source HEAD: aced3b3c56e76d6f4d2590daa531e4747d2c7343
+Status: HARNESS AND EVIDENCE KIT READY; EXECUTION BLOCKED BY AVAILABLE ENVIRONMENT
+
+PURPOSE
+Record installed-version runtime evidence for Inventor 2022-2027 and Windows 10/11. Multi-target build success is not runtime compatibility proof.
+
+CURRENT MATRIX
+Inventor 2022 | net48 | build PASS | runtime NOT VERIFIED
+Inventor 2023 | net48 | build PASS | runtime NOT VERIFIED
+Inventor 2024 | net48 | build PASS | runtime NOT VERIFIED
+Inventor 2025 | net8.0-windows | build PASS | runtime NOT VERIFIED
+Inventor 2026 | net8.0-windows | build PASS | runtime NOT VERIFIED
+Inventor 2027 | net10.0-windows | build PASS | runtime VERIFIED for recorded tests only
+Windows 10 | runtime NOT VERIFIED
+Windows 11 | Inventor 2027 recorded runtime PASS
+
+VM PREREQUISITES
+- Clean OS snapshot with one Inventor version and no previous Expert Export deployment.
+- Administrator access and a local test account.
+- Source checkout at the recorded commit; record git rev-parse HEAD.
+- Build the mapped TFM with no new warnings.
+- Record deployed binary SHA256 and installer SHA256.
+- Use one visible Inventor instance.
+- Use a known sheet-metal fixture with 24 candidates and at least two Model States.
+- Set %TEMP%\ExpertExport_TestExportDelayMs.txt to 1000 only for deterministic cancel; remove or restore it afterwards.
+- Snapshot the VM and back up the original deployment before installation.
+
+MANDATORY TEST CASES
+VM-01 Clean install: one ExpertExport.Inventor.addin manifest; deployment hash matches.
+VM-02 Add-in discovery: ribbon and owned WPF window open in the expected Inventor version.
+VM-03 Collect: candidates=24 and issues=0 on the known-good fixture.
+VM-04 Single DXF export: success=1, skipped=0, failed=0; output exists.
+VM-05 Structural Verify: PASS; SHA256 and LastWriteTimeUtc remain stable.
+VM-06 DXF layers: requested outer/interior names exist in the LAYER table and code 8 references.
+VM-07 Model State: requested state active before export; prior state restored afterwards.
+VM-08 iProperty tokens: {prop:PartNumber}_{custom:ExpertExportTest} resolves to the expected filename.
+VM-09 Naming Preview: preview and export use the same naming plan.
+VM-10 Presets: Save/Apply/Delete pass; source model is unchanged.
+VM-11 Deterministic Cancel: selected=24, success=0, skipped=24, failed=0 and zero output files.
+VM-12 Failure cleanup: no temporary or partial output remains after a forced failure.
+VM-13 DPI/layout smoke: 100 percent plus targeted 150 or 200 percent per DPI policy.
+VM-14 Summary: counts and output list match the log; Copy and Save work.
+VM-15 Upgrade: no duplicate manifests; deployment hash matches the target.
+VM-16 Repair: repair succeeds and does not modify the source model.
+VM-17 Uninstall: deployment is removed and Inventor opens without add-in errors.
+VM-18 Restore: original deployment is restored and its hash matches the backup.
+
+EXECUTION
+1. Run scripts/ExpertExport-V1-QA-Evidence-v06-20261216-024000.ps1 on the release-candidate source.
+2. On each clean VM, run scripts/ExpertExport-Runtime-Matrix-Runner-20261216-201000.ps1 with the mapped year, executable, payload, fixture and evidence root.
+3. Complete every mandatory VM-01..VM-18 case and record it in Compatibility-Evidence-<year>.json.
+4. Copy all evidence folders to one machine.
+5. Run scripts/ExpertExport-V1-Compatibility-Aggregate-v06-20261216-024000.ps1 -RequireFullMatrix.
+
+EVIDENCE RECORD
+One row per Inventor version:
+Version | OS build | Inventor build | Source commit | TFM | Deploy SHA256 | Installer SHA256 | Install | Export | Layers | Model State | Tokens | Cancel | Upgrade/Repair/Uninstall | Final status
+
+PROMOTION RULE
+A version may be marked VERIFIED only when the evidence record contains the source commit, Inventor build, deployed hashes and PASS for every mandatory case. Partial results remain PARTIAL / NOT VERIFIED for general support claims.
+
+REPORTING
+Every PowerShell test ends with a complete clipboard report. If Set-Clipboard is unavailable, report CLIPBOARD: UNAVAILABLE.
+
+
+VM_PLAN_UPDATE_20261216
+The v08 external VM kit now bundles repo subset, all TFM payloads, fixtures, installers and QA evidence.
+Kit ZIP SHA256: 6365DBD0F27940F0BFB254DE780AB71A1C711164CD68313F2A4C58F23A5E83CB.
+Run the automated collector, complete manual sign-off, then refresh and aggregate.

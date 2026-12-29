@@ -1,0 +1,13 @@
+VERSION 1.0
+BEGIN PROJECT "MITSI_Switch_20Mold_2Eiam"
+STUDY "Switch_20Mold_5FCover_5FMP_2Eipt_mwindow" switch_20mold_5fcover_5fmp_2eipt_mwindow.sdy
+STUDY "Switch_20Mold_5FCover_5FMP_2Eipt_fill" switch_20mold_5fcover_5fmp_2eipt_fill.sdy
+STUDY "Switch_20Mold_5FShell_5FMP_2Eipt_mwindow" switch_20mold_5fshell_5fmp_2eipt_mwindow.sdy
+STUDY "Switch_20Mold_5FShell_5FMP_2Eipt_fill" switch_20mold_5fshell_5fmp_2eipt_fill.sdy
+STUDY "Switch_20Mold_2Eiam_mwindow" switch_20mold_2eiam_mwindow.sdy
+STUDY "Switch_20Mold_2Eiam_fill" switch_20mold_2eiam_fill.sdy
+STUDY "Switch_20Mold_2Eiam_shrink" switch_20mold_2eiam_shrink.sdy
+END PROJECT
+ORGANIZE 0
+BEGIN PROPERTIES
+END PROPERTIES

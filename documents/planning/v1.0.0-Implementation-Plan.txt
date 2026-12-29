@@ -1,0 +1,93 @@
+HISTORICAL IMPLEMENTATION PLAN. Superseded by documents/planning/v1.0.0-Roadmap.md and documents/testing/V1.0.0-QA-and-Compatibility-Status.md.
+
+HISTORICAL PLAN - SUPERSEDED BY documents/planning/v1.0.0-Roadmap.md
+
+EXPERT EXPORT - V1.0.0 IMPLEMENTATION PLAN
+Updated: 2026-12-15
+Status: ACTIVE; INCREMENTAL; NO TAG OR RELEASE AUTHORIZED
+
+VERSION STRATEGY
+- v0.3.1: current free release candidate; not tagged.
+- v0.4.0: Free/Pro feature catalog and offline entitlement foundation; no billing; no existing feature gated.
+- v0.5.0: local session history, first Pro capability.
+- v0.6.0: batch queue and watch folder automation.
+- v0.7.0: additional export formats and format capabilities.
+- v0.8.0: repair engine and advanced verification.
+- v0.9.0: team integrations and delivery/packaging.
+- v1.0.0: complete Marketplace release after all release gates pass.
+
+MILESTONE 0 - PRODUCT AND LEGAL FOUNDATION
+- Record Free/Pro product decision.
+- Record freeware plus future subscription model.
+- Keep v0.3.1 free with optional external donations.
+- Prepare submission staging and SHA256 manifest.
+- Obtain Autodesk unsigned acceptance.
+- Confirm effective date and final publisher approval.
+
+MILESTONE 1 - V0.4.0 ENTITLEMENT FOUNDATION
+- Add Feature and Edition enums.
+- Add a deterministic FeatureCatalog.
+- Add an offline EntitlementService with fail-safe Free behavior.
+- Add tests for Free, Pro, expired Pro, unknown features and UserLevel independence.
+- Do not add billing, network calls or UI paywalls.
+- Do not gate any existing v0.3.1 feature.
+
+MILESTONE 2 - V0.5.0 LOCAL HISTORY
+- Design local-only session history schema.
+- Add retention, delete and export controls.
+- Add Pro entitlement checks only after licence behavior is proven.
+- Add unit and Inventor 2027 runtime tests.
+
+MILESTONE 3 - V0.6.0 QUEUE / WATCH FOLDER
+- Design persistent job queue and crash recovery.
+- Add scheduling and watch-folder behavior.
+- Add cancellation, retry and concurrency limits.
+- Add failure and recovery tests.
+
+MILESTONE 4 - V0.7.0 ADDITIONAL FORMATS
+- Add format capability metadata.
+- Implement one format at a time with structural verification.
+- Keep DXF as the stable free core.
+- Add per-format runtime evidence.
+
+MILESTONE 5 - V0.8.0 REPAIR / ADVANCED VERIFY
+- Add read-only diagnostics before any repair behavior.
+- Require explicit user confirmation for repairs.
+- Add backup and rollback behavior.
+- Add geometric and BOM validation evidence.
+
+MILESTONE 6 - V0.9.0 INTEGRATIONS / DELIVERY
+- Add team preset sharing and project overrides.
+- Add delivery adapters one at a time.
+- Keep credentials out of source and logs.
+- Add security and failure-path tests.
+
+V1.0.0 RELEASE GATE
+- All planned v1.0.0 features implemented and tested.
+- Inventor 2022-2027 and Windows 10/11 claims match recorded evidence.
+- Clean-VM installer lifecycle and runtime evidence complete.
+- Autodesk unsigned acceptance or trusted signing complete.
+- EULA, Privacy Policy, effective date and subscription terms approved by publisher.
+- Marketplace listing and assets final.
+- Explicit publisher approval for tag, release and submission.
+
+WORK RULES
+- One milestone at a time.
+- Back up before destructive changes.
+- Keep repository private and source-only.
+- No binaries, build output or secrets in Git.
+- No tag, release, publish or submit without explicit confirmation.
+
+CURRENT DEVELOPMENT STATUS - PHASE 4 EXPORT SCOPE - 2026-12-16
+
+Status: PASS and committed locally.
+Commit: 096818a163b1f5862ee000b3ee44ab57c73485c3 (not pushed).
+Validation: 245/245 unit tests; Release build 0 warnings/0 errors; Inventor 2027 UI runtime PASS with 7 exported, 0 skipped, 0 failed and 7 unique DXF files; CI static, security, staged-diff and documentation gates PASS.
+Delivered: EveryOccurrence scope apply, occurrence-aware filename tokens {occ:Path}, {occ:Name}, {qty}, {scope:Root}, BOM CSV/JSON reports, scope/source-folder/material summary groups, retry-failed validation, pause/resume, deterministic runtime delay, safe visible reopen for invisible Inventor documents, and an accessible SessionSummary UI Automation name binding.
+Evidence: D:\www\ExpertExport-ExportScopeUiRuntimePhase4-20261215-175234
+Product constraints: v1.0.0 remains free-only, local and offline. No paid service, cloud backend, AI API, additional Inventor license, mandatory account, telemetry or publishing cost is introduced. No signing certificate is purchased and nothing is published.
+Next: v1.0 format expansion and the Inventor/Windows compatibility matrix. Older Inventor versions remain unverified for Phase 4 until their runtime gates pass.
+PHASE 4 COMPLETION AND NEXT GATE - 2026-12-16
+
+Phase 4 export scope, occurrence naming, BOM reporting and batch controls are complete and committed as 096818a163b1f5862ee000b3ee44ab57c73485c3. The next implementation gate is v1.0 format expansion, followed by Inventor/Windows compatibility validation. Phase 4 is proven only on Inventor 2027; do not claim older-version support until the corresponding clean-VM runtime matrix passes.
+

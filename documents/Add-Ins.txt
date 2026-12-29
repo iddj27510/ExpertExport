@@ -1,0 +1,901 @@
+MASTER PLAYBOOK ZA RAZVOJ AUTODESK INVENTOR ADD-IN-OVA
+
+Version: 3.14
+Updated: 2026-12-29T07:02:07Z
+Scope: opšta pravila za sve Autodesk Inventor add-in-ove, uz Expert Export product-specific appendix i aktuelni development status.
+Product-specific documents zadržavaju vlastite domene:
+- Release-Info.txt: trenutni release, assets i hash-evi
+- Scope-Policy-20261228.json: odobrena product/scope politika i edition granica
+- Runtime-Test-Status.txt: runtime evidence
+- Interop-Matrix.txt: TFM i Inventor mapping
+- Installer-Info.txt: ponašanje instalatera
+- Lekcije.txt: empirijske lekcije
+- Privacy-Policy.txt i Data-Handling.txt: privatnost i čuvanje podataka
+- Expert Export product-specific vrednosti se vode u documents/product/ i documents/testing/; njihov aktuelni evidence ima prioritet u svom domenu.
+
+Ako se dokumenti razlikuju, aktuelni evidence u nadležnom domainu ima prioritet.
+
+CURRENT EXPERT EXPORT STATUS - 2026-12-29 - CLEAN HEAD BASELINE AND R8 UI REFRESH
+- Release state: EXISTING v0.8.16 TAG / CLEAN_HEAD_BASELINE_VERIFIED / UI_R8_BUILD_TEST_PUBLISH_DEPLOY_PASS_RUNTIME_PENDING / SOURCE_DIRTY_PRESERVED / NOT_PUBLISHED.
+- CURRENT_HEAD: 162135791ea6ce0676ec62bbf26dd3729ed6b174; CURRENT_BRANCH: fix/sbom-raw-nupkg-hash-20261228_231125; DOCUMENTED_SOURCE_HEAD: 162135791ea6ce0676ec62bbf26dd3729ed6b174.
+- CURRENT_TAG=v0.8.16; TAGGED_SOURCE_COMMIT=c2f88be94f74e29e0c799701d3cc2c9d86f30a80; PUBLISHED_RELEASE=v0.8.15 GitHub prerelease (historical).
+- WORKTREE=DIRTY; DIRTY_TOTAL=41; SOURCE_DIRTY_PRESERVED=true; GIT_DIFF_CHECK=PASS.
+- BASELINE_CLEAN_HEAD_BUILD_TEST=PASS; evidence=D:\www\ExpertExport-CleanHeadRebuild-20261229_001300.
+- BASELINE_CLEAN_HEAD_ENGINE_FULL=PASS | 1017/1017; BASELINE_CLEAN_HEAD_UI_FULL=PASS | 192 passed + 7 not executed, 199 total.
+- BASELINE_CLEAN_HEAD_REQUIRED_V1=PASS | Engine 1016/1016; UI 180/180; 0 failed; 0 notExecuted.
+- BASELINE_INVENTOR_2027_CLEAN_HEAD_RUNTIME=PASS; evidence=D:\www\ExpertExport-Inventor2027CleanHeadRuntime-20261229_001502.
+- BASELINE_RUNTIME_WRAPPER_VALIDATION=FAIL_MARKER_MISMATCH_CONFIRMED | child RESULT=PASS; saved-evidence acceptance PASS.
+- BASELINE_PLUGIN_ROLLBACK=PASS; BASELINE_CURRENT_PLUGIN_ORIGINAL_HASH=PASS; TEMPORARY_RUNTIME_PLUGIN=TEMPORARY_ONLY_ROLLED_BACK.
+- INVENTOR_2022_2026_RUNTIME=IMPLEMENTED_NOT_RUNTIME_VERIFIED; WINDOWS_10_RUNTIME=OUT_OF_TARGET; VAULT_RUNTIME=OPEN.
+- UI_R8_WORKTREE=D:\www\ExpertExport-UI-Worktree-AutoCollectAlwaysOn-20261229_064809; UI_R8_BRANCH=ui/auto-collect-always-on-20261229_064809; UI_R8_HEAD=fdbb992d5dab4c50b7b5c1f3a23c94770f9321b6.
+- UI_R8_WORKTREE_STATUS=DIRTY_PRESERVED | expected_paths=48; UI_R8_EVIDENCE=D:\www\ExpertExport-WindowsUiRefresh-WCAG-20261229_065125.
+- UI_R8_BUILD=PASS; UI_R8_ENGINE_TESTS=PASS | 1022/1022; UI_R8_UI_REQUIRED_TESTS=PASS | 185/185; UI_R8_WCAG_AA_TESTS=PASS | 9/9; UI_R8_UI_AUTOMATION_TESTS=PASS | 14/14; UI_R8_PUBLISH=PASS.
+- UI_R8_MESSAGEBOX_COUNT=0; UI_R8_QUICK_SETTINGS_RIBBON=PASS; UI_R8_QUICK_EXPORT_ZERODOC=PASS; UI_R8_AUTO_COLLECT=ALWAYS_ON | checkbox removed | manual Collect retained.
+- UI_R8_RUNTIME=PENDING_NOT_RUN; INVENTOR_RUNTIME=PENDING_NOT_RUN | scope=R8 UI refresh; INSTALLER_BUILD=PENDING_NOT_RUN.
+- UI_R8_DEPLOY=PASS | target=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027; backup=D:\www\ExpertExport-PluginBackup-20261229_065326.
+- UI_R8_DEPLOY_MAINADDIN_SHA256=47628761079dec1c980caa4feb7771e00b124d82ae404c81d64971d1b89f6774; UI_R8_DEPLOY_CORE_SHA256=22f630b9288f51d953b5971acce2b695770fae32db78d94e8e29738b8a665e43.
+- UI_R8_DEPLOY_UI_SHA256=f75429d224d46b04c186af30e0e7581455ff3b944ade407e4c522f51d34bb54c; UI_R8_DEPLOY_ENGINES_SHA256=d45a574de7d1e5f52abd8cbf26ceb4aeceb480a96cfbee9fad8a1a26de50d2c0.
+- UI_R8_DELIVERY_ZIP=D:\www\ExpertExport-UiExperience-QuickSettings-Compact-AutoCollectAlwaysOn-Delivery-20261229_064809.zip; SHA256=df0abcf9b94aac17621be5aea3aed87def01437147dc2fddb3aa6a120dfa2657.
+- UI_R8_PATCH_SHA256=82baee8d28592dd98ab14f3137aba4e5c16033259625a34a03d259763a1e0870.
+- SEC13_RECOVERY_TEST=N/A_UNSIGNED_FREE_RELEASE; SEC13_ROTATION_POLICY=N/A_UNSIGNED_FREE_RELEASE.
+- SIGNING_POLICY=UNSIGNED_PUBLIC; PRODUCTION_SIGNING_READINESS=BLOCKED_NOT_REQUIRED_FOR_UNSIGNED_RELEASE; PAID_SERVICES=NONE.
+- SECRETS_SCAN=PENDING_RELEASE_GATE; SBOM_HASH_EVIDENCE=PENDING_RELEASE_GATE; VIRUSTOTAL=OPEN; SMARTSCREEN=OPEN; LEGAL_REVIEW=OPEN; FORMAL_CLOSURE_SEC01_SEC03=OPEN.
+- SECURITY_AUDIT=DRAFT_NOT_PASS; PRODUCTION_READINESS=FAIL_OPEN_GATES; RELEASE_CONSISTENCY=FAIL_OPEN_GATES; MARKETPLACE_ACTION=NONE.
+- UI pravilo: konzistentni WPF prozori, bez MessageBox poruka, WCAG AA; ne menjati bindinge, commande, automation ID-eve/names, event handlere ni export ponašanje.
+- COMMIT=NONE; PUSH=NONE; TAG=NONE; RELEASE=NONE; PERMANENT_DEPLOY=PASS | R8 local deploy; INSTALLER_BUILD=PENDING_NOT_RUN; MARKETPLACE_ACTION=NONE.
+- Ovaj status ima prioritet nad starijim current tvrdnjama. Istorijske sekcije ostaju istorijski dokaz; aktuelni evidence u nadležnom domainu je kanonski.
+
+
+HISTORICAL EXPERT EXPORT STATUS - 2026-12-28 - V1.93 SOURCE TRUTH AND OPEN GATES
+- Release state: v0.8.16 tag postoji; postojeći v0.8.16 assets su istorijski. Aktuelni source na bcc24b4 i dirty worktree nisu publishovani, tagovani ni release-ovani.
+- CURRENT_HEAD: bcc24b4dbb12cd35356d93a76a664740bd3ad946; CURRENT_BRANCH: fix/handover-cleanup-20261228_181110.
+- WORKTREE=DIRTY; DIRTY_TOTAL=34; DIRTY_TRACKED=30; UNTRACKED_FILES=4; GIT_DIFF_CHECK=PASS.
+- Relevant commits: REMEDIATION_COMMIT=3c202e3faead80b82c5b159d736c709f2ad94311; FOLLOWUP_COMMIT=714c9612cabd0b035df3fd3c180bc98a45bef786; TEST_SUITE_IMPROVEMENT_COMMIT=ba5a7d6ed4ea6755774acb4020017c4f370a87d3; DOCS_COMMIT=bcc24b4dbb12cd35356d93a76a664740bd3ad946.
+- Odobrena je Option A: Free ima svu implementiranu core export funkcionalnost bez vremenskih, export-count, format, account ili activation limita.
+- Paid V1 je 45 USD jednokratno, bez subscriptiona, i zadržava samo ProAutomation: persistent queue, CLI submit/status/cancel i ZIP delivery.
+- CORE_PLUS=PLANNED_UNAPPROVED; nema runtime FeatureCatalog ekspozicije ni shipping behaviour-a bez odluke vlasnika.
+- Inventor Professional 2027 je primarni target; Inventor 2022+ je podržani target range; runtime se dokazuje odvojeno po verziji.
+- Windows 11 Home x64 je primarni OS; Windows 10 je OUT OF TARGET.
+- Basic anonymous telemetry samo iz legalno odobrene allowliste; advanced telemetry explicit opt-in; network delivery DISABLED.
+- Vault Client Basic je supported detection target; core export ne zavisi od Vault-a; Vault integracija je Later premium.
+- BUILD=PASS_DIRTY_WORKTREE; FULL_TESTS=PASS_DIRTY_WORKTREE; Engine 1019/1019; UI 195 passed, 7 skipped, 202 total; Required V1 Engine 1016/1016 i UI 180/180.
+- CLEAN_HEAD_BUILD_TEST=PENDING_CLEAN_HEAD; Windows Steps 1-3 nisu završene.
+- REQUIRED_V1_CLASSIFICATION=PENDING_UPDATE; classification files=113; V1_REQUIRED=98; Support=2; Later=7; Performance=3; InventorRuntime=2; UIAutomation=2; validator=PENDING.
+- INVENTOR_2027_FULL_EXPORT_RUNTIME=PASS | scope=DIRTY_WORKTREE | evidence=D:\www\ExpertExport-Phase6-Runtime-20261228-202730-107.
+- INVENTOR_2027_CLEAN_HEAD_RUNTIME=PENDING.
+- COMPATIBILITY_FORMULATION=Kompatibilnost sa Inventor 2022-2026 i Windows 10 implementirana je prema dostupnim API-jima i build targetima, ali ti ciljevi nisu runtime-testirani. Runtime provera je izvršena samo na Inventor 2027 i Windows 11 Home.
+- INVENTOR_2022_2026_RUNTIME=IMPLEMENTED_NOT_RUNTIME_VERIFIED.
+- WINDOWS_10_RUNTIME=OUT_OF_TARGET.
+- VAULT_RUNTIME=PENDING.
+- SECRETS_HYGIENE=PENDING; PRIVATE_KEY_EXPORT=UNKNOWN; SBOM_REGENERATION=PENDING; ARTIFACT_HASH_EVIDENCE=PENDING.
+- SECURITY_AUDIT=DRAFT_NOT_PASS; POST_CHANGE_SECURITY_SCAN=PASS_WITH_NUGET_WARNING; FORMAL_CLOSURE_SEC01_SEC03=PENDING.
+- SEC04_SEC15_REMEDIATION=COMMITTED_VERIFIED_WITH_OPEN_GATES; OPEN_SECURITY_DECISIONS=1 | SEC-13 custody evidence.
+- SEC13_ORIGINAL_BEFORE_BACKUP=PASS | files=3; SEC13_CUSTODY_EVIDENCE=PENDING; SEC13_HISTORICAL_DEV_KEY_CUSTODY=PENDING.
+- SEC13_PRODUCTION_SIGNING_CUSTODY=N/A_UNSIGNED_MARKETPLACE; PRODUCTION_SIGNING=BLOCKED; MARKETPLACE_SUBMISSION=NOT_APPROVED.
+- PRODUCTION_READINESS=FAIL; RELEASE_CONSISTENCY=FAIL_OPEN_GATES.
+- SCOPE_POLICY_SOURCE_TRUTH=PARTIAL_SYNC | currentHead/currentBranch/worktree/dirtyCount su ažurirani; legacy branch/changeCount polja još postoje.
+- COMMIT=NONE; PUSH=NONE; TAG=NONE; RELEASE=NONE; DEPLOY=NONE; INSTALLER=NONE; MARKETPLACE_PUBLICATION=NONE.
+- Ovaj addendum je HISTORICAL; current authority je 2026-12-29 R8 UI refresh addendum iznad.
+
+HISTORICAL EXPERT EXPORT STATUS - 2026-12-27 - v0.8.16 UNSIGNED_PUBLIC CANDIDATE
+- Release state: NOT PUBLISHED / NOT TAGGED / NOT RELEASED.
+- HEAD: df80fd587c0cc18191d2f5113f4d668ec411d9cb; branch fix/v0.8.16-docs-verifier-20261227_202140.
+- Dirty stanje: 11 docs/verifier fajlova; lokalni commit pending.
+- V5 unsigned build PASS; strict Release build PASS, 0 warnings, 0 errors.
+- Inno smoke i MSI lifecycle PASS.
+- Inventor 2027 CLI Phase 2 runtime PASS.
+- V1 acceptance: Engine 957/957, UI 173/173, 0 failed, 0 skipped, RESULT=PASS.
+- EXE SHA256: 4F355845A9A02B3C0D800E56CA5B06873EE7FF1C25314E9F6B57A90EFAB4167A.
+- MSI SHA256: 9D11B63D23FD995776374D1D190AAF88544F994C8AF19CCB631691811CB21A65.
+- Production signing: BLOCKED; PRODUCTION_READINESS=FAIL.
+- VirusTotal, SmartScreen, formalni Marketplace review, VM installer smoke, Inventor 2022-2026, Windows 10 i Apprentice runtime ostaju OPEN.
+- EULA i Privacy Policy su DRAFT; publisher/legal odobrenje i attorney review nisu zabeleženi.
+- Handover ZIP V5: D:\www\ExpertExport-Handover-20261227_233222.zip; 8602676 bytes; 1028 files; git bundle 5840120 bytes; evidence roots 4/4; evidence files 55; EVIDENCE_COMPLETE=True; clipboard readback PASS.
+- Push, tag, release i Marketplace objava su isključeni bez novog eksplicitnog odobrenja.
+
+HISTORICAL EXPERT EXPORT STATUS - 2026-12-24 - v0.8.14 PUBLISHED PRERELEASE
+- Release: v0.8.14; release commit: 2d2766a55aded9f113857fa27e5d63416dbc6684.
+- Release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.14
+- v0.8.14 ZIP/EXE/MSI, installer contract/smoke i isolated MSI lifecycle: PASS.
+- Security audit: PASS_LOCAL; production signing, VirusTotal i SmartScreen ostaju OPEN.
+- Task #57 Help i Task #58 preset store/single-instance runtime: PASS.
+- Phase 1 Inventor 2027 runtime matrix: PASS.
+- Apprentice install/repair assistant: IMPLEMENTED; installed-branch runtime NOT_RUN.
+- Runtime verified: Inventor 2027 / Windows 11 only.
+- Inventor 2022-2026, Windows 10 i Apprentice nisu runtime-verified.
+- Production signing nije CLAIMED; EXE/MSI su development self-signed.
+- Postojeći tagovi, release-i i assets v0.8.5-v0.8.14 su IMMUTABLE.
+
+
+0. SVRHA I AUTORITET
+
+Ovaj dokument je master za arhitekturu, build, test, security, release i dokumentaciju Inventor add-in-ova. Nije vezan za jedan proizvod.
+
+Product-specific dokumentacija mora da koristi ovo pravilo kao osnovu, ali može da dodaje strožije zahteve.
+
+Glavna pravila:
+- ne tvrditi runtime kompatibilnost na osnovu build-a
+- ne objavljivati bez eksplicitne potvrde
+- ne brisati jedinstvene istorijske dokaze
+- ne unositi generisane artefakte u source repository
+- ne mešati IMPLEMENTED, VERIFIED, PLANNED i HISTORICAL
+
+
+1. EVIDENCE LABELS
+
+- IMPLEMENTED: postoji u source-u
+- VERIFIED: postoji zabeležen test ili runtime rezultat
+- PLANNED: nije implementirano ili nije prihvaćeno
+- HISTORICAL: istorijski dokaz, nije current authority
+- BLOCKED: postoje prepreke koje onemogućavaju završetak acceptance-a
+- REJECTED: opcija je razmatrana i odbačena
+- UNSIGNED_PUBLIC: kandidat za javnu distribuciju bez production signing-a; nije production-ready
+- EVIDENCE_COMPLETE=True: handover ima sve obavezne evidence rootove i restore uputstva
+
+Nikada ne mešati ove labele.
+
+Build PASS nije runtime PASS.
+Source postojanje nije dokaz da Inventor host koristi novi DLL.
+Zeleni CI nije dokaz da je trenutni HEAD runtime-testiran.
+
+
+2. SOURCE-ONLY POLITIKA
+
+Repository sadrži source, konfiguraciju i dokumentaciju. Ne commitovati:
+- bin/obj output
+- DLL, EXE, MSI, ZIP, PDB
+- Autodesk interop build artefakte
+- test output i privremene fajlove
+- logove, modele i privatne artefakte
+- lokalne certifićate i secrets
+
+Build i release artefakti idu u odvojene release/artifact lokacije.
+
+.addin manifest MORA biti u source control-u.
+Canonical skripte i dokumentacija su u repository scripts/ i documents/ foldera.
+
+
+3. INVENTOR HOST I THREADING
+
+- Inventor COM radi na host STA/UI threadu.
+- Task.Run nije blanket zabrana; koristi se za CPU-bound ili file conversion posao koji ne dira Inventor COM.
+- UI izmene idu kroz Dispatcher.
+- Ne koristiti async/await oko Inventor COM poziva na background threadu.
+- Inventor može da proguta exception-e iz Activate i command handler-a.
+- Aktivacija ribona i dugmadi mora biti runtime-testirana na svakoj podržanoj Inventor verziji.
+- U Deactivate odjaviti sve event handlere.
+- Ribbon aktivacija, tab/panel/dugmad, tooltipovi, shortcuti i contextual Quick Export moraju biti runtime-testirani na svakoj podržanoj Inventor verziji.
+- Opcione ribbon COM property koje nije dostupno ne sme da obori Activate; greška se logira i nastavlja se sa graceful degradation.
+
+
+4. COM ŽIVOTNI CIKLUS
+
+- Release COM objekata item-by-item na tačno određenom mestu.
+- Ne primenjivati globalni aggressive-release pattern.
+- Ne pozivati Marshal.ReleaseComObject više puta nad istim objektom.
+- FinalReleaseComObject nije default.
+- COM cleanup ne sme da sakrije originalnu grešku.
+- Ne zadržavati COM reference nakon Deactivate.
+- Event handleri se uvek odjavljuju u Deactivate.
+
+
+5. TRANSAKCIJE I ERROR HANDLING
+
+- Document changes koriste transakciju kada je primenjivo.
+- Rollback na failure.
+- Osetljive COM operacije imaju specifičan catch.
+- Neočekivani exception-i se ne gube.
+- Logovi sadrže timestamp, verziju, korak i relevantni kontekst.
+- Production logovi imaju rotaciju i ograničenu veličinu.
+- Exception iz Activate i komandi mora biti vidljiv u logu i, gde je potrebno, u korisničkom interfejsu.
+
+
+6. BUILD KONFIGURACIJA I TFM
+
+Primer aktivnih TFM grupa za Inventor 2022–2027:
+- net48: Inventor 2022–2024
+- net8.0-windows: Inventor 2025–2026
+- net10.0-windows: Inventor 2027+ kao izabrani target projekta
+
+Build svih TFM je obavezan. Build jedne grupe nije dokaz za druge.
+
+Važno:
+- .NET Standard 2.1 nije podržan u .NET Framework 4.8.
+- net48 može da zahteva stdole.dll kao build reference; ne deployovati bez dokaza da je potreban.
+- net8 i net10 publish mora sadržati potrebne .deps.json fajlove.
+- Autodesk navodi da postojeći .NET 8 add-in-i mogu da nastave da rade u Inventor 2027 bez obavezne migracije.
+- net10 je izabrani target, ne jedini zakonski mogućnost za sve add-in-e.
+- Runtime test na svakoj ciljanoj Inventor verziji je obavezan.
+- Expert Export current TFM grupe su net48, net8.0-windows i net10.0-windows; build svih grupa je obavezan pre acceptance.
+
+
+7. INTEROP
+
+- stdole.dll može biti build reference za net48; nije deploy artefakt ako nije dokazano potreban.
+- Moderni .NET publish mora sadržati potrebne .deps.json fajlove.
+- Koristiti System.IO.Path/File/Environment kvalifikacije pri konfliktu sa Inventor tipovima.
+- Interop izvori iz odgovarajuće installed Inventor Public Assemblies lokacije.
+- Ne pretpostavljati da je interop DLL u GAC-u.
+- Proveriti AssemblyLoadContext identitet runtime dijostikom kada se tvrdi da je ALC verifikovan.
+- Ne koristiti EmbedInteropTypes kao razlog da se preskoče enum/i tipovi bez provere.
+
+
+8. ARHITEKTURA
+
+- Core: domain i poslovna logika bez UI zavisnosti
+- UI: WPF view modeli i korisnički workflow
+- Engines: Inventor i translator integracije
+- Delivery: publish/install artefakti
+- Tests: automation i regression evidence
+- Ne praviti circular zavisnosti
+- UI sloj ostaje bez direktne Inventor Interop reference kada je to moguće
+- dynamic/reflection se koristi samo na kontrolisanim granicama
+
+
+9. SECURITY
+
+- Validacija putanja i inputa
+- Sprečiti path traversal, ZIP slip i nezeljeno brisanje
+- Atomic write pattern: temp → validate → replace → rollback
+- Ne logovati sensitive korisničke podatke
+- CSV injection zaštita kada se prave spreadsheet-compatible izveštaji
+- PDF/SVG/PNG bez lokalnih putanja i osjetljivih metapodataka
+- DataIO option strings se validiraju protiv injection znakova poput &, ?, newline i nevažećih layer karaktera
+- Signing je product-specific odluka; ne kupovati sertifikat bez potvrbe zahteva
+- Expert Export v0.8.16 je UNSIGNED_PUBLIC candidate; PRODUCTION_SIGNING_READINESS=BLOCKED_NOT_REQUIRED_FOR_UNSIGNED_RELEASE; PAID_SERVICES=NONE
+- v0.8.14 development self-signed sertifikat je HISTORICAL i ne predstavlja production signing
+- Expert Export SEC-01-SEC-03 su remediated u working tree-u: canonical path containment, MachineGuid fail-closed binding i uklanjanje machine name-a iz default support snapshot-a.
+- Otvoreni security kontroli SEC-04-SEC-15 uključuju reparse-point handling, worker queue path validation, release deletion guard, signing-document sync, licence-key input bounds i image decode/TOCTOU.
+- Lokalni verification RESULT=PASS ne znači SECURITY_AUDIT=PASS.
+
+
+10. OBFUSKACIJA
+
+- Obfuskacija je odložena dok ne postoje signing/store odluka i potpuni regression testovi
+- Ne uvoditi obfuscator pre svih TFM i runtime testova
+- ConfuserEx v1.0 nije pouzdan za .NET 8/WPF stack prema empirijskoj lekciji
+
+
+11. UI/UX
+
+- Jedna vidljiva Inventor instanca u testovima
+- WPF prozor se traži pod Inventor main window Descendants
+- Dugmad, checkboxovi i output folder se testiraju preko UI Automation
+- Progress i cancel moraju biti responsivni
+- ProgressBar.Value binding koristi Mode=OneWay gde je read-only
+- Finally blok vraća UI u stabilno stanje nakon cancel/error
+- Inventor add-in prozori se ponašaju kao child prozori, ne kao nezavisne aplikacije
+- Pristupačnost, DPI, High Contrast i screen reader su deo kvaliteta
+- Svi WPF prozori koriste iste EE.* resurse, spacing, boje i stanja kontrole
+- MessageBox poruke se ne koriste; korisničke poruke idu kroz WPF prozore
+- Quick Settings je zaseban prozor i dostupan je iz ribbon-a i glavnog prozora
+- Quick Export i Quick Settings moraju biti dostupni i u ZeroDoc
+- Auto Collect je uvek ON; ručni Collect ostaje dostupan
+- WCAG AA kontrast je obavezan
+
+
+12. AUTOMATSKI TESTOVI
+
+Test piramida:
+- Unit testovi za cistu poslovnu logiku
+- Component/contract testovi za store, parser, ZIP i file-system granice
+- Inventor runtime testovi za stvarni COM host
+- UI Automation testovi za stvarne korisnicke puteve
+- MSI i clean-machine testovi za instalaciju, upgrade, uninstall i ocuvanje podataka
+- Manualni screen reader, High Contrast, 200% scaling i visual/expert potpis
+
+Pravila:
+- Svaki ponovljiv Inventor/UI test ima PowerShell/UI Automation skriptu
+- Cekati log marker ili UI state, ne samo arbitrary sleep
+- Kada postoji batch export, non-cancel export je obavezan
+- Deterministic cancel koristi test-only delay hook i fiksni fixture
+- Acceptance kriterijum je eksplicitan: nula output fajlova, ocekivani skipped/failed brojevi
+- Preview i export moraju da dele isti algoritam rezervacije imena
+- Runtime status se vodi odvojeno od CI statusa
+- Runtime evidence mora da odgovara testiranom source commit-u i deployed binary hash-u
+- Build PASS nije runtime PASS
+- Ne traziti 100% coverage; testirati critical putanje, security granice, disk upise, parsere, migracije i release gateove
+- Expert Export DXF acceptance zahteva non-cancel export; deterministic cancel koristi 24 reda i TestExportDelayMs hook
+- Expert Export deterministic cancel PASS kriterijum: success=0, skipped=24, failed=0 i nula output fajlova
+- Preview i export moraju da dele isti algoritam rezervacije imena
+- Runtime evidence mora da sadrži source commit/identitet, deployed DLL hash i activation log marker
+- Za izvozne formate dodati nezavisan parser i golden fixtures kako isti bug ne bi prosao kroz Export i Verify
+- Za SQLite dodati multi-process, WAL, lock, corruption i migration testove
+- Za file system dodati disk full, permission, read-only, network i antivirus lock testove
+- Za privatnost dodati network egress audit i dokaz da telemetry/upload ne rade
+- Za installer dodati clean-machine, standard-user, upgrade, rollback i data-preservation testove
+- Za accessibility dodati stvarni screen reader, High Contrast i 200% scaling potpis
+
+13. INSTALERI
+
+- EXE: Inno Setup 6
+- MSI: WiX 3.14
+- Verzija je dinamička iz project/release inputa
+- Output guard sprečava stale ili pogrešno postavljene artefakte
+- Novi ProductCode po MSI build-u
+- AllowSameVersionUpgrades kada je potrebno
+- Repair preko embedded MSI-a kada Windows Installer cache nije dovoljan
+- Install, upgrade, uninstall i restore moraju proveriti single addin manifest
+- MSI exit code 0 nije dovoljan; deployed DLL hash mora da odgovara candidate hash-u
+- Same-version upgrade mora da zameni DLL, ne samo da vrati uspešan exit code
+- AppId mora biti jedinstven i bez placeholder-a
+- EXE ikona je prioritet; MSI ikona se odlaže dok se ne dokaže
+
+
+14. DEPLOYMENT
+
+- Deployment folder je product-specific; obično:
+  C:\ProgramData\Autodesk\ApplicationPlugins\<AddInName>\
+- Alternativa po korisniku:
+  %APPDATA%\Autodesk\ApplicationPlugins\<AddInName>\
+- Manifest: <AddInName>.Inventor.addin
+- Provera deployment hash-a je obavezna
+- Backup folderi ne smeju biti unutar ApplicationPlugins
+- Nakon smoke testa vratiti originalni deployment
+- Deploy sadrži samo intended publish artefakte i jedan manifest
+- Ne koristiti fiksan broj DLL-ova bez provere dependency grafa
+- Expert Export current deployment: C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027
+- Expert Export manifest: ExpertExport.Inventor.addin
+
+
+15. RELEASE GATES
+
+- Clean source-only working tree
+- Version/date/TFM/Inventor range consistency
+- Build i static validation PASS
+- CI i CodeQL PASS
+- SBOM i third-party notices
+- Candidate hash i SHA256SUMS PASS
+- EXE/MSI/UPGRADE smoke PASS
+- Runtime, export i deterministic cancel PASS
+- Original deployment restored PASS
+- Accessibility i privacy provere
+- UNSIGNED_PUBLIC, PRODUCTION_SIGNING_READINESS i PRODUCTION_READINESS izveštavaju se odvojeno
+- Docs sync mora da ima truth markers: SIGNING_POLICY, DOCS_SYNC, Current HEAD i aktuelni manifest naziv
+- Scope policy alignment mora biti PASS pre commit-om
+- Dirty worktree dokumentacija se verifikuje sa -AllowDirty i tačnim DIRTY_FILES markerom
+- Runtime status se vodi odvojeno po Inventor verziji; build/test nije runtime dokaz
+- Windows 10 se ne objavljuje kao podržan OS ako je OUT OF TARGET
+- Handover ZIP mora da ima Git bundle, EVIDENCE-INDEX.md i RESTORE-AND-VERIFY.md
+- Handover ZIP verification PASS je obavezan pre cleanup starih handover arhiva
+- Explicit user confirmation pre publikacije
+- Commit/push tek nakon svih source/build/test/package/install/deploy/runtime gates i eksplicitne korisničke potvrde
+- Tag i release su odvojene odluke; ne reciklirati imena i ne menjati objavljene assete
+
+
+16. CODEQL
+
+- Privatan repo nema Code scanning prikaz; SARIF se čuva kao Actions artifact codeql-results
+- Koristiti apsolutnu runner.temp putanju za SARIF output
+- CodeQL mora biti PASS pre release-a
+
+
+17. POWERSHELL PROTOKOL
+
+- Svaka user-facing skripta ima finally blok sa Set-Clipboard
+- Clipboard izveštaj sadrži ACTION, VERIFY, RESULT, ERROR ako postoji, BACKUP ako postoji i NEXT
+- Ako clipboard nije dostupan, zapisati CLIPBOARD: UNAVAILABLE
+- Write-Host je dodatni prikaz, ne jedini kanal
+- Helper modules i CI-only skripte mogu da emituju structured logs, ali moraju biti klasifikovane u scripts/README.md
+- .ps1 fajlovi: UTF-8 sa BOM; .cs, .json, .md, .xml: UTF-8 bez BOM
+- Za C# kod u PowerShellu koristiti single-quoted here-string @'...'@
+- User-facing automation koristi pwsh; zabranjeni su Read-Host, pause, >>, .cmd i process-killing
+- Inventor se u testovima zatvara ručno, osim ako korisnik izričito odobri graceful CloseMainWindow/COM zatvaranje
+- Evidence folderi su timestamped, obično u D:\www; kompletan izveštaj ide u clipboard
+- Posle Set-Clipboard obavezna je readback provera i CLIPBOARD_READBACK=PASS/FAIL
+- Clipboard izveštaj handover-a sadrži punu listu fajlova, warnings, evidence completeness i ZIP verification status
+
+
+18. DOKUMENTACIJA
+
+- Current canonical dokumenti imaju stabilna, undated imena
+- Dated snapshotovi idu u _archive/YYYYMMDD/
+- Release hashes se ne dupliraju van Release-Info.txt i SHA256SUMS.txt
+- Runtime evidence se ne duplira van Runtime-Test-Status.txt
+- Planned stavke ostaju PLANNED
+- Dokumentacija mora da odgovara trenutnom release-u
+- Repository documents/ je kanonski
+- Generated mirror i parent folder nisu kanonski
+- D:\www ili sličan staging nije jedina kopija canonical skripte
+- Handover mora da sadrži HANDOVER-CURRENT-STATE.md, HANDOVER-NEXT-STEPS.md, HANDOVER-LESSONS-LEARNED.md i HANDOVER-PROMPT.md
+- Evidence discovery mora da podržava prefiksirane root foldere poput D:\www\---
+- Ne duplirati worktree source u evidence delu handover-a
+- ZIP manifest i entry putanje moraju koristiti forward slash /
+
+
+19. GIT I TAGOVI
+
+- Ne menjati postojeće tagove i objavljene assete
+- Source-only commit-i
+- Novi tag i release zahtevaju explicit user confirmation
+- Uvek koristiti annotated tagove: git tag -a
+- Tag mora pokazivati na commit koji sadrži ispravan workflow i source
+- GitHub Actions može da kešira tagove; nikada ne reciklirati ime taga
+- Conventional Commits format je preporučen
+- Jedan autoritativni release put; sprečiti paralelne lokalne i CI release assete
+
+
+20. MARKET READINESS
+
+- v1.0.0 zahteva user docs, signing/publisher odluku, store paket, privacy/licensing i support tok
+- Autodesk Design and Make Marketplace je aktuelni naziv; Publisher Center ima konačnu odluku o tehničkim zahtevima
+- Standardni bundle installer template se preporučuje u Inventor publishing guidelines
+- Trenutno nema naknade za objavu prema Publisher FAQ, ali se to može promeniti
+- Authenticode obaveza se potvrđuje za konkretan paket
+- Telemetrija je product-specific odluka; ne pretpostavljati je
+- Ako postoji, mora biti dokumentovana, transparentna i usklađena sa privacy politikom
+- Expert Export: basic anonymous telemetry samo iz legalno odobrene allowliste; advanced explicit opt-in; network delivery DISABLED
+
+
+21. WINDOWS I INVENTOR KOMPATIBILNOST
+
+- Windows 11 Home x64 je primarni OS za Expert Export
+- Windows 10 je OUT OF TARGET i ne sme se objavljivati kao podržan
+- Inventor Professional 2027 je primarni target
+- Inventor 2022+ je podržani target range; runtime evidence se vodi odvojeno po verziji
+- Build jedne TFM grupe nije dokaz za druge Inventor verzije
+- Inventor LT podrška se ne pretpostavlja; testirati pre oglašavanja
+- Education i komercijalni režim se testiraju kada su dostupni
+- Vault Client Basic detekcija je podržana; Vault integracija je Later i ne zavisi od nje core export
+
+
+22. LOKALIZACIJA I PRISTUPAČNOST
+
+- Lokalizacija ključeva se testira automatski
+- Unicode imena i putanje se testiraju
+- Ne tvrditi jezike koji nisu implementirani
+- Screen reader, High Contrast, 150%/200% DPI i 200% text scaling su ručni release gateovi
+- PDF/SVG izveštaji treba da imaju smislen reading order i title/desc gde je podržano
+
+
+23. LESSONS I KONFLIKTI
+
+- Lekcije.txt je empirijski knowledge base
+- Noviji specificni evidence nadjačava starije generic savete
+- Duplikati se uklanjaju; istorijski relevantni dokazi se arhiviraju
+- Istorijske reference na stare verzije nisu current authority
+- Opcije koje nisu deo proizvoda označiti REJECTED
+
+
+24. CANONICAL DOCUMENT AND SCRIPT LOCATIONS
+
+- Repository documents/ je source-controlled canonical documentation
+- Generated mirror i parent folder su izvedeni prikazi
+- Repository scripts/ je canonical
+- Expert Export canonical documentation je documents/product/ i documents/testing/
+- script-archive/YYYYMMDD/ čuva obsolete one-off automation
+- D:\www ili sličan folder je temporary staging only
+- User-facing PowerShell skripte zahtevaju full clipboard protocol
+- Helper modules i CI-only skripte mogu da emituju structured logs, ali moraju biti klasifikovane
+
+
+25. ZAVRŠNA PRAVILA
+
+- Ne tvrditi runtime kompatibilnost na osnovu build-a
+- Ne publishovati bez potvrde
+- Ne brisati jedinstvene istorijske dokaze
+- Ne unositi generisane artefakte u source repository
+- Ne koristiti NoWarn da se sakrije neusklađen NuGet asset
+- Ne primenjivati aggressive COM release
+- Ne držati backup foldere unutar ApplicationPlugins
+- Ne tvrditi funkcionalnosti koje nisu implementirane ili testirane
+- Ne reciklirati tagove
+- Ne kupovati signing sertifikat bez potvrde obaveznosti
+
+EXPERT EXPORT PRODUCT APPENDIX - 2026-12-29 - CLEAN HEAD BASELINE AND R8 UI REFRESH v3.14
+
+Domain documents:
+- documents/product/Add-Ins.txt: ovaj master playbook
+- documents/planning/Scope-Policy-20261228.json: odobrena Option A scope politika
+- documents/Release-Info.txt: current release candidate, assets i hash-evi
+- documents/testing/Runtime-Test-Status.txt: runtime evidence
+- documents/operations/Interop-Matrix.txt: TFM i Inventor mapping
+- documents/operations/Installer-Info.txt: installer ponašanje
+- documents/product/Lekcije.txt: empirijske lekcije
+- documents/releases/v0.8.16/Release-Notes-v0.8.16.md: current release notes
+- D:\www\ExpertExport-CleanHeadRebuild-20261229_001300: clean HEAD build/test evidence
+- D:\www\ExpertExport-Inventor2027CleanHeadRuntime-20261229_001502: accepted clean HEAD runtime evidence
+- D:\www\ExpertExport-UI-Worktree-AutoCollectAlwaysOn-20261229_064809: R8 UI worktree
+- D:\www\ExpertExport-WindowsUiRefresh-WCAG-20261229_065125: R8 build/test/publish evidence
+- D:\www\ExpertExport-PluginBackup-20261229_065326: backup pre R8 deploy
+
+Expert Export current product constraints:
+- Option A je odobrena: Free ima svu implementiranu core export funkcionalnost u ovom release-u.
+- Free nema vremenske, export-count, format, account ili activation limite.
+- Paid V1 je 45 USD jednokratno, bez subscriptiona, i zadržava samo ProAutomation: persistent queue, CLI submit/status/cancel i ZIP delivery.
+- Dodatni premium capabilities ostaju prazne do eksplicitnog odobrenja.
+- Core+ je PLANNED_UNAPPROVED; ne ulazi u FeatureCatalog, prodaju ni shipping behaviour bez odluke vlasnika.
+- Nema obaveznog account-a, activation servera, cloud backenda, paid SDK-a, paid API-ja ili dodatne Inventor licence.
+- Basic anonymous telemetry samo iz legalno odobrene allowliste; advanced explicit opt-in; network delivery DISABLED.
+- Vault Client Basic detekcija je podržana; core export ne zavisi od Vault-a; Vault integracija je Later premium.
+- Inventor Professional 2027 je primarni target; Inventor 2022+ je podržani target range; runtime evidence je po verziji.
+- Windows 11 Home x64 je primarni OS; Windows 10 je OUT OF TARGET.
+- CURRENT_HEAD: 162135791ea6ce0676ec62bbf26dd3729ed6b174; CURRENT_BRANCH: fix/sbom-raw-nupkg-hash-20261228_231125.
+- WORKTREE=DIRTY; DIRTY_TOTAL=41; SOURCE_DIRTY_PRESERVED=true.
+- SIGNING_POLICY=UNSIGNED_PUBLIC; PRODUCTION_SIGNING_READINESS=BLOCKED_NOT_REQUIRED_FOR_UNSIGNED_RELEASE; PAID_SERVICES=NONE.
+- SEC13_RECOVERY_TEST=N/A_UNSIGNED_FREE_RELEASE; SEC13_ROTATION_POLICY=N/A_UNSIGNED_FREE_RELEASE.
+- Source-only commit-i; generated artefacts se ne commituju.
+- Canonical scripts su u repository scripts/; D:\www je temporary staging only.
+- Postojeći tagovi, release-i i objavljeni assets su IMMUTABLE.
+- Push, tag, release, permanent deploy, installer i Marketplace objava su DISABLED without new explicit approval.
+- Expert Export user-facing PowerShell skripte su ASCII-only.
+
+CURRENT RELEASE STATUS - v0.8.16 EXISTING TAG / CURRENT SOURCE NOT PUBLISHED
+Status: EXISTING v0.8.16 TAG; CLEAN HEAD BASELINE VERIFIED; R8 UI BUILD/TEST/PUBLISH/DEPLOY PASS; R8 RUNTIME PENDING; SOURCE DIRTY PRESERVED; NOT PUBLISHED
+Signing policy: UNSIGNED_PUBLIC
+Paid services: NONE
+Docs sync: PASS
+Scope alignment: OPTION_A_COMMITTED_AND_VERIFIED
+Security audit: DRAFT_NOT_PASS
+Production signing readiness: BLOCKED_NOT_REQUIRED_FOR_UNSIGNED_RELEASE
+Marketplace action: NONE
+Production readiness: FAIL_OPEN_GATES
+Release consistency: FAIL_OPEN_GATES
+
+VERIFIED BASELINE GATES - CLEAN HEAD 162135791ea6ce0676ec62bbf26dd3729ed6b174:
+- git diff --check: PASS.
+- Clean HEAD clone: PASS | tracked_status=clean | untracked_entries=0.
+- Strict Release build: PASS_CLEAN_HEAD.
+- Engine tests: PASS | 1017/1017.
+- UI tests: PASS | 192 passed, 0 failed, 7 not executed, 199 total.
+- Required V1: PASS | Engine 1016/1016; UI 180/180; 0 failed; 0 notExecuted.
+- Inventor 2027 clean HEAD runtime: PASS.
+- Inventor 2027 full export runtime: PASS.
+- Inventor 2027 project scope runtime: PASS.
+- Phase 6 output files: PASS | dxf=1 step=1 pdf=1 negative_dxf=0.
+- Plugin rollback: PASS.
+- Current plugin original hash: PASS.
+- Runtime wrapper validation: FAIL_MARKER_MISMATCH_CONFIRMED | child RESULT=PASS; wrapper expected absent markers.
+- Build evidence: D:\www\ExpertExport-CleanHeadRebuild-20261229_001300.
+- Runtime evidence: D:\www\ExpertExport-Inventor2027CleanHeadRuntime-20261229_001502.
+- MainAddIn SHA256: 0188C1909BB07CF2E6210C298EB8A41E48B6CF64A2D1AF4620B7A97C1E840341.
+- Automation CLI SHA256: E151FECAD41C120F6380604B46864475C4BDC6E112E70DECAEF79EAB82171964.
+- PDF SHA256: 0F415D0CD885110D472AFD4C76C21941349C5CF9F365EDCA95DAFD85FACF2E1B.
+
+VERIFIED R8 UI GATES:
+- UI_R8_WORKTREE=D:\www\ExpertExport-UI-Worktree-AutoCollectAlwaysOn-20261229_064809.
+- UI_R8_BRANCH=ui/auto-collect-always-on-20261229_064809.
+- UI_R8_HEAD=fdbb992d5dab4c50b7b5c1f3a23c94770f9321b6.
+- UI_R8_WORKTREE_STATUS=DIRTY_PRESERVED | expected_paths=48.
+- UI_R8_EVIDENCE=D:\www\ExpertExport-WindowsUiRefresh-WCAG-20261229_065125.
+- UI_R8_BUILD=PASS.
+- UI_R8_ENGINE_TESTS=PASS | 1022/1022.
+- UI_R8_UI_REQUIRED_TESTS=PASS | 185/185.
+- UI_R8_WCAG_AA_TESTS=PASS | 9/9.
+- UI_R8_UI_AUTOMATION_TESTS=PASS | 14/14.
+- UI_R8_PUBLISH=PASS.
+- UI_R8_MESSAGEBOX_COUNT=0.
+- UI_R8_QUICK_SETTINGS_RIBBON=PASS.
+- UI_R8_QUICK_EXPORT_ZERODOC=PASS.
+- UI_R8_AUTO_COLLECT=ALWAYS_ON | checkbox removed | manual Collect retained.
+- UI_R8_DEPLOY=PASS | target=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027.
+- UI_R8_DEPLOY_BACKUP=D:\www\ExpertExport-PluginBackup-20261229_065326.
+- UI_R8_DEPLOY_MAINADDIN_SHA256=47628761079dec1c980caa4feb7771e00b124d82ae404c81d64971d1b89f6774.
+- UI_R8_DEPLOY_CORE_SHA256=22f630b9288f51d953b5971acce2b695770fae32db78d94e8e29738b8a665e43.
+- UI_R8_DEPLOY_UI_SHA256=f75429d224d46b04c186af30e0e7581455ff3b944ade407e4c522f51d34bb54c.
+- UI_R8_DEPLOY_ENGINES_SHA256=d45a574de7d1e5f52abd8cbf26ceb4aeceb480a96cfbee9fad8a1a26de50d2c0.
+- UI_R8_DELIVERY_ZIP=D:\www\ExpertExport-UiExperience-QuickSettings-Compact-AutoCollectAlwaysOn-Delivery-20261229_064809.zip.
+- UI_R8_DELIVERY_ZIP_SHA256=df0abcf9b94aac17621be5aea3aed87def01437147dc2fddb3aa6a120dfa2657.
+- UI_R8_PATCH_SHA256=82baee8d28592dd98ab14f3137aba4e5c16033259625a34a03d259763a1e0870.
+
+PENDING GATES:
+- UI_R8_RUNTIME=PENDING_NOT_RUN.
+- INVENTOR_RUNTIME=PENDING_NOT_RUN | scope=R8 UI refresh.
+- INSTALLER_BUILD=PENDING_NOT_RUN.
+- SECRETS_SCAN=PENDING_RELEASE_GATE.
+- SBOM_HASH_EVIDENCE=PENDING_RELEASE_GATE.
+- FORMAL_CLOSURE_SEC01_SEC03=OPEN.
+- INVENTOR_2022_2026_RUNTIME=IMPLEMENTED_NOT_RUNTIME_VERIFIED.
+- VAULT_RUNTIME=OPEN.
+- VIRUSTOTAL=OPEN; SMARTSCREEN=OPEN; LEGAL_REVIEW=OPEN.
+- PRODUCTION_READINESS=FAIL_OPEN_GATES; RELEASE_CONSISTENCY=FAIL_OPEN_GATES.
+
+UI R8 CONTRACT:
+- Svi prozori koriste zajednicki WPF izgled i EE.* resurse.
+- MessageBox poruke su uklonjene; korisničke poruke idu kroz WPF prozore.
+- Quick Settings je zaseban prozor i dostupan je iz ribbon-a i glavnog prozora.
+- Quick Export i Quick Settings su dostupni i u ZeroDoc.
+- Bez dokumenta Quick Export koristi sačuvani Folder Scan; ako folder nije konfigurisan, otvara Quick Settings u Folder Scan modu.
+- Sa dokumentom Quick Export ponašanje je nepromenjeno.
+- Auto Collect je uvek ON; checkbox je uklonjen; ručni Collect je zadržan.
+- Bindings, commands, automation IDs/names i event handlers su sačuvani.
+- Export i production logika nisu menjani.
+
+SUPPORT BOUNDARY:
+- Inventor Professional 2027 / Windows 11 Home x64: primarni target; clean HEAD full export runtime PASS; R8 UI runtime PENDING_NOT_RUN.
+- Inventor 2022-2026: IMPLEMENTED_NOT_RUNTIME_VERIFIED.
+- Windows 10: OUT_OF_TARGET.
+- Vault Client Basic: supported detection target; runtime OPEN; core export ne zavisi od Vault-a.
+- Apprentice install/repair assistant: PASS; Apprentice COM ostaje DISABLED.
+- Production signing: BLOCKED_NOT_REQUIRED_FOR_UNSIGNED_RELEASE.
+- VirusTotal i SmartScreen reputation: OPEN.
+- VM installer smoke i formalni Marketplace review: OPEN.
+
+OPEN WORK:
+- Izvršiti Inventor 2027 R8 visual/runtime proveru prema NEXT_1 do NEXT_4.
+- Proveriti Quick Settings bez Auto Collect checkbox-a i automatsko osvežavanje kandidata.
+- Proveriti ručni Collect, ZeroDoc Quick Export/Quick Settings, folder-only tok i dokument tok.
+- Proveriti konzistentne WPF prozore, WCAG AA kontrast i MESSAGEBOX_COUNT=0 u runtime-u.
+- Završiti SecretsScan, SBOM/hash evidence, installer build i formalne security/legal/Marketplace gateove.
+- Inventor 2022-2026 runtime matrica izvršiti na stvarnim hostovima.
+- Vault runtime izvršiti kada Vault okruženje postane dostupno.
+- Ne praviti novi commit, push, tag, release, installer ili Marketplace objavu bez novog eksplicitnog odobrenja.
+
+NEXT ACTION:
+- Pokrenuti Inventor 2027 i izvršiti R8 runtime proveru: Quick Settings, Auto Collect always-on, ručni Collect, ZeroDoc Quick Export/Quick Settings, folder-only i dokument tok, konzistentnost prozora i WCAG AA.
+- Production readiness ostaje FAIL_OPEN_GATES dok production gateovi nisu zatvoreni.
+
+
+HISTORICAL EXPERT EXPORT PRODUCT APPENDIX - 2026-12-28 - SOURCE TRUTH AND OPEN GATES v3.12
+NAPOMENA: ovaj appendix je HISTORICAL; current authority je 2026-12-29 product appendix iznad.
+
+Domain documents:
+- documents/product/Add-Ins.txt: ovaj master playbook
+- documents/planning/Scope-Policy-20261228.json: odobrena Option A scope politika
+- documents/Release-Info.txt: current release candidate, assets i hash-evi
+- documents/testing/Runtime-Test-Status.txt: runtime evidence
+- documents/operations/Interop-Matrix.txt: TFM i Inventor mapping
+- documents/operations/Installer-Info.txt: installer ponašanje
+- documents/product/Lekcije.txt: empirijske lekcije
+- documents/releases/v0.8.16/Release-Notes-v0.8.16.md: current release notes
+- D:\www\ExpertExport-Handover-20261227_233222.zip: verified V5 handover
+
+Expert Export current product constraints:
+- Option A je odobrena: Free ima svu implementiranu core export funkcionalnost u ovom release-u.
+- Free nema vremenske, export-count, format, account ili activation limite.
+- Paid V1 je 45 USD jednokratno, bez subscriptiona, i zadržava samo ProAutomation: persistent queue, CLI submit/status/cancel i ZIP delivery.
+- Dodatni premium capabilities ostaju prazni do eksplicitnog odobrenja.
+- Core+ je PLANNED_UNAPPROVED; ne ulazi u FeatureCatalog, prodaju ni shipping behaviour bez odluke vlasnika.
+- Nema obaveznog account-a, activation servera, cloud backenda, paid SDK-a, paid API-ja ili dodatne Inventor licence.
+- Basic anonymous telemetry samo iz legalno odobrene allowliste; advanced explicit opt-in; network delivery DISABLED.
+- Vault Client Basic detekcija je podržana; core export ne zavisi od Vault-a; Vault integracija je Later premium.
+- Inventor Professional 2027 je primarni target; Inventor 2022+ je podržani target range; runtime evidence je po verziji.
+- Windows 11 Home x64 je primarni OS; Windows 10 je OUT OF TARGET.
+- CURRENT_HEAD: bcc24b4dbb12cd35356d93a76a664740bd3ad946; CURRENT_BRANCH: fix/handover-cleanup-20261228_181110.
+- WORKTREE=DIRTY; DIRTY_TOTAL=34; DIRTY_TRACKED=30; UNTRACKED_FILES=4.
+- Production signing je BLOCKED; MARKETPLACE_SUBMISSION=NOT_APPROVED; PRODUCTION_READINESS=FAIL.
+- Source-only commit-i; generated artefacts se ne commituju.
+- Canonical scripts su u repository scripts/; D:\www je temporary staging only.
+- Postojeći tagovi, release-i i objavljeni assets v0.8.5-v0.8.16 su IMMUTABLE.
+- Push, tag, release, deploy, installer i Marketplace objava su DISABLED without new explicit approval.
+- Expert Export user-facing PowerShell skripte su ASCII-only.
+
+CURRENT RELEASE STATUS - v0.8.16 EXISTING TAG / CURRENT SOURCE NOT PUBLISHED
+Status: EXISTING v0.8.16 TAG; CURRENT REMEDIATION AND TEST-SUITE WORKTREE NOT PUBLISHED
+Signing policy: UNSIGNED_PUBLIC
+Docs sync: PASS_DIRTY_WORKTREE
+Scope alignment: OPTION_A_COMMITTED_AND_VERIFIED
+Security audit: DRAFT_NOT_PASS
+SEC01_SEC03_REMEDIATION: REMEDIATED_VERIFIED_WORKING_TREE
+SEC04_SEC15_REMEDIATION: COMMITTED_VERIFIED_WITH_OPEN_GATES
+Post-change security scan: PASS_WITH_NUGET_WARNING
+Formal closure SEC-01-SEC-03: PENDING
+Open security decisions: 1 | SEC-13 custody evidence
+Production signing readiness: BLOCKED
+Marketplace submission: NOT_APPROVED
+Production readiness: FAIL
+Release consistency: FAIL_OPEN_GATES; scope checks and asset hashes PASS
+
+VERIFIED GATES - HISTORICAL CLEAN HEAD f4048b7 BASELINE:
+- git diff --check: PASS.
+- Strict Release build: PASS, 0 warnings, 0 errors.
+- Engine tests: 989 passed, 0 failed, 0 skipped.
+- UI tests: 186 passed, 0 failed, 7 expected skips.
+- Required V1: Engine 957/957, UI 174/174, 0 failed, 0 notExecuted.
+- Apprentice V1 disabled boundary: PASS_V1_DISABLED_BOUNDARY.
+- Documentation verifier: PASS.
+- Inventor 2027 committed-HEAD runtime: PASS; RUNTIME_FLOW=PASS.
+
+VERIFIED GATES - CURRENT DIRTY WORKTREE:
+- Exact source truth: HEAD bcc24b4; branch fix/handover-cleanup-20261228_181110; 30 tracked changes; 4 untracked files.
+- git diff --check: PASS.
+- Windows Release build: PASS_DIRTY_WORKTREE.
+- Engine tests: PASS_DIRTY_WORKTREE; 1019 passed, 0 failed, 0 skipped.
+- UI tests: PASS_DIRTY_WORKTREE; 195 passed, 0 failed, 7 expected skips, 202 total.
+- Required V1: PASS_DIRTY_WORKTREE; Engine 1016/1016, UI 180/180, 0 failed, 0 notExecuted.
+- Required V1 classification: 113 files; V1_REQUIRED=98; validator=PENDING.
+- SEC-01-SEC-03 targeted regression tests: PASS.
+- SEC-04-SEC-15 targeted regression tests: PASS_TARGETED_173.
+- Post-change security scan: PASS_WITH_NUGET_WARNING.
+- Inventor 2027 full export runtime: PASS_DIRTY_WORKTREE; evidence D:\www\ExpertExport-Phase6-Runtime-20261228-202730-107.
+
+PENDING GATES:
+- CLEAN_HEAD_BUILD_TEST=PENDING_CLEAN_HEAD.
+- INVENTOR_2027_CLEAN_HEAD_RUNTIME=PENDING.
+- SECRETS_HYGIENE=PENDING; PRIVATE_KEY_EXPORT=UNKNOWN.
+- SBOM_REGENERATION=PENDING; ARTIFACT_HASH_EVIDENCE=PENDING.
+- FORMAL_CLOSURE_SEC01_SEC03=PENDING.
+- SEC13_CUSTODY_EVIDENCE=PENDING; recovery test and rotation policy PENDING.
+- INVENTOR_2022_2026_RUNTIME=IMPLEMENTED_NOT_RUNTIME_VERIFIED.
+- VAULT_RUNTIME=PENDING.
+
+HISTORICAL BASELINE GATES:
+- V5 unsigned build, Inno smoke i WiX MSI lifecycle: PASS.
+- Inventor 2027 CLI Phase 2 runtime: PASS za source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb.
+- V1 acceptance na baseline-u: Engine 957/957, UI 173/173.
+- Handover V5 ZIP verification: PASS; EVIDENCE_COMPLETE=True; 4/4 evidence roots; 55 evidence files; clipboard readback PASS.
+
+ARTIFACT AUTHORITY:
+- Autoritativni release hash-evi su u documents/Release-Info.txt i artifacts/release/SHA256SUMS.txt.
+- Postojeći v0.8.16 assets su istorijski artefakti i nisu build trenutnog dirty worktree-a.
+- Novi installer/build artefakti nisu građeni za aktuelni remediation/test-suite worktree.
+- Baseline build evidence: D:\www\---\ExpertExport-UnsignedReleaseV5-20261227_225410.
+- Baseline lifecycle evidence: D:\www\---\ExpertExport-UnsignedInstallerLifecycle-20261227-230040.
+- Baseline runtime evidence: D:\www\---\ExpertExport-CLIPhase2-df80fd5-20261227-230502.
+- Historical clean post-commit verification evidence: D:\www\ExpertExport-DirtyVerification_20261228_051001_991.
+- Current dirty-worktree full export runtime evidence: D:\www\ExpertExport-Phase6-Runtime-20261228-202730-107.
+- Current dirty-worktree runtime binary hashes: UNKNOWN; ne smeju se koristiti kao clean HEAD dokaz.
+- Local commits: bfb587c024c621d46c0b21317725c9bb9064c53; 7eb72bd658d148d25e468f18b867e5782a9821c6; f4048b7904987ba1734e37306c00b859f3828590; 3c202e3faead80b82c5b159d736c709f2ad94311; 714c9612cabd0b035df3fd3c180bc98a45bef786; f1d9979600d9cb880e4ec8f0a84ac83b7f8448d2; ba5a7d6ed4ea6755774acb4020017c4f370a87d3; bcc24b4dbb12cd35356d93a76a664740bd3ad946.
+- Security manual review: ExpertExport-Manual-Security-Review-20261228.md.
+- Security evidence index: ExpertExport-Security-Audit-Evidence-Index-v4-20261228.md.
+- Security disposition register: ExpertExport-Security-Findings-Disposition-Register-20261228.md.
+- SEC13 original before-backup audit: D:\www\ExpertExport-SEC13BackupAudit-20261228_195800; BACKUP_COUNT=3; RESULT=PASS.
+- v0.8.16 release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.16
+- v0.8.16 ZIP SHA256: 4AC7518A912E8DB4BB87C7E6CC2FC9397B80C5851A62ABC9F6E3D0D53CCB6862
+- v0.8.16 EXE SHA256: D0497B511B8BECCBC0225B535331A547959B462BF45ABDBF9BAF6AB8165B6986
+- v0.8.16 MSI SHA256: A7AA0C8AAA6D88E5005B081C6C564F4FD7F60D7F0C035B1A7A43E95A87211660
+
+SECURITY REMEDIATION STATUS:
+- SEC-01 support-bundle path containment: REMEDIATED_VERIFIED_WORKING_TREE.
+- SEC-02 MachineGuid fail-closed licence binding: REMEDIATED_VERIFIED_WORKING_TREE.
+- SEC-03 machine name removed from default support bundle: REMEDIATED_VERIFIED_WORKING_TREE.
+- SEC-04 through SEC-15: COMMITTED_VERIFIED_WITH_OPEN_GATES.
+- REGRESSION_TESTS_SEC01_SEC03=PASS; REGRESSION_TESTS_SEC04_SEC15=PASS_TARGETED_173; REMEDIATION_DIFF_CHECK=PASS.
+- POST_CHANGE_SECURITY_SCAN=PASS_WITH_NUGET_WARNING.
+- Formal closure SEC-01-SEC-03: PENDING.
+- OPEN_SECURITY_DECISIONS=1 | SEC-13 custody evidence.
+- SEC13_ORIGINAL_BEFORE_BACKUP=PASS | 3 originalna before-backup fajla.
+- SEC13_CUSTODY_EVIDENCE=PENDING | recovery_test=PENDING; rotation_policy=PENDING; formal owner attestation=PENDING.
+- SEC13_PRODUCTION_SIGNING_CUSTODY=N/A_UNSIGNED_MARKETPLACE.
+- SEC13_HISTORICAL_DEV_KEY_CUSTODY=PENDING.
+- PRODUCTION_SIGNING=BLOCKED; MARKETPLACE_SUBMISSION=NOT_APPROVED.
+
+SUPPORT BOUNDARY:
+- Inventor Professional 2027 / Windows 11 Home x64: primarni target; dirty-worktree full export runtime PASS; clean HEAD runtime PENDING.
+- Kompatibilnost sa Inventor 2022-2026 i Windows 10 implementirana je prema dostupnim API-jima i build targetima, ali ti ciljevi nisu runtime-testirani. Runtime provera je izvršena samo na Inventor 2027 i Windows 11 Home.
+- Inventor 2022-2026: IMPLEMENTED_NOT_RUNTIME_VERIFIED.
+- Windows 10: OUT_OF_TARGET.
+- Vault Client Basic: supported detection target; runtime PENDING; core export ne zavisi od Vault-a.
+- Vault integracija: Later premium; nije V1 zavisnost.
+- Apprentice install/repair assistant: PASS; Apprentice COM ostaje DISABLED.
+- Production signing: BLOCKED.
+- VirusTotal i SmartScreen reputation: OPEN.
+- VM installer smoke i formalni Marketplace review: OPEN.
+
+TASK STATUS:
+- Option A scope alignment: COMMITTED_AND_VERIFIED.
+- Current dirty-worktree build, Engine/UI tests i Required V1: PASS_DIRTY_WORKTREE.
+- Clean HEAD build/test: PENDING_CLEAN_HEAD.
+- Inventor 2027 dirty-worktree full export runtime: PASS.
+- Inventor 2027 clean HEAD runtime: PENDING.
+- Inventor 2022-2026 i Vault runtime: IMPLEMENTED_NOT_RUNTIME_VERIFIED / PENDING.
+- Security manual review: COMPLETE_FOR_COLLECTED_SCOPE.
+- Security audit: DRAFT_NOT_PASS.
+- SEC-01-SEC-03: REMEDIATED_VERIFIED_WORKING_TREE; formal closure PENDING.
+- SEC-04-SEC-15: COMMITTED_VERIFIED_WITH_OPEN_GATES.
+- Post-change security scan: PASS_WITH_NUGET_WARNING.
+- Release consistency: FAIL_OPEN_GATES; scope checks and asset hashes PASS.
+- Secrets hygiene, SBOM regeneration i hash evidence: PENDING.
+- Production signing: BLOCKED.
+- Marketplace submission: NOT_APPROVED.
+- EULA i Privacy Policy: publisher identity upisana; legal review i effective date OPEN.
+- Marketplace submission: NOT STARTED.
+
+OPEN WORK:
+- Završiti Windows Steps 1-3: SecretsScan, SBOM regeneration + hash evidence, clean HEAD build/test u odvojenom temporary clone-u.
+- Validirati V1 test classification i zabeležiti tačne countove.
+- Sinhronizovati legacy branch/changeCount polja u Scope Policy sourceTruth-u.
+- Izvršiti Inventor 2027 clean HEAD runtime tek nakon uspešnog clean build-a i odvojenog odobrenja.
+- Izvršiti SEC13 recovery test i rotation policy tek nakon odvojenog odobrenja.
+- Inventor 2022-2026 runtime matrica izvršiti na stvarnim hostovima.
+- Vault runtime izvršiti kada Vault okruženje postane dostupno.
+- Production signing, VirusTotal vendor review i SmartScreen reputation.
+- Formalni Marketplace review i publisher/legal odobrenja.
+- VM installer smoke i GitHub Actions billing/spending limit resolution.
+- Ne praviti commit, push, tag, release, deploy, installer ili Marketplace objavu bez novog eksplicitnog odobrenja.
+
+NEXT ACTION:
+- Završiti Steps 1-3 i zaustaviti se na prvom ne-PASS rezultatu.
+- Tek posle svih PASS rezultata zatražiti odvojeno odobrenje za Inventor 2027 clean HEAD runtime i SEC13 recovery test.
+- Clean HEAD build/test i runtime ostaju PENDING dok se ne izvrše.
+- Production readiness ostaje FAIL dok production gateovi nisu PASS.
+
+HISTORICAL HANDOVER STATUS - V5:
+- ZIP: D:\www\ExpertExport-Handover-20261227_233222.zip.
+- SIZE_BYTES: 8602676.
+- FILE_COUNT: 1028.
+- GIT_BUNDLE_BYTES: 5840120.
+- EVIDENCE_ROOTS_FOUND: 4.
+- EVIDENCE_ROOTS_EXPECTED: 4.
+- EVIDENCE_FILES_INCLUDED: 55.
+- EVIDENCE_COMPLETE: True.
+- RESULT: PASS.
+- CLIPBOARD_READBACK: PASS.
+
+HISTORICAL SCOPE ALIGNMENT ADDENDUM - 2026-12-28 - OPTION A
+
+Authority:
+- documents/planning/Scope-Policy-20261228.json
+- status: APPROVED_SCOPE_DIRECTION
+- approvedOption: A
+- proAutomationDisposition: RETAIN_AS_PAID_PREMIUM
+
+Edition policy:
+- Free: ALL_IMPLEMENTED_CORE_EXPORT_CAPABILITIES_IN_CURRENT_RELEASE.
+- Paid V1: 45 USD one-time; no subscription.
+- Paid premium capability IDs: automation.queue, automation.cli, automation.zip.
+- Additional premium capabilities: none without explicit approval.
+
+Platform policy:
+- Primary: Inventor Professional 2027 on Windows 11 Home x64.
+- Supported target range: Inventor 2022+.
+- Runtime evidence: separate per Inventor version.
+- Windows 10: OUT OF TARGET.
+- Vault Client Basic: supported detection target; core export independent of Vault.
+- Vault integration: Later premium; runtime NOT RUN.
+
+Telemetry policy:
+- Basic anonymous telemetry only from a legally approved allowlist.
+- Advanced telemetry only by explicit opt-in.
+- Network delivery: DISABLED.
+
+Applied repository scope:
+- 12 documentation merges.
+- 1 new Scope-Policy JSON.
+- 2 product addenda.
+- Worktree: DIRTY 30 changes.
+- HEAD: a74c57602a095083e9cae79197653836f2cb4efa.
+- Branch: scope/align-inventor2022plus-vault-telemetry-20261228_035151_956.
+- A74C576 base documentation package: SKIPPED because its union merge invalidates scripts/docs/verify_documentation.ps1.
+
+Verification:
+- Scope R3 dry-run: PASS, 0 conflicts.
+- Scope R3 apply: APPLIED locally.
+- git diff --check: PASS.
+- Documentation verifier: PASS.
+- Clean Release build: PASS, 0 warnings, 0 errors.
+- Engine tests: PASS, 989 passed, 0 failed, 0 skipped.
+- UI tests: PASS, 186 passed, 0 failed, 7 expected skips.
+- Required V1: PASS, Engine 957/957, UI 174/174.
+- Apprentice V1 boundary: PASS_V1_DISABLED_BOUNDARY.
+- Release consistency: FAIL_OPEN_GATES; scope checks and asset hashes PASS.
+- Inventor 2027 committed-HEAD runtime: PENDING.
+- Inventor 2022-2026 runtime: NOT RUN.
+- Vault runtime: NOT RUN.
+
+Evidence:
+- Scope apply: D:\www\ExpertExport-ScopeAlignment_20261228_042419_364.
+- Scope backup: D:\www\---\ExpertExport-ScopeAlignmentBackup_20261228_042419_171.
+- Current dirty verification: D:\www\ExpertExport-DirtyVerification_20261228_045128_092.
+
+Safety state:
+- COMMIT=NONE.
+- PUSH=NONE.
+- TAG=NONE.
+- RELEASE=NONE.
+- DEPLOY=NONE.
+- INSTALLER=NONE.
+- MARKETPLACE_PUBLICATION=NONE.
+
+HISTORICAL RELEASE STATUS - v0.8.14
+Status: PUBLISHED PRERELEASE
+Release commit: 2d2766a55aded9f113857fa27e5d63416dbc6684
+Release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.14
+Verified gates: Clean Windows Release build i full publish matrix PASS; Windows Engine i UI testovi PASS; Task #57 Help i Task #58 preset store/single-instance runtime PASS; Phase 1 Inventor 2027 runtime matrix PASS; installer contract, Inno Setup EXE lifecycle, WiX MSI build/signature i isolated MSI lifecycle PASS; release package i remote asset hash verification PASS; security audit PASS_LOCAL; GitHub prerelease PASS.
+Release assets:
+- ExpertExport-Release-0.8.14.zip SHA256: 166D3C466ADAC47D469DF7C6A5C9F972101192270C7CAED3A66BB6F14EBD771F
+- ExpertExport-Setup-0.8.14.exe SHA256: A93E49EC42A1FB14E5631854EF77FAB17786067C9D0BF7D5F826D5F3EEB4DB64
+- ExpertExport-Setup-0.8.14.msi SHA256: 5A86F28655294EF837C50682F6000D77023F8EE4C0E871A896312FD17598273B
+Support boundary: Inventor 2027 / Windows 11 runtime-verified; Inventor 2022-2026 build targets only; Windows 10 i Apprentice installed branch NOT CLAIMED; production signing NOT CLAIMED; VirusTotal i SmartScreen OPEN.
+Task status: Task #50 PASS_WITH_DOCUMENTED_PLATFORM_LIMIT; Task #51 PASS; Task #52 COMPLETE i Inventor 2027 runtime PASS; Task #53 engineering/runtime PASS ali PARTIAL_PASS pending legal/receiver approvals; Task #57 i #58 COMMITTED_BUILD_TEST_PASS_RUNTIME_PASS; Apprentice install/repair assistant IMPLEMENTED, installed-branch runtime NOT_RUN.
+Open work: Task #53 external gates, production signing, VirusTotal/SmartScreen, Inventor 2022-2026 runtime matrix, Windows 10, Apprentice installed branch, Marketplace submission i GitHub Actions billing.
+Historical note: v0.8.5-v0.8.14 tagovi, release-i i assets su IMMUTABLE.
+
+REVISION HISTORY - CURRENT DOCUMENT
+- 3.14 | 2026-12-29T07:02:07Z: Added R8 UI current truth. Clean HEAD baseline retained. R8 worktree/evidence/build/test/publish/deploy PASS; Engine 1022/1022; required UI 185/185; WCAG AA 9/9; UI Automation 14/14; MESSAGEBOX_COUNT=0; Quick Settings ribbon and Quick Export ZeroDoc PASS; Auto Collect always-on with manual Collect retained; R8 Inventor runtime and installer build PENDING_NOT_RUN; release gates remain open. Historical sections retained.
+- 3.13 | 2026-12-28T23:33:51Z: Current source truth synchronized to 162135791ea6ce0676ec62bbf26dd3729ed6b174 / fix/sbom-raw-nupkg-hash-20261228_231125; DIRTY_TOTAL=41; clean HEAD build/test PASS; Engine 1017/1017; UI 192 passed + 7 not executed; Required V1 Engine 1016/1016 and UI 180/180; Inventor 2027 clean HEAD runtime PASS; wrapper marker mismatch documented; plugin rollback PASS; unsigned free-release policy; isolated UI worktree PASS with XAML patch prepared but not applied. Historical sections retained.
+- 3.12 | 2026-12-28T20:48:43Z: Current source truth synchronized to bcc24b4 / fix/handover-cleanup-20261228_181110; DIRTY_TOTAL=34; build/tests PASS_DIRTY_WORKTREE; clean HEAD build/test PENDING_CLEAN_HEAD; Inventor 2027 dirty-worktree full export runtime PASS; Inventor 2022-2026 IMPLEMENTED_NOT_RUNTIME_VERIFIED; Windows 10 OUT_OF_TARGET; SEC-13 before-backup PASS and custody PENDING; production signing BLOCKED; Marketplace submission NOT_APPROVED. Historical sections retained.
+- 3.11 | 2026-12-28T09:26:26Z: Updated current HEAD/worktree to f4048b7 / REMEDIATION_DIRTY 7; Inventor 2027 runtime PASS; SEC-01-SEC-03 REMEDIATED_VERIFIED_WORKING_TREE; SECURITY_AUDIT=DRAFT_NOT_PASS; POST_CHANGE_SECURITY_SCAN=NOT_RUN; 12 open security decisions; full rebuild/tests after remediation NOT_RUN. Historical sections retained.
+- 3.10 | 2026-12-28: Scope alignment current-status refresh.
+
+KRAJ - Inventor Add-Ins Master Playbook - Version 3.14 - 2026-12-29

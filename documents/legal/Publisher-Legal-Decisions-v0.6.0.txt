@@ -1,0 +1,24 @@
+EXPERT EXPORT v0.6.0 - PUBLISHER LEGAL AND MARKETPLACE DECISIONS
+Updated: 2026-12-16
+Status: FINAL — PUBLISHER APPROVED
+
+- Distribution model for v0.6.0: Free-only.
+- Pro: not advertised; no complete commercial activation lifecycle.
+- Recurring payments: not active.
+- Donations: optional, voluntary and never required for a feature.
+- Support: best-effort; no guaranteed response time or outcome.
+- Governing law: Republic of Serbia, subject to mandatory user protections.
+- Publisher: Jugoslav Ilic, Mihaila Milovanovica 78a, 11400 Mladenovac, Serbia.
+- Contact: iddjiddj1@gmail.com.
+- Attorney review: not performed; no attorney review is claimed.
+- Installers: unsigned in the published v0.6.0 assets.
+- Autodesk acceptance of unsigned installers: CONFIRMED in APS Support request 36147 on 2026-12-14. Signing is optional.
+- Effective date for EULA and Privacy Policy: 2026-12-16.
+
+PUBLISHER APPROVAL RECORDED
+- Free-only wording confirmed by Jugoslav Ilic on 2026-12-16.
+- Governing law and jurisdiction confirmed by Jugoslav Ilic on 2026-12-16.
+- EULA and Privacy Policy effective date set to 2026-12-16.
+- Public anonymous access to legal URLs: VERIFIED 2026-12-16.
+- Confirm Autodesk Marketplace clauses and add the required unsigned-installer disclosure to the listing.
+- Explicit publisher approval recorded on 2026-12-16 for Expert Export v0.6.0 Marketplace submission.

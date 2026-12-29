@@ -1,0 +1,384 @@
+EXPERT EXPORT - SPECIFIKACIJA PROIZVODA
+Verzija: 0.1.0
+Datum: 2026-12-09
+Autor: iddj27510 (Jugoslav Ilic) | iddjiddj1@gmail.com
+Lokacija: D:\Projects\Autodesk\Add-in\ExpertExport\documents\Expert Export.txt
+Status: SSOT za funkcionalnosti, arhitekturu i tokove ovog proizvoda.
+Povezani dokumenti:
+- Add-Ins.txt: zajednicka pravila za sve Autodesk Inventor dodatke
+- Lekcije.txt: empirijske lekcije iz razvoja (227)
+
+1. PREGLED PROIZVODA
+Expert Export je native C# Autodesk Inventor dodatak za pouzdan, automatizovan i verifikovan izvoz fajlova. Eliminise rucni, podlozan greskama izvoz inzenjerske dokumentacije.
+
+Kljucne prednosti:
+- Stedi vreme timovima (naročito onima bez Vault-a)
+- Garantuje da izlazni fajlovi zadovoljavaju standarde pre slanja
+- Potpuna transparentnost kroz verifikaciju i logovanje
+- Environment-Aware UI: prikazuje samo relevantne formate za aktivan tip dokumenta
+- Structural Batch: hodanje kroz assembly tree sa pametnim filtriranjem
+
+2. CILJANI OKVIRI (TFM)
+Inventor 2022-2024: net48
+Inventor 2025-2026: net8.0-windows
+Inventor 2027+: net10.0-windows
+App Store: Dual-TFM (net48 + net10.0-windows). .deps.json MORA biti prisutan za net10.
+
+Mapiranje verzija:
+2022 = 26.0
+2023 = 27.0
+2024 = 28.0
+2025 = 29.0
+2026 = 30.0
+2027 = 31.0
+
+3. FUNKCIONALNOSTI
+3.1. Formati izvoza
+PDF: Part, Assembly, Drawing
+DXF: Drawing (bez zahteva za flat pattern), Sheet Metal flat pattern
+STEP: Part / Assembly - NE Drawing
+STL: Part / Assembly - NE Drawing
+DWG: Planirano, nije implementirano
+OBJ: Planirano, nije implementirano
+
+3.2. Rezimi rada
+Single Export: Izvoz jednog dokumenta u vise formata
+Basic Batch: Izvoz svih dokumenata u folderu
+Structural Batch: Hodanje kroz assembly tree sa opcijama:
+- Depth (nivoi dubine)
+- Skip Content Center / Library / Purchased komponente
+- Root dokument uvek ukljucen
+
+3.3. Environment-Aware UI
+Prikazuje samo relevantne formate za aktivan tip dokumenta:
+Assembly (.iam): PDF, DXF, STEP, STL
+Part (.ipt): PDF, DXF, STEP, STL
+Drawing (.idw/.dwg): PDF, DXF
+Presentation (.ipn): PDF, STL
+
+Sakriva STEP/STL u Drawing okruzenju (nema solid bodies).
+DXF je uvek ponuden za Drawing i sheet-metal dokumente; flat pattern validacija se primenjuje samo na sheet metal.
+
+3.4. Filtriranje po statusu
+Koristi built-in Inventor osobine:
+Design Status (PropID 40):
+0 = Not Set (default)
+1 = Work In Progress
+2 = Pending / For Review
+3 = Released
+
+User Status (PropID 17): string, case-insensitive substring match
+
+NE koristi custom EXPORT_READY property osim ako korisnik eksplicitno ne trazi.
+
+3.5. Imenovanje fajlova - Template Engine
+Tokeni:
+{doc:Name} - ime dokumenta bez ekstenzije
+{prop:PropertyName} - iProperty (npr. {prop:Part Number})
+{custom:PropertyName} - custom iProperty
+{date:iso} - datum (yyyy-MM-dd)
+{time:iso} - vreme (HH-mm-ss, bez dvotacke radi Windows kompatibilnosti)
+{time:hhmmss} - vreme (HHmmss)
+{counter:000} - brojac sa padding-om
+{user} - Windows username
+{machine} - computer name
+
+Rezolucija tokena (3 nivoa):
+1. Direktno podudaranje (case-sensitive)
+2. Alias mapping (PartNumber -> Part Number)
+3. Normalizovano (bez razmaka, case-insensitive)
+
+Fallback logika:
+- Nedostajuci property postaje prazan string (NE _MISSING_)
+- Visestruki underscore-i se kolapsuju
+- Vodeci/zavrsni underscore-i se trimuju
+- Ako je ceo rezultat prazan, koristi document base name
+
+Dijagnostika:
+ResolveWithDiagnostics() vraca:
+- FileName (sanitizovano ime)
+- UnresolvedTokenCount (broj nerazresenih tokena)
+- UsedDocumentFallback (da li je koriscen fallback na document name)
+
+UI boja se odredjuje po UnresolvedTokenCount, ne po sadrzaju imena.
+
+3.6. Verifikacija i Auto-Fix
+Read-only verifikacija (v1.0):
+PDF: broj stranica, fontovi, metadata
+DXF: slojevi, entiteti, dimenzije
+STEP: AP203/AP242, entiteti
+STL: manifold, orijentacija
+
+Auto-fix ogranicen na ne-geometrijske operacije:
+PDF metadata injection
+PDF bookmarks iz sheet names
+DXF zero-length entity removal
+
+Napredna geometrijska popravka odlozena za v2.0.
+
+3.7. ZIP i Email
+ZIP i email koriste SAMO fajlove iz tekuce sesije (_exportedFiles lista).
+Email validacija se desava PRE Outlook COM objekta.
+Outlook profil se proverava pre kreiranja mail item-a.
+Email polja su opciona (To, Subject, Body).
+
+3.8. Recent Folders
+Pamcenje poslednjih 5 foldera u UserSettings.
+Zajednicki za Settings i Run Export prozore.
+Instant persistencija (ne ceka Save).
+
+3.9. Cancel i Escape
+Cancel dugme uvek enabled u XAML-u.
+Code-behind menja tekst u "Close" nakon otkazivanja.
+Escape prvo otkazuje aktivnu operaciju, pa zatvara prozor.
+UI stanje se resetuje u finally bloku.
+
+4. ARHITEKTURA (4 SLOJA)
+src/MainAddIn
+- Target: net48; net8.0-windows; net10.0-windows
+- StandardAddInServer (max 20 linija)
+- AddInDefinition, RibbonBuilder
+- Jedini sloj sa Inventor API referencama
+
+src/Common/Core
+- Target: net48; net8.0-windows; net10.0-windows
+- NULA Inventor referenci
+- Settings, Templates, Licensing, EnvironmentSnapshot
+- Testabilno van Inventora
+
+src/Common/UI
+- Target: net48; net8.0-windows; net10.0-windows
+- WPF Library
+- NULA Inventor referenci
+- MVVM, RelayCommand, Themes
+- AddIn prosledjuje _app kao dynamic
+
+src/Features/Engines
+- Target: net48; netstandard2.1
+- NULA Inventor referenci
+- Export, Verification, Fix logika
+- Testabilno van Inventora
+
+Pravilo: jedan fajl = jedna klasa. Nikada vise klasa u istom .cs fajlu.
+
+5. UI/UX SPECIFIKACIJE
+5.1. Prozori
+Ne-modalni prozori (ShowInTaskbar=False, CenterOwner)
+Dark theme podrzka
+ShowInTaskbar="False" i WindowStartupLocation="CenterOwner"
+Vlasnik prozora: new WindowInteropHelper(win).Owner = (IntPtr)_app.MainFrameHWND;
+
+5.2. Live Preview
+Settings prozor koristi mock podatke (nema pristup _app)
+Run Export Preview koristi stvarne vrednosti iz dokumenata
+Settings Preview = "kako bi izgledalo"
+Run Export Preview = "kako stvarno izgleda"
+
+5.3. Batch Filteri
+Checkbox-ovi za tipove dokumenata: Part, Assembly, Drawing, Presentation
+Select All / Clear dugmad
+Auto-refresh document list na filter change
+
+5.4. Status Ikone
+[ ]: pending, sivo #888888
+[~]: processing, narandzasto #FFA500
+[OK]: success, zeleno #00FF00
+[X]: failed, crveno #FF4444
+
+5.5. Progress i Cancel
+Progress bar se azurira izmedju dokumenata
+Dispatcher.Invoke pump na Background prioritetu
+Cancel dugme uvek enabled, menja tekst u "Close" nakon otkazivanja
+
+6. REFERENCE RESOLUTION STRATEGY (EE §5.3)
+Drawing kao najvisi nivo referenciranja:
+Drawing zna o svim modelima (parts, assemblies)
+Assembly zna o sub-assemblies i parts, ali NE o drawing-u
+Part ne zna o svom drawing-u (osim ako je otvoren istovremeno)
+
+Drawing je najprirodniji pocetni kontekst za Structural Batch.
+
+Model discovery iz Drawing:
+1. Prvi put: ReferencedDocuments
+2. Fallback: kroz sve sheet-ove i DrawingViews do ReferencedDocumentDescriptor.ReferencedDocument
+
+DrawingDocument.Model NE POSTOJI u native API-ju. Model se pronalazi kroz drawing view.
+
+7. STRUCTURAL BATCH TRAVERSAL
+Hoda kroz assembly tree:
+Default: puno stablo (svi nivoi)
+Opcija: "Top-level components only"
+Opcija: Skip Content Center / Library / Purchased komponente
+
+Preskace ne-model i library sadrzaj po API-ju:
+if (occurrence.IsContentMember) return;
+Virtualni BOM cvor (VirtualBomStructure = 51204) se preskace
+
+Root dokument se uvek ukljucuje kao prva stavka.
+
+Child dokumenti se eksportuju direktnim SaveAs, bez Activate().
+Aktivacija je bila nepotrebna i nestabilna.
+
+8. LOGOVANJE
+Za v0.0.0 aktivan je tekstualni debug log:
+%APPDATA%\ExpertExport\export-debug.log
+
+Format linije:
+2026-12-08T17:54:49.3610712+01:00 | Result: Success=True; ErrorCode=<null>; ErrorMessage=<null>; FileExists=True; FileSize=525848
+
+JSON Lines format iz LOG_FORMAT.txt je ciljni buduci format i nije aktivan u v0.0.0.
+Rotacija i anonimizacija moraju biti potvrdjeni pre nego sto se oznace kao implementirane.
+
+9. SETTINGS PERSISTENCE
+JSON je kanonski izvor konfiguracije.
+Lokacija: %APPDATA%\ExpertExport\settings.json
+
+Hijerarhija: Project > User > Machine
+Atomarni upis: temp fajl + File.Replace/File.Move
+Corrupt backup: settings.json.corrupt.*.bak
+
+Recent Folders: List<string> u UserSettings
+Migracija starih sema: null-check za RecentFolders
+
+10. LICENSING
+Lokalni licensing bez cloud zavisnosti. License fingerprint: SHA256.
+
+10.1. Free (Starter): 0 USD zauvek
+- PDF, DXF, STEP, STL export
+- Basic batch (folder)
+- Filename templates
+- Settings persistence
+
+10.2. Pro (Pretplata): 3 USD / mesecno ili 29 USD / godisnje
+- Sve iz Free verzije +
+- Structural batch export (assembly tree traversal)
+- Status filters (Design Status PropID 40, User Status PropID 17)
+- ZIP packaging
+- Email draft preparation
+- Post-export verification
+- Godisnja pretplata = 2.42 USD/mes efektivno (19% usteda)
+
+Princip: Mi ne prodajemo softver. Mi prodajemo postenje, brzinu i miran san. Cene su postavljene na "kafa" prag da maksimiziraju usvajanje medju CAD korisnicima koji tradicionalno ne vole pretplate.
+
+11. LOKALIZACIJA (13+ JEZIKA)
+Ime proizvoda ostaje "Expert Export" na svim jezicima (brand).
+Samo se opis prevodi na lokalni jezik.
+
+Inventor detektuje jezik korisnika i prikazuje odgovarajuci opis.
+
+Primer:
+en-US: "Expert Export" - "Professional batch export for Inventor"
+de-DE: "Expert Export" - "Professioneller Batch-Export für Inventor"
+fr-FR: "Expert Export" - "Export batch professionnel pour Inventor"
+ja-JP: "Expert Export" - "Inventor用プロフェッショナルバッチエクスポート"
+
+12. GARANCIJE
+1. Nema vizuelnog vodenog ziga
+2. Nema blokade fajlova pri isteku licence
+3. Nema auto-renewal bez dvostepene potvrde
+4. Nema slanja geometrije/putanja/PII bez opt-in
+5. Graciozna degradacija pri greskama
+6. Lokalni licensing bez cloud zavisnosti
+
+13. ZAHVALNICA ZAJEDNICI
+U About/Credits sekciji eksplicitno zahvaliti:
+
+@WCrihfield (Wesley Crihfield):
+- Structural batch export workflow
+- Built-in Design Status (PropID 40) filtering
+- Environment-aware UI concept
+
+@GosponZ:
+- Filename templating engine ({prop:PropertyName})
+- Smart fallback logic
+
+@SEDK1249 (Lars Sandberg):
+- CCToolBox referenca
+- Isticanje potrebe za 2022-2024 support-om
+
+@hollypapp65:
+- Small-icon ribbon layout pattern
+- WPF WindowInteropHelper hosting resenje
+
+Svako ime treba da bude hyperlink ka forum profilu ili pomenutoj poruci.
+
+14. KONKURENCIJA
+Expert Export Profesionalno: 3 USD mesecno ili 29 USD godisnje
+Laser Exporter: 29 USD (jednokratno)
+Flat Pattern Extractor: 75 USD (jednokratno)
+MGFX DXF Flat Pattern Exporter: 98 USD (1 lic), 191 (2), 284 (3), 377 (4)
+AutoDXF: 299 EUR + PDV (dozivotno, vezano za racunar)
+Drawing Porter: 0 USD (besplatan)
+CCToolBox: 0 USD (besplatan, 2025-2027)
+
+Nasa prednost:
+- Verifikacija + popravka (ne samo UI)
+- 2022-2027+ podrzska
+- Structural batch export
+- Environment-aware UI
+- Post-export verification
+
+15. POVEZANI DOKUMENTI
+Pravila i arhitektura: D:\Projects\Autodesk\Add-in\documents\Add-Ins.txt
+Empirijske lekcije: D:\Projects\Autodesk\Add-in\documents\Lekcije.txt
+
+16. KONTAKT I PODRSKA
+Email: iddjiddj1@gmail.com
+GitHub: https://github.com/iddj27510/ExpertExport
+Release v0.0.0: https://github.com/iddj27510/ExpertExport/releases/tag/v0.0.0
+Forum: Autodesk Inventor Programming Forum
+
+Besplatni nivo: forum podrzska
+Profesionalni nivo: email podrzska
+Odgovara isti covek (Jugoslav Ilic).
+
+17. CHANGELOG
+0.0.0 (2026-12-08):
+- Prvi objavljeni release: PDF, STEP, STL i DXF export
+- DXF je dostupan iz Drawing dokumenta bez zahteva za flat pattern
+- Ispravljena detekcija sheet-metal flat patterna preko HasFlatPattern
+- Single-window EXE installer sa Install/Update/Repair/Uninstall i inline statusom
+- Repair koristi embedded MSI umesto Windows Installer cache-a
+- EE ikona je ugradjena u EXE; MSI ikona je odlozena
+- Payload: 6 DLL-ova i ExpertExport.Inventor.addin manifest
+- 56/56 testova prolazi; MainAddIn i bootstrapper build bez upozorenja
+- Release commit: 21671ec; annotated tag: v0.0.0
+
+0.13.0 (2026-12-07):
+- Inicijalna verzija specifikacije proizvoda
+- Konsolidovana iz Lekcije.md i Add-Ins.md
+- Resenih 7 konflikata
+- Dodatih 12 nedostajucih tema
+- Sve spoljne tvrdnje proverene online
+
+18. LOKALNA ANALITIKA (bez pristanka)
+18.1. Princip
+Svi podaci o korišćenju add-in-a se čuvaju LOKALNO na računaru korisnika.
+Nikakva telemetrija se ne šalje spolja bez eksplicitnog opt-in pristanka.
+AI agent čita ove podatke lokalno i predlaže poboljšanja.
+18.2. Šta se meri (sve anonimno)
+Performance: vreme pokretanja, vreme export-a, memory usage, GC collections
+Usage: koje funkcije se koriste, koji formati, koji tokeni, koji filteri
+Errors: tip greške, Inventor API error code, anonymizovani stack trace
+Workflow: Time-to-first-action, completion rate, drop-off points, cancel rate
+Environment: Inventor verzija, OS, runtime, theme, language
+18.3. Gde se čuva
+Lokacija: %APPDATA%\ExpertExport\analytics\events.jsonl
+Format: JSON Lines (svaka linija = jedan event)
+Rotacija: 30 dana ili 10 MB
+18.4. Kako se koristi
+AI agent pokreće analytics_analyzer.ps1 skriptu koja generiše summary report.
+AI agent analizira report i predlaže konkretna poboljšanja (max 3 po izveštaju).
+Korisnik odobri ili odbije predloge.
+18.5. Transparentnost
+Korisnik može u bilo kom trenutku:
+- Pogledati sve podatke (klik na "Pogledaj podatke" u Settings)
+- Obrisati sve podatke (klik na "Obriši podatke" u Settings)
+- Isključiti analitiku (uncheck kucice u Settings)
+18.6. Zabrane
+NE slati imena fajlova, putanje, iProperty vrednosti
+NE koristiti third-party servise
+NE čuvati podatke duže od 30 dana
+Detalji: ANALYTICS.txt
+
+KRAJ DOKUMENTA - Expert Export.txt - 2026-12-09 - iddj27510 (Jugoslav Ilic) - iddjiddj1@gmail.com

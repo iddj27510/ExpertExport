@@ -1,0 +1,59 @@
+EXPERT EXPORT - LOCAL ENVIRONMENT AND POWERSHELL COMMANDS
+Updated: 2026-12-12
+Status: CURRENT LOCAL OPERATIONAL RULES
+
+LOCAL ENVIRONMENT
+- Download folder: D:\www
+- Source root: D:\Projects\Autodesk\Add-in\ExpertExport
+- Documents: D:\Projects\Autodesk\Add-in\ExpertExport\documents
+- PowerShell is the required channel for build, publish, deploy, test, backup, extraction and reports.
+- Do not touch D:\www\---.
+
+BUILD
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\build\build_all.ps1
+
+PUBLISH
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\build\publish.ps1
+
+DEPLOY
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\installer\deploy_interop_v3.ps1
+
+RUNTIME AND DXF
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\tests\runtime\runtime_check.ps1
+
+VERIFY
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\tests\runtime\auto_test_verify_20261210.ps1
+
+SUMMARY
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\tests\runtime\auto_test_summary_20261210.ps1
+
+DETERMINISTIC CANCEL
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\tests\runtime\auto_test_cancel_batch_20261211.ps1 -RowCount 24
+
+INSTALLERS
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\installer\build_installer.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\installer\wix\build_msi.ps1
+
+REPORTING
+- Every script ends with Set-Clipboard.
+- The user submits only the clipboard report.
+- Report fields: ACTION, VERIFY, RESULT, ERROR if any, BACKUP if any, NEXT.
+- If clipboard is unavailable, report CLIPBOARD: UNAVAILABLE.
+
+
+DOCUMENTATION AND SCRIPT REORGANIZATION — 2026-12-16
+
+Canonical update script:
+scripts/operations/update_all_docs_and_scripts_v2_20261216.ps1
+
+Inventory:
+scripts/operations/inventory_docs_and_scripts.ps1
+
+Optional-AI boundary verification:
+scripts/operations/verify_ai_optional_boundary.ps1
+
+Canonical documents:
+documents/planning/AI-Copilot-Optional-v1.1.0.md
+documents/architecture/AI-Copilot-Architecture.md
+documents/testing/User-Level-Behavior-Matrix.md
+documents/operations/Script-Layout.md

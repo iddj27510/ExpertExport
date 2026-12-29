@@ -1,0 +1,22 @@
+EXPERT EXPORT - LESSONS LEARNED
+Updated: 2026-12-13
+Status: CONDENSED CURRENT KNOWLEDGE BASE
+
+VERIFIED LESSONS
+- Build PASS is not runtime proof. Inventor 2022-2026 remain NOT VERIFIED until clean-VM evidence exists.
+- Structural DXF verification is not geometric validation.
+- PowerShell 5.1 requires explicit array conversion for generic lists in several serialization paths; use $results.ToArray() where needed.
+- Non-ASCII PowerShell scripts must be UTF-8 with BOM for Windows PowerShell 5.1.
+- Generated smoke packages.lock.json files are ignored artifacts; verification scripts must not delete them.
+- User-facing scripts must copy the complete success/failure report to clipboard and include CLIPBOARD status in that text.
+- Runtime acceptance must use required markers, files, hashes and separate log evidence; wrapper output alone can be incomplete.
+- UI Automation requires a real module dependency and deterministic window/element waits.
+- Published release tags/assets are immutable; internal builds remain separate.
+- Telemetry default, endpoint state and privacy claims must match source, UI, tests and documentation.
+- Private Inventor workbooks can contain local paths, device/session data and Vault information; keep them outside source/mirror documentation.
+- Mirrors are generated outputs; never maintain two independent documentation authorities.
+
+PHASE 4 LESSONS - FINAL ADDENDUM - 2026-12-16
+
+The full addendum is stored in Lessons-Addendum-Phase4-20261216.md. Key rules: recover invisible Inventor documents by close-and-reopen visibly; never assume Document.Visible exists on System.__ComObject; parenthesize PowerShell commands before -and/-or; preserve %TEMP%\ExpertExport_Export.log in evidence; use deterministic delay and control-state waits for pause/resume; notify every RelayCommand when its CanExecute state changes; bind dynamic UI Automation Name to dynamic content; never weaken assertions to hide production defects; build PASS is not runtime PASS; every corrected script needs a new filename, SCRIPT_VERSION and SHA256. Git automation should resolve git.exe explicitly, disable fsmonitor/maintenance and enforce timeouts.
+

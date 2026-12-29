@@ -1,0 +1,152 @@
+HISTORICAL EXPANDED ROADMAP. Current release planning is in documents/planning/v1.0.0-Roadmap.md.
+
+CURRENT STATUS - 2026-12-13
+Status: PLANNING; published baseline v0.0.13, internal build v0.1.0, market target v1.0.0.
+
+EXPERT EXPORT - EXPANDED ROADMAP v1.2
+Date: 2026-12-12
+Status: PLANNING / BACKLOG - NOT A CLAIM OF IMPLEMENTATION
+Baseline release: v0.0.13
+Repository: https://github.com/iddj27510/Expert-Export
+
+1. PURPOSE
+This document captures production-oriented ideas and adapts them to the real Expert Export project. Features listed as PLANNED are not implemented unless explicitly marked DONE.
+
+2. CURRENT VERIFIED BASELINE
+DONE:
+- Native C# WPF MVVM Inventor add-in.
+- Multi-target net48, net8.0-windows, net10.0-windows.
+- Source-only GitHub repository.
+- v0.0.13 published.
+- Collect, Smart Auto Collect and Pre-Flight.
+- DXF export, read-only Verify and Session Summary.
+- Naming Preview and Batch Find/Replace.
+- Presets and filename/output sanitization.
+- Responsive layout, smart sizing and DPI automation.
+- Deterministic batch cancel and cancellation classification.
+- Inno Setup EXE, WiX MSI and upgrade smoke.
+- CI, CodeQL and release automation.
+- Inventor 2027 runtime verification.
+
+NOT DONE:
+- PDF/STEP/STL export engines.
+- Repair engine.
+- Scheduling and advanced automation beyond the implemented queue/watch folder.
+- History database.
+- Localization.
+- AI features.
+- Telemetry.
+- WiX v4 migration.
+- Store submission and signing.
+
+3. TARGET ARCHITECTURE
+- Core: pure C# business logic, no Inventor interop.
+- UI: WPF/MVVM, no Inventor interop.
+- Engines: export, verification, repair and naming logic.
+- MainAddIn: the only project allowed to reference Autodesk Inventor interop.
+- Data: future SQLite history, settings, presets and learning events.
+- Integration: InventorBridge, InventorCapabilities and RibbonBuilder.
+- Localization: RESX per language.
+
+Do not perform a big-bang rewrite. Migrate one phase at a time.
+
+4. CAPABILITY MATRIX RULE
+Capabilities must be detected at runtime and logged at startup. Never call an API only because a compile-time reference exists. If uncertain, disable the feature and log the reason.
+
+5. DESIGN SYSTEM TARGET
+- 4px spacing grid.
+- Minimum interactive target 32px.
+- WCAG AA contrast.
+- Visible focus rings.
+- Respect reduced motion.
+- Light/Dark follows Inventor where possible.
+- Segoe UI fallback.
+
+6. LOCALIZATION TARGET
+PLANNED: en-US, de-DE, fr-FR, es-ES, it-IT, pt-BR, ru-RU, pl-PL, cs-CZ, zh-CN, zh-TW, ja-JP, ko-KR, sr-Latn-RS.
+Rules: RESX per language, en-US fallback, Inventor language detection, user override, no hard-coded user-visible strings.
+
+7. FEATURE BACKLOG SUMMARY
+A. CORE EXPORT
+- PLANNED: multi-format export, STEP AP203/AP214/AP242, IGES, SAT, DWG options, PDF, STL, 3MF, OBJ, JT, IFC, SVG, images, BOM exports.
+
+B. REPAIR ENGINE
+- PLANNED: flat pattern regeneration, body consistency, DXF color fixes, block patterns, empty DXF fallback, geometry healing, stitch surface, missing references, coordinate/unit fixes, degenerate faces, thumbnails, sheet-metal rule sync.
+- Rules: dry-run, never damage original model, restore temporary state in finally, prefer safe fallback.
+
+C. BATCH AND AUTOMATION
+- DONE: persistent queue, crash recovery, cancellation, retry, concurrency limit 1, watch folder, pause/resume and local reports.
+- PLANNED: scheduling, priority rules, Vault, variants, dependency chain and advanced recursive automation.
+
+D. QUALITY CONTROL
+- DONE: basic structural DXF verification.
+- PLANNED: expanded format checks, geometric comparison, mass properties, BOM integrity, metadata completeness, quality score.
+
+E. NAMING AND ORGANIZATION
+- DONE: naming tokens, preview, collision handling, Batch Find/Replace, sanitization.
+- PLANNED: advanced per-format folders, MAX_PATH warnings, industry templates.
+
+F. PRESETS
+- DONE: JSON presets, Save/Apply/Delete, validation, atomic storage, corrupt-file backup.
+- PLANNED: import/export UI, company sharing, project overrides, categories, favorites.
+
+G. DELIVERY AND PACKAGING
+- PLANNED: ZIP structures, email, cloud delivery, watermark, cover sheet, transmittal, FTP/SFTP, webhooks, delivery confirmation.
+
+H. HISTORY AND LEARNING
+- PLANNED: searchable history, timeline, statistics, annotations, local learning with privacy-first storage.
+
+I. OPTIONAL AI
+- PLANNED and disabled by default. Product must work fully without AI.
+- Local providers first, cloud only with explicit opt-in, user-owned keys, sanitization, no PII.
+
+8. TELEMETRY AND PRIVACY
+- Default OFF.
+- Anonymous-only opt-in if implemented.
+- Local buffer, user inspection/export/delete, 30-day retention.
+- Never collect paths, filenames, project names, iProperty values, PII, geometry or dimensions.
+
+9. INSTALLER TARGET
+- Detect Inventor 2022-2027.
+- Correct per-year plugin folder and manifest.
+- Start Menu Settings shortcut.
+- Add/Remove Programs entry.
+- Silent install, rollback, EULA and post-install check.
+- Current WiX v3 + Inno Setup remain until WiX v4 is tested.
+
+10. TEST STRATEGY
+- Unit tests for core/security-sensitive components.
+- UI Automation for every repeatable Inventor/UI behavior.
+- Runtime tests on each available Inventor version.
+- Structural verification is not geometric validation.
+
+11. ADJUSTED DELIVERY ROADMAP
+P0/P1 - DONE: foundation, Collect, Pre-Flight, DXF, Verify, Summary, naming, presets, installers, CI/CodeQL.
+P2 - DONE: deterministic cancel, release-gate automation, v0.0.13 publication.
+P3 - NEXT: v1.0.0 market readiness, documentation, signing/publisher decision, store package.
+P4 - PLANNED: history and local SQLite session records.
+P5 - PLANNED: repair engine and dashboard.
+P6 - DONE: v0.6.0 batch queue and watch folder; source implemented and Inventor 2027 runtime verified, not published.
+P7 - PLANNED: additional formats and format intelligence.
+P8 - PLANNED: delivery/packaging and industry templates.
+P9 - PLANNED: local learning.
+P10 - PLANNED: optional local-first AI.
+P11 - PLANNED: telemetry, full localization, accessibility audit and performance.
+
+12. DEFINITION OF DONE
+- Production-quality source.
+- Public XML docs where appropriate.
+- All supported TFMs build with no new warnings.
+- Unit tests pass.
+- UI Automation/runtime test passes on available Inventor.
+- Documentation states the truth.
+- Source-only policy preserved.
+- No secrets or binaries committed.
+- Accessibility basics respected.
+
+13. HISTORICAL DETAIL
+The full v1.1 backlog and 162-feature list may be preserved locally at:
+_archive/20261212/ExpertExport-Expanded-Roadmap-v1.1.txt
+
+This archive path is excluded from source-only handover packages and is not active source.
+

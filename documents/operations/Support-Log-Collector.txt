@@ -1,0 +1,55 @@
+EXPERT EXPORT - SUPPORT LOG COLLECTOR
+Updated: 2026-12-12
+Status: IMPLEMENTED / VERIFIED on Windows PowerShell; support bundle validation PASS
+
+SCRIPT
+scripts/support/collect_support_logs.ps1
+
+DEFAULT OUTPUT
+D:\www\ExpertExport-Support-yyyyMMdd-HHmmss-fff.zip
+
+USAGE
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\support\collect_support_logs.ps1
+
+OPTIONAL SAFE SETTINGS SUMMARY
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\support\collect_support_logs.ps1 -IncludeSettingsSummary
+
+COLLECTED
+- Recent %TEMP%\ExpertExport_*.log files, 14 days by default.
+- Windows and PowerShell version.
+- Inventor registry release entries.
+- ExpertExport-<year> deployment names and .addin manifests.
+- Optional safe scalar settings summary.
+- SHA256 manifest for collected files.
+- SHA256 of the final ZIP in the clipboard report.
+
+NOT COLLECTED
+- Inventor models or assemblies.
+- Exported DXF files.
+- Raw settings.json.
+- Presets files.
+- Geometry, dimensions or iProperty values.
+- User profile folders or recent-folder lists.
+
+PRIVACY
+Logs and manifests may contain local paths. The user must review the ZIP before sharing. Send it privately to support; do not publish it in a public issue.
+
+PARAMETERS
+-OutputDir: destination folder, default D:\www.
+-LogDays: age limit for logs, default 14.
+-IncludeSettingsSummary: adds selected non-sensitive scalar settings only.
+
+REPORT
+The script ends with ACTION / VERIFY / RESULT / ERROR / BACKUP / NEXT and CLIPBOARD in finally. If Set-Clipboard is unavailable, it reports CLIPBOARD: UNAVAILABLE.
+
+VALIDATION
+Before marking VERIFIED, run the script on the target Windows/PowerShell environment, confirm the ZIP opens, confirm manifest.csv hashes match, and confirm no raw settings, presets, models or DXF files are present.
+
+VERIFIED EVIDENCE
+- Validation date: 20261212-135541
+- Bundle: ExpertExport-Support-20261212-135540-801.zip
+- Bundle SHA256: D4B0EBD5C5C5821E4BF0AE5A9E9D4601F45CB12A93E85AEF7248F5D9F65F8737
+- Manifest rows: 8
+- Forbidden model/DXF/raw-settings files: NONE.
+- Settings summary keys: SAFE ALLOWLIST ONLY.
+

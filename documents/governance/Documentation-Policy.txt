@@ -1,0 +1,50 @@
+EXPERT EXPORT - DOCUMENTATION POLICY
+Updated: 2026-12-14
+
+OWNERSHIP
+- ExpertExport/documents is the only canonical source-only documentation tree.
+- scripts/ is the canonical script tree. D:\www is temporary staging only.
+- The former parent documentation mirror was retired to an external timestamped ZIP backup.
+- Historical one-off scripts belong in D:\projects\Autodesk\Add-in\script-archive\YYYYMMDD\.
+- Private Inventor reference workbooks remain outside source documentation.
+
+STRUCTURE
+- Root: current authority, product definition, user guide and release policy.
+- architecture/: telemetry and backend design.
+- testing/: runtime evidence, matrices, plans and test policy.
+- operations/: installer, interop, CI/CD, local commands, signing and support.
+- workflows/: user workflow contracts.
+- builds/: historical internal build scope, checklist and notes.
+- releases/: immutable published evidence and current candidate evidence.
+- planning/: roadmap, legal drafts, release gates and lessons learned.
+- legal/: EULA, Privacy Policy, third-party inventory/notices and trademark disclaimer.
+- support/: user support instructions, troubleshooting, known issues and email workflow.
+
+EVIDENCE LABELS
+- IMPLEMENTED: source exists.
+- VERIFIED: a named command/test/runtime evidence proves the claim.
+- PLANNED: not implemented or not executed.
+- BLOCKED: cannot proceed without an external decision, credential, environment or approval.
+- NOT VERIFIED: no sufficient evidence; never infer from build success.
+- HISTORICAL: retained evidence that is not current authority.
+
+DUPLICATE AND CONSISTENCY RULES
+- One canonical document per topic.
+- Do not maintain a second editable mirror.
+- Consolidate overlapping telemetry documents into architecture/Telemetry.txt and architecture/Telemetry-Architecture.txt.
+- Keep unique historical evidence under releases/ or in an external backup; do not keep stale active copies.
+- Current source/runtime evidence wins for current behavior. Published metadata wins only for published assets.
+- Telemetry default, version, HEAD, endpoint state and runtime claims must agree across code, UI, docs and tests.
+- Dated snapshots belong in _archive/YYYYMMDD/ only when they are unique historical evidence.
+
+SOURCE-ONLY RULES
+- Do not commit binaries, installers, archives, private workbooks, credentials or machine-specific runtime data.
+- Historical hash manifests are evidence, not current validation manifests.
+- No commit, tag, push, release, deploy or store submission without explicit user confirmation.
+
+MAINTENANCE
+- Update README.txt, HANDOFF.txt and ExpertExport-Status.txt when current facts change.
+- Update CHANGELOG.md for implemented changes.
+- Re-run PowerShell parsing, reference checks, duplicate scans and source-only checks after reorganization.
+- Rebuild external backups only from validated canonical documents.
+

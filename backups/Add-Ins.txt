@@ -1,0 +1,637 @@
+MASTER PLAYBOOK ZA RAZVOJ AUTODESK INVENTOR DODATAKA
+Verzija: 1.1.0 | Datum: 2026-12-09
+Autor: iddj27510 (Jugoslav Ilic) | iddjiddj1@gmail.com
+Lokacija: D:\Projects\Autodesk\Add-in\documents\Add-Ins.txt
+Status: SSOT za sva pravila, arhitekturu, skripte i cenovnu politiku
+Poslednja online provera: 2026-12-09
+
+0. KONTROLA DOKUMENTA
+Ovaj dokument je jedini izvor istine za zajednicka pravila razvoja svih Autodesk Inventor dodataka.
+Svi AI agenti moraju da postuju ova pravila bez izuzetka.
+Spoljne tvrdnje su proverene online (Dec 2026). Anegdote nisu pravila.
+
+Kanonski par dokumenata:
+- Add-Ins.txt (master) - zajednicka pravila za sve dodatke
+- {AddIn}\documents\{AddIn}.md - specifikacija konkretnog proizvoda
+- Lekcije.md - empirijske lekcije (198+)
+
+Hijerarhija autoriteta:
+1. Ovaj dokument (Add-Ins.txt) - master za zajednicka pravila
+2. Specifikacija proizvoda - za specificnosti tog proizvoda
+3. Lekcije.md - za empirijske lekcije
+
+Ako se tvrdnje poklapaju, master ima prednost za zajednicko pravilo, a specifikacija za specifičnost proizvoda.
+
+1. CILJ I FILOZOFIJA
+Best-in-World dodaci: najbrzi, najlepsi (WPF/MVVM), najpametniji, najposteniji, neprobojni (Inventor 2022-2027+).
+AI poseduje sve tehnicke odluke, arhitekturu, kod i istrazivanje.
+Korisnik definise samo poslovne ciljeve. Nikada ne trazi od korisnika da pise kod ili skripte.
+Lokalno prvi: Core logika radi iskljucivo offline. Bez cloud zavisnosti osim ako nije eksplicitno konfigurisano (BYOK).
+Nema tihog auto-fix-a: Status mora biti user_confirmed, nikada auto_applied na A-strani ili geometriji.
+
+Principi:
+- Best-in-World: Fastest, WPF/MVVM, bulletproof (Inventor 2022-2027+)
+- No Silent Auto-Fix: Status mora biti user_confirmed, nikada auto_applied
+- Local-First: Core logika radi iskljucivo offline
+- Empirical Truth: Proveri spoljne tvrdnje online sa datumima/izvorima. Anegdote nisu pravila
+
+2. CILJANI OKVIRI (TFM)
+Inventor 2022-2024: net48
+Inventor 2025.5+, 2026.4+: net8.0-windows
+Inventor 2027+: net10.0-windows (preporuceno za buducu spremnost)
+
+App Store: Dual-TFM (net48 + net10.0-windows). Dodaj net8.0-windows samo ako korisnik eksplicitno zahteva.
+
+Obavezno:
+- .deps.json MORA biti prisutan u output folderu za net8/net10. Inventor tiho pada bez njega.
+- stdole.dll je OBAVEZAN za net48.
+
+Mapiranje verzija:
+2022 = 26.0
+2023 = 27.0
+2024 = 28.0
+2025 = 29.0
+2026 = 30.0
+2027 = 31.0
+
+3. INVENTOR API PRAVILA (KRITICNO)
+Jedinice: cm, kg, rad (NE mm, NE stepeni). Koristi UnitConverter.MmToCm() / DegToRad() pre SVAKOG API poziva.
+
+Kolekcije: 1-based (1 do Count). foreach je uvek bezbedan. for(i=0) je KRITICNI BUG.
+
+DocumentGuard: Proveri tip dokumenta pre SVAKE operacije.
+- .ipt = PartDocument
+- .iam = AssemblyDocument
+- .idw/.dwg = DrawingDocument
+- .ipn = PresentationDocument
+
+Threading: SVI API pozivi moraju biti na glavnom STA thread-u. ThreadGuard.Assert() u svakoj komandi i handleru. Nikada Inventor API u Task.Run/ThreadPool.
+
+Transakcije: InventorTransaction (IDisposable) za sve modifikacije dokumenta. Auto-Abort u Dispose() osigurava undo/redo bezbednost.
+
+COM zivotni ciklus: Marshal.ReleaseComObject() u finally bloku. Event handleri kao class fields, nikada lokalne promenljive (GC rizik). Unsubscribe sve u Deactivate().
+
+ActiveDocument != ActiveEditDocument: Unutar asm edit-a, ActiveEditDocument je deo koji se edituje.
+
+ModelStates (2026+): Uvek ukljuci aktivni model state kada modifikujes ModelStatesInEdit.
+
+Export pristupi:
+- Document.SaveAs(outputPath, true) - za osnovni export (80% slucajeva)
+- TranslatorAddIn.SaveCopyAs() - za ekspertske funkcije (mapiranje slojeva, izbor listova, AP242)
+
+4. ARHITEKTURA PROJEKTA (4 SLOJA)
+Standardna struktura:
+
+src/Common/Core
+- Target: net48; net8.0-windows; net10.0-windows
+- NULA Inventor referenci
+- Settings, Templates, Licensing, EnvironmentSnapshot
+- Testabilno van Inventora
+
+src/Common/UI
+- Target: net48; net8.0-windows; net10.0-windows
+- WPF Library
+- NULA Inventor referenci
+- MVVM, RelayCommand, Themes
+- AddIn prosledjuje _app kao dynamic
+
+src/Features/Engines
+- Target: net48; netstandard2.1
+- NULA Inventor referenci
+- Export, Verification, Fix logika
+- Testabilno van Inventora
+
+src/MainAddIn
+- Target: net48; net8.0-windows; net10.0-windows
+- StandardAddInServer (max 20 linija)
+- AddInDefinition, RibbonBuilder
+- Jedini sloj sa Inventor API referencama
+
+Pravilo: jedan fajl = jedna klasa. Nikada vise klasa u istom .cs fajlu.
+
+5. FORMAT MANIFESTA (.addin)
+Inventor koristi case-sensitive XML parsing. Uvek uporedi sa radnim primerom.
+
+Kanonsko ime: {AddInName}.Inventor.addin (npr. ExpertExport.Inventor.addin)
+
+Obavezno:
+- <Addin Type="Standard"> (ne <AddIn>)
+- <ClassId>{GUID}</ClassId> i <ClientId>{ISTI-GUID}</ClientId>
+- <DisplayName Language="1033">Naziv</DisplayName>
+- <Assembly>samo_ime_fajla.dll</Assembly> (relativno, nikada apsolutna putanja)
+- <SupportedSoftwareVersionGreaterThan>25..</SupportedSoftwareVersionGreaterThan> (25.. za 2022+)
+- <LoadOnStartUp>1</LoadOnStartUp>
+- <UserUnloadable>1</UserUnloadable>
+- <UseInventorAssemblyContext>true</UseInventorAssemblyContext> (za 2027+ ALC izolaciju)
+
+Zabranjeno:
+- <FullClassName>
+- <CodeBase>
+- Relativne putanje sa ./ ili ../
+
+UTF-8 bez BOM. Manifest MORA biti u Git-u.
+
+Primer:
+<?xml version="1.0" encoding="utf-8"?>
+<Addin Type="Standard">
+  <ClassId>{7D4A3E2C-9B11-4D6A-8F45-2C3D4E5F6A7B}</ClassId>
+  <ClientId>{7D4A3E2C-9B11-4D6A-8F45-2C3D4E5F6A7B}</ClientId>
+  <DisplayName Language="1033">Expert Export</DisplayName>
+  <Description>PDF, DXF, STEP and STL export with templates, status filters, structural batch, ZIP and email preparation.</Description>
+  <Assembly>InventorExport.AddIn.dll</Assembly>
+  <SupportedSoftwareVersionGreaterThan>25..</SupportedSoftwareVersionGreaterThan>
+  <LoadAutomatically>0</LoadAutomatically>
+  <LoadOnStartUp>1</LoadOnStartUp>
+  <LoadBehavior>0</LoadBehavior>
+  <UserUnloadable>1</UserUnloadable>
+  <Hidden>0</Hidden>
+</Addin>
+
+6. DEPLOYMENT LOKACIJE
+Primarno (svi korisnici):
+C:\ProgramData\Autodesk\ApplicationPlugins\{AddInName}\
+
+Alternativa (po korisniku):
+%APPDATA%\Autodesk\ApplicationPlugins\{AddInName}\ (ne zahteva admin)
+
+Zabranjeno:
+%PROGRAMFILES%\Autodesk\Inventor 20xx\Bin\Addins\ (zahteva admin, komplikuje debug)
+
+Registry i COM registracija (RegAsm) NISU obavezni za Inventor 2022+.
+
+Pre kopiranja ugasiti Inventor proces.
+
+Struktura deployment foldera:
+C:\ProgramData\Autodesk\ApplicationPlugins\{AddInName}\
+- {AddInName}.addin (manifest)
+- {Prefix}.AddIn.dll
+- {Prefix}.UI.dll
+- {Prefix}.Core.dll
+- {Prefix}.Engines.dll
+- Sve zavisnosti iz publish-a
+
+7. ZABRANE (STROGO PROHIBIRANO)
+1. Regex ili string replace na .cs ili .csproj fajlovima. (Samo full file rewrite)
+2. Rucno editovanje .csproj XML-a. (Koristi dotnet CLI ili full rewrite)
+3. .Result ili .Wait() na Task-ovima (uzrokuje STA deadlock). Koristi Task.Run + CancellationToken
+4. ShowDialog() za primarne prozore. Koristi ne-modalni Show() sa single-instance guard-om
+5. Ribbon na >4 okruzenja (Samo Part, Assembly, Drawing, Presentation)
+6. Madjarska notacija
+7. Ispisivanje C# koda za korisnika da nalepi. (AI mora da pise fajlove preko PowerShell skripte)
+8. Hardkodovani API stringovi (koristi konstante ili Inventor.InternalNames)
+9. Tiha izmena A-strane/geometrije/izvornog dokumenta. (Eksplicitna potvrda obavezna)
+10. AGPL/GPL/LGPL zavisnosti. (PDFsharp mora biti < 6.5.0, tj. 6.2.4 ili ranije za MIT licencu)
+11. Kreiranje Custom.cus XML-om. (Pustiti Inventor da kreira kroz UI)
+12. Testiranje Inventora 2027 na Windows 10. (Zahteva 64-bit Windows 11)
+
+8. POWERSHELL PRAVILA
+Inline pwsh7 samo. Nikada .ps1 fajlovi u chatu. Nikada zatvaranje terminala (exit, Read-Host).
+
+Svaki blok skripte MORA imati 3 sekcije:
+# ACTION - sta radi
+# VERIFY - kako proverava
+# FEEDBACK - ACTION: | RESULT: | DETAIL: | NEXT:
+
+Filtriraj build output (bez "Time Elapsed", bez praznih linija).
+Timestamped backup pre SVAKOG prepisivanja fajla.
+Jedan code block po odgovoru. Ponovna upotreba postojecih skripti pre kreiranja novih.
+
+9. ERROR HANDLING I AUDIT
+Build FAIL: Prijavi tacnu gresku + backup putanju. STOP. Cekaj korisnika.
+Test FAIL: Prijavi koji test + punu gresku. STOP. Cekaj korisnika.
+Script error: Pokazi tacnu gresku. STOP. Cekaj korisnika.
+
+Audit-Fix disciplina:
+- Max 3 ciklusa po sesiji. Posle 3.: stop, prijavi preostalo kao tech debt
+- Popravljaj po jednom nivou ozbiljnosti: CRITICAL -> HIGH -> MEDIUM -> LOW. Nikada pomesano
+- Posle SVAKE popravke: build + full testovi. Bilo koji pad -> trenutni revert + prijava
+- Git commit posle svake uspesne popravke. Poruka referencira finding ID (npr. "Fix A3: COM leak")
+- Frozen zone: Fajl koji prodje audit je FROZEN. Ne diraj bez eksplicitnog odobrenja korisnika
+
+10. ZAVISNOSTI I LICENCE (PROVERENO DEC 2026)
+CommunityToolkit.Mvvm: 8.3.2 (MIT)
+Serilog: 4.1.0 (Apache-2.0)
+Serilog.Sinks.File: 6.0.0 (Apache-2.0)
+Microsoft.Extensions.DependencyInjection: 8.0.1 (MIT)
+netDxf: 3.0.1 (MIT, asset-i: net48, net6.0)
+netDxf.netstandard: 3.0.1 (MIT, asset-i: net471, net48, net6.0, net8.0, netstandard2.0)
+Clipper2: 2.0.0 (BSL-1.0)
+PDFsharp: 6.2.4 (MIT). ZABRANJENO 6.5.0+ zbog AGPL-3.0-only dual licence
+ManifoldSharp: 0.6.0 (Apache-2.0, net10.0)
+geometry3Sharp: 1.0.324 (BSL-1.0)
+
+11. CI/CD I GIT (100% BESPLATNO)
+Koristiti iskljucivo besplatne alate i free-tier opcije. Nula troskova za developera.
+- GitHub Actions: Free tier (2000 min/mesec) za build i test.
+- Hosting instalera: GitHub Releases je dozvoljen za javne repozitorijume. Za privatne repozitorijume koristiti besplatni cloud storage ili javni web server.
+- Zavisnosti: Iskljucivo MIT/Apache/BSL licence bez naknada.
+Annotated tagovi samo (git tag -a vX.Y.Z -m "poruka"). Nikada lightweight.
+Conventional Commits: feat:, fix:, docs:, refactor:, chore:.
+Version sync: .csproj / .addin / AssemblyInfo / PackageContents.xml moraju da se poklapaju.
+Build matrica: Testiraj sve aktivne TFM-ove.
+
+12. INNO SETUP PRAVILA
+AppId: Generisi novi GUID za svaki installer (New-Guid). Nikada placeholder.
+DefaultDirName: {commonappdata}\Autodesk\ApplicationPlugins\{AddInName} (NE {autopf})
+PrivilegesRequired: admin (za ProgramData) ili lowest (za %APPDATA%)
+ArchitecturesAllowed: x64
+ArchitecturesInstallIn64BitMode: x64compatible
+WizardStyle: modern
+
+Post-install poruka: Obavesti korisnika da restartuje Inventor.
+
+[Setup]
+AppId={{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}
+AppName=Expert Export
+DefaultDirName={commonappdata}\Autodesk\ApplicationPlugins\ExpertExport
+PrivilegesRequired=admin
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+WizardStyle=modern
+
+13. BUILD I PUBLISH
+Build komande:
+dotnet publish src/MainAddIn/InventorExport.AddIn.csproj -c Release -f net10.0-windows
+dotnet publish src/MainAddIn/InventorExport.AddIn.csproj -c Release -f net8.0-windows
+dotnet publish src/MainAddIn/InventorExport.AddIn.csproj -c Release -f net48
+
+Uvek publish, ne build. Uvek samo AddIn projekat, nikada solution.
+Redosled: prvo UI build, pa AddIn publish.
+
+Quality gate:
+- 0 gresaka
+- 0 upozorenja
+- Svi testovi prolaze
+
+14. INTEROP DLL PRAVILA
+Autodesk.Inventor.Interop.dll NIJE u GAC-u (empirijski potvrdeno 2026-12-01).
+
+Resenje:
+1. Kopiraj DLL u lib/ folder
+2. Referenciraj lokalno u .csproj sa <Private>True</Private>
+3. NE pakovati u installer (Inventor host vec poseduje svoj Interop)
+
+Putanje za kopiranje:
+C:\Program Files\Autodesk\Inventor 2027\Bin\Public Assemblies\Autodesk.Inventor.Interop.dll
+C:\Program Files\Autodesk\Autodesk\Inventor 2027\Bin\Autodesk.Inventor.Interop.dll
+
+Za net48 takodje kopiraj stdole.dll:
+C:\Program Files\Autodesk\Inventor 2027\Bin\stdole.dll
+
+15. ENVIRONMENT-AWARE UI
+Prikazuj samo relevantne formate za aktivan tip dokumenta:
+
+Assembly / Part: PDF, DXF, STEP, STL, OBJ
+Drawing: PDF, DXF, DWG
+Presentation: PDF, STL
+
+Sakrij STEP/STL u Drawing okruzenju (nema solid bodies).
+
+16. STATUS FILTRIRANJE
+Koristi built-in Inventor osobine:
+- Design Status (PropID 40): 0=Not Set, 1=Work In Progress, 2=Pending, 3=Released
+- User Status (PropID 17): string
+
+NE kreiraj custom EXPORT_READY property osim ako korisnik eksplicitno ne trazi.
+
+17. STRUCTURAL BATCH EXPORT
+Hoda kroz assembly tree:
+- Default: puno stablo (svi nivoi)
+- Opcija: "Top-level components only"
+- Opcija: Skip Content Center / Library / Purchased komponente
+
+Pocetna tacka:
+- Iz Drawing: ukljuci drawing + sve referencirane modele
+- Iz Assembly: hodaj tree, opcionalno nadji associated drawing
+- Iz Part: exportuj part, opcionalno nadji drawing
+
+18. FILENAME TEMPLATE ENGINE
+Tokeni:
+{doc:Name} - ime dokumenta bez ekstenzije
+{prop:PropertyName} - iProperty
+{custom:PropertyName} - custom iProperty
+{date:yyyy-MM-dd} - datum
+{time:HH-mm-ss} - vreme (koristi - umesto : za Windows kompatibilnost)
+{counter:000} - brojac sa padding
+{user} - Windows username
+{machine} - computer name
+
+Pametni fallback:
+- Nedostajuci property postaje prazan string (ne _MISSING_)
+- Ako je ceo rezultat prazan, koristi document base name
+
+19. VERIFIKACIJA I AUTO-FIX
+Read-only verifikacija (v1.0):
+- PDF: broj stranica, fontovi, metadata
+- DXF: slojevi, entiteti, dimenzije
+- STEP: AP203/AP242, entiteti
+- STL: manifold, orijentacija
+
+Auto-fix ogranicen na ne-geometrijske operacije:
+- PDF metadata injection
+- PDF bookmarks iz sheet names
+- DXF zero-length entity removal
+
+Napredna geometrijska popravka odlozena za v2.0.
+
+20. ZAHVALNICA ZAJEDNICI
+U About/Credits sekciji eksplicitno zahvaliti:
+
+@WCrihfield (Wesley Crihfield):
+- Structural batch export workflow
+- Built-in Design Status (PropID 40) filtering
+- Environment-aware UI concept
+
+@GosponZ:
+- Filename templating engine ({prop:PropertyName})
+- Smart fallback logic
+
+@SEDK1249 (Lars Sandberg):
+- CCToolBox referenca
+- Isticanje potrebe za 2022-2024 support-om
+
+@hollypapp65:
+- Small-icon ribbon layout pattern
+- WPF WindowInteropHelper hosting resenje
+
+Svako ime treba da bude hyperlink ka forum profilu ili pomenutoj poruci.
+
+21. LOKALIZACIJA (13+ JEZIKA)
+Ime proizvoda ostaje na engleskom: "Expert Export"
+Samo se opis prevodi na lokalni jezik.
+
+Inventor detektuje jezik korisnika i prikazuje odgovarajuci opis.
+
+Primer:
+en-US: "Expert Export" - "Professional batch export for Inventor"
+de-DE: "Expert Export" - "Professioneller Batch-Export für Inventor"
+fr-FR: "Expert Export" - "Export batch professionnel pour Inventor"
+ja-JP: "Expert Export" - "Inventor用プロフェッショナルバッチエクスポート"
+
+22. CENOVNA POLITIKA
+Besplatno izdanje (Starter):
+- PDF, DXF, STEP, STL export
+- Basic batch (folder)
+- Filename templates
+- Settings persistence
+- 0 USD zauvek
+
+Profesionalno izdanje (Pretplata):
+- Sve iz besplatnog + Structural batch, Status filters, ZIP, Email, Verification
+- 3 USD mesecno ili 29 USD godisnje
+- Godisnja pretplata = 2.42 USD/mes efektivno (19% usteda)
+- "Kafa" prag za maksimizaciju usvajanja medju CAD korisnicima
+
+Princip: Mi ne prodajemo softver. Mi prodajemo postenje, brzinu i miran san.
+
+23. GARANCIJE
+1. Nema vizuelnog vodenog ziga
+2. Nema blokade fajlova pri isteku licence
+3. Nema auto-renewal bez dvostepene potvrde
+4. Nema slanja geometrije/putanja/PII bez opt-in
+5. Graciozna degradacija pri greskama
+6. Lokalni licensing bez cloud zavisnosti
+
+24. KONKURENCIJA
+Expert Export Profesionalno: 3 USD mesecno ili 29 USD godisnje
+Laser Exporter: 29 USD (jednokratno)
+Flat Pattern Extractor: 75 USD (jednokratno)
+MGFX DXF Flat Pattern Exporter: 98 USD (1 lic), 191 (2), 284 (3), 377 (4)
+AutoDXF: 299 EUR + PDV (dozivotno, vezano za racunar)
+Drawing Porter: 0 USD (besplatan)
+CCToolBox: 0 USD (besplatan, 2025-2027)
+
+Nasa prednost:
+- Verifikacija + popravka (ne samo UI)
+- 2022-2027+ podrzska
+- Structural batch export
+- Environment-aware UI
+- Post-export verification
+
+25. RIZICI I MITIGACIJA
+Zamka odrzavanja:
+- Rizik: Rubrika azuriranja starija od 12 meseci
+- Pad: -10 bodova
+- Mitigacija: Najmanje jedno izdanje godisnje, makar patch
+
+Usvajanje stane:
+- Rizik: "Dokazana upotreba" ostaje 5 umesto 11
+- Pad: -6 bodova
+- Mitigacija: v2.1.0 je namerno posvecen samo usvajanju
+
+Autodesk Asistent apsorbuje periferne funkcije:
+- Rizik: Batch/UX pada sa 15 na 12
+- Pad: -3 boda
+- Mitigacija: Nasa odbrana je verifikacija + popravka, ne UI
+
+Prelazak izvrsnog okruzenja (.NET 11/12):
+- Rizik: Ako kasnimo, odrzavanje pada
+- Pad: -5 do -10 bodova
+- Mitigacija: Capability gates + online provera pre izgradnje
+
+Promena licence biblioteke:
+- Rizik: AGPL kontaminacija blokira izdanje
+- Pad: privremeno 0
+- Mitigacija: Pin verzija + THIRD-PARTY-NOTICES.txt provera
+
+26. DOCUMENTATION STRUCTURE
+D:\Projects\Autodesk\Add-in\
+- Add-Ins.txt (master, SSOT za pravila)
+- Lekcije.md (SSOT za lekcije)
+- documents\ (zajednicka dokumentacija)
+- scripts\ (zajednicke skripte)
+- backups\ (zajednicki backupovi)
+- ExpertExport\ (specifican za Expert Export)
+  - documents\Expert Export.md (specifikacija proizvoda)
+  - src\ (kod)
+  - tests\ (testovi)
+  - installer\ (WiX/Inno Setup)
+  - lib\ (Autodesk.Inventor.Interop.dll, stdole.dll)
+
+Pravilo: ako nije u Git-u, ne postoji. Ako nije dokumentovano, nije gotovo.
+
+27. ENCODING
+.ps1, .gs, .html, .txt: UTF-8 sa BOM
+.json, .yaml, .md, .xml, .addin: UTF-8 bez BOM
+.cs: UTF-8 bez BOM
+
+28. AI AGENT INSTRUKCIJE
+Kada AI agent radi na projektu:
+
+1. Procitaj Add-Ins.txt (master pravila)
+2. Procitaj {AddIn}.md (specifikacija proizvoda)
+3. Procitaj Lekcije.md (empirijske lekcije)
+4. Prati sva pravila iz ovih dokumenata
+5. Nikada ne pretpostavljaj nista van ovih dokumenata
+6. Proveri spoljne tvrdnje online pre implementacije
+7. Generisi PowerShell skripte za sve operacije
+8. Koristi inline pwsh7, nikada .ps1 fajlove
+9. Uvek imaj 3 sekcije: # ACTION, # VERIFY, # FEEDBACK
+10. Nikada ne zatvaraj terminal
+
+29. KONTAKT I PODRSKA
+Email: iddjiddj1@gmail.com
+GitHub: https://github.com/iddj27510
+Forum: Autodesk Inventor Programming Forum
+
+Besplatni nivo: forum podrzska
+Profesionalni nivo: email podrzska
+Odgovara isti covek (Jugoslav Ilic).
+
+30. CHANGELOG
+1.1.0 (2026-12-09):
+- Uskladeno sa objavljenim Expert Export v0.0.0 release-om
+- Uklonjena zabrana GitHub Releases za javne repozitorijume
+- Ažurirani datumi i status dokumentacije
+
+1.0.0 (2026-12-07):
+- Inicijalna verzija master dokumenta
+- Konsolidovana pravila iz Add-Ins.md, Lekcije.md, Expert Export.md
+- Resenih 7 konflikata
+- Dodatih 12 nedostajucih tema
+- Sve spoljne tvrdnje proverene online
+
+
+31. STRATEGIJA ZA USTEDU TOKENA (PROVERENO DEC 2026)
+Ova sekcija važi za SVE add-inove. AI agent MORA da je poštuje.
+31.1. Context Window Management
+- Novi chat za svaku fazu (ne gomilaj u jedan chat)
+- Handoff fajl (HANDOFF.txt) umesto prepričavanja konteksta
+- Svaki AI cita samo relevantne dokumente, ne sve
+- Koristi "summary injection" - kratki sazetak prethodne sesije (200-500 tokena)
+31.2. Prompt Compression
+- Osisana latinica (bez c, c, z, s, dj) - stedi 15-20% tokena
+- Bez uvoda/zakljucka/preambule
+- Bullet liste umesto paragrafa
+- Kratki sinonimi: "tfm" umesto "target framework", "env" umesto "environment"
+- Izbegavaj ponavljanje istih fraza
+- Koristi reference: "vidi Add-Ins.txt 5" umesto da prepisujes pravilo
+31.3. File-Based Workflow (KLJUCNO)
+- AI cita fajlove direktno sa diska, ne kroz chat
+- Nikada ne copy-paste velike blokove koda u chat
+- Output u fajlove, ne u chat (Set-Clipboard je vec dobro)
+- Koristi postojece skripte iz scripts/ foldera
+31.4. Tool Use Umesto Code Generation
+- AI poziva gotove skripte (build_all.ps1, deploy.ps1, test.ps1, itd.)
+- Skripte su vec kreirane u scripts/ folderima
+- Jednom napisana skripta = 0 tokena ubuduce
+- Usteda: ~2000 tokena po sesiji
+31.5. Batch Processing
+- Grupisi slicne zadatke u jedan prompt (npr. "kreiraj 5 .cs fajlova odjednom")
+- Ne pitaj za svaki fajl posebno
+- Usteda: 40-60% tokena na overhead-u
+31.6. Agent Memory (Persistent)
+- Koristi personalized memories (vec imas 19 stavki)
+- AI pamti putanje, GUID, verzije - ne moras da ponavljas
+- Svaka memory stavka stedi ~50 tokena po ponavljanju
+31.7. Documentation Hierarchy (Lazy Loading)
+- Master dokument (Add-Ins.txt) - cita se jednom
+- Specificni dokumenti (Expert Export.txt) - citaju se po potrebi
+- Nikada ne citaj sve dokumente u svakoj sesiji
+- Koristi "lazy loading" - AI cita samo ono sto mu treba
+31.8. Code Skeleton Pattern
+- Generisi prazan skeleton sa placeholder-ima
+- AI popunjava samo logiku, ne strukturu
+- Usteda: 30-50% tokena na boilerplate-u
+31.9. Test-First Development
+- Napis testove pre koda
+- AI vidi sta se ocekuje i ne eksperimentise
+- Manje iteracija = manje tokena
+31.10. Incremental Handoff
+- Ne predaj ceo projekat drugom AI-u odjednom
+- Predaj po jedan fajl ili modul
+- Svaki AI radi samo svoj deo
+31.11. Versioned Prompts
+- Cuvaj uspesne prompte kao template-e
+- Ponovna upotreba = 0 tokena za formulaciju
+- AGENTS.txt je vec template
+
+32. SKRIPTE ZA PONOVNU UPOTREBU (AI MORA DA IH PRAVI I KORISTI)
+32.1. Pravilo
+AI agent MORA da kreira i koristi skripte za sve ponavljajuce operacije.
+Nikada ne pise iste komande rucno vise puta.
+Svaka skripta se kreira ONDA i cuva u scripts/ folderu.
+32.2. Obavezne skripte koje AI mora da kreira i koristi
+- build_all.ps1 - build za sve TFM-ove
+- deploy.ps1 - deploy u ProgramData
+- test.ps1 - pokretanje testova
+- clean.ps1 - ciscenje bin/obj/publish
+- publish.ps1 - publish za sve TFM
+- backup.ps1 - timestamped backup pre izmene
+- verify_env.ps1 - pre-flight provera okruzenja
+- git-commit.ps1 - conventional commits
+32.3. Lokacija skripti
+Globalne (svi addinovi): D:\projects\Autodesk\Add-in\scripts\
+ExpertExport specificne: D:\projects\Autodesk\Add-in\ExpertExport\scripts\
+32.4. Pravila za skripte
+- Sve skripte: UTF-8 sa BOM
+- Inline pwsh7 format
+- 3 sekcije: # ACTION, # VERIFY, # FEEDBACK
+- Set-Clipboard na kraju
+- Nikada ne zatvaraj terminal
+- Reuse postojecih pre kreiranja novih
+32.5. Usteda
+Svaka skripta stedi ~200-500 tokena po pozivu.
+Ukupna usteda: ~2000-3000 tokena po sesiji.
+
+
+33. MASTER BEST PRACTICES (ZA SVE ADD-INOVE)
+33.1. Komunikacija
+- Srpski, ekavica, latinica, osisana (bez c, c, z, s, dj) za komunikaciju
+- Engleski za kod (C#, XAML, YAML, XML, PowerShell)
+- Maksimalna gustina (bez uvoda, bez zakljucka, bez ponavljanja)
+- Bullet liste bez brojeva
+- Bez praznih linija izmedju stavki/sekcija
+33.2. PowerShell
+- Inline pwsh7 samo (nikada .ps1 fajlovi u chatu)
+- 3 sekcije: # ACTION, # VERIFY, # FEEDBACK
+- Set-Clipboard na kraju svakog bloka
+- Timestamped backup pre svake izmene
+- Ponovna upotreba postojecih skripti pre kreiranja novih
+33.3. Arhitektura
+- 4-slojna arhitektura (MainAddIn, Core, UI, Engines)
+- Core, UI, Engines bez Inventor referenci (testabilno van Inventora)
+- MainAddIn jedini sa Inventor API referencama
+- Jedan fajl = jedna klasa
+- Nema circular dependency
+33.4. Inventor API
+- Jedinice: cm, kg, rad (NE mm, NE stepeni)
+- Kolekcije: 1-based (1 do Count)
+- DocumentGuard pre svake operacije
+- ThreadGuard.Assert() u svakoj komandi
+- STA thread za COM (nikada Task.Run)
+- Marshal.ReleaseComObject() u finally
+- Event handleri kao class fields (ne lokalne promenljive)
+- Unsubscribe sve u Deactivate()
+33.5. Export
+- Document.SaveAs(outPath, true) za 80% slucajeva
+- TranslatorAddIn.SaveCopyAs() za napredna podesavanja
+- Partial success pattern (iteracija sa try/catch)
+- Graceful degradation (nastavi ako jedan fajl padne)
+- Environment-aware UI (filtriraj formate po tipu dokumenta)
+33.6. UI/UX
+- Dispatcher.Invoke pump za UI updates
+- Loc.T() za sve stringove
+- Atomarni upis za settings
+- Logovanje u %APPDATA%\{AddInName}\export-debug.log za Expert Export v0.0.0
+- Rotacija logova (5 MB, 5 arhiviranih)
+33.7. Git i dokumentacija
+- Conventional Commits (feat:, fix:, docs:, refactor:, chore:)
+- Annotated tagovi (git tag -a vX.Y.Z -m "poruka")
+- Version sync (.csproj / .addin / AssemblyInfo / PackageContents.xml)
+- CHANGELOG.md azuriran za svaku promenu
+- Frozen zone (ne dirati fajlove koji su prosli audit)
+33.8. Kvalitet
+- Build: 0 Errors, 0 Warnings
+- Testovi: 100% prolaze (ukljucujuci edge cases)
+- UI: provereno na tamnoj i svetloj temi
+- COM: nema curenja memorije
+- Log: svaka kljucna akcija zabelezena
+- Error handling: svaki catch blok vrati ljudski citljivu gresku
+- Performance: UI se ne zamrzava
+- Localization: svi stringovi koriste Loc.T()
+
+KRAJ DOKUMENTA
+Add-Ins.txt | 1.1.0 | 2026-12-09 | iddj27510 (Jugoslav Ilic) | iddjiddj1@gmail.com
+
+Istorija: 1.0.0 | 2026-12-07

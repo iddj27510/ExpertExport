@@ -1,0 +1,62 @@
+EXPERT EXPORT - MSI INSTALLER STRATEGY
+Updated: 2026-12-15
+Status: IMPLEMENTED; BUILD VERIFIED; INSTALLER LIFECYCLE NOT RUN
+
+DECISION
+- Primary installer: unsigned MSI.
+- Build tool: WiX Toolset 3.x.
+- Output: ExpertExport.msi plus a versioned ExpertExport-Setup-<version>.msi artifact.
+- No Authenticode signing. Windows may show the unsigned-publisher warning and the user may choose Run anyway.
+- MSI remains the canonical installer for release and Marketplace submission.
+
+REQUIREMENTS
+- Standard Windows Installer UI: Welcome, License, Progress and Finish.
+- Install into standard Inventor plugin paths after detecting installed Inventor versions.
+- Include every required publish output: managed DLLs, .deps.json, runtime configuration, resources, .addin manifests and native runtime subdirectories.
+- Register with Windows Installer so uninstall is available from Control Panel.
+- Read the product version from the .csproj files as the single source of truth.
+- Generate the MSI automatically from the publish output with a PowerShell script.
+- Keep installer build output outside Git.
+
+CURRENT IMPLEMENTATION
+- WiX source: installer/wix/ExpertExport.wxs.
+- Build script: installer/wix/build_msi.ps1.
+- License UI file: installer/wix/license.rtf.
+- Inventor detection and per-year features: Implemented for 2022-2027.
+- Standard WixUI_Minimal dialog sequence: Implemented.
+- Control Panel uninstall registration: Provided by Windows Installer/MSI.
+- Publish input folders: artifacts/publish/net48, net8.0-windows and net10.0-windows.
+
+REQUIRED IMPLEMENTATION FIXES
+- Change version resolution to read InventorExport.AddIn.csproj first and verify all project versions match.
+- Inject the .csproj version into a temporary WiX source at build time so Product Name and Product Version cannot drift.
+- Copy publish output recursively so native SQLite runtimes and future resource subdirectories are not omitted.
+- Continue excluding Autodesk.Inventor.Interop.dll, stdole.dll, PDB files and stale source .addin files.
+- Produce both ExpertExport.msi and ExpertExport-Setup-<version>.msi.
+- Report MSI size, SHA256, product version and included file count to the clipboard.
+
+VALIDATION GATES
+- PowerShell parse PASS.
+- Version consistency check PASS.
+- Recursive payload check PASS.
+- WiX candle/light build PASS.
+- MSI product version matches .csproj.
+- Fresh install, repair, upgrade and uninstall lifecycle PASS before release.
+- Inventor 2022-2027 runtime claims require separate per-version evidence.
+
+RELEASE CONSTRAINTS
+- MSI is unsigned until trusted signing is explicitly approved and funded.
+- No tag, release, deploy or Marketplace submission without explicit publisher confirmation.
+- Installer lifecycle evidence must be regenerated for the final version; historical evidence does not verify a new MSI.
+IMPLEMENTATION EVIDENCE - 2026-12-15
+- Version consistency: PASS; product version 0.4.0 read from InventorExport.AddIn.csproj.
+- Clean publish: PASS for net48, net8.0-windows and net10.0-windows.
+- WiX build: PASS with 0 warnings and 0 errors.
+- Payload files: 162.
+- Native SQLite win-x64 files: 6, one for each Inventor 2022-2027 target.
+- Forbidden payload files: 0.
+- ExpertExport.msi and ExpertExport-Setup-0.4.0.msi SHA256: C3E8B138F3F0A23036F459C44FC246F65074A5543956B2178742ABA58DB0F0D2.
+- MSI size: 19217345 bytes in the recorded build.
+- Signature: unsigned by design.
+- Fresh install, repair, upgrade and uninstall lifecycle: NOT RUN.
+

@@ -1,0 +1,142 @@
+EXPERT EXPORT - USER GUIDE
+Updated: 2026-12-16
+Current release: v0.7.0
+Status: IMPLEMENTED; runtime claims remain version-specific
+
+1. PURPOSE
+Expert Export is a local Autodesk Inventor add-in for collecting sheet-metal candidates, exporting DXF and STEP AP214 files, verifying output structure, automating filenames, managing queue/watch workflows and reporting session results. It does not require cloud services.
+
+2. REQUIREMENTS
+- Use the Expert Export package that matches the installed Inventor year.
+- Inventor 2027 / Windows 11 has recorded runtime verification.
+- Inventor 2022-2026 and Windows 10 are build targets only; runtime support is NOT VERIFIED.
+- Close unsaved work before installation or upgrade.
+
+3. INSTALL, UPGRADE AND UNINSTALL
+1. Run the EXE or MSI as Administrator.
+2. Start Inventor and open the Expert Export ribbon/window.
+3. Confirm that only one ExpertExport.Inventor.addin manifest is deployed for the target year.
+4. Install the newer package over the existing version to upgrade.
+5. Use Apps & features or the installer uninstall entry to remove the deployment.
+6. Personal settings and presets may remain under %APPDATA%\ExpertExport.
+
+4. BASIC WORKFLOW
+1. Open a sheet-metal Inventor document.
+2. Open Expert Export.
+3. Review Collect and Pre-Flight results.
+4. Select the candidates and export scope.
+5. Choose DXF or STEP AP214, output folder and filename template.
+6. Review Naming Preview.
+7. Run export and review per-row status and Session Summary.
+8. Use Verify for geometric-sanity checks of current-session DXF and STEP AP214 output.
+
+5. USER LEVELS
+Basic, Standard and Advanced are saved preferences. They do not hide or enable features and are not licence tiers.
+
+6. COLLECT, SCOPE AND PRE-FLIGHT
+- Smart Auto Collect prefers the active document and can use folder-scan fallback.
+- Export scope supports active document, assembly tree, every occurrence, folders and open documents.
+- Pre-Flight validates the selection before export.
+- Resolve reported issues before exporting.
+
+7. NAMING
+- Default template: {doc:Name}.
+- Standard property token: {prop:PartNumber}.
+- Custom property token: {custom:PropertyName}.
+- Occurrence tokens: {occ:Path}, {occ:Name}, {qty}, {scope:Root}.
+- Missing properties resolve to an empty string; cleanup removes redundant separators.
+- Naming Preview is non-mutating and uses the same naming plan as export.
+- Batch Find/Replace is literal, session-only and never renames source documents.
+
+8. PRESETS
+- Presets are stored in %APPDATA%\ExpertExport\presets.json.
+- Save stores the current accepted settings.
+- Apply restores output, filename, collision, format, source and flat-pattern settings.
+- Delete removes the selected preset.
+- Corrupt preset files are backed up according to the existing preset workflow.
+
+9. DXF AND STEP EXPORT
+- Only selected candidates are exported.
+- DXF uses a temporary flat pattern and atomic output handling.
+- STEP AP214 uses the Inventor STEP translator with AUTOMOTIVE_DESIGN schema.
+- Collision modes: Version or Skip.
+- Outer and interior profile layer names are configurable for DXF.
+- Model State activation is restored after export, including failure paths.
+- Structural verification does not prove geometric correctness.
+
+10. VERIFY
+- Verify is read-only.
+- It checks current-session DXF output structure and records SHA256 and LastWriteTimeUtc.
+- It never repairs, rewrites, moves or deletes DXF files.
+- A structural PASS is not a geometric validation certificate.
+
+11. SUMMARY AND BOM
+- Session Summary shows candidate, selected, exported, verified, skipped and failed counts.
+- It lists output paths and durations when available.
+- BOM CSV and JSON reports include quantity and scope-root, source-folder and material groups.
+- Copy places the summary on the clipboard.
+- Save writes a timestamped text file in the configured output folder.
+
+12. QUEUE AND WATCH FOLDER
+- Queue persists local jobs and supports pause, resume, cancel, retry, remove and clear.
+- Watch Folder monitors a user-selected local folder for supported Inventor files.
+- Queue and Watch Folder are Free features.
+
+13. HISTORY, FEEDBACK AND SUPPORT
+- Local session history is optional and OFF by default.
+- History supports Save Current, Refresh, Export JSON, Delete, Delete All, Backup and Restore.
+- Feedback creates a local ZIP with sanitized diagnostics; nothing is sent automatically.
+- Support bundles are created locally and shared only by the user.
+- The About window shows local Expert Export, Inventor, Windows, display, theme, regional and .NET inventory.
+
+14. SETTINGS AND LOGS
+- Settings: %APPDATA%\ExpertExport\settings.json.
+- Presets: %APPDATA%\ExpertExport\presets.json.
+- Logs: %TEMP%\ExpertExport_*.log.
+- Do not send raw settings, presets, models or DXF files to public channels.
+
+15. PRIVACY
+- No paths, filenames, iProperty values, geometry, dimensions or PII are sent externally by v0.6.0.
+- Telemetry is OFF by default and production upload is inactive.
+- Support and feedback packages are local and user-initiated.
+
+16. TROUBLESHOOTING
+Add-in missing:
+- Confirm the target Inventor year, installation and single manifest.
+- Repair or reinstall the matching package.
+
+Export fails:
+- Check Pre-Flight issues and per-row status.
+- Review %TEMP%\ExpertExport_*.log.
+- Verify available disk space and output-folder permissions.
+
+Unexpected filename:
+- Review Naming Preview, tokens and Batch Find/Replace.
+- Check collision mode and existing output files.
+
+Verify fails:
+- Confirm the DXF was produced in the current session.
+- Review structural messages; do not treat Verify as geometric validation.
+
+17. EVIDENCE LIMITS
+- Build PASS is not runtime proof.
+- Inventor 2022-2026 and Windows 10 remain NOT VERIFIED until clean-VM evidence is recorded.
+
+WORKSPACE MODES AND OPTIONAL AI — 2026-12-16
+
+Expert Export has two ribbon commands: Expert Export and Quick Export.
+
+Expert Export opens the workspace and the settings used by Quick Export.
+
+The workspace has three visibility modes:
+- Basic: essential output settings plus refresh, export, cancel and verify.
+- Standard: source selection, presets, naming, validation, retry and pause.
+- Advanced: DXF layers, output layout, batch rename, BOM, queue/watch, history, insights and Pro automation.
+
+Quick Export is not a fourth workspace mode. It exports the active document with the same saved settings.
+
+AI assistance is optional and planned after v1.0.0. If AI is unavailable, all core features continue to work normally. No account or API key is mandatory.
+
+V0.7.0 RELEASE CANDIDATE
+
+This guide includes the v0.7.0 Quick Export and Basic / Standard / Advanced workspace organization. The previous published release is v0.6.0. The v0.7.0 candidate is not final until release approval.

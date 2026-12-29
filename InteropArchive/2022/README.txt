@@ -1,0 +1,1 @@
+Inventor 2022 Interop is missing. Run fetch_legacy_interop.ps1 -Year 2022 or copy Autodesk.Inventor.Interop.dll from an installed Inventor 2022 machine.

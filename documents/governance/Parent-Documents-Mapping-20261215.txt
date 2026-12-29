@@ -1,0 +1,47 @@
+EXPERT EXPORT - PARENT DOCUMENTS MAPPING
+Timestamp: 2026-12-15
+Parent hub: D:\projects\Autodesk\Add-in\documents
+Canonical product documentation: D:\projects\Autodesk\Add-in\ExpertExport\documents
+
+DECISION
+- No canonical repository document is moved.
+- No canonical repository document is copied into the parent folder.
+- The parent folder is a navigation and summary layer only.
+- This prevents duplicate sources of truth and version conflicts.
+
+PARENT FILES CREATED
+- README.txt
+- INDEX.md
+- ExpertExport-Overview.txt
+- Marketplace-Readiness-Summary.txt
+- Feedback-Attachments-Summary.txt
+
+KEEP IN REPOSITORY
+- documents/INDEX.md
+- documents/README.txt
+- documents/HANDOFF.txt
+- documents/ExpertExport-Status.txt
+- documents/Release-Info.txt
+- documents/CHANGELOG.md
+- documents/planning/*
+- documents/operations/*
+- documents/legal/*
+- documents/releases/*
+- documents/testing/*
+- documents/builds/*
+
+LINK FROM PARENT
+- Canonical index and current-state files.
+- Marketplace audit and feedback specification.
+- Governance and mapping.
+- Build, MSI and release evidence.
+
+DO NOT COPY TO PARENT
+- Raw release assets.
+- Historical test logs.
+- Build evidence bundles.
+- Duplicate status or handoff files.
+- Scripts.
+
+RESULT: PARENT DOCUMENTATION HUB CREATED WITHOUT DUPLICATION
+
