@@ -1,0 +1,49 @@
+EXPERT EXPORT - APPRENTICE V1 BOUNDARY GATE
+TIMESTAMP_LOCAL=2026-12-24T10:30:06+01:00
+REPOSITORY=D:\projects\Autodesk\Add-in\ExpertExport
+APPRENTICE_SERVICE_UNIT_TEST=PASS | exit=0
+APPRENTICE_HARNESS_EXIT=PASS | exit=0
+HARNESS=APPRENTICE_REGISTERED=False
+HARNESS=APPRENTICE_STATUS=NOT_INSTALLED
+HARNESS=APPRENTICE_VERSION=DISABLED
+HARNESS=APPRENTICE_PROBE=DISABLED
+HARNESS=APPRENTICE_ERROR=Apprentice COM is disabled in Expert Export V1.
+HARNESS=APPRENTICE_GUIDANCE=Inventor Apprentice Server is not used by Expert Export V1. Full Inventor is used for sheet-metal unfold and DXF export. No Apprentice COM component is loaded in the Inventor add-in process.
+HARNESS=APPRENTICE_COM_NOT_AVAILABLE=PASS | NOT_INSTALLED
+HARNESS=APPRENTICE_PROBE_DISABLED=PASS | DISABLED
+HARNESS=APPRENTICE_VERSION_DISABLED=PASS | DISABLED
+HARNESS=APPRENTICE_ERROR_EXPLICIT=PASS | Apprentice COM is disabled in Expert Export V1.
+HARNESS=APPRENTICE_GUIDANCE_V1=PASS | Inventor Apprentice Server is not used by Expert Export V1. Full Inventor is used for sheet-metal unfold and DXF export. No Apprentice COM component is loaded in the Inventor add-in process.
+HARNESS=APPRENTICE_REPORT_DISABLED=PASS | ApprenticeServer=NOT_INSTALLED | ApprenticeServerProgId=Inventor.ApprenticeServerAddIn | ApprenticeServerVersion=DISABLED | ApprenticeServerProbe=DISABLED | ApprenticeServerFeatureCount=UNKNOWN | ApprenticeServerSurfaceBodyCount=UNKNOWN | ApprenticeServerError=Apprentice COM is disabled in Expert Export V1. | ApprenticeServerRole=Optional read-only diagnostics; full Inventor remains required for unfold and DXF export. | ApprenticeServerInstall=Open About > Apprentice Server > Install / repair assistant for official Autodesk download, Authenticode verification, UAC installation, registration and installation-status verification. Autodesk Access or Inventor installation media > Modify/Install Components remains an alternative. Component wording varies by Inventor version and licence. Expert Export V1 keeps Apprentice COM runtime probing disabled. | ApprenticeServerPrivacy=Read-only local COM inspection; no document content is uploaded.
+HARNESS=APPRENTICE_NO_FEATURE_COUNTS=PASS | features=UNKNOWN bodies=UNKNOWN
+HARNESS=HARNESS_RESULT=PASS
+APPRENTICE_INSTALLED_BRANCH=NOT_RUN
+APPRENTICE_INSTALLED_BRANCH_REASON=Expert Export V1 intentionally disables Apprentice COM; this gate verifies the disabled boundary only.
+RESULT=PASS_V1_DISABLED_BOUNDARY
+REPORT=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\ExpertExport-RuntimeSmoke-20261224_102826\apprentice-boundary\ExpertExport-Apprentice-V1-Boundary-20261224_103006\Apprentice-V1-Boundary-Report.txt
+UTC=2026-12-24T09:30:17.1373830Z
+EXPERT EXPORT - APPRENTICE V1 BOUNDARY GATE
+TIMESTAMP_LOCAL=2026-12-24T10:30:06+01:00
+REPOSITORY=D:\projects\Autodesk\Add-in\ExpertExport
+APPRENTICE_SERVICE_UNIT_TEST=PASS | exit=0
+APPRENTICE_HARNESS_EXIT=PASS | exit=0
+HARNESS=APPRENTICE_REGISTERED=False
+HARNESS=APPRENTICE_STATUS=NOT_INSTALLED
+HARNESS=APPRENTICE_VERSION=DISABLED
+HARNESS=APPRENTICE_PROBE=DISABLED
+HARNESS=APPRENTICE_ERROR=Apprentice COM is disabled in Expert Export V1.
+HARNESS=APPRENTICE_GUIDANCE=Inventor Apprentice Server is not used by Expert Export V1. Full Inventor is used for sheet-metal unfold and DXF export. No Apprentice COM component is loaded in the Inventor add-in process.
+HARNESS=APPRENTICE_COM_NOT_AVAILABLE=PASS | NOT_INSTALLED
+HARNESS=APPRENTICE_PROBE_DISABLED=PASS | DISABLED
+HARNESS=APPRENTICE_VERSION_DISABLED=PASS | DISABLED
+HARNESS=APPRENTICE_ERROR_EXPLICIT=PASS | Apprentice COM is disabled in Expert Export V1.
+HARNESS=APPRENTICE_GUIDANCE_V1=PASS | Inventor Apprentice Server is not used by Expert Export V1. Full Inventor is used for sheet-metal unfold and DXF export. No Apprentice COM component is loaded in the Inventor add-in process.
+HARNESS=APPRENTICE_REPORT_DISABLED=PASS | ApprenticeServer=NOT_INSTALLED | ApprenticeServerProgId=Inventor.ApprenticeServerAddIn | ApprenticeServerVersion=DISABLED | ApprenticeServerProbe=DISABLED | ApprenticeServerFeatureCount=UNKNOWN | ApprenticeServerSurfaceBodyCount=UNKNOWN | ApprenticeServerError=Apprentice COM is disabled in Expert Export V1. | ApprenticeServerRole=Optional read-only diagnostics; full Inventor remains required for unfold and DXF export. | ApprenticeServerInstall=Open About > Apprentice Server > Install / repair assistant for official Autodesk download, Authenticode verification, UAC installation, registration and installation-status verification. Autodesk Access or Inventor installation media > Modify/Install Components remains an alternative. Component wording varies by Inventor version and licence. Expert Export V1 keeps Apprentice COM runtime probing disabled. | ApprenticeServerPrivacy=Read-only local COM inspection; no document content is uploaded.
+HARNESS=APPRENTICE_NO_FEATURE_COUNTS=PASS | features=UNKNOWN bodies=UNKNOWN
+HARNESS=HARNESS_RESULT=PASS
+APPRENTICE_INSTALLED_BRANCH=NOT_RUN
+APPRENTICE_INSTALLED_BRANCH_REASON=Expert Export V1 intentionally disables Apprentice COM; this gate verifies the disabled boundary only.
+RESULT=PASS_V1_DISABLED_BOUNDARY
+REPORT=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\ExpertExport-RuntimeSmoke-20261224_102826\apprentice-boundary\ExpertExport-Apprentice-V1-Boundary-20261224_103006\Apprentice-V1-Boundary-Report.txt
+UTC=2026-12-24T09:30:17.1373830Z
+CLIPBOARD=PASS

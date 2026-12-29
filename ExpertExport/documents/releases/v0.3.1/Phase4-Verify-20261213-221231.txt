@@ -1,0 +1,85 @@
+Checked: 2026-12-13T22:12:31.1729993+01:00
+HEAD=529bbf3782c07378ccb6ddd09d3a0beb587f0487
+SOURCE_SHA256_BEFORE=CCC1CE7668C9CD2035AE5AF89BB47A142B77CC9636E39BF4E7ED177406EBED05
+
+=== VERIFY HARNESS ===
+EXPERT EXPORT - AUTOMATED DXF VERIFY TEST
+Timestamp: 2026-12-13T22:12:34.3916051+01:00
+
+[5%] Osiguravanje jedne vidljive Inventor instance
+  STARTED PID=32660
+INVENTOR PID: 32660
+[15%] Otvaranje sheet-metal sample dokumenta u postojeÄ┼oj instanci
+SAMPLE: D:\ExpertExport-CleanVM-Kit\models\TestPackage\Printer-Sheet-Metal\SheetMetalBracket.ipt
+OUTPUT: D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf
+[30%] Otvaranje Expert Export prozora
+ADDIN WINDOW: Expert Export 0.3.1
+[45%] Cekanje Auto Collect rezultata
+COLLECT: 2026-12-13T22:13:39.5644173+01:00 | RESULT=PASS | candidates=24 | issues=0 | scanned=24
+[55%] Selektovanje kandidata i output foldera preko UI Automation
+[70%] Pokretanje DXF exporta preko UI Automation
+BATCH: 2026-12-13T22:13:53.5902319+01:00 | BATCH_RESULT=PASS | success=24 | skipped=0 | failed=0
+DXF VERIFY: A moderately long mounting bracket name for smart column sizing 002.dxf | bytes=276612 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 004 with varied name length xxxx.dxf | bytes=276529 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 005 with varied name length xxxxx.dxf | bytes=276515 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 006 with varied name length xxxxxx.dxf | bytes=276608 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 007 with varied name length xxxxxxx.dxf | bytes=276535 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 008 with varied name length xxxxxxxx.dxf | bytes=276537 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 009 with varied name length xxxxxxxxx.dxf | bytes=276499 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 010 with varied name length xxxxxxxxxx.dxf | bytes=276517 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 011 with varied name length xxxxxxxxxxx.dxf | bytes=276503 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 012 with varied name length xxxxxxxxxxxx.dxf | bytes=276610 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 013 with varied name length xxxxxxxxxxxxx.dxf | bytes=276515 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 014 with varied name length xxxxxxxxxxxxxx.dxf | bytes=276557 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 015 with varied name length xxxxxxxxxxxxxxx.dxf | bytes=276642 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 016 with varied name length xxxxxxxxxxxxxxxx.dxf | bytes=276515 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 017 with varied name length xxxxxxxxxxxxxxxxx.dxf | bytes=276525 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 018 with varied name length xxxxxxxxxxxxxxxxxx.dxf | bytes=276527 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 019 with varied name length xxxxxxxxxxxxxxxxxxx.dxf | bytes=276429 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 020 with varied name length xxxxxxxxxxxxxxxxxxxx.dxf | bytes=276439 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 021 with varied name length xxxxxxxxxxxxxxxxxxxxx.dxf | bytes=276541 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 022 with varied name length xxxxxxxxxxxxxxxxxxxxxx.dxf | bytes=276505 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 023 with varied name length xxxxxxxxxxxxxxxxxxxxxxx.dxf | bytes=276533 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket regression row 024 with varied name length xxxxxxxxxxxxxxxxxxxxxxxx.dxf | bytes=276511 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: SheetMetalBracket.dxf | bytes=276499 | entities=86 | STRUCTURAL PASS
+DXF VERIFY: Very long sheet metal component description used to verify bounded column autosize and ellipsis behavior Very long sheet metal component descripti.dxf | bytes=276572 | entities=86 | STRUCTURAL PASS
+TEMP CLEANUP: PASS
+UI SUMMARY: 24 exported | 0 skipped | 0 failed [patterns: SynchronizedInputPatternIdentifiers.Pattern]
+[85%] Pokretanje read-only DXF verification preko UI Automation
+VERIFY: 2026-12-13T22:14:06.1649214+01:00 | VERIFY_RESULT=PASS | verified=24 | skipped=0 | failed=0
+READ-ONLY FILE HASH: PASS
+UI VERIFY SUMMARY: 24 verified | 0 skipped | 0 failed [patterns: SynchronizedInputPatternIdentifiers.Pattern]
+[100%] Zavrseno
+
+DXF VERIFY TEST RESULT: PASS
+NOTE: Ovo dokazuje read-only strukturnu DXF verifikaciju nakon exporta, ne geometrijsku validnost.
+CLIPBOARD: READY
+SOURCE_SHA256_AFTER=CCC1CE7668C9CD2035AE5AF89BB47A142B77CC9636E39BF4E7ED177406EBED05
+SOURCE_UNCHANGED=PASS
+DXF_COUNT=24
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\A moderately long mounting bracket name for smart column sizing 002.dxf | BYTES=276612 | SHA256=C496128CB882A987B2F0A77C3E1F85BD15B200364D82CA2B81F1718E6BF3B551
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 004 with varied name length xxxx.dxf | BYTES=276529 | SHA256=A77C1DA2EB880EEA0F0E3613F069C893FF8AC3DAA47CAC449B49298F32CF7350
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 005 with varied name length xxxxx.dxf | BYTES=276515 | SHA256=D4C1F805CD659641CD13FDECAEC9FB69419C0368749F50AFC943D7D02E1A56AF
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 006 with varied name length xxxxxx.dxf | BYTES=276608 | SHA256=08C52A2F89197648301EC0A3A7F37BE4D107A84BCC85EA4F7222C209B3B666F1
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 007 with varied name length xxxxxxx.dxf | BYTES=276535 | SHA256=49A98209B4A64C62C917862F3C4E01684F171682002AF0F5BD3E32375FFBC3DF
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 008 with varied name length xxxxxxxx.dxf | BYTES=276537 | SHA256=A765CF9B01401405615658D87F7633E8063257B9A5F2A9693D40B72C8B8D2E4A
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 009 with varied name length xxxxxxxxx.dxf | BYTES=276499 | SHA256=6700073403ADC99DA1A9E01F7BF4B1A4759F06CCD932356A564BB670FCB8DE03
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 010 with varied name length xxxxxxxxxx.dxf | BYTES=276517 | SHA256=76E3A5DB36776CC32CF0B507CB0C7B721385D97FA3946A79A635E26600E70A8D
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 011 with varied name length xxxxxxxxxxx.dxf | BYTES=276503 | SHA256=4715D72647FB8C8A8D8E08F9B29160F5A74B0703CAB6A80381173FB0CFA69B94
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 012 with varied name length xxxxxxxxxxxx.dxf | BYTES=276610 | SHA256=96DCF2993FC0E9EB788B2464C009540F9F9EDE48F16BE86C805E83F9E1408457
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 013 with varied name length xxxxxxxxxxxxx.dxf | BYTES=276515 | SHA256=7490AC61E634B9CD6E63A75961B50017097B28844156D18A4EF235235CD429BA
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 014 with varied name length xxxxxxxxxxxxxx.dxf | BYTES=276557 | SHA256=B0053B7E82EBD1946D0EBFEAB998C72FADA7A6A1942ABAEC34990FC8BF776105
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 015 with varied name length xxxxxxxxxxxxxxx.dxf | BYTES=276642 | SHA256=54623C1A0FB94ADF32F02F9AA565EBC8C21EE573610A79F92077C36DA05DF0EF
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 016 with varied name length xxxxxxxxxxxxxxxx.dxf | BYTES=276515 | SHA256=AA3206352A61F2ABA7C0506A293131145B7397A70424C58677EBEA0A724C818A
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 017 with varied name length xxxxxxxxxxxxxxxxx.dxf | BYTES=276525 | SHA256=213937301874831769010BD301EC0FDA80C6DB552D9E607B82CF914207C862BC
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 018 with varied name length xxxxxxxxxxxxxxxxxx.dxf | BYTES=276527 | SHA256=03CA5E5D17BA295CC34A4CF6384F8B6BC36FB6B8C8B471691A3E5DF5D617E736
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 019 with varied name length xxxxxxxxxxxxxxxxxxx.dxf | BYTES=276429 | SHA256=3388272DBB91ECF892A9D7A26EFC27A4D32FD6ED8A9C37BF6EF4516F8E106E99
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 020 with varied name length xxxxxxxxxxxxxxxxxxxx.dxf | BYTES=276439 | SHA256=A26B695BF0845BC8B5E6CEB8706B40B527CE3D035045209993E00B431EF8356A
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 021 with varied name length xxxxxxxxxxxxxxxxxxxxx.dxf | BYTES=276541 | SHA256=2525C34C2E5D21114DC36933086B3C603538BFDCC85BF6A0C6D74877B83BD439
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 022 with varied name length xxxxxxxxxxxxxxxxxxxxxx.dxf | BYTES=276505 | SHA256=65B58AE8832940761A1A6A14170D090B06E523855E715CE91DD3AC5C51F3ED13
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 023 with varied name length xxxxxxxxxxxxxxxxxxxxxxx.dxf | BYTES=276533 | SHA256=1AF19EA34F513E2AD713EE650E93B48D0430B18075B69892DD650EF96ACB8E28
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket regression row 024 with varied name length xxxxxxxxxxxxxxxxxxxxxxxx.dxf | BYTES=276511 | SHA256=02EF1AF6AFBB223BB7E23DA102121CEB3843601539DC6F28FA23A2597023C4D5
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\SheetMetalBracket.dxf | BYTES=276499 | SHA256=EC70C86F33C2AD61887A88C9C005AA5E99A442998472CB62BE1092F6F9AFB616
+DXF=D:\www\ExpertExport-v031-Phase4-Verify-20261213-221231\dxf\Very long sheet metal component description used to verify bounded column autosize and ellipsis behavior Very long sheet metal component descripti.dxf | BYTES=276572 | SHA256=96681B1DBD78892AE489EB19D064C058A6330579AB989A1F3AEEEEFB68655159
+EXIT_CODE=0
+RESULT=PASS

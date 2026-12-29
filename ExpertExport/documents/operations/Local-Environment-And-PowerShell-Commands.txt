@@ -1,0 +1,63 @@
+=== EXPERT EXPORT RELEASE TRUTH 0.8.15 ===
+Version: 0.8.15
+Status: PUBLISHED PRERELEASE
+Tag: v0.8.15
+Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15
+Release commit: d877aef967152b4b8a4d0ed82141a04e93f71b9b
+Installers: ExpertExport-Release-0.8.15.zip | ExpertExport-Setup-0.8.15.exe | ExpertExport-Setup-0.8.15.msi
+=== END EXPORT RELEASE TRUTH 0.8.15 ===
+
+EXPERT EXPORT - LOCAL ENVIRONMENT AND POWERSHELL COMMANDS
+Updated: 2026-12-24
+Status: CURRENT LOCAL OPERATIONAL RULES
+
+LOCAL ENVIRONMENT
+- Download/evidence folder: D:\www
+- Source root: D:\Projects\Autodesk\Add-in\ExpertExport
+- Canonical documents: D:\Projects\Autodesk\Add-in\ExpertExport\documents
+- Canonical scripts: D:\Projects\Autodesk\Add-in\ExpertExport\scripts
+- Current product version: v0.8.15 published prerelease
+- Do not touch D:\www\---.
+
+BUILD AND TEST
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\build\build_all.ps1
+dotnet restore ExpertExport.sln --locked-mode
+dotnet build ExpertExport.sln --configuration Release --no-restore
+dotnet test tests\InventorExport.Engines.Tests\InventorExport.Engines.Tests.csproj --configuration Release --no-build --no-restore
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\tests\run_task53_telemetry_tests.ps1 -Repo .
+
+PUBLISH AND DEPLOY
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\build\publish.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\installer\deploy_interop_v3.ps1
+
+INSTALLERS
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\installer\build_installer.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\installer\wix\build_msi.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\installer\tests\installer_contract_tests.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\installer\tests\installer_smoke_test.ps1
+
+INSTALLED-VERSION CLEANUP
+pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\www\ExpertExport-CleanupInstalledVersions-20261219_065214.ps1' -SelfTest
+pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\www\ExpertExport-CleanupInstalledVersions-20261219_065214.ps1' -Execute:$true
+
+RUNTIME AND RELEASE GATES
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\verification\inventor_compatibility_gate.ps1 -Repo . -OutputRoot D:\www -ExpectedYear 2027 -ExpectedVaultState NOT_INSTALLED
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\verification\verify_release_consistency.ps1 -AllowDirty
+
+REPORTING
+- Every user-facing script copies the complete report to the clipboard.
+- Report fields: ACTION, VERIFY, RESULT, ERROR if any, BACKUP if any, NEXT, CLIPBOARD.
+- If clipboard is unavailable, report CLIPBOARD: UNAVAILABLE.
+- Never use Read-Host, pause, an Enter prompt or >>.
+- Paste operational scripts into an already open pwsh7 window; do not close the window.
+
+CURRENT STATUS
+- v0.8.14 is published as a GitHub prerelease.
+- Inventor 2027 runtime: PASS.
+- Inventor 2022-2026: build targets only; runtime matrix not run for this release cycle.
+- Installer contract, smoke and isolated MSI lifecycle: PASS per v0.8.14 release evidence.
+- Deployed runtime version: 0.8.13.0; see handover/evidence/v0.8.14/Phase6-Runtime-Summary.json.
+- Telemetry network delivery: DISABLED.
+- Production signing and Windows 10: NOT CLAIMED. Apprentice COM: DISABLED IN V1.
+- Autodesk submission: NOT PERFORMED.
+- V1_RELEASE_READY: FALSE for production-signed/Marketplace V1.

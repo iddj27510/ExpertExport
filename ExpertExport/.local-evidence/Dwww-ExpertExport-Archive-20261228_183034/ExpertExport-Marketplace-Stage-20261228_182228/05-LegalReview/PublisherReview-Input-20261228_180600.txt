@@ -1,0 +1,2241 @@
+EXPERTEXPORT PUBLISHER / LEGAL / MEDIA REVIEW INPUT
+UTC=2026-12-28T17:06:00.1257279Z
+REPO=D:\projects\Autodesk\Add-in\ExpertExport
+
+===== FILE: documents\legal\EULA.md =====
+SHA256=E67012D0F0FFA987C126BF4ABFFB6C4FB3A14EF1333CBC5122B7975153A77CFD
+----- BEGIN CONTENT -----
+# Expert Export - End User License Agreement
+
+**Status:** Publisher approved on 2026-12-28; legal review and effective date pending; not yet approved for publication
+**Current implementation note:** the Phase 1 source line implements FREE 0 USD and Pro 45 USD one-time. This draft requires legal review before publication.
+**Product:** Expert Export for Autodesk Inventor
+**Publisher:** Jugoslav Ilić
+**Contact:** iddjiddj1@gmail.com
+**Effective date:** to be approved
+
+**Public URL:** https://iddj27510.github.io/ExpertExport-Public/eula.html
+
+## 1. Acceptance
+
+By installing, copying, or using Expert Export, you agree to the terms of this End User License Agreement. If you do not agree, do not install or use the software.
+
+## 2. License grant
+
+Subject to this Agreement, the publisher grants you a limited, non-exclusive, non-transferable license to install and use Expert Export for your internal personal or business purposes.
+
+Expert Export has a permanent FREE edition and an optional Pro licence. The runtime is local-first and offline. FREE has no account, activation, export limit, time limit or core-feature lock. Pro is a one-time 45 USD licence for the current major release and unlocks only the persistent queue, CLI submit/status/cancel and ZIP delivery. Pro activation uses a signed, machine-bound licence file and does not require cloud licensing, network activation or an account. All implemented FREE workflows remain available without a Pro licence.
+
+## Edition terms
+
+FREE is the default edition and remains fully usable without a licence or network connection. Pro entitlement is optional and applies only to the separately identified Pro automation workflow. An invalid, tampered or wrong-machine Pro entitlement returns the product to FREE behavior and must not block core export, Quick Export or verification workflows.
+
+## 3. Restrictions
+
+You may not:
+
+- redistribute, sell, rent, lease, sublicense, or host the software as a service;
+- remove or alter copyright, publisher, or proprietary notices;
+- bypass or attempt to bypass technical access controls;
+- use the software in violation of applicable law;
+- represent the software as an official Autodesk product.
+
+Reverse engineering is permitted only to the extent expressly allowed by applicable law.
+
+## 4. Ownership
+
+Expert Export is licensed, not sold. The publisher retains all rights, title, and interest in the software, including intellectual property rights.
+
+Third-party components remain subject to their respective licenses.
+
+## 5. Autodesk relationship
+
+Expert Export is an independent add-in for Autodesk Inventor. It is not developed, endorsed, certified, or supported by Autodesk, Inc.
+
+Autodesk, Inventor, and related names and logos are trademarks or registered trademarks of Autodesk, Inc. in the United States and other countries.
+
+## 6. Your data
+
+Expert Export processes Inventor documents locally on your device. Telemetry is OFF by default. The active runtime may collect optional anonymous aggregate telemetry in memory only after a user choice, but it does not upload telemetry, synchronize with a cloud service or require account registration. Detailed opt-in requires explicit opt-in. Pro entitlement is verified locally against a machine-bound licence file; no network activation is required.
+
+Local session history is optional. Feedback packages are created locally and are not uploaded automatically. See the separate Privacy Policy for details.
+
+## 7. Updates
+
+The Pro licence is perpetual for the current major release. V1.x updates are included. A future major release may be offered as an optional upgrade; the existing V1 licence continues to work for V1. Updates are governed by this Agreement unless accompanied by separate terms.
+
+The software does not silently install updates. The user decides whether to install an update.
+
+## 8. Support
+
+Community support is available to all users through the contact published with the software or Marketplace listing on a best-effort basis. No response time, priority triage or support outcome is guaranteed.
+
+Do not send confidential drawings or documents unless necessary and unless you have the right to share them.
+
+## 9. Warranty disclaimer
+
+To the maximum extent permitted by law, the software is provided "as is" without warranties of any kind, whether express or implied, including merchantability, fitness for a particular purpose, and non-infringement.
+
+The publisher does not warrant that the software will meet every requirement, operate without interruption, or produce error-free output.
+
+## 10. Limitation of liability
+
+To the maximum extent permitted by law, the publisher shall not be liable for indirect, incidental, special, consequential, or punitive damages, or for loss of data, production, profit, or business opportunity.
+
+Nothing in this Agreement excludes liability that cannot be excluded under applicable law.
+
+## 11. User responsibility
+
+You are responsible for:
+
+- verifying exported DXF, STEP, PDF and STL files before production use;
+- maintaining backups of source documents and exported files;
+- using the software in accordance with Autodesk license terms;
+- reviewing output dimensions, layers, and manufacturing suitability.
+
+Structural verification does not prove geometric correctness.
+
+## 12. Termination
+
+This license terminates automatically if you violate this Agreement. Upon termination, you must stop using and uninstall the software.
+
+## 13. Governing law
+
+This Agreement is governed by the laws of the Republic of Serbia, without prejudice to mandatory consumer protections that apply in the applicable user jurisdiction. Competent courts in Serbia apply unless mandatory law provides otherwise.
+
+## 14. Contact
+
+Jugoslav Ilić
+Email: iddjiddj1@gmail.com
+Address: Mihaila Milovanovića 78a, 11400 Mladenovac, Srbija
+
+## Approval record
+
+- This draft reflects the Phase 1 FREE 0 USD plus Pro 45 USD one-time implementation.
+- Publisher identity, jurisdiction and content were approved by the publisher on 2026-12-28. Legal review has not been recorded for this revision.
+- Attorney review has not been performed.
+- Effective date remains pending and must be set before publication.
+
+----- END CONTENT -----
+
+===== FILE: documents\legal\Privacy-Policy.md =====
+SHA256=8F709C4547734DC6A0F8467CCBF9A8508006CB44FF8E2A645C04AB03C1696D76
+----- BEGIN CONTENT -----
+# Expert Export Privacy Policy
+
+**Status:** Publisher approved on 2026-12-28; legal review and effective date pending; not yet approved for publication
+**Product:** Expert Export for Autodesk Inventor
+**Publisher:** Jugoslav Ilić
+**Effective date:** to be approved
+**Contact:** iddjiddj1@gmail.com
+
+**Public URL:** https://iddj27510.github.io/ExpertExport-Public/privacy.html
+
+## 1. Scope
+
+This Privacy Policy explains how Expert Export handles information when you install or use the add-in for Autodesk Inventor.
+
+Expert Export is a desktop add-in. It helps you collect supported sheet-metal parts, export DXF, STEP and PDF files, verify exported drawings, generate local summaries, keep optional local session history, and create user-approved feedback packages.
+
+## 2. Local processing
+
+Expert Export processes selected Inventor documents locally on your device. File paths, document names, geometry, document contents, units, material properties and sheet-metal thickness are used only to provide the requested functions.
+
+The active runtime does not send document contents, geometry, DXF, STEP or PDF contents, file paths, document names, settings, history or diagnostics to a remote service automatically.
+
+## 3. Anonymous telemetry and account requirement
+
+Expert Export can collect anonymous aggregate telemetry in memory. Telemetry is **OFF by default**. Three choices are available:
+
+- **Off** collects nothing and clears existing in-memory aggregates.
+- **Essential anonymous** is optional and OFF by default. It records aggregate export counts, success/failure/cancellation counts, crash count only, export-format counts, total document count, total export duration, coarse timing and document-count buckets, application version, Inventor year and Windows major family. It is designed only for legally permitted anonymous aggregate data and contains no identifiers.
+- **Detailed opt-in** is OFF by default and requires explicit opt-in. If the user explicitly enables it, Expert Export additionally records broad error-category counts.
+
+The payload schema does not contain user, account, machine, installation or session identifiers; IP addresses; email addresses; licence data; file paths; file names; document names; project names; document contents; geometry; exported-file contents; raw exception messages; stack traces; precise timestamps; or free-form text.
+
+Telemetry is held only in memory, is not written to a telemetry file or database, and is cleared when the add-in closes or when the user selects Off or Clear in-memory data. The user can disable both levels, including Essential anonymous. Crash counts are recorded from the process-wide UI, background-task and fatal exception boundary; only a closed broad category is added at Detailed opt-in, never exception text or a stack trace.
+
+**Network delivery is not configured in the current runtime.** No telemetry is uploaded automatically. No cloud backend, account registration, activation, API key or online account is required for export, validation, naming, queue, verification, history or support.
+
+A future delivery channel requires an updated Privacy Policy, publisher approval and legal review before activation.
+
+## 4. Local diagnostic logs
+
+Local diagnostic logging is optional and **OFF by default**. It can be enabled in Expert Export Settings under Local Logging. When enabled, Expert Export writes daily UTF-8 log files under `%LOCALAPPDATA%\ExpertExport\logs` and keeps files for seven days.
+
+Each entry contains a local timestamp, severity (`DEBUG`, `INFO`, `WARN`, `ERROR` or `FATAL`), thread information, source class/method and the diagnostic message. Messages can include file paths, document names, export results, document units and technical error details needed to troubleshoot the add-in.
+
+When logging is off, no log file is written. A bounded in-memory pre-buffer keeps recent messages only for the current process so they can be written if logging is enabled during that session. The pre-buffer is cleared when the add-in closes.
+
+Local logs remain on your device unless you choose to share them with support. No log is uploaded automatically. You can disable logging, open the log folder, or delete log files using Windows file management tools.
+
+## 4A. Local crash/error reports
+
+When Expert Export encounters an unexpected UI, background-task or process error, it can create a local crash/error report under `%LOCALAPPDATA%\ExpertExport\crash-reports`. The report is intentionally coarse and contains only:
+
+- application version;
+- Inventor year;
+- Windows major family;
+- error source and broad error category;
+- active operation;
+- up to 12 recent actions represented by fixed labels;
+- whether the process was terminating;
+- whether an optional screenshot was included.
+
+The report does not contain user, machine, installation or session identifiers, file paths, file names, document names, document content, raw exception messages, stack traces, precise timestamps, email addresses or IP addresses. Network delivery is disabled. No account or cloud backend is used.
+
+A screenshot is never captured automatically. It is captured only after the user presses **Add Screenshot** in the crash/error dialog. The image is re-encoded as PNG, metadata is removed, the image is resized when needed and a neutral timestamped filename is used. The dialog offers **Continue**, **Copy Report** and **Close Application**. Copying places the sanitized report and optional screenshot on the local clipboard only.
+
+Crash/error reports and screenshots remain on the device unless the user chooses to share them. Users can delete them with Windows file management tools.
+
+## 5. Local session history
+
+Local session history is optional and disabled by default.
+
+When you explicitly enable history and save a session, Expert Export stores a local SQLite database under `%APPDATA%\ExpertExport`. The database can contain session date and time, application and Inventor version, counts, summary text, source and output paths, and export/verification status.
+
+History data remains on your device and is not uploaded automatically. You can refresh, export, delete one session or delete all sessions from the History panel.
+
+## 6. Local usage insights
+
+Local usage insights may store aggregate local export patterns on the device. They do not include source document paths, document names, model names, geometry, document contents, usernames or machine identifiers.
+
+The data remains local, is never uploaded automatically, and can be deleted from the Local Usage Suggestions panel.
+
+## Edition and licence data
+
+The current runtime does not collect account or licence data. Optional Pro entitlement is validated locally as a signed machine-bound licence file. Pro is a one-time 45 USD licence for the persistent queue, CLI submit/status/cancel and ZIP delivery; no subscription or account is used. FREE does not require an account, licence key or automatic network call. Any future change to this behavior requires an updated Privacy Policy before release.
+
+## 7. Feedback reports and attachments
+
+The Feedback feature creates a local ZIP package only after you enter a subject and description, optionally add images or screenshots, review the Privacy Preview, and explicitly consent to creating the package.
+
+A feedback package can contain the category, severity, subject, description, reproduction details, optional reply email, application and Inventor version information, operating system and .NET version information, selected diagnostics, and up to five approved images or screenshots.
+
+Feedback image rules:
+
+- allowed input formats are PNG, JPG, JPEG and BMP;
+- maximum 10 MB per input image and 25 MB total input;
+- images are re-encoded as PNG;
+- metadata, including EXIF/GPS metadata, is removed by re-encoding;
+- images are resized when a side exceeds 2560 pixels;
+- package names are neutral, such as `image-001.png`;
+- original image names and original image paths are not included in the ZIP;
+- source models, DXF files, archives and executables are not allowed as feedback attachments;
+- the session history database is never included automatically.
+
+Nothing is uploaded automatically. You decide whether to keep, delete or email the ZIP. If you email the ZIP, you are responsible for reviewing its contents before sharing.
+
+## 8. Storage and retention
+
+Expert Export data is stored locally on your device.
+
+- Local diagnostic logs are OFF by default. When enabled, daily files under `%LOCALAPPDATA%\ExpertExport\logs` are retained for seven days and can be deleted at any time.
+- Local crash/error reports and optional screenshots are stored under `%LOCALAPPDATA%\ExpertExport\crash-reports` and can be deleted at any time.
+- Local settings remain until you change or delete them.
+- Local history is retained according to the configured local retention policy and can be deleted at any time.
+- Local usage insights can be deleted at any time.
+- Feedback ZIP drafts are cleaned up according to the local feedback policy and can be deleted at any time.
+
+## 9. Sharing and disclosure
+
+The publisher does not sell personal information.
+
+You may choose to share diagnostic logs, a crash/error report or a feedback ZIP with support. Diagnostic logs and feedback ZIPs may contain local file paths, document names, screenshots, technical information or contact details that you approved. Crash/error reports do not contain paths or names, but may contain the optional screenshot you explicitly captured. Review the files before sharing.
+
+No third-party analytics or advertising SDK receives Expert Export data.
+
+## 10. Your choices and rights
+
+You can:
+
+- keep local history disabled;
+- enable or disable local history;
+- export or delete local history;
+- enable or disable local usage insights;
+- delete local usage insight data;
+- enable or disable local diagnostic logging;
+- choose the minimum local log level;
+- open the local log folder;
+- copy a local crash/error report to the clipboard;
+- add or remove an optional crash-report screenshot;
+- delete local crash/error reports and screenshots;
+- choose Off, Essential anonymous or Detailed opt-in telemetry;
+- clear in-memory telemetry aggregates;
+- copy the anonymous telemetry summary without sending it;
+- delete local settings, logs and evidence files;
+- create feedback without images or diagnostics;
+- remove images before creating a feedback ZIP;
+- decline permission to be contacted;
+- delete feedback ZIP drafts;
+- request information about data handling by contacting the publisher.
+
+## 11. Security
+
+The publisher uses reasonable technical and organizational measures appropriate for a desktop add-in. Feedback images are validated, re-encoded and given neutral package names. Feedback packages include SHA-256 hashes.
+
+No method of electronic storage or transmission is completely secure. You are responsible for protecting your device, Windows account and any files you choose to share.
+
+## 12. Children
+
+Expert Export is a professional engineering tool and is not directed to children.
+
+## 13. International use
+
+Expert Export is published by an individual based in Serbia. Local diagnostic, history and evidence files remain on your device unless you choose to share them.
+
+## 14. Changes to this Privacy Policy
+
+The publisher may update this Privacy Policy when product behavior changes. Material changes will be published with release notes or on the official product page before the changed behavior becomes active.
+
+## 15. Contact
+
+**Publisher:** Jugoslav Ilić
+**Email:** iddjiddj1@gmail.com
+**Postal address:** Mihaila Milovanovića 78a, 11400 Mladenovac, Srbija
+
+## Approval record
+
+- This draft reflects the Phase 1 FREE 0 USD plus Pro 45 USD one-time implementation and optional anonymous in-memory telemetry that is OFF by default.
+- Publisher identity, jurisdiction and content were approved by the publisher on 2026-12-28. Legal review has not been recorded for this revision.
+- Attorney review has not been performed.
+- Effective date remains pending and must be set before publication.
+
+----- END CONTENT -----
+
+===== FILE: documents\legal\Third-Party-Notices.md =====
+SHA256=117F72CB01840A136EE0A75BBAE3D383A3A4C2357FF844034B10B09669BF8491
+----- BEGIN CONTENT -----
+# Expert Export Third-Party Notices
+
+<!-- EXPERT_EXPORT_RELEASE_TRUTH_0.8.15 -->
+> **Current release truth:** Expert Export 0.8.15 (`v0.8.15`) is published as a GitHub prerelease.
+> Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15
+> Release commit: `d877aef967152b4b8a4d0ed82141a04e93f71b9b`
+> Publication commit: `b786aada68a3380cd4be2ebcafc38b244b930646`
+> Current source HEAD: `b786aada68a3380cd4be2ebcafc38b244b930646`
+> Installers: `ExpertExport-Release-0.8.15.zip`, `ExpertExport-Setup-0.8.15.exe`, `ExpertExport-Setup-0.8.15.msi`
+> Security audit: PASS_LOCAL; production signing, VirusTotal and SmartScreen remain OPEN.
+<!-- END_EXERT_EXPORT_RELEASE_TRUTH_0.8.15 -->
+
+Current release: v0.8.15
+
+Canonical dependency inventory: `documents/legal/Third-Party-Notices-v1.0.0.md` and `documents/legal/SBOM-v1.0.0.cdx.json`. Release-specific binary hashes remain release evidence.
+
+Older versioned notices are immutable release evidence.
+
+<!-- EXPERT_EXPORT_RELEASE_TRUTH_0.8.15 -->
+> **Current release truth:** Expert Export 0.8.15 (`v0.8.15`) is published as a GitHub prerelease.
+> Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15
+> Release commit: `d877aef967152b4b8a4d0ed82141a04e93f71b9b`
+> Installers: `ExpertExport-Release-0.8.15.zip`, `ExpertExport-Setup-0.8.15.exe`, `ExpertExport-Setup-0.8.15.msi`
+<!-- END_EXPERT_EXPORT_RELEASE_TRUTH_0.8.15 -->
+
+----- END CONTENT -----
+
+===== FILE: documents\legal\Telemetry-Privacy-Analysis.md =====
+SHA256=6F6ABBCC3BEF15883649FA5ED3E1D584424E9C5839CF26EB18376F985D59BBE6
+----- BEGIN CONTENT -----
+# Expert Export Telemetry Privacy Analysis
+
+**Date:** 2026-12-24
+**Status:** Engineering implementation complete for the in-memory collector and crash event source; publisher/legal approval and network receiver/transport remain PENDING
+
+**Applies to:** Implemented two-level telemetry design for Expert Export
+
+## 1. Executive conclusion
+
+A GDPR “legitimate interest” assessment does not by itself authorize telemetry that accesses or stores information on a user's device when the ePrivacy Directive requires prior consent. The ePrivacy rule is the specific rule (`lex specialis`) for that device-access activity; the GDPR lawful-basis analysis applies separately to any personal-data processing that follows.
+
+The lowest-risk design is therefore, with telemetry OFF by default:
+
+1. collect only irreversible anonymous aggregates in memory;
+2. do not create persistent or per-install identifiers;
+3. do not collect paths, names, document content, exception text, precise timestamps or IP addresses in the application payload;
+4. use coarse buckets and a minimum aggregation threshold;
+5. keep network delivery disabled until a lawful receiver and transport have been reviewed;
+6. allow the user to disable both levels, including Level 1.
+
+The current implementation follows that conservative design. Network delivery is **PENDING**, not PASS.
+
+## 2. Sources reviewed
+
+- GDPR Article 4(1), definition of personal data: <https://gdpr-info.eu/art-4-gdpr/>
+- GDPR Recital 26, anonymous data and identifiability: <https://gdpr-info.eu/recitals/no-26/>
+- GDPR Article 6(1)(f), legitimate interests: <https://gdpr-info.eu/art-6-gdpr/>
+- ePrivacy Directive Article 5(3), terminal-equipment consent and strictly necessary exception: <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32002L0058>
+- EDPB Opinion 5/2019 on the interplay between the ePrivacy Directive and the GDPR: <https://www.edpb.europa.eu/sites/default/files/files/file1/201905_edpb_opinion_eprivacydir_gdpr_interplay_en_0.pdf>
+- ICO guidance on legitimate interests and PECR consent: <https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/legitimate-interests/when-can-we-rely-on-legitimate-interests/>
+- CNIL guidance on consent-exempt audience measurement: <https://www.cnil.fr/en/sheet-ndeg16-use-analytics-your-websites-and-applications>
+
+## 3. What may be processed without consent
+
+### 3.1 Irreversibly anonymous data
+
+Data that cannot be linked to an identified or identifiable person by any reasonably likely means is not personal data under GDPR. This requires more than removing a name. A stable identifier, precise timestamp, IP address, unusual version combination or small aggregate cell can make a record identifiable.
+
+The implementation therefore avoids all of the following in the payload:
+
+- user, account, machine, installation or session identifiers;
+- IP addresses, email addresses and licence data;
+- file paths, file names, document names and project names;
+- document contents, geometry and exported-file contents;
+- raw exception messages and stack traces;
+- precise event timestamps;
+- free-form text fields.
+
+### 3.2 Aggregate counters
+
+Aggregate counters can be lower risk when the aggregation is real and the cell size is sufficiently large. The implementation uses:
+
+- a minimum of 10 events before a transport batch is eligible;
+- closed enums for formats and error categories;
+- coarse document-count buckets: `0`, `1`, `2-5`, `6-20`, `21-100`, `101+`;
+- coarse duration buckets: `<1s`, `1-10s`, `10-60s`, `1-5m`, `>5m`;
+- coarse environment versions only: application version, Inventor year and Windows major family.
+
+These controls reduce risk but do not replace legal review of the final receiver and transport.
+
+## 4. Why legitimate interest is not enough for ePrivacy device access
+
+EDPB Opinion 5/2019 explains that Article 5(3) ePrivacy is the specific rule for storing or accessing information on terminal equipment. Where that rule requires consent, a controller cannot rely on the full range of GDPR Article 6 lawful bases for that specific activity.
+
+The Article 5(3) exception is narrow: processing must be strictly necessary for an information-society service explicitly requested by the user. Ordinary product analytics and crash telemetry are normally not strictly necessary to perform an export.
+
+Consequently, the proposed “Level 1 always active without consent” model is acceptable only if the activity is genuinely outside personal-data scope and does not amount to non-essential device tracking under applicable national law. Because national implementations and regulator positions differ, legal review remains required before automatic transmission.
+
+## 5. Implemented levels
+
+### Level 1: Essential anonymous
+
+Default level for a new installation is Off. Essential anonymous is optional and remains OFF until the user explicitly selects it.
+
+Collected in memory:
+
+- export count;
+- success, failure and cancellation counts;
+- crash count, now recorded from the process-wide UI/background/fatal exception boundary;
+- format counts for DXF, STEP, PDF and STL;
+- total document count and total export duration;
+- coarse document-count and duration bucket counts;
+- application version, Inventor year and Windows major family.
+
+Not collected:
+
+- identifiers of any kind;
+- paths, names, document data or content;
+- exception text or stack traces;
+- timestamps or IP addresses;
+- error category counts.
+
+### Level 2: Detailed opt-in
+
+Default OFF. Enabled only by an explicit user action.
+
+Adds:
+
+- broad error-category counts: export, verification, cancelled or other.
+
+It does not add identifiers, paths, document data, free-form text, exception details or precise timestamps.
+
+### Disabled
+
+No collection occurs. Existing in-memory aggregates are cleared when the user selects Off.
+
+## 6. Storage, retention and delivery
+
+- Telemetry is held only in process memory.
+- Nothing is written to a telemetry file or database.
+- Closing the add-in clears the aggregate.
+- The user can clear the in-memory aggregate from Settings.
+- The default transport is `NullTelemetryTransport`; it performs no network or disk operation.
+- No cloud backend, account, API key or paid service is used.
+- A future transport may be connected only after legal approval of the receiver, data-processing terms, retention, security and cross-border transfer position.
+
+Email handoff is not considered anonymous because mail headers identify the sender. Public paste services, DNS tunneling and third-party webhooks are also rejected as inappropriate production channels.
+
+## 7. User controls
+
+Settings shows:
+
+- the selected level;
+- a plain-language description of collected fields;
+- an explicit notice that network delivery is not configured;
+- the current in-memory aggregate summary;
+- Copy anonymous summary;
+- Clear in-memory data;
+- Off, Essential anonymous and Detailed opt-in choices.
+
+The user's choice is persisted in the existing local settings file.
+
+## 7A. Local diagnostic logging is separate from telemetry
+
+Local diagnostic logging is a separate, opt-in troubleshooting feature. It is OFF by default, writes only to `%LOCALAPPDATA%\ExpertExport\logs`, retains daily files for seven days and has no network transport. Log entries can contain local paths, document names and exception text, so they are not anonymous telemetry and must not be described using the telemetry anonymity claims above.
+
+When logging is off, no log file is written. A bounded in-memory pre-buffer exists only for the current process and is cleared when the add-in closes. Enabling logging during a session may flush that pre-buffer to the local daily file.
+
+## 7B. Local crash/error reports are separate from telemetry
+
+Local crash/error reports are user-visible troubleshooting artifacts, not anonymous telemetry. They are stored under `%LOCALAPPDATA%\ExpertExport\crash-reports`, are never uploaded automatically and have no network transport.
+
+The report schema is allowlist-based and limited to application version, Inventor year, Windows major family, broad error source/category, active operation, up to 12 fixed recent-action labels, process-termination state and optional screenshot state. It excludes identifiers, paths, names, document content, exception text, stack traces, precise timestamps, email addresses and IP addresses.
+
+Screenshots require an explicit **Add Screenshot** action. They are re-encoded as PNG, metadata is removed, dimensions are bounded and filenames are neutral and timestamped. The dialog provides Continue, Copy Report and Close Application. Copying affects only the local clipboard.
+
+Crash reports may contain a screenshot that the user explicitly chose to capture, so they must not be described as anonymous. Network delivery remains disabled until a separate concrete design and legal approval exist.
+
+## 8. Release decision
+
+| Item | Status |
+|---|---|
+| In-memory Level 1 aggregate collector | PASS |
+| Telemetry default OFF | PASS |
+| In-memory Level 2 opt-in collector | PASS |
+| Shared runtime telemetry service | PASS |
+| Crash-count event source | PASS |
+| Closed-set crash category mapping | PASS |
+| Transport failure containment | PASS |
+| No identifiers, paths, content, exception text or timestamps | PASS |
+| User can disable all collection | PASS |
+| No disk persistence | PASS |
+| Default network transport disabled | PASS |
+| Automatic anonymous delivery channel | PENDING |
+| Publisher/legal approval of Level 1 without consent | PENDING |
+| Receiver, retention and transfer agreements | PENDING |
+
+**Next step:** keep telemetry OFF by default, obtain legal review of the final Level 1 model and approve a concrete free, anonymous receiver/transport before enabling any network delivery. The crash event source is connected, but network delivery remains disabled and no receiver/account/cloud backend exists.
+
+----- END CONTENT -----
+
+===== FILE: documents\marketplace\v1.0.0\Listing-Draft.md =====
+SHA256=420CDA1E29F3EB9562ACBEF79ACB55B490270864622B7007C9375B45FD7540C0
+----- BEGIN CONTENT -----
+# Expert Export ÔÇö Listing Draft
+
+Status: **PUBLISHER APPROVED on 2026-12-28; Marketplace submission approval pending**
+
+## Short description
+
+Local-first export tools for Autodesk Inventor: collect sheet-metal candidates, preview names, export PDF/DXF/STEP AP214/STL, verify outputs and keep data on your PC.
+
+## Free ÔÇö 0 USD
+
+- All implemented core export formats.
+- Active document, selection, assembly, project and folder workflows as implemented.
+- Naming templates, iProperties, preview, presets and local history.
+- Quick Export, verification, logging, crash reports, feedback and support bundle.
+- No account, activation, time limit or subscription.
+
+## Pro ÔÇö 45 USD one-time
+
+- Persistent export queue.
+- CLI submit/status/cancel against the same local queue.
+- ZIP delivery of completed outputs.
+- Offline machine-bound licence; no account or network activation.
+- Perpetual for V1; V1.x updates included.
+
+## Not included in V1
+
+Watch Folder, scheduling, advanced batch rules, automation profiles, Vault, priority support, cloud delivery, team/company integrations and Apprentice COM/headless export are Later capabilities and are not included in the Pro V1 purchase.
+
+## Language policy
+
+The add-in UI, source listing copy and source documentation are English. Translations may be provided only for the 12 official Autodesk Marketplace languages. Do not add unsupported community translations to the release package.
+## Compatibility and evidence
+
+Verified target: Windows 11 with Autodesk Inventor Professional 2027. The Apprentice Server 2027 install/repair assistant is included in V1 and requires installed-branch verification. Apprentice COM and headless export are outside V1 and remain disabled.
+
+----- END CONTENT -----
+
+===== FILE: documents\marketplace\v1.0.0\Media-Checklist.md =====
+SHA256=D514674D00DC8A9D1FEC835C7EB000FC22C4320B91C7A573ACDCE7F2507FCC4C
+----- BEGIN CONTENT -----
+# Expert Export Marketplace Media Checklist
+
+Status: **CURRENT DRAFT - assets and publisher approval pending**
+
+## Purpose
+
+Prepare accurate media for the Expert Export v0.8.16 Marketplace listing without exposing confidential drawings or overstating compatibility.
+
+## Planned assets
+
+- Application icon.
+- Main Expert Export panel screenshot.
+- Export configuration screenshot.
+- Verification result screenshot.
+- Pro queue or CLI screenshot, clearly labelled as Pro.
+- Settings or privacy screenshot showing local-first controls.
+- Optional short demonstration video.
+
+## Capture rules
+
+- Use non-confidential sample models and sample output files.
+- Use the verified Inventor 2027 environment unless a different version is explicitly labelled.
+- Do not show Autodesk branding in a way that implies endorsement.
+- Do not show unsupported Inventor years as verified compatibility.
+- Do not show cloud delivery, subscriptions or features that are not part of V1.
+- Keep screenshots readable and crop unrelated desktop content.
+- Remove personal paths, usernames and customer information.
+- Match the final listing copy and the actual shipped UI.
+
+## Technical requirements
+
+Verify current image dimensions, file formats, file size limits and video rules in the official Autodesk Marketplace Publisher Center before export. Do not assume historical limits remain valid.
+
+## Asset status
+
+| Asset | Status |
+|---|---|
+| Icon | NOT PROVIDED |
+| Main panel screenshot | NOT PROVIDED |
+| Export screenshot | NOT PROVIDED |
+| Verification screenshot | NOT PROVIDED |
+| Pro queue or CLI screenshot | NOT PROVIDED |
+| Settings or privacy screenshot | NOT PROVIDED |
+| Demonstration video | OPTIONAL, NOT PROVIDED |
+
+## Approval
+
+- Publisher review: PENDING
+- Legal and privacy review: PENDING
+- Marketplace submission approval: PENDING
+
+## Official reference
+
+- https://aps.autodesk.com/marketplace/publisher-center/inventor-publisher-guidelines
+- https://aps.autodesk.com/marketplace/publisher-center
+
+----- END CONTENT -----
+
+===== FILE: documents\marketplace\v1.0.0\Publisher-Corner-Field-Map.md =====
+SHA256=853955CA6DD0297D57E023B849AA8CF4A4BBD03656AD6A79FFB771DAD8DE6FEF
+----- BEGIN CONTENT -----
+# Publisher-Corner-Field-Map — historical document
+
+Status: **SUPERSEDED / NOT CURRENT**
+
+The original document is preserved in `documents/history/marketplace/v1.0.0/Publisher-Corner-Field-Map.md`.
+
+It described superseded commercial, licensing, entitlement, telemetry or cloud behavior. Current product policy is Free 0 USD plus Pro 45 USD one-time. Pro includes only the persistent queue, CLI submit/status/cancel and ZIP delivery; there is no subscription. The active v0.8.13 runtime is local-first and offline, with optional anonymous in-memory telemetry and network delivery disabled.
+
+See `documents/CURRENT.md`, `documents/Release-Info.txt` and `documents/testing/Runtime-Test-Status.txt` for current truth.
+
+----- END CONTENT -----
+
+===== FILE: documents\product\help\index.html =====
+SHA256=71F5FCA479FEC993FF0087F8311C9DF42A831C5DCA9E57793A445539193349AF
+----- BEGIN CONTENT -----
+<!doctype html>
+<html lang="en">
+<head>
+<!-- EXPERT_EXPORT_RELEASE_TRUTH_0.8.15 -->
+<!-- Current release: 0.8.15 | v0.8.15 | https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15 | release commit d877aef967152b4b8a4d0ed82141a04e93f71b9b | publication commit b786aada68a3380cd4be2ebcafc38b244b930646 | HEAD b786aada68a3380cd4be2ebcafc38b244b930646 -->
+<!-- END_EXERT_EXPORT_RELEASE_TRUTH_0.8.15 -->
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Expert Export Help</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --panel: #ffffff;
+      --text: #17212b;
+      --muted: #5d6b78;
+      --border: #d8e0e7;
+      --accent: #0b6bcb;
+      --accent-soft: #e8f2ff;
+      --code: #eef2f6;
+      --warn: #8a4b00;
+      --warn-bg: #fff4df;
+      --ok: #146c43;
+      --ok-bg: #e8f6ee;
+      --shadow: 0 12px 34px rgba(23, 33, 43, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111820;
+        --panel: #18222d;
+        --text: #e8eef5;
+        --muted: #a7b6c5;
+        --border: #314153;
+        --accent: #6eb6ff;
+        --accent-soft: #19344f;
+        --code: #22303e;
+        --warn: #ffd18a;
+        --warn-bg: #3a2c18;
+        --ok: #8ce3b4;
+        --ok-bg: #183427;
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 10;
+      padding: 10px 14px;
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+    }
+    .skip-link:focus { left: 8px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 24px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .sidebar {
+      align-self: start;
+      position: sticky;
+      top: 24px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; }
+    h1 { margin: 6px 0 4px; font-size: 28px; line-height: 1.2; }
+    .version { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .search-label { display: block; margin-bottom: 6px; font-weight: 600; }
+    .search {
+      width: 100%;
+      padding: 10px 12px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font: inherit;
+    }
+    nav { margin-top: 18px; }
+    nav a {
+      display: block;
+      padding: 7px 9px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    nav a:hover { background: var(--accent-soft); color: var(--accent); }
+    main { min-width: 0; }
+    .hero, section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero { border-top: 5px solid var(--accent); }
+    .hero p { max-width: 80ch; }
+    h2 { margin-top: 0; font-size: 24px; line-height: 1.25; }
+    h3 { margin-top: 24px; font-size: 18px; }
+    .lead { color: var(--muted); font-size: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      padding: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .card h3 { margin-top: 0; }
+    .callout {
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 16px 0;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+    }
+    .callout.warn { background: var(--warn-bg); border-left-color: var(--warn); color: var(--warn); }
+    .callout.ok { background: var(--ok-bg); border-left-color: var(--ok); color: var(--ok); }
+    code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code);
+      font: 0.92em/1.4 Consolas, "Courier New", monospace;
+      overflow-wrap: anywhere;
+    }
+    pre {
+      padding: 14px;
+      overflow: auto;
+      border-radius: 10px;
+      background: var(--code);
+      border: 1px solid var(--border);
+    }
+    pre code { padding: 0; background: transparent; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 14px; }
+    ul, ol { padding-left: 22px; }
+    li + li { margin-top: 6px; }
+    .muted { color: var(--muted); }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .empty { display: none; padding: 18px; border: 1px dashed var(--border); border-radius: 10px; color: var(--muted); }
+    footer { padding: 8px 4px 28px; color: var(--muted); font-size: 14px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; }
+      .grid { grid-template-columns: 1fr; }
+      .hero, section { padding: 20px; }
+    }
+    @media print {
+      .sidebar, .skip-link, .empty { display: none !important; }
+      .layout { display: block; max-width: none; padding: 0; }
+      .hero, section { box-shadow: none; break-inside: avoid; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to help content</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Help navigation">
+      <div class="brand">Expert Export</div>
+      <h1>Help</h1>
+      <p class="version">V1 reference, updated 2026-12-24<br>Source baseline v0.8.15</p>
+      <label class="search-label" for="help-search">Find a topic</label>
+      <input class="search" id="help-search" type="search" placeholder="naming, DXF, preset, F1" autocomplete="off">
+      <nav aria-label="Help topics">
+        <a href="#quick-start">Quick start</a>
+        <a href="#editions">Free and Pro</a>
+        <a href="#naming">Naming tokens</a>
+        <a href="#formats">Export formats</a>
+        <a href="#presets">Settings and presets</a>
+        <a href="#shortcuts">Keyboard shortcuts</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#faq">FAQ</a>
+        <a href="#privacy">Privacy and offline use</a>
+        <a href="#evidence">Evidence limits</a>
+      </nav>
+    </aside>
+
+    <main id="main">
+      <div class="hero" data-search-section>
+        <span class="tag">Offline local help</span>
+        <h2>Expert Export Help</h2>
+        <p class="lead">Practical reference for collecting Inventor candidates, exporting DXF, STEP AP214, PDF and STL, verifying output and managing local presets.</p>
+        <div class="callout">
+          <strong>Local-first:</strong> this page is stored with the add-in and opened in your default browser. It does not require an account, activation, cloud service or network connection.
+        </div>
+        <p class="muted">Press F1 in Expert Export to open this page. The in-app Help window also has a full-help button.</p>
+      </div>
+
+      <section id="quick-start" data-search-section>
+        <h2>Quick start</h2>
+        <ol>
+          <li>Open a valid Inventor sheet-metal part or assembly.</li>
+          <li>Open <strong>Expert Export</strong> from the Inventor ribbon.</li>
+          <li>Choose the source mode. Smart uses the active document first.</li>
+          <li>Set the output folder and choose DXF, STEP AP214, PDF or STL.</li>
+          <li>Click <strong>Refresh / Collect</strong> and review Pre-Flight issues.</li>
+          <li>Select the rows to export. Use <strong>Preview Names</strong> and <strong>Validate</strong> before a large batch.</li>
+          <li>Click the format export command, or use <strong>Quick Export</strong> for the configured output.</li>
+          <li>Click <strong>Verify Export</strong> and review the session Summary.</li>
+        </ol>
+        <div class="callout warn">
+          Verify checks structure and basic file sanity. It is not a manufacturing validation certificate.
+        </div>
+      </section>
+
+      <section id="editions" data-search-section>
+        <h2>Free and Pro</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Free, 0 USD</h3>
+            <ul>
+              <li>Unlimited core exports with no time limit.</li>
+              <li>DXF, STEP AP214, PDF and STL.</li>
+              <li>No account, activation or licence key.</li>
+              <li>Local settings, presets, verification and summaries.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Pro, 45 USD one-time</h3>
+            <ul>
+              <li>Persistent local queue.</li>
+              <li>CLI submit, status and cancel.</li>
+              <li>ZIP delivery packaging.</li>
+              <li>Offline machine-bound entitlement.</li>
+            </ul>
+          </div>
+        </div>
+        <p>Watch Folder, scheduling, advanced batch rules, automation profiles, Vault and team integrations are Later capabilities, not V1 features.</p>
+      </section>
+
+      <section id="naming" data-search-section>
+        <h2>Naming tokens</h2>
+        <p>The default template is <code>{doc:Name}</code>. Naming Preview uses the same plan as export and does not rename source documents.</p>
+        <table>
+          <thead><tr><th>Token</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><code>{doc:Name}</code></td><td>Source document name without extension.</td><td>Bracket</td></tr>
+            <tr><td><code>{prop:PartNumber}</code></td><td>Standard iProperty value.</td><td>ABC-123</td></tr>
+            <tr><td><code>{custom:PropertyName}</code></td><td>Custom iProperty value.</td><td>RevA</td></tr>
+            <tr><td><code>{occ:Path}</code></td><td>Assembly occurrence path.</td><td>Assembly/Part</td></tr>
+            <tr><td><code>{occ:Name}</code></td><td>Occurrence display name.</td><td>Plate</td></tr>
+            <tr><td><code>{qty}</code></td><td>Quantity for the current scope.</td><td>2</td></tr>
+            <tr><td><code>{scope:Root}</code></td><td>Export scope root name.</td><td>MainAssembly</td></tr>
+          </tbody>
+        </table>
+        <h3>Cleanup and collisions</h3>
+        <ul>
+          <li>Missing properties resolve to an empty string.</li>
+          <li>Redundant separators are removed.</li>
+          <li>Batch Find/Replace is literal and session-only.</li>
+          <li>Collision modes are <strong>Version</strong> and <strong>Skip</strong>.</li>
+        </ul>
+        <pre><code>{doc:Name}_{prop:PartNumber}_{custom:Revision}</code></pre>
+      </section>
+
+      <section id="formats" data-search-section>
+        <h2>Export formats</h2>
+        <table>
+          <thead><tr><th>Format</th><th>Use</th><th>Boundary</th></tr></thead>
+          <tbody>
+            <tr><td><strong>DXF</strong></td><td>Sheet-metal flat patterns for CAD and fabrication preparation.</td><td>Uses a temporary flat pattern. Outer and interior layer names are configurable.</td></tr>
+            <tr><td><strong>STEP AP214</strong></td><td>Neutral 3D model exchange.</td><td>Uses the Inventor STEP translator with AUTOMOTIVE_DESIGN schema.</td></tr>
+            <tr><td><strong>PDF</strong></td><td>Read-only drawing or model output.</td><td>Uses the native Inventor PDF translator with atomic output handling.</td></tr>
+            <tr><td><strong>STL</strong></td><td>Prototype and mesh workflows.</td><td>Binary millimetre output for parts and assemblies, with mesh sanity verification.</td></tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          DWG, DWF, OBJ, FBX and IFC are planned or out of scope for V1. Do not treat a build target as runtime verification.
+        </div>
+      </section>
+
+      <section id="presets" data-search-section>
+        <h2>Settings and presets</h2>
+        <h3>Storage</h3>
+        <ul>
+          <li>Settings: <code>%APPDATA%\ExpertExport\settings.json</code></li>
+          <li>Presets: <code>%APPDATA%\ExpertExport\presets.json</code></li>
+          <li>Logs: <code>%LOCALAPPDATA%\ExpertExport\logs</code></li>
+        </ul>
+        <h3>Preset workflow</h3>
+        <ol>
+          <li>Configure output, filename, collision, format, source and flat-pattern settings.</li>
+          <li>Click <strong>Save</strong> to create or replace a preset.</li>
+          <li>Click <strong>Apply</strong> to restore the accepted settings.</li>
+          <li>Use <strong>Delete</strong> for one preset or <strong>Clear All</strong> for the full list.</li>
+        </ol>
+        <p>Applying a preset updates the existing Expert Export window instead of opening a second instance.</p><p>Preset mutations are transactional. If writing fails, the previous in-memory list remains active. Corrupt settings and preset files are backed up before defaults are used.</p>
+        <h3>Settings precedence</h3>
+        <p>Values use Project, User, then Machine precedence. Basic, Standard and Advanced are visibility preferences, not licence tiers.</p>
+      </section>
+
+      <section id="shortcuts" data-search-section>
+        <h2>Keyboard shortcuts</h2>
+        <table>
+          <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><code>F1</code></td><td>Open local HTML help.</td></tr>
+            <tr><td><code>Ctrl+Shift+E</code></td><td>Open Export Scope.</td></tr>
+            <tr><td><code>F5</code></td><td>Refresh / Collect.</td></tr>
+            <tr><td><code>Ctrl+A</code></td><td>Select all candidates.</td></tr>
+            <tr><td><code>Ctrl+E</code></td><td>Export DXF.</td></tr>
+            <tr><td><code>F6</code></td><td>Verify exported DXF.</td></tr>
+            <tr><td><code>Esc</code></td><td>Close the active session summary or window.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="troubleshooting" data-search-section>
+        <h2>Troubleshooting</h2>
+        <h3>Add-in missing</h3>
+        <ul>
+          <li>Confirm the target Inventor year and matching package.</li>
+          <li>Confirm that only one Expert Export add-in manifest is deployed for that year.</li>
+          <li>Repair or reinstall the matching package.</li>
+        </ul>
+        <h3>Export fails</h3>
+        <ul>
+          <li>Review Pre-Flight issues and per-row status.</li>
+          <li>Enable Local Logging, reproduce the issue, then inspect <code>%LOCALAPPDATA%\ExpertExport\logs</code>.</li>
+          <li>Check disk space and output-folder permissions.</li>
+          <li>For <code>E_DXF_NO_GEOMETRY</code>, open a valid sheet-metal source and collect again.</li>
+        </ul>
+        <h3>Unexpected filename</h3>
+        <ul>
+          <li>Review Naming Preview, tokens and Batch Find/Replace.</li>
+          <li>Check collision mode and existing output files.</li>
+        </ul>
+        <h3>Verify fails</h3>
+        <ul>
+          <li>Confirm the file was produced in the current session.</li>
+          <li>Review structural messages. Verify does not prove geometric correctness.</li>
+        </ul>
+        <h3>Support bundle</h3>
+        <p>Support and Feedback create local packages only. Nothing is uploaded automatically. Review the contents before sharing.</p>
+      </section>
+
+      <section id="faq" data-search-section>
+        <h2>FAQ</h2>
+        <h3>Is an account required?</h3>
+        <p>No. Free and Pro entitlement are local. There is no cloud activation or mandatory account.</p>
+        <h3>Does Quick Export use different settings?</h3>
+        <p>No. Quick Export uses the same saved settings as the main workspace.</p>
+        <h3>Does Verify repair or modify output?</h3>
+        <p>No. Verify is read-only and records structural results, SHA256 and LastWriteTimeUtc.</p>
+        <h3>Are models or filenames uploaded?</h3>
+        <p>No. Telemetry is OFF by default. The active runtime does not upload telemetry, models, paths, filenames or iProperty values.</p>
+        <h3>Can I use Watch Folder or scheduling in V1?</h3>
+        <p>No. Those capabilities are Later. V1 Pro includes the persistent queue, CLI submit/status/cancel and ZIP delivery.</p>
+        <h3>Why does a preset change fail after a disk error?</h3>
+        <p>The store writes a validated candidate before replacing active state. A failed write keeps the previous preset list active.</p>
+      </section>
+
+      <section id="privacy" data-search-section>
+        <h2>Privacy and offline use</h2>
+        <ul>
+          <li>No account, API key, cloud synchronization or network licence check is required.</li>
+          <li>Telemetry is OFF by default. Optional anonymous aggregate telemetry is held in memory only and network delivery is disabled.</li>
+          <li>Local diagnostic logging is off by default.</li>
+          <li>Crash reports contain coarse versions, error category, active operation and recent action labels.</li>
+          <li>Screenshots are optional, explicit and re-encoded as PNG with metadata removed.</li>
+          <li>Support packages are local and user-initiated.</li>
+        </ul>
+        <div class="callout warn">Do not send raw settings, presets, models or DXF files to public channels.</div>
+      </section>
+
+      <section id="evidence" data-search-section>
+        <h2>Evidence limits</h2>
+        <ul>
+          <li>Build PASS is not runtime proof.</li>
+          <li>The published v0.8.13 line has recorded Inventor 2027 runtime verification on Windows 11.</li>
+          <li>Inventor 2022-2026 and Windows 10 remain build targets only until clean-VM evidence is recorded.</li>
+          <li>Structural Verify PASS is not a manufacturing validation certificate.</li>
+          <li>Phase 1 source changes remain unreleased until their own gates pass.</li>
+        </ul>
+      </section>
+
+      <p class="empty" id="no-results">No matching help topic. Try a broader term.</p>
+      <footer>Expert Export local help. This file is self-contained and works offline.</footer>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var input = document.getElementById('help-search');
+      var sections = Array.prototype.slice.call(document.querySelectorAll('[data-search-section]'));
+      var empty = document.getElementById('no-results');
+      if (!input) return;
+      input.addEventListener('input', function () {
+        var query = input.value.trim().toLocaleLowerCase();
+        var visible = 0;
+        sections.forEach(function (section) {
+          var match = !query || section.textContent.toLocaleLowerCase().indexOf(query) !== -1;
+          section.hidden = !match;
+          if (match) visible++;
+        });
+        empty.style.display = visible ? 'none' : 'block';
+      });
+    }());
+  </script>
+</body>
+</html>
+
+<!-- EXPERT_EXPORT_RELEASE_TRUTH_0.8.15 -->
+<!-- Current release: 0.8.15 | v0.8.15 | https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15 | release commit d877aef967152b4b8a4d0ed82141a04e93f71b9b | publication commit b786aada68a3380cd4be2ebcafc38b244b930646 | HEAD b786aada68a3380cd4be2ebcafc38b244b930646 -->
+<!-- END_EXERT_EXPORT_RELEASE_TRUTH_0.8.15 -->
+
+----- END CONTENT -----
+
+===== FILE: documents\releases\v0.3.1\marketplace\ExpertExport-Icon.svg =====
+SHA256=92C390EEE7F0D08C3F3B9FC802FD38B24C118B4C9DE1C212B2A55FFD489BED12
+----- BEGIN CONTENT -----
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Expert Export icon</title>
+  <desc id="desc">Dark blue tile with cyan sheet-metal outline and EE monogram.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#172033"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="url(#bg)" stroke="#334155" stroke-width="4"/>
+  <path d="M52 72V52h20M184 52h20v20M204 184v20h-20M72 204H52v-20" fill="none" stroke="url(#accent)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M86 82h84l18 18v76l-18 18H86l-18-18v-76z" fill="#111C30" stroke="#64748B" stroke-width="5"/>
+  <path d="M170 82v18h18M68 176h18v-18" fill="none" stroke="#94A3B8" stroke-width="5"/>
+  <text x="128" y="151" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="62" font-weight="700" fill="#F8FAFC">EE</text>
+  <rect x="96" y="184" width="64" height="26" rx="8" fill="url(#accent)"/>
+  <text x="128" y="203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0B1220">DXF</text>
+</svg>
+----- END CONTENT -----
+
+===== FILE: documents\releases\v0.3.1\marketplace\Quick-Start.md =====
+SHA256=35EFA15EF7648E9707524769020EEFB0CA4D99007D17A593E0346DC7992853F0
+----- BEGIN CONTENT -----
+# Expert Export — Quick Start
+
+Expert Export helps you collect supported sheet-metal parts, export DXF files, verify the results and generate a local session summary from Autodesk Inventor.
+
+## Verified environment
+
+- Autodesk Inventor 2027 on Windows 11 x64: runtime verified for the recorded tests.
+- Inventor 2022–2026 and Windows 10: not runtime verified.
+- Build success alone is not runtime compatibility proof.
+
+## Before installation
+
+- Close Inventor.
+- Download the installer only from the official listing.
+- Verify the published SHA256 hash.
+- The current EXE/MSI are unsigned. Windows may show **Unknown publisher** or SmartScreen warnings.
+- Do not disable SmartScreen or Windows security features. Scan the installer with trusted security software.
+
+## Install
+
+1. Run the EXE or MSI installer as Administrator.
+2. Follow the installer prompts.
+3. Open Inventor 2027.
+4. Open the **Expert Export** ribbon tab.
+
+## Collect and export
+
+1. Open a supported sheet-metal part.
+2. Click **Collect**.
+3. Review the candidate list and naming preview.
+4. Select the rows to export.
+5. Choose the output folder and DXF settings.
+6. Click **Export DXF**.
+7. Review the exported, skipped and failed counts.
+
+## Verify
+
+1. Click **Verify DXF**.
+2. Review the verification result.
+3. Verification is structural; it is not a substitute for geometric review in CAD.
+
+## Summary
+
+1. Click **Summary** to display the session summary.
+2. Use **Copy** to copy it.
+3. Use **Save .txt** to write `ExpertExport-Summary-yyyyMMdd-HHmmss-fff.txt` to the configured output folder.
+
+## Privacy and diagnostics
+
+- Documents are processed locally.
+- Telemetry is OFF by default and requires explicit opt-in.
+- Version 0.3.1 does not upload telemetry to a production endpoint.
+- Diagnostic logs and support bundles may contain local paths. Review them before sharing.
+
+## Troubleshooting
+
+- If the ribbon is missing, confirm the installed Inventor version and reopen Inventor.
+- If export is blocked, check folder permissions, file locks and output-name collisions.
+- If verification fails, inspect the DXF and the local diagnostic log.
+- For help, contact **iddjiddj1@gmail.com** with Inventor version, Windows version and a concise issue description. Do not send confidential drawings unless necessary.
+----- END CONTENT -----
+
+===== FILE: documents\Release-Info.txt =====
+SHA256=DBE4FD42A17556E4C12904D297A92A6059700E7587D45BC32D54106C72F0329A
+----- BEGIN CONTENT -----
+EXPERT EXPORT RELEASE INFO
+Updated: 2026-12-28T09:36:52Z
+Current source version: v0.8.16 tagged source + committed security remediation and test-suite improvements
+Current HEAD: ba5a7d6ed4ea6755774acb4020017c4f370a87d3
+Documented HEAD: 6ae9fe7ab3600ebd46db8f2d7d9da3c8d022a3bd
+Branch: security/harden-sec11-bounds-20261228_123310
+Release state: EXISTING_TAG / SECURITY_REMEDIATION_AND_TEST_SUITE_COMMITTED / NOT_PUBLISHED
+Published release: v0.8.15 GitHub prerelease (historical)
+v0.8.16 publication: PENDING
+Release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15
+Release notes: documents/releases/v0.8.16/Release-Notes-v0.8.16.md
+Required V1 on clean HEAD: Engine 1016 passed, UI 180 passed, 0 failed, 0 notExecuted
+Full tests on clean HEAD: Engine 1017 passed; UI 180 required passed; UI automation 11 passed; 0 failed
+Build on clean HEAD: Release PASS, 0 warnings, 0 errors
+Inventor 2027 runtime: committed HEAD f4048b7 PASS; evidence D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261228_041649
+Inventor 2022-2026 runtime: NOT RUN; Windows 10: OUT_OF_TARGET; Apprentice V1 boundary: PASS_V1_DISABLED_BOUNDARY
+Vault Client Basic: supported detection target; Vault integration runtime: NOT RUN; core export does not require Vault.
+Current worktree: CLEAN; 0 dirty files; test-suite commit ba5a7d6
+SEC-01-SEC-03: REMEDIATED_VERIFIED_WORKING_TREE
+Targeted SEC-01-SEC-03 regression tests: PASS
+git diff --check: PASS
+Full rebuild/tests after remediation: NOT_RUN
+MANUAL_REVIEW=COMPLETE_FOR_COLLECTED_SCOPE
+SECURITY_AUDIT=DRAFT_NOT_PASS
+POST_CHANGE_SECURITY_SCAN=NOT_RUN
+FORMAL_CLOSURE_SEC01_SEC03=PENDING
+OPEN_SECURITY_DECISIONS=12 | SEC-04 through SEC-15
+Production signing: BLOCKED | UNSIGNED_PUBLIC EXE/MSI are NotSigned
+Production readiness: FAIL
+Installer publication by this remediation: NONE
+Marketplace publication: NONE
+
+=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 / REMEDIATION WORKTREE ===
+LATEST_TIMESTAMP_UTC=2026-12-28T16:13:59Z
+CURRENT_SOURCE_HEAD=bcc24b4dbb12cd35356d93a76a664740bd3ad946
+DOCUMENTED_SOURCE_HEAD=bcc24b4dbb12cd35356d93a76a664740bd3ad946
+TEST_SUITE_IMPROVEMENT_COMMIT=ba5a7d6ed4ea6755774acb4020017c4f370a87d3
+TEST_SUITE_IMPROVEMENT_STATUS=COMMITTED_VERIFIED_WINDOWS
+TEST_SUITE_IMPROVEMENT_APPLY=PASS | files=18
+TEST_SUITE_IMPROVEMENT_BUNDLE_SHA256=91E6240CDB4B2209A24F170A8B38A1CAB1123F41BDF71CA2229AF4C252F85CD1
+TEST_SUITE_IMPROVEMENT_BACKUP=D:\www\ExpertExport-Backup-TestSuiteImprovementsCommit-20261228_142850
+TEST_SUITE_IMPROVEMENT_EVIDENCE=D:\www\ExpertExport-Group5Tests-20261228_142640\v1
+TEST_SUITE_ISOLATION_VERIFY=PASS
+TEST_SUITE_PUBLISH_ARTIFACT_GUARD=PASS
+PRODUCTION_TEST_HOOK_REMOVED=PASS
+WINDOWS_FULL_ENGINE_TESTS=PASS | passed=1017 failed=0 skipped=0 total=1017
+WINDOWS_REQUIRED_V1=PASS | Engine 1016/1016; UI 180/180; 0 failed; 0 notExecuted
+WINDOWS_UI_AUTOMATION=PASS | 11/11
+WINDOWS_PERFORMANCE_GATE=PASS | 1/1
+WINDOWS_INSTALLER_CONTRACT=PASS | 67/67
+WINDOWS_ENGINE_COVERAGE=PASS | line=0.8714 branch=0.7311
+WINDOWS_UI_COVERAGE=PASS | line=0.3199 branch=0.2298
+GROUP5_RESULT=PENDING_OPTIONAL_GATES_NOT_REQUESTED
+TEST_SUITE_COMMIT_PUSH=NONE
+TEST_SUITE_COMMIT_TAG=NONE
+TEST_SUITE_COMMIT_RELEASE=NONE
+
+CURRENT_BRANCH=security/harden-sec11-bounds-20261228_123310
+CURRENT_RUNTIME=PASS
+INVENTOR_2027_RUNTIME=PASS
+INVENTOR_2027_RUNTIME_EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261228_041649
+INVENTOR_2027_MAINADDIN_SHA256=E0E23F1B793B53A14D914D856ECD0ADCF73FD48E3BF0CD061B38BE26CBA777B7
+INVENTOR_2022_2026_RUNTIME=PENDING | no installed 2022-2026 host detected; evidence=D:\www\ExpertExport-RemainingRuntimePreflight-20261228_153914
+VAULT_RUNTIME=PENDING | Vault Client Basic not detected; harness=scripts/verification/vault_client_basic_runtime_verify.ps1; sha256=904E48CBDD98833913832555B36836600326EA94B56AD70FA55DAFF8D4494689; evidence=D:\www\ExpertExport-VaultClientBasicRuntime-2027-20261228_155259
+WINDOWS_10=OUT_OF_TARGET
+REQUIRED_V1=PASS | Engine 1016/1016; UI 180/180; 0 failed; 0 notExecuted
+FULL_TESTS=PASS | Engine 1017 passed; UI 180 required passed; UI automation 11 passed; 0 failed
+BUILD=PASS | Clean HEAD f4048b7 Release, 0 warnings, 0 errors
+DOCUMENTATION_VERIFIER=PASS_ON_CLEAN_HEAD
+GIT_DIFF_CHECK=PASS
+SCOPE_ALIGNMENT=OPTION_A_COMMITTED_AND_VERIFIED
+SCOPE_POLICY=documents/planning/Scope-Policy-20261228.json
+WORKTREE=DIRTY
+DIRTY_FILES=16
+DOCS_DIRTY=9
+SOURCE_DIRTY=0
+UNTRACKED_FILES=3
+DOCS_SYNC=PASS
+LOCAL_COMMITS=bbfb587c024c621d46c0b21317725c9bb9064c53,7eb72bd658d148d25e468f18b867e5782a9821c6,f4048b7904987ba1734e37306c00b859f3828590,f1d9979600d9cb880e4ec8f0a84ac83b7f8448d2,ba5a7d6ed4ea6755774acb4020017c4f370a87d3
+REMEDIATION_COMMIT=3c202e3faead80b82c5b159d736c709f2ad94311
+FOLLOWUP_COMMIT=714c9612cabd0b035df3fd3c180bc98a45bef786
+FOLLOWUP_COMMIT_HASH=714c9612cabd0b035df3fd3c180bc98a45bef786
+SEC11_FOLLOWUP=COMMITTED_VERIFIED_WINDOWS
+INVENTOR_2027_FOLLOWUP_RUNTIME=PASS
+SEC11_AUTOMATION_UI_RUNTIME=PASS | total=3 passed=3 failed=0 notExecuted=0 | evidence=D:\www\ExpertExport-SEC11AutomationUI-20261228_142921
+MANUAL_REVIEW=COMPLETE_FOR_COLLECTED_SCOPE
+SECURITY_AUDIT=DRAFT_NOT_PASS
+SECURITY_FINDINGS=15 | SEC-01 to SEC-12 and SEC-14 to SEC-15 committed and verified; SEC-13 ACL hardening PASS; custody owner/policy confirmed; implementation evidence pending
+SEC01_SEC03_REMEDIATION=REMEDIATED_VERIFIED_WORKING_TREE
+SEC04_SEC15_REMEDIATION=COMMITTED_VERIFIED_WITH_OPEN_GATES
+SEC04_SEC15_DETAIL=documents/security/SEC04-SEC15-Remediation-20261228.md
+SEC13_KEY_INVENTORY=PASS | private_key_certificates=14 | code_signing_certificates=5
+SEC13_CERTIFICATE_CLASSIFICATION=SELF_SIGNED_DEV_TEST_ONLY
+SEC13_CUSTODY_OWNER=PASS | Jugoslav Ilić
+SEC13_BACKUP_CUSTODIAN=NONE | solo custodian; risk accepted by owner
+SEC13_KEY_STORAGE_LOCATION=N/A | unsigned Marketplace release; no production signing key; evidence=D:\www\ExpertExport-SEC13Custody-20261228_162418
+SEC13_ACCESS_CONTROL_EVIDENCE=PASS | broad_acl_paths=0; targets=197; after_snapshot=D:\www\ExpertExport-SEC13Custody-20261228_162418\Key-Storage-ACL.json; original_before_backup=PENDING | artifacts not found
+SEC13_ORIGINAL_BEFORE_BACKUP=PENDING | original backup artifacts not found
+SEC13_ACL_HARDENING_TIMESTAMP=2026-12-28T16:10:25Z
+SEC13_ROTATION_RECOVERY_EVIDENCE=N/A | unsigned Marketplace release; no production signing key
+SEC13_INCIDENT_PROCEDURE=PASS | documented in custody attestation
+SEC13_PRODUCTION_SIGNING_DECISION=BLOCKED | public trust unavailable at $0; unsigned Marketplace release accepted
+SEC13_TARGET_CHANNEL=Autodesk App Store
+SEC13_MARKETPLACE_SIGNING=UNSIGNED_ACCEPTED | Autodesk request 36147
+SEC13_OPEN_SOURCE=REJECTED
+SEC13_SIGNPATH=REJECTED | requires open source
+SEC13_MICROSOFT_STORE_MSIX=N/A | Autodesk App Store selected
+SEC13_SIGNING_COST_CONSTRAINT=0 USD
+SEC13_AZURE_ARTIFACT_SIGNING=REJECTED | paid subscription required
+SEC13_PRODUCTION_SIGNING_STORAGE=N/A | unsigned Marketplace release
+SEC13_PRIVATE_KEY_BACKUP=N/A | unsigned Marketplace release
+SEC13_ROTATION_POLICY=N/A | unsigned Marketplace release
+SEC13_RECOVERY_TEST=N/A | unsigned Marketplace release
+SEC13_SIGNING_EVIDENCE=N/A | unsigned Marketplace release
+D:\www\ExpertExport-SEC13Custody-20261228_162418
+\Production-Signing-Decision.md; Signing-Runbook.md; Recovery-Test-Checklist.md; Rotation-Register.csv
+SEC13_CUSTODY_EVIDENCE=PENDING | unsigned Marketplace release accepted; no production signing key; original ACL before-backup not found; expired_certificates=4; expiring_within_90_days=5; evidence=D:\www\ExpertExport-SEC13Custody-20261228_162418
+SEC13_ATTESTATION_TIMESTAMP=2026-12-28T15:28:01Z
+SEC13_PREFLIGHT_TIMESTAMP=2026-12-28T15:01:06Z
+SEC13_PREFLIGHT_CLIPBOARD_READBACK=PASS
+SIGNTOOL_AVAILABLE=PASS
+REGRESSION_TESTS_SEC01_SEC03=PASS
+REGRESSION_TESTS_SEC04_SEC15=PASS_TARGETED_173
+REMEDIATION_DIFF_CHECK=PASS
+REMEDIATION_VERIFICATION_TIMESTAMP=2026-12-28T11:41:57Z
+POST_CHANGE_SECURITY_SCAN=PASS_WITH_NUGET_WARNING
+FORMAL_CLOSURE_SEC01_SEC03=PENDING
+OPEN_SECURITY_DECISIONS=1 | SEC-13 custody evidence; runtime and release gates remain open
+FULL_REBUILD_AFTER_REMEDIATION=PASS_WINDOWS_FAIL_LINUX_MISSING_INTEROP
+FULL_ENGINE_TESTS_LINUX=1006_PASS_7_KNOWN_LINUX_FAIL
+UI_NET8_WINDOWS_BUILD=PASS
+CORE_NET48_BUILD=PASS
+ENGINES_NET48_BUILD=PASS
+WINDOWS_UI_TESTS=PASS
+WINDOWS_RELEASE_BUILD=PASS
+WINDOWS_ENGINE_TESTS=PASS
+WINDOWS_REMEDIATION_VERIFY=PASS
+WINDOWS_VERIFY_TIMESTAMP=2026-12-28T11:20:50Z
+INVENTOR_2027_REMEDIATION_RUNTIME=PASS
+INVENTOR_2027_REMEDIATION_EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261228_113001
+INVENTOR_2027_REMEDIATION_MAINADDIN_SHA256=58A65DF25B1CE914408746C29F2A183FACD9C3B5A32847F6AE2CD5705CA2E454
+INVENTOR_2027_REMEDIATION_TIMESTAMP=2026-12-28T11:30:01Z
+INVENTOR_2027_REMEDIATION_CLIPBOARD_READBACK=PASS
+PLUGIN_ROLLBACK_PROVIDER_BASELINE=MISSING_IN_BACKUP_AND_CURRENT
+PLUGIN_ROLLBACK_FIDELITY=PASS
+PLUGIN_BASELINE_PROVIDER_GAP=PREEXISTING_UNCHANGED
+RELEASE_CONSISTENCY=FAIL_OPEN_GATES
+FULL_VERIFICATION=PASS_WITH_OPEN_GATES
+PUSH=NONE
+TAG_ACTION=NONE
+EXISTING_TAG_V0.8.16=c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+RELEASE=NONE
+RELEASE_PUBLICATION=PENDING
+PRODUCTION_SIGNING_READINESS=BLOCKED
+SIGNING_POLICY=UNSIGNED_PUBLIC
+PRODUCTION_READINESS=FAIL
+VIRUSTOTAL=OPEN
+SMARTSCREEN=OPEN
+MARKETPLACE_LEGAL=OPEN
+MARKETPLACE_PUBLICATION=PENDING
+TELEMETRY_NETWORK_DELIVERY=DISABLED
+NEXT=Create Autodesk App Store bundle from fresh publish outputs; close runtime/installer/legal gates; obtain final publisher approval before submission
+=== END LATEST CONFIRMED STATE ===
+
+Commercial model: FREE 0 USD with all core export functionality; Paid 45 USD one-time; no subscription.
+Paid V1 scope: ProAutomation premium persistent queue, CLI submit/status/cancel and ZIP delivery.
+Telemetry: basic [REDACTED] allowlist subject to legal review; advanced opt-in; network delivery DISABLED.
+telemetry: basic allowlist subject to legal review; advanced opt-in; network delivery DISABLED.
+
+=== HISTORICAL EXPERT EXPORT RELEASE ASSETS 0.8.16 ===
+Asset: ExpertExport-Release-0.8.16.zip | SHA256 4AC7518A912E8DB4BB87C7E6CC2FC9397B80C5851A62ABC9F6E3D0D53CCB6862
+Asset: ExpertExport-Setup-0.8.16.exe | SHA256 D0497B511B8BECCBC0225B535331A547959B462BF45ABDBF9BAF6AB8165B6986
+Asset: ExpertExport-Setup-0.8.16.msi | SHA256 A7AA0C8AAA6D88E5005B081C6C564F4FD7F60D7F0C035B1A7A43E95A87211660
+Hash evidence: artifacts/release/SHA256SUMS.txt; local asset rehash PASS
+Scope note: these are immutable historical v0.8.16 assets, not a build of the current remediation worktree
+=== END HISTORICAL EXPERT EXPORT RELEASE ASSETS 0.8.16 ===
+
+=== HISTORICAL EXPERT EXPORT RELEASE TRUTH 0.8.15 ===
+Version: 0.8.15
+Status: PUBLISHED PRERELEASE
+Tag: v0.8.15
+Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15
+Release commit: d877aef967152b4b8a4d0ed82141a04e93f71b9b
+Publication commit: b786aada68a3380cd4be2ebcafc38b244b930646
+Historical source HEAD: b786aada68a3380cd4be2ebcafc38b244b930646
+Assets:
+- ExpertExport-Release-0.8.15.zip | SHA256 AA43EA6428D4B63F585363EA165B0303778FE1DF8645164D28F285554E98E96D
+- ExpertExport-Setup-0.8.15.exe | SHA256 EA331360B4E01934C31FA3000C4A83B0FE25559D3219A4F4CCECC90941504EC4
+- ExpertExport-Setup-0.8.15.msi | SHA256 639FBDC2880FEC1D4A5D8F34FFE3434D306A76C9CFD1088D19A3F8644DEECFA4
+Hash evidence: HANDOVER-METADATA.json; local and remote rehash PENDING until artifacts are available.
+Security audit: PASS_LOCAL
+Signing: development self-signed; production signing OPEN
+=== END HISTORICAL EXPORT RELEASE TRUTH 0.8.15 ===
+
+EXPERTEXPORT_ASYNC_SCOPE_PATCH_20261226
+Timestamp UTC: 2026-12-26T10:23:14Z
+HEAD: a168cd9170eeac4bcf7082393649edb55235e9e9
+Branch: security/harden-sec11-bounds-20261228_123310
+Build: Release net48, 0 warnings, 0 errors
+Engine tests: 982 passed, 0 failed, 0 skipped
+UI tests: 182 passed, 0 failed, 7 skipped, 189 total
+Localization: 386 keys, 12 supported cultures
+Serbian partial: expected, 55 keys, includes Preview cancelled.
+Inventor runtime: NOT_RUN
+MainAddIn SHA256: B7C8990B0DA4BBD078CC282894EDEAF418C492C0C58CC484269ADEA459DE7C3B
+UI SHA256: E69F3E8CDC5A37265E258ACDE8EFA8EDAEA2D4017469CAF39C242C47407E83C0
+Engines SHA256: 889732F02F15305A8D8AB415628EDEC728E9AC1F41A424990A8FB06C503E5CB1
+Core SHA256: 0A69B0CB5C5AAE49A1A0617FDC3D0AF2662EF6A2CEC8BCEBAB38EC4F110CC184
+Project scope preview is asynchronous. Cancel remains responsive during filesystem enumeration. Inventor COM stays on the STA UI thread. Task.Run is used only for filesystem enumeration with UI synchronization.
+
+EXPERTEXPORT_SQLITE_PROVIDER_DEPLOY_FIX_20261226
+Runtime acceptance: NOT_RUN
+Finding: Release output already contains SQLitePCLRaw.provider.dynamic_cdecl 2.1.12.3116. The current plugin folder is the rolled-back state and lacks the provider.
+Fix: deploy-time SQLite file verification, provider assembly version check and activation log guard in the runtime harness.
+Build: Release PASS. Engine 982/982. UI 182 passed, 7 skipped.
+MainAddIn SHA256: B7C8990B0DA4BBD078CC282894EDEAF418C492C0C58CC484269ADEA459DE7C3B
+UI SHA256: E69F3E8CDC5A37265E258ACDE8EFA8EDAEA2D4017469CAF39C242C47407E83C0
+Engines SHA256: 889732F02F15305A8D8AB415628EDEC728E9AC1F41A424990A8FB06C503E5CB1
+Core SHA256: 0A69B0CB5C5AAE49A1A0617FDC3D0AF2662EF6A2CEC8BCEBAB38EC4F110CC184
+Next: pokrenuti guarded Inventor 2027 Project scope acceptance sa -RunRuntime samo nakon eksplicitne potvrde.
+
+EXPERTEXPORT_ADDIN_REGISTRATION_FIX_20261226
+Previous runtime: FAIL at 2026-12-26T11:23:16Z.
+Failure: ExpertExport add-in was not registered in Inventor.
+SQLite deploy: PASS. Provider, batteries, core and native e_sqlite3 were present during deploy.
+Fix: poll ApplicationAddIns for 30 seconds during Inventor startup, report ADDIN_COUNT and identities, validate the .addin manifest before Inventor starts.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_MANIFEST_VALIDATION_FIX_20261226
+Previous runtime: FAIL at 2026-12-26T11:25:52Z.
+Failure: harness reported no AddIn node in ExpertExport.Inventor.addin before Inventor started.
+SQLite deploy: PASS.
+Fix: read the manifest with BOM-aware ReadAllText, report root/namespace/node count, and let Inventor prove registration instead of rejecting on strict XPath.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_ADDIN_IDENTITY_FIX_20261226
+Previous runtime: FAIL at 2026-12-26T11:27:14Z.
+Failure: ADDIN_COUNT=73 and the list contained "Professional batch export for Inventor. Expert Export", but the harness searched for "ExpertExport" without a space.
+SQLite deploy: PASS. Manifest root=Addin and addInNodes=1.
+Fix: match Expert Export with an optional space and the stable description.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_INVENTOR_ASSEMBLY_CONTEXT_FIX_20261226
+Previous runtime: FAIL at 2026-12-26T11:31:13Z.
+Root cause: ExpertExport.Inventor.addin had UseInventorAssemblyContext=true. Inventor 2027 used the shared Inventor assembly context and did not resolve the add-in-local SQLitePCLRaw provider.
+Evidence: one manifest, one MainAddIn DLL, provider next to MainAddIn, provider assembly version 2.1.12.3116, provider load PASS, no Zone.Identifier.
+Fix: UseInventorAssemblyContext=0 in the source manifest, explicit manifest copy during deploy, and deploy-time validation of value 0.
+Build: Release PASS. Engine tests PASS. UI tests PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_MANIFEST_SCOPE_CLEANUP_20261226
+Cleanup: historical .local-evidence, artifacts, backups and installer/wix/stage manifests were restored from the pre-change backup.
+Kept updated: root ExpertExport.Inventor.addin and installer/manifests/ExpertExport-2022..2027.addin only.
+Runtime harness: now deploys only the root ExpertExport.Inventor.addin and validates UseInventorAssemblyContext=0.
+Runtime acceptance: NOT_RUN.
+
+EXPERTEXPORT_SQLITE_PRELOAD_FIX_20261226
+Previous runtime: FAIL at 2026-12-26T11:35:52Z even with UseInventorAssemblyContext=0.
+Root cause: SQLitePCLRaw.provider.dynamic_cdecl is loaded dynamically by name and is not automatically probed by the isolated Inventor load context.
+Fix: StandardAddInServer static constructor explicitly loads SQLitePCLRaw.core, SQLitePCLRaw.batteries_v2 and SQLitePCLRaw.provider.dynamic_cdecl from the add-in folder before Microsoft.Data.Sqlite initializes.
+Build: Release PASS. Engine tests PASS. UI tests PASS.
+MainAddIn SHA256: B7C8990B0DA4BBD078CC282894EDEAF418C492C0C58CC484269ADEA459DE7C3B
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_INVENTOR2027_NET10_DEPLOY_FIX_20261226
+Previous runtime: FAIL at 2026-12-26T11:39:52Z with MissingMethodException in SQLitePCLRaw.provider.dynamic_cdecl.
+Root cause: Inventor 2027 runs on .NET 10, but the acceptance harness deployed the net48 build.
+Fix: runtime harness now deploys src/MainAddIn/bin/Release/net10.0-windows.
+Source: explicit SQLitePCLRaw preload is retained only for the net48 target under #if NET48.
+Manifest scope: Inventor 2022-2026 installer manifests restored; Inventor 2027 keeps UseInventorAssemblyContext=0.
+Build: Release PASS. Engine tests PASS. UI tests PASS.
+MainAddIn SHA256: B7C8990B0DA4BBD078CC282894EDEAF418C492C0C58CC484269ADEA459DE7C3B
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_INVENTOR2027_SINGLE_OUTPUT_DEPLOY_FIX_20261226
+Previous failure: the Engines project has no net10.0-windows output directory.
+Fix: the runtime harness now sources MainAddIn, UI, Engines and Core DLLs from MainAddIn/bin/Release/net10.0-windows.
+Verification: all four DLLs exist in that directory and match the expected SHA256 values.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_UI_ROLLBACK_FIX_20261226
+Previous runtime: add-in activation and SQLite initialization PASS; UI automation selected ExpertExportTab_PanelBarScrollViewer instead of the launcher button.
+UI fix: launcher search now requires InvokePattern and logs the selected automation element.
+Rollback fix: Stop-Inventor waits for process exit, force-stops only the harness-started process if required, and plugin folder removal retries up to 10 times.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_WINDOW_FIX_20261226
+Previous runtime: launcher button was found and invoked; Inventor exit and plugin rollback passed.
+Remaining issue: the launcher opens MainWindow, while the harness searched directly for ExportScopeWindow.
+UI flow fix: invoke ExpertExport_ExportScopeBtn first, then locate ExpertExport_ExportScopeWindow by AutomationId.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_TOP_LEVEL_WINDOW_FIX_20261226
+Previous runtime: launcher invocation passed; Inventor exit and plugin rollback passed.
+Remaining issue: searching Descendants from AutomationElement.RootElement raised ElementNotAvailableException.
+UI flow fix: enumerate top-level windows for the Inventor process, locate the ExpertExport main window by its Scope Preview button, search only within that window, then locate ExportScopeWindow by AutomationId among top-level windows.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SETTINGS_LAUNCHER_FIX_20261226
+Previous runtime: launcher invocation passed, but the selected button was QuickExport named Expert Export, so MainWindow did not open.
+Launcher fix: select the Settings command by accessible name first, with an AutomationId containing Settings as fallback.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_MAIN_WINDOW_TITLE_FIX_20261226
+Source contract confirmed: Settings display name is Expert Export, Settings internal name is ExpertExport_RunBtn, Quick Export display name is Quick Export, and MainWindow title is Expert Export 0.8.15.
+Previous runtime: searching for a Settings text label selected the wrong UI element; MainWindow was not found.
+UI flow fix: select the Settings launcher by accessible name Expert Export, locate MainWindow by title, then invoke ExpertExport_ExportScopeBtn and locate ExpertExport_ExportScopeWindow.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_COM_SETTINGS_FIX_20261226
+Runtime log confirmed activation PASS but no ExecuteCommand entry after UIA InvokePattern on the Settings ribbon button.
+Root cause: UIA InvokePattern does not execute Inventor ribbon commands in this host.
+Fix: execute ExpertExport_RunBtn through Inventor COM ButtonDefinition.Execute inside the harness, where the Inventor COM session exists.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_KEYBOARD_FIX_20261226
+Runtime reached MainWindow and found Scope Preview, but UIA InvokePattern did not open ExportScopeWindow.
+Source confirms OpenExportScope creates ExportScopeWindow and calls ShowDialog.
+Fix: focus MainWindow and invoke its existing Ctrl+Shift+E key binding for OpenExportScopeCommand.
+Inventor COM Settings execution remains active.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_STATUS_DIAGNOSTIC_20261226
+Runtime reached MainWindow and Scope Preview, but neither UIA InvokePattern nor Ctrl+Shift+E opened ExportScopeWindow.
+OpenExportScope catches exceptions and writes the message to MainWindow StatusText.
+Recovery restored the harness from ExpertExport-RuntimeHarness-ScopeStatus-Backup-20261226_184403.zip after a regex patch damaged a do/while block.
+Diagnostic patch records Scope Preview enabled/offscreen state, MainWindow scope/error text and Inventor top-level windows before failure.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next diagnostic attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_WIN32_FIX_20261226
+Runtime diagnostics showed Scope Preview enabled and onscreen, Ctrl+Shift+E sent, and MainWindow status remained Opening export scope preview without an error.
+This indicates ShowDialog may be open while UIA desktop and MainWindow descendant searches do not expose the modal window.
+Fix: add Win32 EnumWindows fallback by Inventor process id and Export Scope title, then create the UIA element with AutomationElement.FromHandle.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_PROJECT_SCOPE_COMBO_FIX_20261226
+Runtime found ExpertExport_ExportScopeWindow through the Win32 fallback.
+Set-ProjectScope used a broad regex and selected ExpertExport_ScopeProjectStatus text instead of the Project option.
+XAML confirms the root selector is ComboBox ExpertExport_ScopeRootKind and the option is ListItem Active Project.
+Fix: expand ExpertExport_ScopeRootKind, select Active Project, then read ExpertExport_ScopeProjectStatus.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_PROJECT_SCOPE_LISTITEM_FIX_20261226
+Runtime found ExpertExport_ExportScopeWindow through the Win32 fallback.
+Set-ProjectScope expanded ExpertExport_ScopeRootKind but matched the Active Project TextBlock instead of its ListItem.
+Fix: find ControlType.ListItem named Active Project, select it through SelectionItemPattern, then read ExpertExport_ScopeProjectStatus.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_PROJECT_SCOPE_LISTITEM_FIX_V2_20261226
+Runtime found ExpertExport_ExportScopeWindow through the Win32 fallback.
+The first ListItem patch skipped because its detection string already existed from the ComboBox patch.
+Fix: use a unique ListItem marker and replace Set-ProjectScope with ControlType.ListItem selection, then read ExpertExport_ScopeProjectStatus.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_PROJECT_SCOPE_KEYBOARD_FIX_20261226
+Runtime found ExpertExport_ExportScopeWindow through the Win32 fallback.
+The Active Project ListItem did not expose SelectionItemPattern in this WPF ComboBox.
+Fix: focus ExpertExport_ScopeRootKind, expand it, send End and Enter to select the last option Active Project, then read ExpertExport_ScopeProjectStatus.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_EDITION_WINDOW_FIX_V2_20261226
+Runtime selected Active Project and read the Project status successfully.
+The Free edition check failed because it searched only ExpertExport_ExportScopeWindow.
+The edition summary is displayed in the ExpertExport main window.
+Fix: search the scope window and all ExpertExport top-level windows for the same Inventor process.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_EDITION_ABOUT_FIX_V3_20261226
+Runtime selected Active Project and read the Project status successfully.
+The Free edition check failed because MainWindow and ScopeWindow do not display the edition.
+AboutWindow displays EditionTextBlock and LicenseStatusTextBlock.
+Fix: open About from ExpertExport_AboutBtn, read EditionTextBlock, verify Free or Pro, close About, then open Scope.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_EDITION_ABOUT_FIX_V4_20261226
+Runtime selected Active Project and read the Project status successfully.
+The Free edition check failed because MainWindow and ScopeWindow do not display the edition.
+AboutWindow displays EditionTextBlock and LicenseStatusTextBlock.
+Fix: initialize the existing Win32 helper, open About from ExpertExport_AboutBtn, read EditionTextBlock, verify Free or Pro, close About, then open Scope.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_EDITION_ABOUT_FIX_V5_20261226
+Runtime selected Active Project and read the Project status successfully.
+The Free edition check failed because MainWindow and ScopeWindow do not display the edition.
+AboutWindow displays EditionTextBlock and LicenseStatusTextBlock.
+Fix v5: force replacement of Assert-FreeEdition so it initializes the existing Win32 helper before opening About, then reads EditionTextBlock and closes About before Scope.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_EDITION_ABOUT_FIX_V6_20261226
+Runtime selected Active Project and read the Project status successfully.
+The Free edition check failed because MainWindow and ScopeWindow do not display the edition.
+AboutWindow displays EditionTextBlock and LicenseStatusTextBlock.
+Fix v6: discover the ExpertExport main window through UIA by ExpertExport_AboutBtn, open About, read EditionTextBlock, close About, then open Scope. Win32 remains the About window fallback.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_EDITION_ABOUT_FIX_V7_20261226
+Runtime selected Active Project and read the Project status successfully.
+The Free edition check failed because MainWindow and ScopeWindow do not display the edition.
+AboutWindow displays EditionTextBlock and LicenseStatusTextBlock.
+Fix v7: remove the premature standalone edition call, reuse the MainWindow opened by Open-ExpertExportWindow, verify edition through About, close About, then continue to Scope.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_FREE_EDITION_ISOLATION_V9_20261226
+Runtime reached the About window and correctly detected the persisted Pro licence.
+EntitlementService supports EXPERTEXPORT_LICENSE_PATH and EXPERTEXPORT_LICENSE_STATE_PATH.
+Fix: for ExpectedEdition Free, point both variables to nonexistent per-run paths before Inventor starts.
+The real licence file is not modified. Original process environment values are restored in the final finally block.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_CANCEL_DIAGNOSTIC_V10_20261226
+Free edition, About, Scope and Active Project selection passed.
+Preview started, but the Cancel button was not observed as enabled.
+The fixture already contains 2500 supported .ipt paths and the collector yields asynchronously.
+Fix: subscribe to the UIA IsEnabled property before Preview, start Preview inside the cancellation test, poll every 5 ms, and dump Scope text if Cancel never enables.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_CANCEL_DIAGNOSTIC_V11_20261226
+Free edition, About, Scope and Active Project selection passed.
+Preview started, but the Cancel button was not observed as enabled.
+The fixture already contains 2500 supported .ipt paths and the collector yields asynchronously.
+Fix v11: use a typed AutomationPropertyChangedEventHandler, register it before Preview, start Preview inside the cancellation test, poll every 5 ms, remove the handler correctly, and dump Scope text if Cancel never enables.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_CANCEL_DIAGNOSTIC_V12_20261226
+Free edition, About, Scope and Active Project selection passed.
+Preview started, but the Cancel button was not observed as enabled.
+The fixture already contains 2500 supported .ipt paths and the collector yields asynchronously.
+Fix v12: force replacement with a typed AutomationPropertyChangedEventHandler, register it before Preview, start Preview inside the cancellation test, poll every 5 ms, remove the handler correctly, and dump Scope text if Cancel never enables.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_CANCEL_DIAGNOSTIC_V13_20261226
+Free edition, About, Scope and Active Project selection passed.
+Preview started, but the Cancel button was not observed as enabled.
+The fixture already contains 2500 supported .ipt paths and the collector yields asynchronously.
+Fix v13: remove the incompatible UIA event API, start Preview inside the cancellation test, poll IsEnabled every 1 ms, and dump Scope text if Cancel never enables.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_PROJECT_WORKSPACE_FIX_V14_20261227
+Free edition, About, Scope and Active Project selection passed.
+Preview completed immediately with: Active project has no workspace path.
+The Cancel button therefore never became enabled.
+Fix v14: explicitly set DesignProject.WorkspacePath, activate the project, and verify the path is non-empty before Preview.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_PROJECT_FILE_SAVE_FIX_V15_20261227
+Free edition, About, Scope and Active Project selection passed.
+The runtime project file was not present after Inventor exit.
+Preview still reported: Active project has no workspace path.
+Fix v15: call DesignProject.SetCustomSection to persist the .ipj file, then verify the file exists before Preview.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_PROJECT_SCOPE_UIA_SELECT_V16_20261227
+Free edition, About, Scope and Active Project selection passed.
+The project workspace and project paths are now correct.
+Preview still ran for Active Assembly Tree because End+Enter did not change the bound selection.
+Fix v16: select Active Project through UIA SelectionItemPattern and verify the selected item before Preview.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_ACCEPTANCE_PASS_V18_20261227_060400
+Mode: GUARDED_INVENTOR_2027_PROJECT_SCOPE_ACCEPTANCE
+Expected edition: Free
+EDITION_VALUE=Free
+PROJECT_SCOPE_SELECTED_ITEMS=Active Project
+PROJECT_SCOPE_UIA_SELECT=PASS
+CANCEL_OBSERVED_STATE=enabled=True
+CANCEL_RESPONSE_MS=208
+PROJECT_SCOPE_CANCEL=PASS
+PROJECT_SCOPE_RESPONSIVENESS=PASS
+RUNTIME_ACCEPTANCE=PASS
+FREE_EDITION_ISOLATION_RESTORE=PASS
+INVENTOR_EXIT=PASS
+PLUGIN_ROLLBACK=PASS
+INVENTOR_RUNTIME=PASS
+CLIPBOARD_READBACK=PASS
+Evidence: D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261227_055935
+Fixture: D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261227_055935
+No commit, push, tag, release or installer action.
+
+----- END CONTENT -----
+
+===== FILE: documents\testing\Runtime-Test-Status.txt =====
+SHA256=69BF4580E58A8A00AA002113F2CE2D15B52A7579EE0D608FB8B062F11715CAE6
+----- BEGIN CONTENT -----
+=== EXPERT EXPORT CURRENT SOURCE TRUTH 0.8.16 ===
+
+=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 ===
+LATEST_TIMESTAMP_UTC=2026-12-28T16:13:59Z
+CURRENT_SOURCE_HEAD=bcc24b4dbb12cd35356d93a76a664740bd3ad946
+DOCUMENTED_SOURCE_HEAD=bcc24b4dbb12cd35356d93a76a664740bd3ad946
+TEST_SUITE_IMPROVEMENT_COMMIT=bcc24b4dbb12cd35356d93a76a664740bd3ad946
+TEST_SUITE_IMPROVEMENT_STATUS=COMMITTED_VERIFIED_WINDOWS
+TEST_SUITE_IMPROVEMENT_APPLY=PASS | files=18
+TEST_SUITE_IMPROVEMENT_BUNDLE_SHA256=91E6240CDB4B2209A24F170A8B38A1CAB1123F41BDF71CA2229AF4C252F85CD1
+TEST_SUITE_IMPROVEMENT_BACKUP=D:\www\ExpertExport-Backup-TestSuiteImprovementsCommit-20261228_142850
+TEST_SUITE_IMPROVEMENT_EVIDENCE=D:\www\ExpertExport-Group5Tests-20261228_142640\v1
+TEST_SUITE_ISOLATION_VERIFY=PASS
+TEST_SUITE_PUBLISH_ARTIFACT_GUARD=PASS
+PRODUCTION_TEST_HOOK_REMOVED=PASS
+WINDOWS_FULL_ENGINE_TESTS=PASS | passed=1017 failed=0 skipped=0 total=1017
+WINDOWS_REQUIRED_V1=PASS | Engine 1016/1016; UI 180/180; 0 failed; 0 notExecuted
+WINDOWS_UI_AUTOMATION=PASS | 11/11
+WINDOWS_PERFORMANCE_GATE=PASS | 1/1
+WINDOWS_INSTALLER_CONTRACT=PASS | 67/67
+WINDOWS_ENGINE_COVERAGE=PASS | line=0.8714 branch=0.7311
+WINDOWS_UI_COVERAGE=PASS | line=0.3199 branch=0.2298
+GROUP5_RESULT=PENDING_OPTIONAL_GATES_NOT_REQUESTED
+TEST_SUITE_COMMIT_PUSH=NONE
+TEST_SUITE_COMMIT_TAG=NONE
+TEST_SUITE_COMMIT_RELEASE=NONE
+
+BASELINE_BUILD_SOURCE_HEAD=df80fd587c0cc18191d2f5113f4d668ec411d9cb
+BASELINE_RUNTIME_SOURCE_HEAD=df80fd587c0cc18191d2f5113f4d668ec411d9cb
+DOCUMENTED_SOURCE_HEAD=6ae9fe7ab3600ebd46db8f2d7d9da3c8d022a3bd
+CURRENT_BRANCH=security/harden-sec11-bounds-20261228_123310
+CURRENT_RUNTIME=PASS
+INVENTOR_2027_REMEDIATION_RUNTIME=PASS
+INVENTOR_2027_REMEDIATION_EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261228_113001
+INVENTOR_2027_REMEDIATION_MAINADDIN_SHA256=58A65DF25B1CE914408746C29F2A183FACD9C3B5A32847F6AE2CD5705CA2E454
+PLUGIN_ROLLBACK_PROVIDER_BASELINE=MISSING_IN_BACKUP_AND_CURRENT
+PLUGIN_ROLLBACK_FIDELITY=PASS
+PLUGIN_BASELINE_PROVIDER_GAP=PREEXISTING_UNCHANGED
+INVENTOR_2027_CLI_PHASE2_RUNTIME=PASS_BASELINE_DF80FD5
+EXPERTEXPORT_CLI_PHASE2_ACCEPTANCE_PASS_20261227_230502
+RUNTIME_EVIDENCE=D:\www\ExpertExport-CLIPhase2-df80fd5-20261227-230502
+RUNTIME_MAINADDIN_SHA256=351C0D931C83FE02C00A90573AC61AB3B950D4B3CB420D8FFC87E5B749A50A22
+RUNTIME_CLI_SHA256=D6A049F34C30A0FBCB88A765304DE31B78A88C98B34EEDBCA41B987C5F525919
+INVENTOR_EXIT=PASS
+PLUGIN_ROLLBACK=PASS
+CLI_ROLLBACK=PASS
+SOURCE_WORKTREE_CLEANUP=PASS
+REQUIRED_V1=PASS | Engine 1016/1016; UI 180/180; 0 failed; 0 notExecuted
+REQUIRED_V1_EVIDENCE=D:\www\ExpertExport-V1Acceptance-20261228_035537
+UNSIGNED_RELEASE_BUILD=PASS
+UNSIGNED_RELEASE_EVIDENCE=D:\www\---\ExpertExport-UnsignedReleaseV5-20261227_225410
+UNSIGNED_INSTALLER_LIFECYCLE=PASS
+UNSIGNED_INSTALLER_LIFECYCLE_EVIDENCE=D:\www\ExpertExport-UnsignedInstallerLifecycle-20261227-230040
+EXE_SHA256=4F355845A9A02B3C0D800E56CA5B06873EE7FF1C25314E9F6B57A90EFAB4167A
+MSI_SHA256=9D11B63D23FD995776374D1D190AAF88544F994C8AF19CCB631691811CB21A65
+LOCAL_COMMITS=557ea1f,7f990da,13039ad,0f87f0e,59fc41a,0031de6,df80fd5,6ae9fe7,53eaa8e,8b71f9f,28c1cc3,2f445dd,a74c576,3c202e3,714c961,f1d9979600d9cb880e4ec8f0a84ac83b7f8448d2,bcc24b4dbb12cd35356d93a76a664740bd3ad946
+WORKTREE=DIRTY
+DIRTY_FILES=16
+DOCS_SYNC=PASS
+PUSH=NONE
+TAG=NONE
+RELEASE=NONE
+RELEASE_PUBLICATION=PENDING
+CLI_CONTRACT_RUNTIME=PASS
+PRODUCTION_SIGNING_READINESS=BLOCKED
+SIGNING_POLICY=UNSIGNED_PUBLIC
+SEC13_TARGET_CHANNEL=Autodesk App Store
+SEC13_MARKETPLACE_SIGNING=UNSIGNED_ACCEPTED | Autodesk request 36147
+SEC13_PRODUCTION_SIGNING_DECISION=BLOCKED | public trust unavailable at $0; unsigned Marketplace release accepted
+SEC13_MICROSOFT_STORE_MSIX=N/A | Autodesk App Store selected
+PRODUCTION_READINESS=FAIL
+VIRUSTOTAL=OPEN
+MARKETPLACE_LEGAL=OPEN
+MARKETPLACE_PUBLICATION=PENDING
+NEXT=Create Autodesk App Store bundle from fresh publish outputs; close runtime/installer/legal gates; obtain final publisher approval before submission
+=== END LATEST CONFIRMED STATE ===
+Version: 0.8.16
+Current source HEAD: `bcc24b4dbb12cd35356d93a76a664740bd3ad946`.
+Documented source HEAD: bcc24b4dbb12cd35356d93a76a664740bd3ad946
+Tagged source commit: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
+Branch: security/harden-sec11-bounds-20261228_123310
+Tag: v0.8.16
+Release state: TAGGED_SOURCE_RELEASE_STATUS_PENDING
+Runtime state: PASS for Inventor 2027 Pro remediation and SEC-11 follow-up at 2026-12-28T12:44:54Z; baseline PASS at df80fd5
+Required V1: Engine 1016 passed, UI 180 passed, 0 failed, 0 notExecuted
+Full tests: Engine 1017 passed; UI 180 required passed; UI automation 11 passed; 0 failed
+Tagged source MainAddIn SHA256: 58A3BCBA6FDD81FA94883A5B042532A5FFBCB16D8484C07470659C760A67331EE
+Tagged source UI SHA256: 9B6F48A7682950D5873717965810767B7456582FDF912EFA1C18E91257D23094
+Tagged source Engines SHA256: EC39D94CD715A6E85CA93F9617CB2FDBCCB2A6C22F1A2B36C41F13DF95E97454
+Tagged source Core SHA256: 89A9D2062F9B481E5DFCD47300EBEFB4D8FBC89A97313683A1858891100E0977
+Vault Client Basic: NOT_INSTALLED on the recorded workstation; Vault integration runtime: NOT RUN
+=== END CURRENT SOURCE TRUTH ===
+
+TEST SUITE IMPROVEMENT - WINDOWS VERIFIED - 2026-12-28
+
+- Local commit: `bcc24b4dbb12cd35356d93a76a664740bd3ad946` - `test: improve suite isolation and regression coverage`.
+- Applied and verified 18 files on Windows; backup: `D:\www\ExpertExport-Backup-TestSuiteImprovementsCommit-20261228_142850`.
+- Full Engine suite: 1017 passed, 0 failed, 0 skipped.
+- Required V1: Engine 1016/1016 and UI 180/180 passed; 0 failed; 0 notExecuted.
+- UI automation: 11/11 passed. Performance gate: 1/1 passed. Installer contract: 67/67 passed.
+- Coverage baseline PASS: Engine line 0.8714 / branch 0.7311; UI line 0.3199 / branch 0.2298.
+- Test isolation and publish-output guards PASS. Test projects are non-packable/non-publishable and test artifacts are rejected from add-in publish output and release ZIPs.
+- Group 5 overall `RESULT=PENDING` only because optional gates were not requested; no requested gate failed.
+- Evidence: `D:\www\ExpertExport-Group5Tests-20261228_142640\v1`.
+- No push, tag, release, installer build or Marketplace publication was performed.
+
+EXPERT EXPORT - RUNTIME TEST STATUS
+Updated: 2026-12-28
+Current source version: v0.8.16 tagged source
+Current HEAD: bcc24b4dbb12cd35356d93a76a664740bd3ad946
+Branch: security/harden-sec11-bounds-20261228_123310
+Runtime state: PASS for Inventor 2027 Pro remediation and SEC-11 follow-up at 2026-12-28T12:44:54Z; baseline PASS at df80fd5
+
+CURRENT BUILD AND TEST
+- Strict Release build: PASS, 0 warnings, 0 errors.
+- Required V1: Engine 957 passed, UI 174 passed, 0 failed, 0 skipped.
+- Full tests: Engine 989 passed; UI 186 passed, 7 expected runtime skips.
+- Inventor 2027 runtime: baseline PASS for CLI Phase 2 at df80fd5; remediation PASS at 2026-12-28T11:30:01Z; SEC-11 follow-up regression PASS at 2026-12-28T12:44:54Z with rollback fidelity PASS.
+- Inventor 2022-2026 runtime: NOT RUN; these versions are supported targets.
+- Windows 10 runtime: OUT_OF_TARGET.
+- Apprentice installed branch: PASS for preserved dirty evidence; Apprentice COM remains disabled.
+- Vault Client Basic: NOT_INSTALLED on the recorded workstation; Vault integration runtime: NOT RUN.
+- Production signing: BLOCKED | UNSIGNED_PUBLIC EXE/MSI are NotSigned.
+- Unsigned MSI lifecycle: PASS; production MSI lifecycle: NOT CLAIMED.
+- Basic anonymous telemetry: legal review required for the allowlist.
+- Advanced telemetry: explicit opt-in.
+Commercial model: FREE 0 USD with all core export functionality; Paid 45 USD one-time with ProAutomation premium queue, CLI and ZIP.
+- Telemetry network delivery: DISABLED.
+
+EVIDENCE POLICY
+- Do not claim an unexecuted, skipped or failed Windows gate as PASS.
+- Build PASS is not runtime proof.
+- Required V1 tests pass only when total > 0, failed = 0 and notExecuted = 0.
+- Inventor runtime NotExecuted is PENDING, never PASS.
+- Inventor 2022-2026 must not be described as runtime-verified.
+- Production signing must not be claimed from unsigned artifacts.
+- Existing v0.8.5 through v0.8.15 tags, releases and assets remain immutable.
+EXPERTEXPORT_ASYNC_SCOPE_PATCH_20261226
+Timestamp UTC: 2026-12-26T10:23:14Z
+HEAD: a168cd9170eeac4bcf7082393649edb55235e9e9
+Branch: security/harden-sec11-bounds-20261228_123310
+Build: Release net48, 0 warnings, 0 errors
+Engine tests: 982 passed, 0 failed, 0 skipped
+UI tests: 182 passed, 0 failed, 7 skipped, 189 total
+Localization: 386 keys, 12 supported cultures
+Serbian partial: expected, 55 keys, includes Preview cancelled.
+Inventor runtime: NOT_RUN
+MainAddIn SHA256: B7C8990B0DA4BBD078CC282894EDEAF418C492C0C58CC484269ADEA459DE7C3B
+UI SHA256: E69F3E8CDC5A37265E258ACDE8EFA8EDAEA2D4017469CAF39C242C47407E83C0
+Engines SHA256: 889732F02F15305A8D8AB415628EDEC728E9AC1F41A424990A8FB06C503E5CB1
+Core SHA256: 0A69B0CB5C5AAE49A1A0617FDC3D0AF2662EF6A2CEC8BCEBAB38EC4F110CC184
+Project scope preview is asynchronous. Cancel remains responsive during filesystem enumeration. Inventor COM stays on the STA UI thread. Task.Run is used only for filesystem enumeration with UI synchronization.
+
+EXPERTEXPORT_SQLITE_PROVIDER_DEPLOY_FIX_20261226
+Runtime acceptance: NOT_RUN
+Finding: Release output already contains SQLitePCLRaw.provider.dynamic_cdecl 2.1.12.3116. The current plugin folder is the rolled-back state and lacks the provider.
+Fix: deploy-time SQLite file verification, provider assembly version check and activation log guard in the runtime harness.
+Build: Release PASS. Engine 982/982. UI 182 passed, 7 skipped.
+MainAddIn SHA256: B7C8990B0DA4BBD078CC282894EDEAF418C492C0C58CC484269ADEA459DE7C3B
+UI SHA256: E69F3E8CDC5A37265E258ACDE8EFA8EDAEA2D4017469CAF39C242C47407E83C0
+Engines SHA256: 889732F02F15305A8D8AB415628EDEC728E9AC1F41A424990A8FB06C503E5CB1
+Core SHA256: 0A69B0CB5C5AAE49A1A0617FDC3D0AF2662EF6A2CEC8BCEBAB38EC4F110CC184
+Next: pokrenuti guarded Inventor 2027 Project scope acceptance sa -RunRuntime samo nakon eksplicitne potvrde.
+
+EXPERTEXPORT_ADDIN_REGISTRATION_FIX_20261226
+Previous runtime: FAIL at 2026-12-26T11:23:16Z.
+Failure: ExpertExport add-in was not registered in Inventor.
+SQLite deploy: PASS. Provider, batteries, core and native e_sqlite3 were present during deploy.
+Fix: poll ApplicationAddIns for 30 seconds during Inventor startup, report ADDIN_COUNT and identities, validate the .addin manifest before Inventor starts.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_MANIFEST_VALIDATION_FIX_20261226
+Previous runtime: FAIL at 2026-12-26T11:25:52Z.
+Failure: harness reported no AddIn node in ExpertExport.Inventor.addin before Inventor started.
+SQLite deploy: PASS.
+Fix: read the manifest with BOM-aware ReadAllText, report root/namespace/node count, and let Inventor prove registration instead of rejecting on strict XPath.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_ADDIN_IDENTITY_FIX_20261226
+Previous runtime: FAIL at 2026-12-26T11:27:14Z.
+Failure: ADDIN_COUNT=73 and the list contained "Professional batch export for Inventor. Expert Export", but the harness searched for "ExpertExport" without a space.
+SQLite deploy: PASS. Manifest root=Addin and addInNodes=1.
+Fix: match Expert Export with an optional space and the stable description.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_INVENTOR_ASSEMBLY_CONTEXT_FIX_20261226
+Previous runtime: FAIL at 2026-12-26T11:31:13Z.
+Root cause: ExpertExport.Inventor.addin had UseInventorAssemblyContext=true. Inventor 2027 used the shared Inventor assembly context and did not resolve the add-in-local SQLitePCLRaw provider.
+Evidence: one manifest, one MainAddIn DLL, provider next to MainAddIn, provider assembly version 2.1.12.3116, provider load PASS, no Zone.Identifier.
+Fix: UseInventorAssemblyContext=0 in the source manifest, explicit manifest copy during deploy, and deploy-time validation of value 0.
+Build: Release PASS. Engine tests PASS. UI tests PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_MANIFEST_SCOPE_CLEANUP_20261226
+Cleanup: historical .local-evidence, artifacts, backups and installer/wix/stage manifests were restored from the pre-change backup.
+Kept updated: root ExpertExport.Inventor.addin and installer/manifests/ExpertExport-2022..2027.addin only.
+Runtime harness: now deploys only the root ExpertExport.Inventor.addin and validates UseInventorAssemblyContext=0.
+Runtime acceptance: NOT_RUN.
+
+EXPERTEXPORT_SQLITE_PRELOAD_FIX_20261226
+Previous runtime: FAIL at 2026-12-26T11:35:52Z even with UseInventorAssemblyContext=0.
+Root cause: SQLitePCLRaw.provider.dynamic_cdecl is loaded dynamically by name and is not automatically probed by the isolated Inventor load context.
+Fix: StandardAddInServer static constructor explicitly loads SQLitePCLRaw.core, SQLitePCLRaw.batteries_v2 and SQLitePCLRaw.provider.dynamic_cdecl from the add-in folder before Microsoft.Data.Sqlite initializes.
+Build: Release PASS. Engine tests PASS. UI tests PASS.
+MainAddIn SHA256: B7C8990B0DA4BBD078CC282894EDEAF418C492C0C58CC484269ADEA459DE7C3B
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_INVENTOR2027_NET10_DEPLOY_FIX_20261226
+Previous runtime: FAIL at 2026-12-26T11:39:52Z with MissingMethodException in SQLitePCLRaw.provider.dynamic_cdecl.
+Root cause: Inventor 2027 runs on .NET 10, but the acceptance harness deployed the net48 build.
+Fix: runtime harness now deploys src/MainAddIn/bin/Release/net10.0-windows.
+Source: explicit SQLitePCLRaw preload is retained only for the net48 target under #if NET48.
+Manifest scope: Inventor 2022-2026 installer manifests restored; Inventor 2027 keeps UseInventorAssemblyContext=0.
+Build: Release PASS. Engine tests PASS. UI tests PASS.
+MainAddIn SHA256: B7C8990B0DA4BBD078CC282894EDEAF418C492C0C58CC484269ADEA459DE7C3B
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_INVENTOR2027_SINGLE_OUTPUT_DEPLOY_FIX_20261226
+Previous failure: the Engines project has no net10.0-windows output directory.
+Fix: the runtime harness now sources MainAddIn, UI, Engines and Core DLLs from MainAddIn/bin/Release/net10.0-windows.
+Verification: all four DLLs exist in that directory and match the expected SHA256 values.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_UI_ROLLBACK_FIX_20261226
+Previous runtime: add-in activation and SQLite initialization PASS; UI automation selected ExpertExportTab_PanelBarScrollViewer instead of the launcher button.
+UI fix: launcher search now requires InvokePattern and logs the selected automation element.
+Rollback fix: Stop-Inventor waits for process exit, force-stops only the harness-started process if required, and plugin folder removal retries up to 10 times.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_WINDOW_FIX_20261226
+Previous runtime: launcher button was found and invoked; Inventor exit and plugin rollback passed.
+Remaining issue: the launcher opens MainWindow, while the harness searched directly for ExportScopeWindow.
+UI flow fix: invoke ExpertExport_ExportScopeBtn first, then locate ExpertExport_ExportScopeWindow by AutomationId.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_TOP_LEVEL_WINDOW_FIX_20261226
+Previous runtime: launcher invocation passed; Inventor exit and plugin rollback passed.
+Remaining issue: searching Descendants from AutomationElement.RootElement raised ElementNotAvailableException.
+UI flow fix: enumerate top-level windows for the Inventor process, locate the ExpertExport main window by its Scope Preview button, search only within that window, then locate ExportScopeWindow by AutomationId among top-level windows.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SETTINGS_LAUNCHER_FIX_20261226
+Previous runtime: launcher invocation passed, but the selected button was QuickExport named Expert Export, so MainWindow did not open.
+Launcher fix: select the Settings command by accessible name first, with an AutomationId containing Settings as fallback.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_MAIN_WINDOW_TITLE_FIX_20261226
+Source contract confirmed: Settings display name is Expert Export, Settings internal name is ExpertExport_RunBtn, Quick Export display name is Quick Export, and MainWindow title is Expert Export 0.8.15.
+Previous runtime: searching for a Settings text label selected the wrong UI element; MainWindow was not found.
+UI flow fix: select the Settings launcher by accessible name Expert Export, locate MainWindow by title, then invoke ExpertExport_ExportScopeBtn and locate ExpertExport_ExportScopeWindow.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_COM_SETTINGS_FIX_20261226
+Runtime log confirmed activation PASS but no ExecuteCommand entry after UIA InvokePattern on the Settings ribbon button.
+Root cause: UIA InvokePattern does not execute Inventor ribbon commands in this host.
+Fix: execute ExpertExport_RunBtn through Inventor COM ButtonDefinition.Execute inside the harness, where the Inventor COM session exists.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_KEYBOARD_FIX_20261226
+Runtime reached MainWindow and found Scope Preview, but UIA InvokePattern did not open ExportScopeWindow.
+Source confirms OpenExportScope creates ExportScopeWindow and calls ShowDialog.
+Fix: focus MainWindow and invoke its existing Ctrl+Shift+E key binding for OpenExportScopeCommand.
+Inventor COM Settings execution remains active.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_STATUS_DIAGNOSTIC_20261226
+Runtime reached MainWindow and Scope Preview, but neither UIA InvokePattern nor Ctrl+Shift+E opened ExportScopeWindow.
+OpenExportScope catches exceptions and writes the message to MainWindow StatusText.
+Recovery restored the harness from ExpertExport-RuntimeHarness-ScopeStatus-Backup-20261226_184403.zip after a regex patch damaged a do/while block.
+Diagnostic patch records Scope Preview enabled/offscreen state, MainWindow scope/error text and Inventor top-level windows before failure.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next diagnostic attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_WIN32_FIX_20261226
+Runtime diagnostics showed Scope Preview enabled and onscreen, Ctrl+Shift+E sent, and MainWindow status remained Opening export scope preview without an error.
+This indicates ShowDialog may be open while UIA desktop and MainWindow descendant searches do not expose the modal window.
+Fix: add Win32 EnumWindows fallback by Inventor process id and Export Scope title, then create the UIA element with AutomationElement.FromHandle.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_PROJECT_SCOPE_COMBO_FIX_20261226
+Runtime found ExpertExport_ExportScopeWindow through the Win32 fallback.
+Set-ProjectScope used a broad regex and selected ExpertExport_ScopeProjectStatus text instead of the Project option.
+XAML confirms the root selector is ComboBox ExpertExport_ScopeRootKind and the option is ListItem Active Project.
+Fix: expand ExpertExport_ScopeRootKind, select Active Project, then read ExpertExport_ScopeProjectStatus.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_PROJECT_SCOPE_LISTITEM_FIX_20261226
+Runtime found ExpertExport_ExportScopeWindow through the Win32 fallback.
+Set-ProjectScope expanded ExpertExport_ScopeRootKind but matched the Active Project TextBlock instead of its ListItem.
+Fix: find ControlType.ListItem named Active Project, select it through SelectionItemPattern, then read ExpertExport_ScopeProjectStatus.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_PROJECT_SCOPE_LISTITEM_FIX_V2_20261226
+Runtime found ExpertExport_ExportScopeWindow through the Win32 fallback.
+The first ListItem patch skipped because its detection string already existed from the ComboBox patch.
+Fix: use a unique ListItem marker and replace Set-ProjectScope with ControlType.ListItem selection, then read ExpertExport_ScopeProjectStatus.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_PROJECT_SCOPE_KEYBOARD_FIX_20261226
+Runtime found ExpertExport_ExportScopeWindow through the Win32 fallback.
+The Active Project ListItem did not expose SelectionItemPattern in this WPF ComboBox.
+Fix: focus ExpertExport_ScopeRootKind, expand it, send End and Enter to select the last option Active Project, then read ExpertExport_ScopeProjectStatus.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_EDITION_WINDOW_FIX_V2_20261226
+Runtime selected Active Project and read the Project status successfully.
+The Free edition check failed because it searched only ExpertExport_ExportScopeWindow.
+The edition summary is displayed in the ExpertExport main window.
+Fix: search the scope window and all ExpertExport top-level windows for the same Inventor process.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_EDITION_ABOUT_FIX_V3_20261226
+Runtime selected Active Project and read the Project status successfully.
+The Free edition check failed because MainWindow and ScopeWindow do not display the edition.
+AboutWindow displays EditionTextBlock and LicenseStatusTextBlock.
+Fix: open About from ExpertExport_AboutBtn, read EditionTextBlock, verify Free or Pro, close About, then open Scope.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_EDITION_ABOUT_FIX_V4_20261226
+Runtime selected Active Project and read the Project status successfully.
+The Free edition check failed because MainWindow and ScopeWindow do not display the edition.
+AboutWindow displays EditionTextBlock and LicenseStatusTextBlock.
+Fix: initialize the existing Win32 helper, open About from ExpertExport_AboutBtn, read EditionTextBlock, verify Free or Pro, close About, then open Scope.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_EDITION_ABOUT_FIX_V5_20261226
+Runtime selected Active Project and read the Project status successfully.
+The Free edition check failed because MainWindow and ScopeWindow do not display the edition.
+AboutWindow displays EditionTextBlock and LicenseStatusTextBlock.
+Fix v5: force replacement of Assert-FreeEdition so it initializes the existing Win32 helper before opening About, then reads EditionTextBlock and closes About before Scope.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_EDITION_ABOUT_FIX_V6_20261226
+Runtime selected Active Project and read the Project status successfully.
+The Free edition check failed because MainWindow and ScopeWindow do not display the edition.
+AboutWindow displays EditionTextBlock and LicenseStatusTextBlock.
+Fix v6: discover the ExpertExport main window through UIA by ExpertExport_AboutBtn, open About, read EditionTextBlock, close About, then open Scope. Win32 remains the About window fallback.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_EDITION_ABOUT_FIX_V7_20261226
+Runtime selected Active Project and read the Project status successfully.
+The Free edition check failed because MainWindow and ScopeWindow do not display the edition.
+AboutWindow displays EditionTextBlock and LicenseStatusTextBlock.
+Fix v7: remove the premature standalone edition call, reuse the MainWindow opened by Open-ExpertExportWindow, verify edition through About, close About, then continue to Scope.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_FREE_EDITION_ISOLATION_V9_20261226
+Runtime reached the About window and correctly detected the persisted Pro licence.
+EntitlementService supports EXPERTEXPORT_LICENSE_PATH and EXPERTEXPORT_LICENSE_STATE_PATH.
+Fix: for ExpectedEdition Free, point both variables to nonexistent per-run paths before Inventor starts.
+The real licence file is not modified. Original process environment values are restored in the final finally block.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_CANCEL_DIAGNOSTIC_V10_20261226
+Free edition, About, Scope and Active Project selection passed.
+Preview started, but the Cancel button was not observed as enabled.
+The fixture already contains 2500 supported .ipt paths and the collector yields asynchronously.
+Fix: subscribe to the UIA IsEnabled property before Preview, start Preview inside the cancellation test, poll every 5 ms, and dump Scope text if Cancel never enables.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_CANCEL_DIAGNOSTIC_V11_20261226
+Free edition, About, Scope and Active Project selection passed.
+Preview started, but the Cancel button was not observed as enabled.
+The fixture already contains 2500 supported .ipt paths and the collector yields asynchronously.
+Fix v11: use a typed AutomationPropertyChangedEventHandler, register it before Preview, start Preview inside the cancellation test, poll every 5 ms, remove the handler correctly, and dump Scope text if Cancel never enables.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_CANCEL_DIAGNOSTIC_V12_20261226
+Free edition, About, Scope and Active Project selection passed.
+Preview started, but the Cancel button was not observed as enabled.
+The fixture already contains 2500 supported .ipt paths and the collector yields asynchronously.
+Fix v12: force replacement with a typed AutomationPropertyChangedEventHandler, register it before Preview, start Preview inside the cancellation test, poll every 5 ms, remove the handler correctly, and dump Scope text if Cancel never enables.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_SCOPE_CANCEL_DIAGNOSTIC_V13_20261226
+Free edition, About, Scope and Active Project selection passed.
+Preview started, but the Cancel button was not observed as enabled.
+The fixture already contains 2500 supported .ipt paths and the collector yields asynchronously.
+Fix v13: remove the incompatible UIA event API, start Preview inside the cancellation test, poll IsEnabled every 1 ms, and dump Scope text if Cancel never enables.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_PROJECT_WORKSPACE_FIX_V14_20261227
+Free edition, About, Scope and Active Project selection passed.
+Preview completed immediately with: Active project has no workspace path.
+The Cancel button therefore never became enabled.
+Fix v14: explicitly set DesignProject.WorkspacePath, activate the project, and verify the path is non-empty before Preview.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_PROJECT_FILE_SAVE_FIX_V15_20261227
+Free edition, About, Scope and Active Project selection passed.
+The runtime project file was not present after Inventor exit.
+Preview still reported: Active project has no workspace path.
+Fix v15: call DesignProject.SetCustomSection to persist the .ipj file, then verify the file exists before Preview.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_RUNTIME_HARNESS_PROJECT_SCOPE_UIA_SELECT_V16_20261227
+Free edition, About, Scope and Active Project selection passed.
+The project workspace and project paths are now correct.
+Preview still ran for Active Assembly Tree because End+Enter did not change the bound selection.
+Fix v16: select Active Project through UIA SelectionItemPattern and verify the selected item before Preview.
+No product code or build output changed.
+Inventor exit and plugin rollback remained PASS.
+Runtime acceptance: NOT_RUN for the next attempt.
+Next: rerun guarded Inventor 2027 Project scope acceptance only after explicit approval.
+
+EXPERTEXPORT_INVENTOR2027_PROJECT_SCOPE_ACCEPTANCE_PASS_V18_20261227_060400
+Mode: GUARDED_INVENTOR_2027_PROJECT_SCOPE_ACCEPTANCE
+Expected edition: Free
+EDITION_VALUE=Free
+PROJECT_SCOPE_SELECTED_ITEMS=Active Project
+PROJECT_SCOPE_UIA_SELECT=PASS
+CANCEL_OBSERVED_STATE=enabled=True
+CANCEL_RESPONSE_MS=208
+PROJECT_SCOPE_CANCEL=PASS
+PROJECT_SCOPE_RESPONSIVENESS=PASS
+RUNTIME_ACCEPTANCE=PASS
+FREE_EDITION_ISOLATION_RESTORE=PASS
+INVENTOR_EXIT=PASS
+PLUGIN_ROLLBACK=PASS
+INVENTOR_RUNTIME=PASS
+CLIPBOARD_READBACK=PASS
+Evidence: D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Inventor2027-ProjectScope-Acceptance-20261227_055935
+Fixture: D:\www\ExpertExport-Inventor2027-ProjectScope-Fixture-20261227_055935
+No commit, push, tag, release or installer action.
+
+=== HISTORICAL EXPERT EXPORT RELEASE TRUTH 0.8.15 ===
+Version: 0.8.15
+Status: PUBLISHED PRERELEASE
+Tag: v0.8.15
+Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15
+Release commit: d877aef967152b4b8a4d0ed82141a04e93f71b9b
+Publication commit: b786aada68a3380cd4be2ebcafc38b244b930646
+Historical source HEAD: b786aada68a3380cd4be2ebcafc38b244b930646
+Assets:
+- ExpertExport-Release-0.8.15.zip | SHA256 AA43EA6428D4B63F585363EA165B0303778FE1DF8645164D28F285554E98E96D
+- ExpertExport-Setup-0.8.15.exe | SHA256 EA331360B4E01934C31FA3000C4A83B0FE25559D3219A4F4CCECC90941504EC4
+- ExpertExport-Setup-0.8.15.msi | SHA256 639FBDC2880FEC1D4A5D8F34FFE3434D306A76C9CFD1088D19A3F8644DEECFA4
+Hash evidence: HANDOVER-METADATA.json; local and remote rehash PENDING until artifacts are available.
+Security audit: DRAFT_NOT_PASS
+Signing: development self-signed; production signing OPEN
+=== END HISTORICAL EXPORT RELEASE TRUTH 0.8.15 ===
+
+----- END CONTENT -----
+
+SUMMARY=FOUND=12;MISSING=0

@@ -1,0 +1,7 @@
+ExpectedBranch is required for runtime.
+At D:\projects\Autodesk\Add-in\ExpertExport\scripts\verification\inventor_2027_project_scope_acceptance.ps1:985 char:45
++ ... f ($null -ne $script:runtimeFailure) { throw $script:runtimeFailure }
++                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : RuntimeException
+ 

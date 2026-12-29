@@ -1,0 +1,43 @@
+<Window x:Class="InventorExport.UI.OnboardingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Expert Export - Welcome"
+        Width="720" Height="560"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Background="{DynamicResource EE.WindowBackground}" Foreground="{DynamicResource EE.Foreground}"
+
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="Welcome to Expert Export" FontSize="26" FontWeight="SemiBold"/>
+            <TextBlock Text="Three steps to your first DXF export" Foreground="{DynamicResource EE.Accent}" FontSize="16" Margin="0,8,0,0"/>
+        </StackPanel>
+        <Border Grid.Row="1" Background="{DynamicResource EE.ControlBackground}" BorderBrush="{DynamicResource EE.DisabledBackground}" BorderThickness="1"
+                CornerRadius="8" Padding="20" Margin="0,20,0,0">
+            <StackPanel>
+                <TextBlock Text="1. Open a sheet-metal part or choose a source folder." FontSize="16" TextWrapping="Wrap" Margin="0,0,0,18"/>
+                <TextBlock Text="2. Review candidates and choose an output folder." FontSize="16" TextWrapping="Wrap" Margin="0,0,0,18"/>
+                <TextBlock Text="3. Export DXF, then run Verify." FontSize="16" TextWrapping="Wrap"/>
+                <TextBlock Text="Keyboard: F5 refresh | Ctrl+A select all | Ctrl+E export | F6 verify | Esc close window"
+                           Foreground="{DynamicResource EE.Border}" TextWrapping="Wrap" Margin="0,28,0,0"/>
+            </StackPanel>
+        </Border>
+        <StackPanel Grid.Row="2">
+            <CheckBox x:Name="ShowOnStartupCheck" Content="Show this guide at startup"
+                      AutomationProperties.AutomationId="ExpertExport_OnboardingStartup"
+                      AutomationProperties.Name="Show onboarding guide at startup"
+                      IsChecked="False" Foreground="{DynamicResource EE.Foreground}" Margin="0,0,0,14"/>
+            <Button Content="Get started" x:Name="StartButton"
+                    AutomationProperties.AutomationId="ExpertExport_OnboardingStartBtn"
+                    AutomationProperties.Name="Start using Expert Export"
+                    Width="140" Height="36" HorizontalAlignment="Right"
+                    Click="Start_Click" Background="{DynamicResource EE.Success}" Foreground="{DynamicResource EE.AccentForeground}"/>
+        </StackPanel>
+    </Grid>
+</Window>

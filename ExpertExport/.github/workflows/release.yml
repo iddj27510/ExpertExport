@@ -1,0 +1,146 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-package:
+    name: Build, test and package release
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install workflow YAML validator
+        run: python -m pip install PyYAML==6.0.2
+
+      - name: Validate workflow YAML
+        run: python ./scripts/security/validate_workflows.py
+
+      - name: Run PowerShell static validation
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/security/validate_ci_static.ps1
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Fetch Autodesk Inventor 2027 interop for compile-only CI
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/installer/ci_fetch_interop.ps1
+
+      - name: Restore with lock files
+        run: dotnet restore ExpertExport.sln --locked-mode --verbosity minimal
+
+      - name: Security validation
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/security/validate_ci_security.ps1
+
+      - name: Verify test isolation
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/tests/verify_test_isolation.ps1 -Repo .
+
+      - name: Build all target frameworks
+        run: dotnet build ExpertExport.sln --configuration Release --no-restore --verbosity minimal -p:TreatWarningsAsErrors=true -p:NuGetAudit=false
+
+      - name: Engine tests
+        run: dotnet test tests/InventorExport.Engines.Tests/InventorExport.Engines.Tests.csproj --configuration Release --no-build --no-restore --logger "trx;LogFileName=engine-tests.trx" --results-directory ./TestResults/Engines
+
+      - name: UI required tests
+        run: >-
+          dotnet test tests/InventorExport.UI.Tests/InventorExport.UI.Tests.csproj
+          --configuration Release --no-build --no-restore
+          --filter "Category!=Later&Category!=Performance&Category!=InventorRuntime&Category!=UIAutomation&Category!=OutOfScope"
+          --logger "trx;LogFileName=ui-required.trx" --results-directory ./TestResults/UI
+
+      - name: UI automation tests
+        run: >-
+          dotnet test tests/InventorExport.UI.Tests/InventorExport.UI.Tests.csproj
+          --configuration Release --no-build --no-restore
+          --filter "Category=UIAutomation"
+          --logger "trx;LogFileName=ui-automation.trx" --results-directory ./TestResults/UI-Automation
+
+      - name: Reject skipped or empty required test runs
+        shell: pwsh
+        run: |
+          $engine = Get-ChildItem ./TestResults/Engines -Recurse -Filter *.trx | Select-Object -First 1
+          $ui = Get-ChildItem ./TestResults/UI -Recurse -Filter *.trx | Select-Object -First 1
+          $uiAutomation = Get-ChildItem ./TestResults/UI-Automation -Recurse -Filter *.trx | Select-Object -First 1
+          if (-not $engine -or -not $ui -or -not $uiAutomation) { throw 'Required TRX files are missing.' }
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/tests/assert_required_trx.ps1 -TrxPath $engine.FullName
+          if ($LASTEXITCODE -ne 0) { throw 'Engine test assertion failed.' }
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/tests/assert_required_trx.ps1 -TrxPath $ui.FullName
+          if ($LASTEXITCODE -ne 0) { throw 'UI required test assertion failed.' }
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/tests/assert_required_trx.ps1 -TrxPath $uiAutomation.FullName
+          if ($LASTEXITCODE -ne 0) { throw 'UI automation test assertion failed.' }
+
+      - name: Installer contract tests
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File ./installer/tests/installer_contract_tests.ps1
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Install WiX Toolset
+        run: choco install wixtoolset --no-progress -y
+
+      - name: Package release assets
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v',''
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/installer/ci_package_release.ps1 -Version $version -OutputDirectory "artifacts/release/$version"
+
+      - name: Upload release assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: artifacts/release/*
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub release
+    needs: build-package
+    runs-on: windows-latest
+    steps:
+      - name: Download release assets
+        uses: actions/download-artifact@v4
+        with:
+          name: release-assets
+          path: release-assets
+
+      - name: Create immutable GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = $env:GITHUB_REF_NAME
+          $repo = $env:GITHUB_REPOSITORY
+          $version = $tag -replace '^v', ''
+          $assets = @(Get-ChildItem -LiteralPath ./release-assets -File | ForEach-Object { $_.FullName })
+          if ($assets.Count -eq 0) { throw 'No release assets were downloaded.' }
+          $notes = Join-Path './release-assets' "ExpertExport-$version-Release-Notes.md"
+          if (-not (Test-Path -LiteralPath $notes -PathType Leaf)) { throw "Release notes not found: $notes" }
+
+          & gh release view $tag --repo $repo *> $null
+          if ($LASTEXITCODE -eq 0) {
+            throw "Release $tag already exists. Refusing to overwrite immutable release assets."
+          }
+
+          & gh release create $tag @assets --repo $repo --title "Expert Export $tag" --notes-file $notes --verify-tag
+          if ($LASTEXITCODE -ne 0) { throw 'GitHub release publish failed.' }

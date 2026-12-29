@@ -1,0 +1,9 @@
+EXPERT EXPORT v0.8.4 VERSION BUMP
+REPO=D:\projects\Autodesk\Add-in\ExpertExport
+BACKUP=D:\projects\Autodesk\Add-in\ExpertExport\backups\v084-version-bump-20261217-081555-414
+Evidence source: reconstructed from captured console output and verified session records because the original per-step report files were no longer present in D:\www.
+
+VERSION_CONSISTENCY=PASS | version=0.8.4
+RELEASE_NOTES_CREATED=PASS
+THIRD_PARTY_NOTICES_CREATED=PASS
+RESULT=PASS

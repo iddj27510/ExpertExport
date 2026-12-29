@@ -1,0 +1,879 @@
+{
+  "schema": "expertexport.task49.test-classification.v1",
+  "updated": "2026-12-23",
+  "status": "WINDOWS_BUILD_TEST_PASS_INSTALLER_SMOKE_PASS_MSI_LIFECYCLE_PASS_RUNTIME_PENDING",
+  "windows_evidence": {
+    "timestamp_utc": "2026-12-23T21:44:05Z",
+    "results": "D:\\www\\---\\ExpertExport-Group5Tests-20261223_224404\\v1",
+    "build": "PASS",
+    "engine_tests": "PASS",
+    "engine_total": 798,
+    "ui_tests": "PASS",
+    "ui_total": 123,
+    "failed": 0,
+    "not_executed": 0,
+    "cobertura": {
+      "engine_line_rate": 0.8238,
+      "engine_branch_rate": 0.6987,
+      "ui_line_rate": 0.2068,
+      "ui_branch_rate": 0.1468
+    },
+    "inventor_cli_runtime": "PENDING_PRO_LICENSE"
+  },
+  "ui_automation_gate": {
+    "result": "PASS",
+    "timestamp_utc": "2026-12-23T21:28:19Z",
+    "results": "D:\\www\\ExpertExport-Group5Tests-20261223_222732",
+    "tests_total": 5,
+    "tests_passed": 5,
+    "failed": 0,
+    "not_executed": 0
+  },
+  "installer_contract_gate": {
+    "result": "PASS",
+    "timestamp_utc": "2026-12-23T21:34:44Z",
+    "results": "D:\\www\\ExpertExport-Group5Tests-20261223_223246",
+    "evidence": "D:\\www\\ExpertExport-Group5Tests-20261223_223246\\installer-contract.log"
+  },
+  "installer_smoke_gate": {
+    "result": "PASS",
+    "timestamp_utc": "2026-12-23T21:34:44Z",
+    "results": "D:\\www\\ExpertExport-Group5Tests-20261223_223246",
+    "evidence": "D:\\www\\ExpertExport-Group5Tests-20261223_223246\\installer_smoke.log",
+    "runner_fix": "Installer Smoke and MSI lifecycle scripts run through PowerShell 7 via Invoke-Script -UsePwsh."
+  },
+  "msi_lifecycle_gate": {
+    "result": "PASS",
+    "timestamp_utc": "2026-12-23T21:45:28Z",
+    "results": "D:\\www\\---\\ExpertExport-Group5Tests-20261223_224404",
+    "evidence": "D:\\www\\---\\ExpertExport-Group5Tests-20261223_224404\\msi_lifecycle.log",
+    "lifecycle_log": "D:\\www\\---\\ExpertExport-Group5Tests-20261223_224404\\Lifecycle.log",
+    "summary": "D:\\www\\---\\ExpertExport-Group5Tests-20261223_224404\\Summary.json",
+    "metadata_path": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\msi-test\\e93ccf5745224f95b0c684be68ee44c5\\metadata.json",
+    "msi_path": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\msi-test\\e93ccf5745224f95b0c684be68ee44c5\\ExpertExport-Setup-0.8.13-MsiTest.msi",
+    "msi_sha256": "2ADA2CCB36760F2D103BE033F43BD02F1DA1AD957D74F266955D097B3235B638",
+    "product_code": "{1436E265-63D9-401B-B819-D82E99E2FA26}",
+    "test_id": "e93ccf5745224f95b0c684be68ee44c5",
+    "production_deployment_unchanged": true
+  },
+  "performance_gate": {
+    "result": "PASS",
+    "timestamp_utc": "2026-12-23T21:25:45Z",
+    "results": "D:\\www\\ExpertExport-Group5Tests-20261223_222454",
+    "tests_total": 1,
+    "tests_passed": 1,
+    "failed": 0,
+    "not_executed": 0,
+    "fix": "Pure path planning uses lexical root containment; output reservation skips reserved versions before filesystem checks."
+  },
+  "task49_4": {
+    "viewmodel_boundary_tests": 2,
+    "process_cli_gate_commands": 3,
+    "result": "PASS",
+    "scope": "Free queue/ZIP denial, Pro completed-output packaging and process-level submit/status/cancel Pro gating"
+  },
+  "task49_5": {
+    "documentation_truth": "PASS",
+    "index_updated": true,
+    "historical_automation_moved": true
+  },
+  "required_v1_filter": "Category!=Later&Category!=Performance&Category!=InventorRuntime&Category!=UIAutomation&Category!=OutOfScope",
+  "required_v1_rule": {
+    "total_gt": 0,
+    "failed": 0,
+    "not_executed": 0,
+    "passed_equals_total": true
+  },
+  "coverage_policy": "Collect Cobertura baseline first. Do not set a threshold before the first measured Windows baseline.",
+  "runtime_policy": "InventorRuntime, Performance, UIAutomation and installer are separate gates. NotExecuted is PENDING, never PASS.",
+  "summary": {
+    "V1_REQUIRED": 97,
+    "Support": 2,
+    "Later": 7,
+    "Performance": 3,
+    "InventorRuntime": 2,
+    "UIAutomation": 1
+  },
+  "files": [
+    {
+      "path": "tests/InventorExport.Engines.Tests/AdvancedExportScopePolicyTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ApplicationPathsAndRuntimeLimitsTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/AutomationCliContractTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/AutomationEnvironmentCollection.cs",
+      "categories": [
+        "Support"
+      ],
+      "required_v1": false
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/AutomationErrorFormatterTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/AutomationFeatureTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/AutomationJobFactoryTests.cs",
+      "categories": [
+        "Later"
+      ],
+      "required_v1": false
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/AutomationJobStoreTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/AutomationProfileStoreTests.cs",
+      "categories": [
+        "Later"
+      ],
+      "required_v1": false
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/AutomationQueueEnvironmentTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/AutomationRuleEngineTests.cs",
+      "categories": [
+        "Later"
+      ],
+      "required_v1": false
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/BatchRenameServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/BomReportServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/CandidateCollectionResultTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/CapabilityRegistryTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/CrashReportCoreTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/DeliveryPackagingServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/DocumentExtensionsTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/DocumentReopenSafetyTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/DocumentUnitFixtureTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/DocumentUnitsTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/DotNetRuntimeInfoTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/DxfExportOptionsTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/EntitlementServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ExportBatchManifestServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ExportDiffServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ExportFileTransactionTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ExportFileVerifierSynchronousContractTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ExportFileVerifierTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ExportFormatCapabilitiesTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ExportFormatExtensionsTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ExportFormatNamingTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ExportPresetStoreTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ExportQueueStoreTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ExportScopePolicyPhase3Tests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ExportScopePolicyTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ExportScopeTraversalPolicyTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/FeedbackAttachmentPolicyTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/FeedbackPackageServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/FilenameSanitizationTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/FilenameTemplateEngineTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/IndependentDxfParserTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/IndependentStepParserTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/InventorDependencyInspectorTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/InventorDocumentUpdaterTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/LicenseKeyParserTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/LocalLogServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/LocalUsageInsightsTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/MachineIdentityTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ModelStatePlanTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/NamingPreviewServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/OccurrenceNamingTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/OutputLayoutExtensionsTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/OutputLayoutPlannerTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/OutputPathEdgeCaseTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/PdfFileVerifierTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/PortablePathTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/QuickExportRequestFactoryTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ResetToDefaultsTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/RibbonCommandCatalogTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/RuntimeDefaultsTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/RuntimePerformanceBaselineTests.cs",
+      "categories": [
+        "Performance"
+      ],
+      "required_v1": false
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/SafeFileEnumerationTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/SafePathTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ScheduledExportServiceTests.cs",
+      "categories": [
+        "Later"
+      ],
+      "required_v1": false
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ScheduledExportStoreTests.cs",
+      "categories": [
+        "Later"
+      ],
+      "required_v1": false
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/SessionHistoryServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/SmartSourcePolicyMatrixTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/SmartSourcePolicyTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/StepExportOptionsTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/StepFileVerifierTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/StlFileVerifierTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/SupportBundleServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/SystemEnvironmentModelTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/TelemetryServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/TemporaryFilePathFactoryTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ThicknessRangeFilterTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/TranslatorCapabilitySnapshotTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/UserSettingsHistoryTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/UserSettingsLocalInsightsTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/UserSettingsLoggingTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/UserSettingsTelemetryTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/UserSettingsTransferTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/UserSettingsZipCompressionTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/WatchFolderMonitorTests.cs",
+      "categories": [
+        "Later"
+      ],
+      "required_v1": false
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/WatchFolderPolicyTests.cs",
+      "categories": [
+        "Later"
+      ],
+      "required_v1": false
+    },
+    {
+      "path": "tests/InventorExport.Engines.Tests/ZipCompressionModeTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/ApprenticeServerServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/CrashReportTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/GlobalExceptionHandlerTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/HelpWindowTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/InventorApiContractTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/InventorExportEngineSupportTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/InventorRuntimeFactAttribute.cs",
+      "categories": [
+        "Support"
+      ],
+      "required_v1": false
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/InventorRuntimeIntegrationTests.cs",
+      "categories": [
+        "InventorRuntime"
+      ],
+      "required_v1": false
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/InventorRuntimePerformanceTests.cs",
+      "categories": [
+        "Performance",
+        "InventorRuntime"
+      ],
+      "required_v1": false
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/InventorThemeServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/InventorThreadGuardTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/LicenseWindowUiTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/LocalizationServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/LoggingControlTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/MainViewModelBoundaryTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/MainWindowPerformanceTests.cs",
+      "categories": [
+        "Performance"
+      ],
+      "required_v1": false
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/MainWindowUiAutomationTests.cs",
+      "categories": [
+        "UIAutomation"
+      ],
+      "required_v1": false
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/OnboardingWindowTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/QuickExportStatusWindowTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/TelemetryControlTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/TelemetryCrashCategoryMapperTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/TranslatorCapabilityServiceTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/UiFolderLauncherTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    },
+    {
+      "path": "tests/InventorExport.UI.Tests/UiTextTests.cs",
+      "categories": [
+        "V1_REQUIRED"
+      ],
+      "required_v1": true
+    }
+  ],
+  "_documentationBaseline": "0.8.14",
+  "_documentationBaselineTag": "v0.8.14"
+}

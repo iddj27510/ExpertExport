@@ -1,0 +1,30 @@
+INVENTOR_PID=25332
+DOCTOR_READY=PASS
+[1/3] DXF runtime controls
+POSITIVE_SUCCEEDED=PASS | status=Succeeded error=
+POSITIVE_VERIFIED=PASS | Geometric sanity PASS
+NEGATIVE_ERROR_CODE=PASS | E_DXF_NO_GEOMETRY: The sheet-metal part contains no body geometry. Open the source in Inventor and verify that its model is present before exporting DXF.
+APPRENTICE_PREFLIGHT_LOGGED=PASS | lines=2
+LOG=17.12.2026 0:30:23 +01:00 | DXF APPRENTICE PREFLIGHT | status=NOT_INSTALLED | probe=NOT_REQUESTED | features=UNKNOWN | surface_bodies=UNKNOWN
+LOG=17.12.2026 0:30:35 +01:00 | DXF APPRENTICE PREFLIGHT | status=NOT_INSTALLED | probe=NOT_REQUESTED | features=UNKNOWN | surface_bodies=UNKNOWN
+[2/3] Apprentice/Sys/About harness
+HARNESS_EXIT=PASS | exit=0
+HARNESS=APPRENTICE_STATUS=NOT_INSTALLED
+HARNESS=APPRENTICE_POSITIVE_PROBE=NOT_REQUESTED
+HARNESS=APPRENTICE_POSITIVE_FEATURES=UNKNOWN
+HARNESS=APPRENTICE_POSITIVE_BODIES=UNKNOWN
+HARNESS=APPRENTICE_NEGATIVE_PROBE=NOT_REQUESTED
+HARNESS=APPRENTICE_NEGATIVE_FEATURES=UNKNOWN
+HARNESS=APPRENTICE_NEGATIVE_BODIES=UNKNOWN
+HARNESS=APPRENTICE_STATUS_VALID=PASS | NOT_INSTALLED
+HARNESS=SYS_APPRENTICE_SECTION=PASS | section
+HARNESS=SYS_APPRENTICE_STATUS=PASS | NOT_INSTALLED
+HARNESS=SYS_APPRENTICE_GUIDANCE=PASS | guidance
+HARNESS=SUPPORT_APPRENTICE_STATUS=PASS | ApprenticeServer=NOT_INSTALLED | ApprenticeServerProgId=Inventor.ApprenticeServerAddIn | ApprenticeServerVersion=UNKNOWN | ApprenticeServerProbe=NOT_REQUESTED | ApprenticeServerFeatureCount=UNKNOWN | ApprenticeServerSurfaceBodyCount=UNKNOWN | ApprenticeServerError=UNKNOWN | ApprenticeServerRole=Optional read-only diagnostics; full Inventor remains required for unfold and DXF export. | ApprenticeServerInstall=Autodesk Access or Inventor installation media > Modify/Install Components > enable Inventor API/Apprentice Server if offered. Component wording varies by Inventor version and licence. | ApprenticeServerPrivacy=Read-only local COM inspection; no document content is uploaded.
+HARNESS=GUIDANCE_DIAGRAM_TEXT=PASS | guidance
+HARNESS=ABOUT_APPRENTICE_TEXT=PASS | Not installed - optional. Open Sys for installation guidance.
+HARNESS=ABOUT_APPRENTICE=Not installed - optional. Open Sys for installation guidance.
+HARNESS=HARNESS_RESULT=PASS
+[3/3] Result
+RESULT=PASS
+REPORT=D:\www\ExpertExport-Apprentice-Runtime-20261217-003002-993.txt

@@ -1,0 +1,53 @@
+namespace InventorExport.Core;
+
+/// <summary>
+/// Stable feature identifiers used by the entitlement layer.
+/// </summary>
+public enum Feature
+{
+    Collect,
+    SmartCollect,
+    FolderScan,
+    PreFlight,
+    DxfExport,
+    NamingPreview,
+    BatchFindReplace,
+    Presets,
+    DxfVerify,
+    SessionSummary,
+    DeterministicCancel,
+    DxfLayers,
+    ModelStateRestore,
+    Onboarding,
+    AutomaticLanguage,
+    Accessibility,
+    HighContrast,
+    DpiSupport,
+    LocalDiagnostics,
+    SupportBundle,
+    PrivacyControls,
+    SessionHistory,
+    BatchQueue,
+    WatchFolder,
+    Scheduling,
+    AdvancedBatchRules,
+    AutomationProfiles,
+    DeliveryPackaging,
+    PrioritySupport,
+    RepairEngine,
+    AdvancedVerification,
+    BomIntegrity,
+    QualityScoring,
+    VaultIntegration,
+    TeamIntegrations,
+    CompanyIntegrations,
+    ZipDelivery,
+    EmailDelivery,
+    CloudDelivery,
+    FtpDelivery,
+    WebhookDelivery,
+    TeamPresetSharing,
+    ProjectOverrides,
+    LocalFirstAi,
+    ProAutomation
+}

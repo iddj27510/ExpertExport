@@ -1,0 +1,65 @@
+EXPERTEXPORT v0.8.16 — FINAL PUBLISHER / LEGAL / MEDIA REVIEW v2
+Review date: 2026-12-29
+Source HEAD: bcc24b4dbb12cd35356d93a76a664740bd3ad946
+Inner SHA256: 6AC40C964D6A4A4C2DE9DDB055BACC008BCAF8861B0C248B413FEA32DA2AF3FD
+Outer SHA256: 9DEEC74A54B48C34CBE7D2EBD998EF3DBF9DEBD969C1FE31D28D8C14D82AD2DC
+
+RESULT
+PUBLISHER_REVIEW=FAIL_OPEN_GATES
+LEGAL_REVIEW=BLOCKED
+MEDIA_REVIEW=BLOCKED
+TECHNICAL_REVIEW=OPEN_GATES
+FINAL_REVIEW=FAIL_OPEN_GATES
+MARKETPLACE_SUBMISSION=NOT_APPROVED
+PRODUCTION_READINESS=FAIL
+
+PASS
+- Inventor 2027 runtime smoke PASS
+- Add-in load, Free edition, project scope select/preview/cancel PASS
+- Responsiveness and plugin rollback PASS
+- Registry-free add-in mechanism PASS
+- AppBundle structure and hashes PASS
+- Unsigned status explicitly disclosed
+- EULA/Privacy are substantive drafts
+- Telemetry OFF by default; network delivery disabled
+
+P0 BLOCKERS
+- Public EULA URL is stale v0.6.0 content, effective 2026-12-16
+- Public Privacy URL is stale v0.6.0 content, effective 2026-12-16
+- EULA misses mandatory Autodesk Custom EULA clauses:
+  relationship acknowledgement, Autodesk no-warranty, claims responsibility,
+  age/majority representation, Autodesk third-party beneficiary
+- Privacy Policy link and full text are not available inside the app
+- Machine-bound licence data processing is ambiguously disclosed
+- Legal review, attorney review and effective date are pending
+- Third-Party Notices are stale v0.8.15, duplicated and incomplete for distribution
+- No final binary critical-vulnerability scan of exact bundle payload
+- Real Autodesk AppBundle installer not tested
+- Windows 10 vs Windows 11 support unresolved
+- Listing has mojibake and stale Apprentice claim
+- Help is stale v0.8.15 and lacks install/unsigned/legal/privacy/support sections
+- Marketplace icon, screenshots and optional video not provided
+- Payment/tax/refund setup not verified
+
+MANDATORY CORRECTIONS
+1. Add Autodesk-required EULA clauses and obtain legal review
+2. Set effective dates and publish matching final EULA/Privacy pages
+3. Add Privacy Policy link and full text inside the app
+4. Clarify machine-bound licence data handling
+5. Replace Third-Party Notices with complete current notices
+6. Scan final binaries and record results
+7. Test real AppBundle install -> launch -> export -> verify -> uninstall
+8. Resolve Windows 10 support with test or written Autodesk confirmation
+9. Produce final icon and screenshots
+10. Replace listing/help with current v0.8.16 content
+11. Rebuild bundle and outer ZIP after content changes
+12. Confirm payment/tax/refund/support/publisher identity
+13. Obtain new explicit approval before Marketplace submission
+
+COMMIT=NONE
+PUSH=NONE
+TAG=NONE
+RELEASE=NONE
+INSTALLER=NONE
+DEPLOY=NONE
+MARKETPLACE_PUBLICATION=NONE

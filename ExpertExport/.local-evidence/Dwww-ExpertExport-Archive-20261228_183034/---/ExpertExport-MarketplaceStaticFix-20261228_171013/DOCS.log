@@ -1,0 +1,23 @@
+[1/5] Git state
+[2/5] Current documentation
+FAIL=Stale current truth marker in documents\CURRENT.md: DOCS_SYNC=PENDING_COMMIT
+FAIL=Stale current truth marker in documents\HANDOFF.txt: DOCS_SYNC=PENDING_COMMIT
+FAIL=Documented HEAD missing: documents\testing\Runtime-Test-Status.txt
+FAIL=WORKTREE marker does not match Git state in documents\testing\Runtime-Test-Status.txt
+FAIL=DIRTY_FILES marker does not match Git status in documents\testing\Runtime-Test-Status.txt
+FAIL=Stale current truth marker in documents\Release-Info.txt: DOCS_SYNC=PENDING_COMMIT
+FAIL=Stale current truth marker in documents\ExpertExport-Status.txt: DOCS_SYNC=PENDING_COMMIT
+FAIL=Stale current truth marker in documents\INDEX.md: DOCS_SYNC=PENDING_COMMIT
+FAIL=Stale current truth marker in documents\README.txt: DOCS_SYNC=PENDING_COMMIT
+FAIL=Stale current truth marker in documents\Expert Export.txt: DOCS_SYNC=PENDING_COMMIT
+FAIL=Documented HEAD missing: README.md
+FAIL=WORKTREE marker does not match Git state in README.md
+FAIL=DIRTY_FILES marker does not match Git status in README.md
+FAIL=Documented HEAD missing: AI-SESSION-MEMORY.md
+[3/5] Scope policy alignment
+[3/5] Historical release truth preservation
+[4/5] Runtime acceptance harness
+[5/5] Verifier parse
+DOCUMENTATION_VERIFY=FAIL | Documentation verification failed with 14 failure(s).
+CLIPBOARD_READBACK=PASS
+DOCUMENTATION_VERIFY_FLOW=FAIL

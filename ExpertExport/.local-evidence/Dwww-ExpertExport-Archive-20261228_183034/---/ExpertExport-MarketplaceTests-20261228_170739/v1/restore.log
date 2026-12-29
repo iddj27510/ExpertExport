@@ -1,0 +1,8 @@
+  Determining projects to restore...
+  Restored D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.UI.Tests\InventorExport.UI.Tests.csproj (in 185 ms).
+  Restored D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\InventorExport.Engines.csproj (in 185 ms).
+  Restored D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\InventorExport.Core.csproj (in 185 ms).
+  Restored D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.Engines.Tests\InventorExport.Engines.Tests.csproj (in 185 ms).
+  Restored D:\projects\Autodesk\Add-in\ExpertExport\src\Common\UI\InventorExport.UI.csproj (in 185 ms).
+  Restored D:\projects\Autodesk\Add-in\ExpertExport\src\Automation\ExpertExport.Automation.Cli\ExpertExport.Automation.Cli.csproj (in 185 ms).
+  Restored D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\InventorExport.MainAddIn.csproj (in 185 ms).

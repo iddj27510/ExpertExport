@@ -1,0 +1,63 @@
+<UserControl x:Class="InventorExport.UI.LocalInsightsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/InventorExport.UI;component/MainWindowResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Expander Header="LOCAL USAGE SUGGESTIONS"
+              Visibility="{Binding ShowHistoryAndInsights, Converter={StaticResource BooleanToVisibilityConverter}}"
+              AutomationProperties.AutomationId="ExpertExport_LocalInsightsExpander"
+              AutomationProperties.Name="Local usage suggestions"
+              Foreground="{DynamicResource EE.Accent}"
+              Margin="0,8,0,0">
+        <Border Background="{DynamicResource EE.ControlBackground}"
+                BorderBrush="{DynamicResource EE.DisabledBackground}"
+                BorderThickness="1"
+                CornerRadius="{StaticResource EE.InsetCornerRadius}"
+                Padding="{StaticResource EE.InsetPadding}"
+                Margin="{StaticResource EE.InsetMargin}">
+            <StackPanel>
+                <CheckBox Content="Learn from local exports and suggest settings"
+                          IsChecked="{Binding LocalInsightsEnabled, Mode=TwoWay}"
+                          AutomationProperties.AutomationId="ExpertExport_LocalInsightsEnabled"
+                          AutomationProperties.Name="Enable local usage suggestions"
+                          Foreground="{DynamicResource EE.Foreground}"
+                          ToolTip="On by default for new installations. Local only. Stores output folder, filename template, format, source mode, counts and last-used time. No document names or contents." />
+                <TextBlock Text="{Binding LocalInsightsSummary}"
+                           AutomationProperties.AutomationId="ExpertExport_LocalInsightsSummary"
+                           AutomationProperties.Name="{Binding LocalInsightsSummary}"
+                           AutomationProperties.LiveSetting="Polite"
+                           Foreground="{DynamicResource EE.MutedForeground}"
+                           Margin="0,8,0,0"
+                           TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="Apply suggestion"
+                            Command="{Binding ApplyLocalSuggestionCommand}"
+                            AutomationProperties.AutomationId="ExpertExport_ApplyLocalSuggestionBtn"
+                            AutomationProperties.Name="Apply local usage suggestion"
+                            Width="{StaticResource EE.SideButtonWidth}"
+                            Height="{StaticResource EE.SideActionButtonHeight}"
+                            Style="{StaticResource GreenButtonStyle}" />
+                    <Button Content="Delete local data"
+                            Command="{Binding ClearLocalInsightsCommand}"
+                            AutomationProperties.AutomationId="ExpertExport_ClearLocalInsightsBtn"
+                            AutomationProperties.Name="Delete local usage suggestion data"
+                            Width="{StaticResource EE.SideButtonWidth}"
+                            Height="{StaticResource EE.SideActionButtonHeight}"
+                            Margin="8,0,0,0"
+                            Style="{StaticResource SecondaryButtonStyle}" />
+                </StackPanel>
+                <TextBlock Foreground="{DynamicResource EE.MutedForeground}"
+                           FontSize="{StaticResource EE.BodyFontSize}"
+                           Margin="0,6,0,0"
+                           TextWrapping="Wrap"
+                           Text="Local only. Nothing is uploaded. Suggestions are optional and never change settings automatically. Data is retained for up to 90 days and 50 patterns." />
+            </StackPanel>
+        </Border>
+    </Expander>
+</UserControl>

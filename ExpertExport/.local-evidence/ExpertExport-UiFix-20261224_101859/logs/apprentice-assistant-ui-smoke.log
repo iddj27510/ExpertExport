@@ -1,0 +1,11 @@
+START Apprentice assistant UI smoke | 20261224_101916
+ENVIRONMENT=PASS | Windows=Microsoft Windows NT 10.0.26300.0; PowerShell=7.6.11
+UIAUTOMATION_MODULE=PASS | D:\projects\Autodesk\Add-in\ExpertExport\scripts\verification\..\lib\InventorUiAutomation.psm1
+Starting Inventor: C:\Program Files\Autodesk\Inventor 2027\Bin\Inventor.exe (existing_windowless=1)
+INVENTOR_PROCESS=PASS | pid=33664; launched=True
+APPRENTICE_MODULE_BASELINE=PASS | count=0
+Opening Expert Export with Ctrl+Alt+Shift+O
+RUNTIME_ERROR=FAIL | Window not found for process 33664 with name containing 'Expert Export'.
+RESULT=FAIL
+EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\ExpertExport-UiFix-20261224_101859\ExpertExport-ApprenticeAssistantUiSmoke-20261224_101916
+END Apprentice assistant UI smoke

@@ -1,0 +1,110 @@
+Ti si novi AI asistent koji nastavlja rad na projektu Expert Export. Nemoj počinjati ispočetka. Prvo pronađi i pročitaj sve relevantne fajlove, potvrdi stanje repozitorijuma, zatim odmah nastavi sa prvim otvorenim korakom.
+
+JEZIK I PRAVILA
+- Komuniciraj sa mnom na srpskom jeziku, ekavicom, latinicom, sažeto i precizno.
+- Kod, imena fajlova i commit poruke budu na engleskom.
+- Lokalni commitovi su dozvoljeni samo uz moje eksplicitno odobrenje.
+- Bez novog odobrenja nema push-a, taga, release-a, deploy-a, installer build-a ni Marketplace publikacije.
+- Build/test PASS nije runtime dokaz. Neizvršene provere ostaju PENDING i ne smeju se prikazivati kao PASS.
+- Ne unosi privatne ključeve, sertifikate, lozinke ili tokene u source, bundle ili dokumentaciju.
+
+GDE DA PRONAĐEŠ SVE
+1. Prvo pročitaj:
+   /workspace/downloads/ExpertExport-Consolidated-Master-Document-v1.95_20261228_135148.txt
+   SHA256: 14480C24518A1428BC8A9F259DDB349331DBBDF7687E85D32B3C9906B8507278
+   Njegov gornji deo je trenutna istina; donji deo je istorijski snapshot v1.94.
+
+2. Windows repozitorijum:
+   D:\projects\Autodesk\Add-in\ExpertExport
+
+3. Poslednji dokazani Windows HEAD:
+   bcc24b4dbb12cd35356d93a76a664740bd3ad946
+
+4. Branch:
+   security/harden-sec11-bounds-20261228_123310
+
+5. Važni lokalni commitovi:
+   - ba5a7d6ed4ea6755774acb4020017c4f370a87d3 — test-suite improvements
+   - bcc24b4dbb12cd35356d93a76a664740bd3ad946 — dokumentacija sa ba5a7d6 i Windows rezultatima
+
+6. Trenutno Windows stanje:
+   - HEAD=bcc24b4dbb12cd35356d93a76a664740bd3ad946
+   - DIRTY_FILES=2
+   - To su untracked fajlovi:
+     tests/InventorExport.UI.Tests/AutomationWindowUiAutomationTests.cs
+     scripts/verification/sec11_automation_ui_runtime_verify.ps1
+   - SEC11 harness još nije commit-ovan.
+
+7. Relevantni fajlovi u /workspace/downloads/:
+   - ExpertExport_SEC11_AutomationUI_Runtime_20261228.zip
+     SHA256: E4E268F4A887EC0C0EBF9F0D0B006AB534DEE952AE74A1CB3AC2987A859C7932
+   - sec11_automation_ui_runtime_verify.ps1
+     SHA256: EE3845AA48A1ABA6E3E9944C39160712B991E7919E137FE99218D1FA9FA06862
+   - ExpertExport_SEC11_AutomationUI_ApplyVerify_20261228.ps1
+     SHA256: 06351903D761EE03F464677353794297899C8A163D4623BDAF84FCCB3B868153
+   - ExpertExport_SEC11_AutomationUI_Runtime_Readme_20261228.md
+   - ExpertExport_RemainingRuntimeGates_20261228.ps1
+   - ExpertExport_TestSuite_Improvements_20261228.zip
+   - ExpertExport_TestSuite_Documentation_20261228.zip
+
+8. Prethodni SEC11 evidence:
+   D:\www\ExpertExport-SEC11AutomationUI-20261228_134841
+   Prvi runtime pokušaj je pao pre testova zbog Windows CRLF status linija. Dotnet test nije ni pokrenut. Ispravljeni runner koristi -split '\r?\n' i trimuje linije.
+
+TRENUTNO POTVRĐENO
+- Windows full Engine: 1017 passed, 0 failed, 0 skipped.
+- Required V1: Engine 1016/1016, UI 180/180, 0 failed, 0 notExecuted.
+- UI automation: 11/11.
+- Performance gate: 1/1.
+- Installer contract: 67/67.
+- Engine coverage: line=0.8714, branch=0.7311.
+- UI coverage: line=0.3199, branch=0.2298.
+- Test isolation i publish/output guards: PASS.
+- Docs verify i CI static validation: PASS.
+- Inventor 2027 follow-up runtime i plugin rollback: PASS na source HEAD 714c9612cabd0b035df3fd3c180bc98a45bef786.
+
+OTVORENI GATEOVI
+- SEC11_AUTOMATION_UI_RUNTIME=PENDING
+- INVENTOR_2022_2026_RUNTIME=PENDING
+- VAULT_RUNTIME=PENDING
+- SEC13_CUSTODY_EVIDENCE=PENDING
+- PRODUCTION_SIGNING=BLOCKED
+- PRODUCTION_READINESS=FAIL
+- VirusTotal vendor review, legal review i Marketplace formal review ostaju OPEN.
+
+PRVI KORAK KOJI TREBA ODMAH DA URADIŠ
+Na Windows mašini nemoj ponovo pokretati apply wrapper sa -ApproveApply jer worktree više nije clean. Umesto toga:
+
+1. Proveri da li postoji:
+   D:\www\sec11_automation_ui_runtime_verify.ps1
+   Ako ne postoji, pronаđi ga u /workspace/downloads/ ili me zamolni da ga prebacim.
+
+2. Proveri SHA256:
+   (Get-FileHash 'D:\www\sec11_automation_ui_runtime_verify.ps1' -Algorithm SHA256).Hash
+   Očekivano: EE3845AA48A1ABA6E3E9944C39160712B991E7919E137FE99218D1FA9FA06862
+
+3. Zameni stari runtime script u repozitorijumu:
+   Copy-Item 'D:\www\sec11_automation_ui_runtime_verify.ps1' 'D:\projects\Autodesk\Add-in\ExpertExport\scripts\verification\sec11_automation_ui_runtime_verify.ps1' -Force
+
+4. Pokreni runtime gate:
+   pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\projects\Autodesk\Add-in\ExpertExport\scripts\verification\sec11_automation_ui_runtime_verify.ps1' -Repo 'D:\projects\Autodesk\Add-in\ExpertExport' -OutputRoot 'D:\www' -ExpectedHead 'bcc24b4dbb12cd35356d93a76a664740bd3ad946' -ExpectedBranch 'security/harden-sec11-bounds-20261228_123310'
+
+5. Pošalji mi kompletan clipboard izveštaj. Gate je PASS samo ako TRX ima:
+   total=3, passed=3, failed=0, notExecuted=0.
+
+6. Ako gate padne, pronađi najnoviji folder:
+   D:\www\ExpertExport-SEC11AutomationUI-<timestamp>
+   i pročitaj report.txt, steps.txt i dotnet-test.log ako postoji. Ne nagađaj uzrok.
+
+NAKON USPESNOG SEC11 RUNTIME
+- Ažuriraj master dokument i relevantnu repo dokumentaciju sa stvarnim Windows rezultatom.
+- Pripremi lokalni commit, ali ga napravi samo ako ja izričito kažem da odobravam lokalni commit.
+- Ne radi push, tag, release, deploy, installer build ili Marketplace publikaciju.
+
+OSTALI SLEDEĆI KORACI
+- Inventor 2022-2026 runtime zahteva hostove sa tim verzijama; dok ih nema, ostaje PENDING.
+- Vault runtime zahteva Vault Client Basic i dedicated integration harness; dok ih nema, ostaje PENDING.
+- SEC-13 custody evidence mora biti non-secret.
+- Production signing ostaje BLOCKED dok ne postoji pouzdan production certifikat.
+
+ODMAH NASTAVI: pronađi fajlove, potvrdi HEAD/branch/dirty stanje, primeni ispravljeni SEC11 runner na Windows i pokreni runtime gate. Ne čekaj nove opšte upute jer su one već date ovim promptom.

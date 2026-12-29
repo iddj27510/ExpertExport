@@ -1,0 +1,47 @@
+﻿EXPERT EXPORT - PHASE 16 DEPLOY AND INVENTOR 2027 RUNTIME VERIFICATION
+TIMESTAMP_UTC=2026-12-23T20:36:26.9549264Z
+EXPECTED_FRAMEWORK=net10.0-windows
+REPOSITORY=D:\projects\Autodesk\Add-in\ExpertExport
+EVIDENCE=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_213626
+SCRIPT_SHA256=9965A5245A2D70BBD926249B065DCC5E810CEC53CC5092C6B8843506D3DABCC1
+FRAMEWORK_YEAR_MAPPING=PASS | year=2027 framework=net10.0-windows expected=net10.0-windows
+POSITIVE_FIXTURE=PASS | D:\projects\Autodesk\- samples\Autodesk\inventor-sheet-metal-punchtool-new-ide-files\Metric\DimpleSimple_Metric.ipt
+ASSEMBLY_TEMPLATE=PASS | C:\Users\Public\Documents\Autodesk\Inventor 2027\Templates\en-US\Standard.iam
+INVENTOR_EXECUTABLE=PASS | C:\Program Files\Autodesk\Inventor 2027\Bin\Inventor.exe
+INVENTOR_PROCESSES=2
+PUBLISH=PASS | exit=0 log=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_213626\Publish.log
+PUBLISH_FILE_InventorExport.MainAddIn.dll=PASS | InventorExport.MainAddIn.dll
+PUBLISH_FILE_InventorExport.Core.dll=PASS | InventorExport.Core.dll
+PUBLISH_FILE_InventorExport.UI.dll=PASS | InventorExport.UI.dll
+PUBLISH_FILE_InventorExport.Engines.dll=PASS | InventorExport.Engines.dll
+PUBLISH_FILE_InventorExport.MainAddIn.deps.json=PASS | InventorExport.MainAddIn.deps.json
+PUBLISH_FILE_ExpertExport.Inventor.addin=PASS | ExpertExport.Inventor.addin
+BUILT_MAINADDIN_SHA256=C990C3B3553C31D483AED2CE9E90839F1FB94FC1B9FD815552B38EC2E395172D
+DEPLOYED_MAINADDIN_SHA256=C990C3B3553C31D483AED2CE9E90839F1FB94FC1B9FD815552B38EC2E395172D
+MISSING_DEPLOYED_FILES=
+DEPLOYED_HASH_MISMATCHES=0
+DEPLOYMENT_REUSED=PASS | all required deployed files match the new build
+AUTOMATION_CLI=PASS | D:\projects\Autodesk\Add-in\ExpertExport\src\Automation\ExpertExport.Automation.Cli\bin\Release\net8.0\ExpertExport.Automation.Cli.dll
+INVENTOR_STARTED_BY_SCRIPT=False | existing=2
+INVENTOR_COM_READY=PASS | System.__ComObject
+SYSTEM_DETECTION_LOG=PASS | 23.12.2026 0:05:52 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.8; Apprentice=NOT_INSTALLED
+INVENTOR_2027_DETECTED=PASS | expected=2027 year=2027
+VAULT_DETECTED=NOT_INSTALLED
+INVENTOR_SILENT_OPERATION=PASS | previous=False
+AUTOMATION_V1_COMMANDS=PASS | missing=
+POSITIVE_EXPORT_WARMUP=BEGIN | seconds=10
+POSITIVE_EXPORT_WARMUP=PASS
+ERROR=System.Management.Automation.RuntimeException: {
+  "error": "A valid Pro licence is required."
+}
+SCRIPT_STACK=at Invoke-AutomationCli, D:\projects\Autodesk\Add-in\ExpertExport\scripts\automation\ExpertExport.Automation.psm1: line 22
+at Start-ExpertExportJob, D:\projects\Autodesk\Add-in\ExpertExport\scripts\automation\ExpertExport.Automation.psm1: line 57
+at <ScriptBlock>, D:\projects\Autodesk\Add-in\ExpertExport\scripts\verification\phase16_runtime_matrix_verify.ps1: line 328
+POSITION=At D:\projects\Autodesk\Add-in\ExpertExport\scripts\automation\ExpertExport.Automation.psm1:22 char:9
++         throw ($output -join [Environment]::NewLine).Trim()
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INVENTOR_UI_STATE_RESTORED=Pass | SilentOperation=False; ScreenUpdating=True
+
+RESULT=FAIL
+EVIDENCE=D:\www\ExpertExport-Phase16-Runtime-Inventor2027-20261223_213626
+UTC=2026-12-23T20:37:19.0738261Z

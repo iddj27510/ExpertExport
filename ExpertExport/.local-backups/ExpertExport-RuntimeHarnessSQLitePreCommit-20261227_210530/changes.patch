@@ -1,0 +1,18 @@
+diff --git a/scripts/verification/inventor_2027_project_scope_acceptance.ps1 b/scripts/verification/inventor_2027_project_scope_acceptance.ps1
+index 5566d95..b6e443b 100644
+--- a/scripts/verification/inventor_2027_project_scope_acceptance.ps1
++++ b/scripts/verification/inventor_2027_project_scope_acceptance.ps1
+@@ -186,6 +186,13 @@ function Deploy-Build {
+         if ($actual -ne $deployedHashes[$name]) { throw ('Deployed DLL hash mismatch: ' + $name + ' Expected=' + $deployedHashes[$name] + ' Actual=' + $actual) }
+         Add-Report ('DEPLOYED_DLL_SHA256=' + $name + '|' + $actual)
+     }
++    $sqliteProviderSource = Join-Path $repo 'src\MainAddIn\bin\Release\net48\SQLitePCLRaw.provider.dynamic_cdecl.dll'
++    if (-not (Test-Path -LiteralPath $sqliteProviderSource -PathType Leaf)) { throw ('SQLite provider build output not found: ' + $sqliteProviderSource) }
++    $sqliteProviderVersion = (Get-Item -LiteralPath $sqliteProviderSource).VersionInfo.FileVersion
++    if ($sqliteProviderVersion -ne '2.1.12.3116') { throw ('Unexpected SQLite provider version: ' + $sqliteProviderVersion) }
++    $sqliteProviderTarget = Join-Path $pluginDir 'SQLitePCLRaw.provider.dynamic_cdecl.dll'
++    Copy-Item -LiteralPath $sqliteProviderSource -Destination $sqliteProviderTarget -Force
++    Add-Report ('DEPLOYED_SQLITE_PROVIDER=' + $sqliteProviderTarget + '|version=' + $sqliteProviderVersion + '|sha256=' + (Get-Sha256 $sqliteProviderTarget))
+     foreach ($relative in $sqliteRuntimeFiles) {
+         $deployedFile = Join-Path $pluginDir $relative
+         if (-not (Test-Path -LiteralPath $deployedFile -PathType Leaf)) { throw ('Required SQLite runtime file was not deployed: ' + $relative) }

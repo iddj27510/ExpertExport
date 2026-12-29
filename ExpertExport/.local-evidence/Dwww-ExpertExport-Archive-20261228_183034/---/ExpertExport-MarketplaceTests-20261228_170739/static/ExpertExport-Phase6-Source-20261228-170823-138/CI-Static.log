@@ -1,0 +1,13 @@
+EXPERT EXPORT - CI STATIC VALIDATION
+Timestamp: 2026-12-28T17:08:23.5546191+01:00
+Version: 0.8.16
+ACTION: Verify version, required files, XML, PowerShell syntax, clipboard policy and source-only Git rules.
+REQUIRED_FILES=PASS count=27
+XML_PARSE=PASS
+POWERSHELL_POLICY=PASS scripts=100
+POWERSHELL_CLIPBOARD_POLICY=PASS
+SOURCE_ONLY_CHECK=PASS tracked=1133 forbidden=0
+RESULT=PASS
+ERROR=NONE
+NEXT=Run workflow YAML validation, security validation, build/tests and the hardened Inventor runtime suite.
+CLIPBOARD=PASS

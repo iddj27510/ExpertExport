@@ -1,0 +1,33 @@
+EXPERT EXPORT - v0.3.0 FINAL RELEASE STATUS
+Updated: 2026-12-14
+Status: TECHNICALLY READY; TAG AND PUBLICATION NOT APPROVED
+Code HEAD: 945570cac2c01405ae374b1be6685aeffc66851c
+
+INSTALLERS
+- EXE clean install: PASS
+- MSI clean install: PASS
+- Upgrade v0.1.0 to v0.3.0: PASS
+- EXE SHA256: 1268ED49C20D17ACC24D64E23620306CC9048C27AE79353208A9F6788C1524A3
+- MSI SHA256: 51601F1758A5181B9D817BAC658B5CDBB71DAC25C8210C5B0048F0FC218999C9
+- ZIP SHA256: E253C74BE29824B980FF15636D6860CD32BA147CDF858E8EC8C401E9C6CA2491
+
+RUNTIME
+- Inventor 2027: PASS 20/20
+- Windows 11 Home clean application-state: EXE PASS 20/20; MSI PASS 20/20 (not a clean VM).
+- Evidence: D:\projects\Autodesk\Add-in\artifacts\v0.3.0\release-runtime-20261213-181945\2027-20261213-181945\suite-result.json
+- Inventor 2022-2026: NOT VERIFIED
+
+PRIVACY
+- Telemetry default: OFF
+- Explicit opt-in: REQUIRED
+- Production upload: INACTIVE
+- Workflow usage counters: OPTIONAL
+
+RELEASE BLOCKERS
+- Explicit user approval for tag and GitHub Release.
+- Signing certificate and publisher identity for a public signed package.
+- Legal privacy policy approval before any production telemetry upload.
+
+RESULT
+Technical release gates: PASS.
+Public stable release: AWAITING EXPLICIT USER APPROVAL.

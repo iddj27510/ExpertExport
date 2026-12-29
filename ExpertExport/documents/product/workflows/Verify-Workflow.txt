@@ -1,0 +1,33 @@
+EXPERT EXPORT - READ-ONLY DXF VERIFY WORKFLOW
+Updated: 2026-12-12
+Status: IMPLEMENTED / VERIFIED on Inventor 2027
+
+SCOPE
+- Verify selected candidates that completed DXF export successfully in the current session.
+- Reuse ExportFileVerifier for read-only structural DXF verification.
+- Show per-row VerifyStatus and VerifyMessage.
+- Show verified/skipped/failed counts in VerifySummary.
+- Never repair, rewrite, move or delete the DXF during verification.
+- Do not claim geometric validity from structural verification.
+
+UI
+- Button: Verify DXF.
+- AutomationId: ExpertExport_VerifyDxfBtn.
+- Summary AutomationId: ExpertExport_VerifySummary.
+- DataGrid columns: Verify Status and Verify Result.
+
+RUNTIME LOG
+%TEMP%\ExpertExport_Verify.log
+
+REQUIRED LOG RESULT
+VERIFY_RESULT=PASS | verified >= 1 | skipped=0 | failed=0
+
+AUTOMATION
+- scripts/tests/runtime/auto_test_verify_20261210.ps1
+- scripts/auto_test_verify.ps1
+
+PASS CRITERIA
+- DXF VERIFY TEST RESULT: PASS.
+- VERIFY_RESULT=PASS.
+- DXF SHA256 and LastWriteTimeUtc unchanged before and after verification.
+- Layout and WCAG AA audits report 0 issues.

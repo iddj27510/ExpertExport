@@ -1,0 +1,18 @@
+{
+    "timestampUtc":  "2026-12-28T15:01:08.1806728Z",
+    "repository":  "D:\\projects\\Autodesk\\Add-in\\ExpertExport",
+    "head":  "bcc24b4dbb12cd35356d93a76a664740bd3ad946",
+    "branch":  "security/harden-sec11-bounds-20261228_123310",
+    "dirtyCount":  12,
+    "privateKeyCertificateCount":  14,
+    "selfSignedPrivateKeyCertificateCount":  14,
+    "certificateClassification":  "SELF_SIGNED_DEV_TEST_ONLY",
+    "keyStoragePathCount":  209,
+    "repoKeyFileCount":  3,
+    "custodyOwner":  "PENDING_HUMAN_CONFIRMATION",
+    "keyStorageLocation":  "PENDING_CUSTODIAN_CONFIRMATION",
+    "accessControlEvidence":  "PENDING_REVIEW_OF_COLLECTED_ACL",
+    "rotationRecoveryEvidence":  "PENDING_POLICY_OR_ATTESTATION",
+    "result":  "PENDING",
+    "evidenceDirectory":  "D:\\www\\ExpertExport-SEC13Custody-20261228_160106"
+}

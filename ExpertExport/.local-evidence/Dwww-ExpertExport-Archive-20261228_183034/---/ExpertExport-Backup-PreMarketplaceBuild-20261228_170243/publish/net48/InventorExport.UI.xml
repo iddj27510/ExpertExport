@@ -1,0 +1,289 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>InventorExport.UI</name>
+    </assembly>
+    <members>
+        <member name="T:InventorExport.UI.AboutWindow">
+            <summary>
+            AboutWindow
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.AboutWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.ApprenticeServerInstallService">
+            <summary>
+            Assisted installation support for the optional Autodesk Inventor Apprentice Server.
+            Expert Export never bundles the Autodesk installer and never bypasses its EULA or UAC.
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.ApprenticeServerInstallWindow">
+            <summary>
+            ApprenticeServerInstallWindow
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.ApprenticeServerInstallWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.ApprenticeServerService">
+            <summary>
+            Optional, read-only Inventor Apprentice Server diagnostics. Apprentice is never
+            required for export and never replaces the full Inventor sheet-metal unfold path.
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.AutomationWindow">
+            <summary>
+            AutomationWindow
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.AutomationWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.Automation.AutomationWorkerService">
+            <summary>Processes the shared local automation inbox without idle polling.</summary>
+        </member>
+        <member name="M:InventorExport.UI.Automation.AutomationWorkerService.AttachToDispatcher(System.Windows.Threading.Dispatcher)">
+            <summary>Binds queue processing to the dispatcher that owns the WPF UI.</summary>
+        </member>
+        <member name="T:InventorExport.UI.Automation.QuickExportStatusWindow">
+            <summary>Small non-modal status window for one or more Quick Export automation jobs.</summary>
+        </member>
+        <member name="T:InventorExport.UI.CrashReportLocalStore">
+            <summary>
+            Persists local-only crash/error reports and optional sanitized screenshots.
+            No method in this type performs network or Inventor COM operations.
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.CrashReportSnapshotFactory">
+            <summary>
+            Creates privacy-safe local crash/error context from coarse runtime values only.
+            Exception text and stack traces are deliberately not copied into the report.
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.CrashReportWindow">
+            <summary>
+            CrashReportWindow
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.CrashReportWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.DataGridColumnSizer">
+            <summary>
+            Controls DataGrid column sizing without forcing a full layout on every text change.
+            Columns are refreshed after an operation settles, only visible cells are measured, and
+            widths changed manually by the user are preserved until the next completed operation.
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.DiagnosticsWindow">
+            <summary>
+            DiagnosticsWindow
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.DiagnosticsWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.ExportPlanPreviewWindow">
+            <summary>
+            ExportPlanPreviewWindow
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.ExportPlanPreviewWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.ExportScopeWindow">
+            <summary>
+            ExportScopeWindow
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.ExportScopeWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.GlobalExceptionHandler">
+            <summary>
+            Installs process-wide exception boundaries for the Expert Export add-in.
+            WPF dispatcher exceptions are recoverable; AppDomain unhandled exceptions are only logged
+            because the CLR is already terminating. Each boundary event also updates the shared anonymous
+            in-memory telemetry aggregate when a sink is configured.
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.HelpWindow">
+            <summary>
+            HelpWindow
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.HelpWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.InventorThemeService">
+            <summary>Maps Inventor ThemeManager and ActiveColorScheme values to WPF resources.</summary>
+        </member>
+        <member name="M:InventorExport.UI.InventorThemeService.CreatePalette(InventorExport.UI.InventorUiAppearance)">
+            <summary>Builds a testable palette. Runtime colors originate in Inventor APIs; system colors are used only when Inventor is unavailable or High Contrast is active.</summary>
+        </member>
+        <member name="T:InventorExport.UI.LicenseWindow">
+            <summary>
+            LicenseWindow
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.LicenseWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.LocalInsightsControl">
+            <summary>
+            LocalInsightsControl
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.LocalInsightsControl.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.LocalInsightsNoticeWindow">
+            <summary>
+            LocalInsightsNoticeWindow
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.LocalInsightsNoticeWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.LoggingControl">
+            <summary>
+            LoggingControl
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.LoggingControl.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.TelemetryLevelOption">
+            <summary>Display option for the telemetry level selector.</summary>
+        </member>
+        <member name="T:InventorExport.UI.MainWindow">
+            <summary>
+            MainWindow
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.MainWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.OnboardingWindow">
+            <summary>
+            OnboardingWindow
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.OnboardingWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.QueueWindow">
+            <summary>
+            QueueWindow
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.QueueWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.SystemDetectionService">
+            <summary>
+            Captures a local, read-only system snapshot once during add-in activation and keeps it
+            available for the whole Inventor session. Every probe is optional and failure-isolated.
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.TelemetryControl">
+            <summary>
+            TelemetryControl
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.TelemetryControl.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.TelemetryCrashCategoryMapper">
+            <summary>
+            Maps an exception-boundary event to the closed telemetry category set. Only exception type
+            and the already-coarse active operation are used; exception text and stack traces are never read.
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.TranslatorCapabilityService">
+            <summary>
+            Captures translator capabilities from the live Inventor ApplicationAddIns collection.
+            The probe is local, read-only and failure-isolated.
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.UiText">
+            <summary>
+            Resource-backed design-time keys for XAML. Runtime language changes are applied
+            by <see cref="T:InventorExport.UI.Localization.LocalizationService"/> to the loaded visual tree.
+            </summary>
+        </member>
+        <member name="T:InventorExport.UI.SessionHistoryControl">
+            <summary>
+            SessionHistoryControl
+            </summary>
+        </member>
+        <member name="M:InventorExport.UI.SessionHistoryControl.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:ExpertExport.Common.UI.FeedbackWindow">
+            <summary>
+            FeedbackWindow
+            </summary>
+        </member>
+        <member name="M:ExpertExport.Common.UI.FeedbackWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:ExpertExport.Common.UI.ScreenRegionSelectionWindow">
+            <summary>
+            ScreenRegionSelectionWindow
+            </summary>
+        </member>
+        <member name="M:ExpertExport.Common.UI.ScreenRegionSelectionWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:ExpertExport.Common.UI.SupportBundleWindow">
+            <summary>
+            SupportBundleWindow
+            </summary>
+        </member>
+        <member name="M:ExpertExport.Common.UI.SupportBundleWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,29 @@
+Current source version: v0.8.13 published prerelease
+Release state: PUBLISHED PRERELEASE
+Phase 1 source branch: phase1/p0-stability-20261223_171327, UNRELEASED
+Release tag: v0.8.13
+Release commit: 3b7d80d69a0629c2a5e4a780744a90ce70ab6ec5
+Release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.13
+Release notes: documents/releases/v0.8.13/Release-Notes-v0.8.13.md
+Publication evidence: documents/releases/v0.8.13/Publication-20261223.md
+Release evidence: documents/testing/v0.8.13-Release-Evidence-20261223.md
+Release ZIP SHA256: B9432BF7D91793A827DACD88C0DF54FF9455398D653884E5E5E2CF31F2BF64E1
+EXE SHA256: 38EAF0CB401AFAAC50EBCC077E3FACADBD48FC94BADC6AE4BC0E94ECDD2DB9C7
+MSI SHA256: E1DE9BC0162D2726430642932D946BDBA27D5E29B3E6163823D264D0128810C4
+
+Commercial model: FREE 0 USD; Pro 45 USD one-time; no subscription.
+Pro V1 scope: persistent queue, CLI submit/status/cancel and ZIP delivery.
+Task #8: PHASE1_SOURCE_ALIGNED; build/test and runtime evidence remain separate release gates.
+Task #50: PASS_WITH_DOCUMENTED_PLATFORM_LIMIT.
+Task #51: PASS.
+Task #52: COMPLETE, Inventor 2027 runtime PASS.
+Task #53: ENGINEERING AND INVENTOR 2027 RUNTIME PASS, network delivery DISABLED.
+Task #53 remaining gates: legal Level 1 approval, approved $0 anonymous receiver/transport, receiver retention/DPA/transfer approval.
+
+Existing tags, releases and published assets remain immutable.
+Inventor 2027 on Windows 11 is runtime-verified for the current source line.
+Inventor 2022-2026 remain build targets only and are not runtime-verified.
+Production signing, Windows 10 and Apprentice installed-branch runtime are not claimed.
+Documentation sync: documents/operations/Documentation-Sync-v0.8.13-20261223.md
+Current source HEAD: 63b65ec73f88b06d69f92c76d827a345a53bff88
+Phase 16 Inventor 2027 runtime: PASS; evidence D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\ExpertExport-Phase16-Runtime-Inventor2027-20261223_232851

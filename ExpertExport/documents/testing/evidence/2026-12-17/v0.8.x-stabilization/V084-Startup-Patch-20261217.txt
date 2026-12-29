@@ -1,0 +1,18 @@
+EXPERT EXPORT v0.8.4 STARTUP PERFORMANCE PATCH
+REPO=D:\projects\Autodesk\Add-in\ExpertExport
+BACKUP=D:\projects\Autodesk\Add-in\ExpertExport\backups\v084-startup-performance-20261217-081555-114
+Evidence source: reconstructed from captured console output and verified session records because the original per-step report files were no longer present in D:\www.
+
+CHANGES:
+- Removed synchronous InventorThemeService.Refresh() from add-in activation.
+- Removed ScreenUpdating suppression from read-only folder/scope collection.
+- Added IActiveDocumentStatusProvider and HasActiveDocument gate.
+- Deferred queue, preset, history, local-insights and license initialization.
+- Added cached Inventor appearance and one idle theme refresh per session.
+
+SOURCE_CHECKS:
+NO_SCREEN_UPDATING_SUPPRESSION=PASS
+THEME_CACHE_PRESENT=PASS
+SMART_HOME_AUTOCOLLECT_GUARD=PASS
+NO_SYNC_THEME_ON_ACTIVATION=PASS
+RESULT=PASS

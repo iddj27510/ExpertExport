@@ -1,0 +1,89 @@
+<UserControl x:Class="InventorExport.UI.LoggingControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/InventorExport.UI;component/MainWindowResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Expander Header="LOCAL LOGGING"
+              AutomationProperties.AutomationId="ExpertExport_LoggingExpander"
+              AutomationProperties.Name="Local logging"
+              Foreground="{DynamicResource EE.Accent}"
+              Margin="0,8,0,0">
+        <Border Background="{DynamicResource EE.ControlBackground}"
+                BorderBrush="{DynamicResource EE.DisabledBackground}"
+                BorderThickness="1"
+                CornerRadius="{StaticResource EE.InsetCornerRadius}"
+                Padding="{StaticResource EE.InsetPadding}"
+                Margin="{StaticResource EE.InsetMargin}">
+            <StackPanel>
+                <CheckBox x:Name="LoggingEnabledToggle"
+                          Content="Enable local diagnostic logging"
+                          IsChecked="{Binding LoggingEnabled, Mode=TwoWay}"
+                          AutomationProperties.AutomationId="ExpertExport_LoggingEnabledToggle"
+                          AutomationProperties.Name="Enable local diagnostic logging"
+                          Foreground="{DynamicResource EE.Foreground}"
+                          FontWeight="SemiBold" />
+                <TextBlock x:Name="LoggingNotice"
+                           Text="Local only. No network delivery, account or cloud service is used. Daily files are kept for 7 days. When logging is off, recent messages stay only in memory."
+                           AutomationProperties.AutomationId="ExpertExport_LoggingNotice"
+                           Foreground="{DynamicResource EE.Warning}"
+                           Margin="0,8,0,0"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="Minimum level"
+                           Foreground="{DynamicResource EE.Foreground}"
+                           FontWeight="SemiBold"
+                           Margin="0,10,0,0" />
+                <ComboBox x:Name="LogLevelCombo"
+                          ItemsSource="{Binding LogLevelOptions}"
+                          SelectedItem="{Binding SelectedLogLevel, Mode=TwoWay}"
+                          DisplayMemberPath="DisplayName"
+                          AutomationProperties.AutomationId="ExpertExport_LogLevelCombo"
+                          AutomationProperties.Name="Minimum log level"
+                          Margin="0,4,0,0"
+                          Padding="6,4" />
+                <TextBlock x:Name="LogLevelDescription"
+                           Text="{Binding SelectedLogLevelDescription}"
+                           AutomationProperties.AutomationId="ExpertExport_LogLevelDescription"
+                           Foreground="{DynamicResource EE.MutedForeground}"
+                           Margin="0,6,0,0"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="Log folder"
+                           Foreground="{DynamicResource EE.Foreground}"
+                           FontWeight="SemiBold"
+                           Margin="0,10,0,0" />
+                <TextBlock x:Name="LogDirectoryText"
+                           Text="{Binding LogDirectoryPath}"
+                           AutomationProperties.AutomationId="ExpertExport_LogDirectoryText"
+                           Foreground="{DynamicResource EE.MutedForeground}"
+                           Margin="0,4,0,0"
+                           TextWrapping="Wrap" />
+                <TextBlock x:Name="CurrentLogPathText"
+                           Text="{Binding CurrentLogPath}"
+                           AutomationProperties.AutomationId="ExpertExport_CurrentLogPathText"
+                           Foreground="{DynamicResource EE.MutedForeground}"
+                           Margin="0,4,0,0"
+                           TextWrapping="Wrap" />
+                <Button x:Name="OpenLogFolderButton"
+                        Content="Open log folder"
+                        Command="{Binding OpenLogFolderCommand}"
+                        AutomationProperties.AutomationId="ExpertExport_OpenLogFolderBtn"
+                        AutomationProperties.Name="Open log folder"
+                        Width="{StaticResource EE.SideButtonWidth}"
+                        Height="{StaticResource EE.SideActionButtonHeight}"
+                        HorizontalAlignment="Left"
+                        Margin="0,10,0,0"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+                <TextBlock x:Name="LoggingStatusText"
+                           Text="{Binding LoggingStatus}"
+                           AutomationProperties.AutomationId="ExpertExport_LoggingStatusText"
+                           Foreground="{DynamicResource EE.MutedForeground}"
+                           Margin="0,8,0,0"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+    </Expander>
+</UserControl>

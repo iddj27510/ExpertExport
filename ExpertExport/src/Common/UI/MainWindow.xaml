@@ -1,0 +1,925 @@
+<Window x:Class="InventorExport.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:InventorExport.UI"
+        Title="Expert Export 0.8.16" Width="1100" Height="680" MinWidth="720" MinHeight="520"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource EE.WindowBackground}" Foreground="{DynamicResource EE.Foreground}"
+        ResizeMode="CanResize"
+        TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        xmlns:ui="clr-namespace:InventorExport.UI">
+    <Window.InputBindings>
+        <KeyBinding Key="E" Modifiers="Control+Shift" Command="{Binding OpenExportScopeCommand}" />
+        <KeyBinding Key="F5" Command="{Binding CollectCommand}" />
+        <KeyBinding Key="A" Modifiers="Control" Command="{Binding SelectAllCommand}" />
+        <KeyBinding Key="E" Modifiers="Control" Command="{Binding ExportDxfCommand}" />
+        <KeyBinding Key="F6" Command="{Binding VerifyDxfCommand}" />
+        <!-- Escape is handled globally by WindowKeyboardService for every WPF window. -->
+    </Window.InputBindings>
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/InventorExport.UI;component/MainWindowResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <CollectionViewSource x:Key="CandidateView" Source="{Binding Candidates}" Filter="Candidate_Filter" />
+
+            <ControlTemplate x:Key="DarkComboBoxToggleTemplate" TargetType="ToggleButton">
+                <Border x:Name="ToggleBorder" Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="3">
+                    <Path x:Name="Arrow" Data="M 0 0 L 4 4 L 8 0" Stroke="{DynamicResource EE.Foreground}" StrokeThickness="1.5"
+                          HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" />
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter TargetName="ToggleBorder" Property="Background" Value="{DynamicResource EE.DisabledBackground}" />
+                        <Setter TargetName="ToggleBorder" Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+                        <Setter TargetName="Arrow" Property="Stroke" Value="{DynamicResource EE.MutedForeground}" />
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="DarkComboBoxTemplate" TargetType="ComboBox">
+                <Grid>
+                    <ToggleButton x:Name="ToggleButton" Focusable="False" ClickMode="Press"
+                                  IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                  Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                  BorderThickness="{TemplateBinding BorderThickness}"
+                                  Template="{StaticResource DarkComboBoxToggleTemplate}" />
+                    <ContentPresenter Margin="8,4,28,4" VerticalAlignment="Center" IsHitTestVisible="False"
+                                      Content="{TemplateBinding SelectionBoxItem}" />
+                    <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}"
+                           AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                        <Border Background="{DynamicResource EE.ControlBackground}" BorderBrush="{DynamicResource EE.Border}" BorderThickness="1"
+                                MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                            <ScrollViewer>
+                                <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Grid>
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="DarkComboBoxItemTemplate" TargetType="ComboBoxItem">
+                <Border x:Name="ItemBorder" Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
+                        Padding="{TemplateBinding Padding}">
+                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsHighlighted" Value="True">
+                        <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource EE.SecondaryBackground}" />
+                        <Setter Property="Foreground" Value="{DynamicResource EE.AccentForeground}" />
+                    </Trigger>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource EE.Accent}" />
+                        <Setter Property="Foreground" Value="{DynamicResource EE.AccentForeground}" />
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource EE.DisabledBackground}" />
+                        <Setter Property="Foreground" Value="{DynamicResource EE.MutedForeground}" />
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+
+
+            <Style TargetType="ComboBox">
+                <Setter Property="Template" Value="{StaticResource DarkComboBoxTemplate}" />
+                <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
+                <Setter Property="Background" Value="{DynamicResource EE.ControlBackground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="6,4" />
+                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+            </Style>
+            <Style x:Key="DarkComboBoxItemStyle" TargetType="ComboBoxItem">
+                <Setter Property="Template" Value="{StaticResource DarkComboBoxItemTemplate}" />
+                <Setter Property="Background" Value="{DynamicResource EE.ControlBackground}" />
+                <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+                <Setter Property="Padding" Value="6,4" />
+            </Style>
+            <Style TargetType="Button">
+                <Setter Property="Template" Value="{StaticResource DarkButtonTemplate}" />
+                <Setter Property="Cursor" Value="Hand" />
+            </Style>
+            <Style TargetType="TextBox">
+                <Setter Property="Background" Value="{DynamicResource EE.ControlBackground}" />
+                <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+                <Setter Property="CaretBrush" Value="{DynamicResource EE.Foreground}" />
+            </Style>
+            <Style TargetType="CheckBox">
+                <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
+            </Style>
+            <Style TargetType="ToolTip">
+                <Setter Property="Background" Value="{DynamicResource EE.ControlBackground}" />
+                <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="8,6" />
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Border Background="{DynamicResource EE.SecondaryBackground}" Margin="{StaticResource EE.WindowOuterMargin}" CornerRadius="{StaticResource EE.WindowCornerRadius}" Padding="{StaticResource EE.WindowPadding}" BorderBrush="{DynamicResource EE.Border}" BorderThickness="1">
+        <Grid x:Name="RootGrid">
+            <Grid x:Name="MainContentGrid" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="EXPERT EXPORT" FontSize="{StaticResource EE.TitleFontSize}" FontWeight="SemiBold" />
+                    <TextBlock Text="Smart sheet-metal discovery | Collect + Pre-Flight + Export + Verify" Foreground="{DynamicResource EE.Border}" Margin="0,4,0,0" />
+                    <TextBlock Text="{Binding ModeDescription}" Foreground="{DynamicResource EE.Accent}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    <Button Content="Queue (Pro)" Command="{Binding OpenQueueCommand}" HorizontalAlignment="Left" Margin="{StaticResource EE.SectionMargin}" Padding="12,6" Background="{DynamicResource EE.Accent}" Foreground="{DynamicResource EE.AccentForeground}" BorderBrush="{DynamicResource EE.Accent}" Visibility="{Binding ShowQueueTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_OpenQueueBtn" ToolTip="Open the Pro persistent export queue"/>
+                    <Button Content="Add to Queue (Pro)" Command="{Binding EnqueueSelectedCommand}" HorizontalAlignment="Left" Margin="8,8,0,0" Padding="12,6" Background="{DynamicResource EE.SecondaryBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.Border}" Visibility="{Binding ShowQueueTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_EnqueueSelectedBtn" ToolTip="Add selected candidates to the Pro persistent export queue"/>
+                </StackPanel>
+                <Border Grid.Column="1" Visibility="{Binding ShowStandardWorkspace, Converter={StaticResource BooleanToVisibilityConverter}}" Background="{DynamicResource EE.SuccessBackground}" BorderBrush="{DynamicResource EE.Success}" BorderThickness="1"
+                        CornerRadius="14" Padding="12,6" VerticalAlignment="Top">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse Width="8" Height="8" Fill="{DynamicResource EE.Success}" VerticalAlignment="Center" Margin="0,0,7,0" />
+                        <TextBlock Text="AUTO COLLECT" Foreground="{DynamicResource EE.Success}" FontSize="{StaticResource EE.SectionHeaderFontSize}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="1" Background="{DynamicResource EE.ControlBackground}" BorderBrush="{DynamicResource EE.DisabledBackground}" BorderThickness="1"
+                    CornerRadius="{StaticResource EE.SectionCornerRadius}" Padding="{StaticResource EE.SectionPadding}" Margin="{StaticResource EE.SectionMargin}">
+                <StackPanel>
+                <Border Background="{DynamicResource EE.SuccessBackground}" BorderBrush="{DynamicResource EE.Success}" BorderThickness="1"
+                        CornerRadius="{StaticResource EE.InsetCornerRadius}" Padding="{StaticResource EE.InsetPadding}" Margin="{StaticResource EE.InsetMargin}">
+                    <StackPanel>
+                        <TextBlock Text="QUICK EXPORT SETTINGS" Foreground="{DynamicResource EE.Success}" FontSize="{StaticResource EE.SubtitleFontSize}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding QuickExportSettingsSummary}" AutomationProperties.AutomationId="ExpertExport_QuickExportSettingsSummary" Foreground="{DynamicResource EE.MutedForeground}"
+                                   Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="130" />
+                        <ColumnDefinition Width="170" />
+                        <ColumnDefinition Width="110" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Mode" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" />
+                    <ComboBox Grid.Row="0" Grid.Column="1" AutomationProperties.AutomationId="ExpertExport_ModeCombo" AutomationProperties.Name="Workspace mode" ItemsSource="{Binding Levels}" ItemContainerStyle="{StaticResource DarkComboBoxItemStyle}"
+                              SelectedItem="{Binding SelectedLevel, Mode=TwoWay}"
+                              Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" Margin="0,0,12,0" Padding="6,4" />
+
+                    <TextBlock Grid.Row="0" Grid.Column="2" Visibility="{Binding ShowSourceSettings, Converter={StaticResource BooleanToVisibilityConverter}}" Text="Source folder" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox Grid.Row="0" Grid.Column="3" Grid.ColumnSpan="2" AutomationProperties.AutomationId="ExpertExport_SourceFolder" Visibility="{Binding ShowSourceSettings, Converter={StaticResource BooleanToVisibilityConverter}}"
+                             Text="{Binding SourceFolder, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Smart uses the active part/assembly, then the only eligible open document, then the configured or most recent valid folder. It never guesses between multiple eligible documents."
+                             Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}"
+                             BorderBrush="{DynamicResource EE.Border}" Padding="{StaticResource EE.ControlPadding}" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Visibility="{Binding ShowSourceSettings, Converter={StaticResource BooleanToVisibilityConverter}}" Text="Source mode" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" Margin="{StaticResource EE.ControlMargin}" />
+                    <ComboBox Grid.Row="1" Grid.Column="1" Visibility="{Binding ShowSourceSettings, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_SourceModeCombo" ItemsSource="{Binding SourceModes}" ItemContainerStyle="{StaticResource DarkComboBoxItemStyle}"
+                              SelectedItem="{Binding SelectedSourceMode, Mode=TwoWay}"
+                              ToolTip="Smart: active part/assembly first; sole eligible open document second; configured/recent folder last. Ambiguous open documents require explicit activation."
+                              Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" Margin="0,6,12,0" Padding="6,4" />
+                    <CheckBox Grid.Row="1" Grid.Column="2" Visibility="{Binding ShowSourceSettings, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_SubfoldersToggle" Content="{x:Static ui:UiText.Subfolders}"
+                              IsChecked="{Binding IncludeSubfolders}" Foreground="{DynamicResource EE.Foreground}"
+                              VerticalAlignment="Center" Margin="{StaticResource EE.ControlMargin}" />
+                    <CheckBox Grid.Row="1" Grid.Column="3" Visibility="{Binding ShowSourceSettings, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_AssembliesToggle" Content="Assemblies"
+                              IsChecked="{Binding IncludeAssemblies}" Foreground="{DynamicResource EE.Foreground}"
+                              VerticalAlignment="Center" Margin="{StaticResource EE.ControlMargin}" />
+                    <CheckBox Grid.Row="1" Grid.Column="4" Visibility="{Binding ShowSourceSettings, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_AutoCollectToggle" Content="Auto Collect"
+                              IsChecked="{Binding AutoCollectEnabled}" Foreground="{DynamicResource EE.Success}"
+                              VerticalAlignment="Center" Margin="{StaticResource EE.ControlMargin}" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Quick Export output" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" Margin="0,6,8,0" />
+                    <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3"
+                             AutomationProperties.AutomationId="ExpertExport_OutputFolder"
+                             AutomationProperties.Name="Export output folder"
+                             Text="{Binding OutputFolder, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Used by Quick Export and normal Expert Export. Export files are written to this folder. Temporary files stay in the output folder for normal paths and in the system temp folder for long paths, then are removed after verification."
+                             Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}"
+                             BorderBrush="{DynamicResource EE.Border}" Padding="{StaticResource EE.ControlPadding}" Margin="0,6,12,0" />
+                    <StackPanel Grid.Row="2" Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center" Margin="{StaticResource EE.ControlMargin}">
+                        <TextBlock Text="{x:Static ui:UiText.Format}" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <ComboBox Width="110" ItemsSource="{Binding ExportFormats}" ItemContainerStyle="{StaticResource DarkComboBoxItemStyle}"
+                                  SelectedItem="{Binding SelectedExportFormat, Mode=TwoWay}"
+                                  AutomationProperties.AutomationId="ExpertExport_ExportFormat"
+                                  AutomationProperties.Name="Export format"
+                                  ToolTip="DXF flat pattern, STEP AP214, PDF or binary STL in millimetres. DXF remains the default."
+                                  Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" Padding="6,4" />
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Filename" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" Margin="0,6,8,0" />
+                    <TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2"
+                             AutomationProperties.AutomationId="ExpertExport_FileNameTemplate"
+                             AutomationProperties.Name="Export filename template"
+                             Text="{Binding FileNameTemplate, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Tokens: {doc:Name}, {PartNumber} or {prop:PartNumber}, {Revision}, {Description}, {Material}, {Thickness}, {Length}, {Width}, {Format}, {Author}, {custom:PropertyName}, {date:yyyy-MM-dd}, {time:HH-mm-ss}, {counter:000}, {sheet:Number}, {sheet:Name}, {user}, {machine}."
+                             Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}"
+                             BorderBrush="{DynamicResource EE.Border}" Padding="{StaticResource EE.ControlPadding}" Margin="0,6,12,0" />
+                    <TextBlock Grid.Row="3" Grid.Column="3" Text="Collision" Foreground="{DynamicResource EE.Border}"
+                               VerticalAlignment="Center" Margin="0,6,8,0" />
+                    <ComboBox Grid.Row="3" Grid.Column="4" ItemsSource="{Binding CollisionModes}" ItemContainerStyle="{StaticResource DarkComboBoxItemStyle}"
+                              SelectedItem="{Binding SelectedCollisionMode, Mode=TwoWay}"
+                              AutomationProperties.AutomationId="ExpertExport_CollisionMode"
+                              AutomationProperties.Name="Filename collision mode"
+                              ToolTip="Version creates _v0001 suffixes. Skip leaves existing files untouched."
+                              Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" Margin="{StaticResource EE.ControlMargin}" Padding="6,4" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Visibility="{Binding ShowDxfVersion, Converter={StaticResource BooleanToVisibilityConverter}}" Text="{x:Static ui:UiText.DxfVersion}" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" Margin="0,6,8,0" />
+                    <ComboBox Grid.Row="4" Grid.Column="1" Visibility="{Binding ShowDxfVersion, Converter={StaticResource BooleanToVisibilityConverter}}" ItemsSource="{Binding DxfVersions}" ItemContainerStyle="{StaticResource DarkComboBoxItemStyle}"
+                              SelectedItem="{Binding SelectedDxfVersion, Mode=TwoWay}"
+                              IsEnabled="{Binding IsDxfSelected}"
+                              AutomationProperties.AutomationId="ExpertExport_DxfVersion"
+                              AutomationProperties.Name="{x:Static ui:UiText.DxfVersion}"
+                              Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" Margin="0,6,12,0" Padding="6,4" />
+                    <CheckBox Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="2" Visibility="{Binding ShowDxfVersion, Converter={StaticResource BooleanToVisibilityConverter}}" Content="Keep created flat pattern in open document"
+                              IsChecked="{Binding KeepFlatPattern}" IsEnabled="{Binding IsDxfSelected}" Foreground="{DynamicResource EE.Foreground}"
+                              AutomationProperties.Name="Keep created flat pattern in open document"
+                              ToolTip="Off by default. When off, a newly created flat pattern is rolled back after export; the source file is never saved."
+                              VerticalAlignment="Center" Margin="{StaticResource EE.ControlMargin}" />
+                    <TextBlock Grid.Row="4" Grid.Column="4" Visibility="{Binding ShowDxfVersion, Converter={StaticResource BooleanToVisibilityConverter}}" Text="Source file is never saved" Foreground="{DynamicResource EE.Border}"
+                               VerticalAlignment="Center" Margin="{StaticResource EE.ControlMargin}" />
+                    <TextBlock Grid.Row="5" Grid.Column="0" Visibility="{Binding ShowPresets, Converter={StaticResource BooleanToVisibilityConverter}}" Text="Preset" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" Margin="{StaticResource EE.ControlMargin}" />
+                    <ComboBox Grid.Row="5" Grid.Column="1" Visibility="{Binding ShowPresets, Converter={StaticResource BooleanToVisibilityConverter}}"
+                              AutomationProperties.AutomationId="ExpertExport_PresetCombo"
+                              AutomationProperties.Name="Export preset"
+                              ItemsSource="{Binding Presets}" DisplayMemberPath="Name"
+                              ItemContainerStyle="{StaticResource DarkComboBoxItemStyle}"
+                              SelectedItem="{Binding SelectedPreset, Mode=TwoWay}"
+                              ToolTip="Select a preset, then choose Apply to load its settings."
+                              Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" Margin="0,6,12,0" Padding="6,4" />
+                    <TextBox Grid.Row="5" Grid.Column="2" Width="150" Visibility="{Binding ShowPresets, Converter={StaticResource BooleanToVisibilityConverter}}"
+                             AutomationProperties.AutomationId="ExpertExport_PresetName"
+                             AutomationProperties.Name="Preset name"
+                             Text="{Binding PresetName, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Name used when saving the current settings as a preset."
+                             Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.Border}"
+                             Padding="{StaticResource EE.ControlPadding}" Margin="0,6,12,0" />
+                    <Button Grid.Row="5" Grid.Column="3" Visibility="{Binding ShowPresets, Converter={StaticResource BooleanToVisibilityConverter}}" Content="Save"
+                            AutomationProperties.AutomationId="ExpertExport_SavePresetBtn"
+                            AutomationProperties.Name="Save current settings as preset"
+                            Command="{Binding SavePresetCommand}"
+                            Width="70" Height="30" Margin="{StaticResource EE.ControlMargin}" Style="{StaticResource SecondaryButtonStyle}" />
+                    <StackPanel Grid.Row="5" Grid.Column="4" Visibility="{Binding ShowPresets, Converter={StaticResource BooleanToVisibilityConverter}}" Orientation="Horizontal" Margin="{StaticResource EE.ControlMargin}">
+                        <Button Content="{x:Static ui:UiText.Apply}"
+                                AutomationProperties.AutomationId="ExpertExport_ApplyPresetBtn"
+                                AutomationProperties.Name="Apply selected preset"
+                                Command="{Binding ApplyPresetCommand}"
+                                Width="70" Height="30" Style="{StaticResource GreenButtonStyle}" />
+                        <Button Content="{x:Static ui:UiText.Delete}"
+                                AutomationProperties.AutomationId="ExpertExport_DeletePresetBtn"
+                                AutomationProperties.Name="Delete selected preset"
+                                Command="{Binding DeletePresetCommand}"
+                                Width="70" Height="30" Margin="7,0,0,0" Style="{StaticResource SecondaryButtonStyle}" />
+                    </StackPanel>
+                    <TextBlock Grid.Row="6" Grid.Column="0" Visibility="{Binding ShowAdvancedSettings, Converter={StaticResource BooleanToVisibilityConverter}}" Text="DXF layers" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" Margin="0,6,8,0" />
+                    <TextBox Grid.Row="6" Grid.Column="1" Visibility="{Binding ShowAdvancedSettings, Converter={StaticResource BooleanToVisibilityConverter}}"
+                             AutomationProperties.AutomationId="ExpertExport_OuterProfileLayer"
+                             AutomationProperties.Name="Outer profile layer"
+                             Text="{Binding OuterProfileLayer, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="DXF layer name for the outer profile. Default: 0."
+                             Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.Border}" Padding="{StaticResource EE.ControlPadding}" Margin="0,6,12,0" />
+                    <TextBox Grid.Row="6" Grid.Column="2" Visibility="{Binding ShowAdvancedSettings, Converter={StaticResource BooleanToVisibilityConverter}}"
+                             AutomationProperties.AutomationId="ExpertExport_InteriorProfilesLayer"
+                             AutomationProperties.Name="Interior profiles layer"
+                             Text="{Binding InteriorProfilesLayer, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="DXF layer name for interior profiles. Default: 0."
+                             Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.Border}" Padding="{StaticResource EE.ControlPadding}" Margin="0,6,12,0" />
+                    <TextBlock Grid.Row="6" Grid.Column="3" Grid.ColumnSpan="2" Visibility="{Binding ShowAdvancedSettings, Converter={StaticResource BooleanToVisibilityConverter}}" Text="Outer / interior profile layer names" Foreground="{DynamicResource EE.Border}"
+                               VerticalAlignment="Center" Margin="{StaticResource EE.ControlMargin}" />
+                    <TextBlock Grid.Row="7" Grid.Column="0" Visibility="{Binding ShowAdvancedSettings, Converter={StaticResource BooleanToVisibilityConverter}}" Text="Output layout" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" Margin="0,6,8,0" />
+                    <ComboBox Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" Visibility="{Binding ShowAdvancedSettings, Converter={StaticResource BooleanToVisibilityConverter}}" ItemsSource="{Binding OutputLayoutModes}"
+                              SelectedItem="{Binding SelectedOutputLayout, Mode=TwoWay}"
+                              AutomationProperties.AutomationId="ExpertExport_OutputLayout"
+                              AutomationProperties.Name="Output folder layout"
+                              ToolTip="Flat writes to one folder. Mirror source folders preserves source subfolders. Per assembly folder groups outputs by parent assembly."
+                              Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" Margin="0,6,12,0" Padding="6,4" />
+                    <TextBlock Grid.Row="7" Grid.Column="3" Grid.ColumnSpan="2" Visibility="{Binding ShowAdvancedSettings, Converter={StaticResource BooleanToVisibilityConverter}}" Text="Dry-run diff is shown in Naming Preview: NEW, UNCHANGED or SOURCE_NEWER."
+                               Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" Margin="{StaticResource EE.ControlMargin}" TextWrapping="Wrap" />
+                    <TextBlock Grid.Row="8" Grid.Column="0" Visibility="{Binding ShowAdvancedSettings, Converter={StaticResource BooleanToVisibilityConverter}}" Text="ZIP compression" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" Margin="0,6,8,0" />
+                    <ComboBox Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2" Visibility="{Binding ShowAdvancedSettings, Converter={StaticResource BooleanToVisibilityConverter}}" ItemsSource="{Binding ZipCompressionModes}"
+                              SelectedItem="{Binding SelectedZipCompression, Mode=TwoWay}"
+                              AutomationProperties.AutomationId="ExpertExport_ZipCompression"
+                              AutomationProperties.Name="ZIP compression level"
+                              ToolTip="Applies to Feedback, Support and delivery ZIP packages. Standard is the recommended default."
+                              Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" Margin="0,6,12,0" Padding="6,4" />
+                    <TextBlock Grid.Row="8" Grid.Column="3" Grid.ColumnSpan="2" Visibility="{Binding ShowAdvancedSettings, Converter={StaticResource BooleanToVisibilityConverter}}" Text="Applies to Feedback, Support and delivery ZIP packages."
+                               Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" Margin="{StaticResource EE.ControlMargin}" TextWrapping="Wrap" />
+                    <TextBlock Grid.Row="9" Grid.Column="0" Text="Units" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" Margin="0,6,8,0" />
+                    <ComboBox Grid.Row="9" Grid.Column="1" ItemsSource="{Binding TargetLengthUnits}" ItemContainerStyle="{StaticResource DarkComboBoxItemStyle}"
+                              SelectedItem="{Binding SelectedTargetLengthUnit, Mode=TwoWay}"
+                              AutomationProperties.AutomationId="ExpertExport_TargetLengthUnit"
+                              AutomationProperties.Name="Target length unit"
+                              ToolTip="Document units preserves source units for DXF/STEP. STL is unitless and defaults to millimetres. PDF is visual."
+                              Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" Margin="0,6,12,0" Padding="6,4" />
+                    <TextBlock Grid.Row="9" Grid.Column="2" Grid.ColumnSpan="3" Text="{Binding UnitOverrideSummary}" Foreground="{DynamicResource EE.Border}"
+                               VerticalAlignment="Center" Margin="{StaticResource EE.ControlMargin}" TextWrapping="Wrap" />
+                </Grid>
+                <Border Background="{DynamicResource EE.SecondaryBackground}" BorderBrush="{DynamicResource EE.DisabledBackground}" BorderThickness="1"
+                        CornerRadius="{StaticResource EE.InsetCornerRadius}" Padding="{StaticResource EE.InsetPadding}" Margin="{StaticResource EE.SectionMargin}"
+                        Visibility="{Binding ShowBatchReplace, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="70" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="70" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Find" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="0" Grid.Column="1"
+                                 AutomationProperties.AutomationId="ExpertExport_BatchFind"
+                                 AutomationProperties.Name="Batch find text"
+                                 Text="{Binding BatchFindText, UpdateSourceTrigger=PropertyChanged}"
+                                 ToolTip="Literal text. Regular-expression characters have no special meaning."
+                                 Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.Border}"
+                                 Padding="{StaticResource EE.ControlPadding}" Margin="0,0,12,0" />
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Replace" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="0" Grid.Column="3"
+                                 AutomationProperties.AutomationId="ExpertExport_BatchReplace"
+                                 AutomationProperties.Name="Batch replacement text"
+                                 Text="{Binding BatchReplaceText, UpdateSourceTrigger=PropertyChanged}"
+                                 ToolTip="Replacement may be empty to remove the find text."
+                                 Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.Border}" Padding="{StaticResource EE.ControlPadding}" />
+
+                        <CheckBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Content="Candidate names"
+                                  IsChecked="{Binding BatchApplyToCandidateNames}"
+                                  AutomationProperties.AutomationId="ExpertExport_BatchTargetCandidateNames"
+                                  AutomationProperties.Name="Apply batch rename to candidate names"
+                                  Foreground="{DynamicResource EE.Foreground}" VerticalAlignment="Center" Margin="0,10,0,0" />
+                        <CheckBox Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Content="Output filename template"
+                                  IsChecked="{Binding BatchApplyToOutputTemplate}"
+                                  AutomationProperties.AutomationId="ExpertExport_BatchTargetOutputTemplate"
+                                  AutomationProperties.Name="Apply batch rename to output filename template"
+                                  Foreground="{DynamicResource EE.Foreground}" VerticalAlignment="Center" Margin="0,10,0,0" />
+                        <CheckBox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="Case sensitive"
+                                  IsChecked="{Binding BatchCaseSensitive}"
+                                  AutomationProperties.AutomationId="ExpertExport_BatchCaseSensitive"
+                                  AutomationProperties.Name="Case sensitive batch find and replace"
+                                  Foreground="{DynamicResource EE.Foreground}" VerticalAlignment="Center" Margin="{StaticResource EE.SectionMargin}" />
+
+                        <StackPanel Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" Orientation="Horizontal"
+                                    HorizontalAlignment="Right" Margin="{StaticResource EE.SectionMargin}">
+                            <Button Content="{x:Static ui:UiText.Apply}" Command="{Binding ApplyBatchRenameCommand}"
+                                    AutomationProperties.AutomationId="ExpertExport_ApplyBatchRenameBtn"
+                                    AutomationProperties.Name="Apply batch find and replace"
+                                    Width="82" Height="30" Style="{StaticResource GreenButtonStyle}" />
+                            <Button Content="Undo" Command="{Binding UndoBatchRenameCommand}"
+                                    AutomationProperties.AutomationId="ExpertExport_UndoBatchRenameBtn"
+                                    AutomationProperties.Name="Undo batch find and replace"
+                                    Width="75" Height="30" Margin="7,0,0,0" Style="{StaticResource SecondaryButtonStyle}" />
+                            <Button Content="Reset" Command="{Binding ResetBatchRenameCommand}"
+                                    AutomationProperties.AutomationId="ExpertExport_ResetBatchRenameBtn"
+                                    AutomationProperties.Name="Reset batch find and replace"
+                                    Width="75" Height="30" Margin="7,0,0,0" Style="{StaticResource SecondaryButtonStyle}" />
+                        </StackPanel>
+                        <TextBlock Grid.Row="3" Grid.ColumnSpan="4" Text="{Binding BatchRenameSummary}"
+                                   AutomationProperties.AutomationId="ExpertExport_BatchRenameSummary"
+                                   AutomationProperties.Name="{Binding BatchRenameSummary}"
+                                   Foreground="{DynamicResource EE.Accent}" Margin="0,10,0,0" TextTrimming="CharacterEllipsis"
+                                   ToolTip="Session-only transform. Preview and export use the same active options." />
+                    </Grid>
+                </Border>
+                </StackPanel>
+            </Border>
+
+            <ScrollViewer Grid.Row="2" Margin="0,0,0,8" HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Disabled" Focusable="False"
+                          AutomationProperties.AutomationId="ExpertExport_ActionToolbar">
+            <WrapPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="{x:Static ui:UiText.Refresh}" Command="{Binding CollectCommand}"
+                                AutomationProperties.AutomationId="ExpertExport_RefreshBtn"
+                                AutomationProperties.Name="Refresh candidates"
+                                AutomationProperties.AcceleratorKey="F5"
+                                Width="{StaticResource EE.MediumButtonWidth}" Height="{StaticResource EE.ActionButtonHeight}" Style="{StaticResource GreenButtonStyle}" />
+                        <Button Content="Select All" Command="{Binding SelectAllCommand}"
+                                Visibility="{Binding ShowStandardTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_SelectAllBtn"
+                                AutomationProperties.Name="Select all candidates"
+                                Width="90" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}" />
+                        <Button Content="Select None" Command="{Binding SelectNoneCommand}"
+                                Visibility="{Binding ShowStandardTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_SelectNoneBtn"
+                                AutomationProperties.Name="Clear candidate selection"
+                                Width="95" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}" />
+                        <Button Content="Validate" Command="{Binding ValidateSelectionCommand}"
+                                Visibility="{Binding ShowStandardTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_ValidateBtn"
+                                AutomationProperties.Name="Validate selected candidates"
+                                Width="90" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource BlueButtonStyle}" />
+                        <Button Content="Batch Rename" Command="{Binding ToggleBatchReplaceCommand}"
+                                Visibility="{Binding ShowAdvancedTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_ToggleBatchRenameBtn"
+                                AutomationProperties.Name="Open batch find and replace"
+                                Width="115" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}" />
+                        <Button Content="Preview Names" Command="{Binding RefreshNamingPreviewCommand}"
+                                Visibility="{Binding ShowStandardTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_RefreshNamingPreviewBtn"
+                                AutomationProperties.Name="Preview planned export filenames"
+                                Width="120" Height="34" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}" />
+                        <Button Content="Export Settings" Command="{Binding ExportSettingsCommand}"
+                                Visibility="{Binding ShowStandardTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_ExportSettingsBtn"
+                                AutomationProperties.Name="Export Expert Export settings to a local JSON file"
+                                Width="125" Height="34" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}" />
+                        <Button Content="Import Settings" Command="{Binding ImportSettingsCommand}"
+                                Visibility="{Binding ShowStandardTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_ImportSettingsBtn"
+                                AutomationProperties.Name="Import Expert Export settings from a local JSON file"
+                                Width="125" Height="34" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}" />                        <Button Content="Scope Preview" Command="{Binding OpenExportScopeCommand}"
+                                Visibility="{Binding ShowStandardTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_ExportScopeBtn"
+                                AutomationProperties.Name="Open export scope selector and preview"
+                                Width="135" Height="34" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}" />                        <Button Content="{Binding ExportActionText}" Command="{Binding ExportDxfCommand}"
+                                AutomationProperties.AutomationId="ExpertExport_ExportDxfBtn"
+                                AutomationProperties.Name="{Binding ExportActionText}"
+                                Width="115" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource GreenButtonStyle}" />
+                        <Button Content="{x:Static ui:UiText.RetryFailed}" Command="{Binding RetryFailedCommand}"
+                                Visibility="{Binding ShowStandardTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_RetryFailedBtn"
+                                AutomationProperties.Name="Retry failed exports"
+                                Width="105" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource BlueButtonStyle}" />
+                        <Button Content="{x:Static ui:UiText.SkipFailed}" Command="{Binding SkipFailedCommand}"
+                                Visibility="{Binding ShowStandardTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_SkipFailedBtn"
+                                AutomationProperties.Name="Skip failed exports"
+                                Width="105" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}" />
+                        <Button Content="{x:Static ui:UiText.OpenOutputFolder}" Command="{Binding OpenOutputFolderCommand}"
+                                Visibility="{Binding ShowStandardTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_OpenOutputFolderBtn"
+                                AutomationProperties.Name="{x:Static ui:UiText.OpenExportOutputFolder}"
+                                Width="110" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}" />
+                        <Button Content="{x:Static ui:UiText.Pause}" Command="{Binding PauseExportCommand}"
+                                Visibility="{Binding ShowStandardTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_PauseExportBtn"
+                                AutomationProperties.Name="Pause export"
+                                Width="{StaticResource EE.SmallButtonWidth}" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}" />
+                        <Button Content="{x:Static ui:UiText.Resume}" Command="{Binding ResumeExportCommand}"
+                                Visibility="{Binding ShowStandardTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_ResumeExportBtn"
+                                AutomationProperties.Name="Resume export"
+                                Width="80" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}" />
+                        <Button Content="BOM CSV" Command="{Binding ExportBomCsvCommand}"
+                                Visibility="{Binding ShowAdvancedTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_ExportBomCsvBtn"
+                                AutomationProperties.Name="Save BOM report as CSV"
+                                Width="90" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}" />
+                        <Button Content="BOM JSON" Command="{Binding ExportBomJsonCommand}"
+                                Visibility="{Binding ShowAdvancedTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_ExportBomJsonBtn"
+                                AutomationProperties.Name="Save BOM report as JSON"
+                                Width="95" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}" />
+                        <Button Content="Cancel" Command="{Binding CancelExportCommand}"
+                                AutomationProperties.AutomationId="ExpertExport_CancelExportBtn"
+                                AutomationProperties.Name="Cancel export"
+                                Width="85" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource CancelButtonStyle}" />
+                    </StackPanel>
+                <Border Background="{DynamicResource EE.ControlBackground}" BorderBrush="{DynamicResource EE.DisabledBackground}" BorderThickness="1"
+                        CornerRadius="{StaticResource EE.InsetCornerRadius}" Padding="12,7" Margin="{StaticResource EE.ButtonMargin}" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Candidates" Foreground="{DynamicResource EE.Border}" Margin="0,0,6,0" />
+                        <TextBlock Text="{Binding CandidateCount}" Foreground="{DynamicResource EE.Success}" FontWeight="SemiBold" />
+                        <TextBlock Text=" / " Foreground="{DynamicResource EE.MutedForeground}" Margin="6,0" />
+                        <TextBlock Text="{Binding SelectedCount}" Foreground="{DynamicResource EE.Accent}" FontWeight="SemiBold" ToolTip="Selected candidates" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource EE.ControlBackground}" BorderBrush="{DynamicResource EE.DisabledBackground}" BorderThickness="1"
+                        CornerRadius="{StaticResource EE.InsetCornerRadius}" Padding="12,7" Margin="{StaticResource EE.ButtonMargin}" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Issues" Foreground="{DynamicResource EE.Border}" Margin="0,0,6,0" />
+                        <TextBlock Text="{Binding IssueCount}" Foreground="{DynamicResource EE.Warning}" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource EE.ControlBackground}" BorderBrush="{DynamicResource EE.DisabledBackground}" BorderThickness="1"
+                        CornerRadius="{StaticResource EE.InsetCornerRadius}" Padding="10,6" Margin="{StaticResource EE.ButtonMargin}" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{x:Static ui:UiText.ThicknessMm}" Foreground="{DynamicResource EE.Border}" Margin="0,0,6,0" VerticalAlignment="Center" />
+                        <TextBox Width="{StaticResource EE.ThicknessFilterWidth}" Text="{Binding ThicknessMinMmText, UpdateSourceTrigger=PropertyChanged}"
+                                 TextChanged="ThicknessFilter_TextChanged"
+                                 AutomationProperties.AutomationId="ExpertExport_ThicknessMinMm"
+                                 AutomationProperties.Name="Minimum thickness in millimetres"
+                                 ToolTip="{x:Static ui:UiText.MinimumCanonicalThicknessTooltip}"
+                                 Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}"
+                                 BorderBrush="{DynamicResource EE.Border}" Padding="4,3" />
+                        <TextBlock Text="–" Foreground="{DynamicResource EE.Border}" Margin="5,0" VerticalAlignment="Center" />
+                        <TextBox Width="{StaticResource EE.ThicknessFilterWidth}" Text="{Binding ThicknessMaxMmText, UpdateSourceTrigger=PropertyChanged}"
+                                 TextChanged="ThicknessFilter_TextChanged"
+                                 AutomationProperties.AutomationId="ExpertExport_ThicknessMaxMm"
+                                 AutomationProperties.Name="Maximum thickness in millimetres"
+                                 ToolTip="{x:Static ui:UiText.MaximumCanonicalThicknessTooltip}"
+                                 Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}"
+                                 BorderBrush="{DynamicResource EE.Border}" Padding="4,3" />
+                    </StackPanel>
+                </Border>
+                <CheckBox Content="{x:Static ui:UiText.CanonicalMm}" IsChecked="{Binding ShowCanonicalThickness}"
+                          AutomationProperties.AutomationId="ExpertExport_ShowCanonicalThickness"
+                          AutomationProperties.Name="{x:Static ui:UiText.ShowCanonicalThicknessColumnTooltip}"
+                          Foreground="{DynamicResource EE.Foreground}" VerticalAlignment="Center" Margin="{StaticResource EE.ButtonMargin}" />
+                <TextBlock Text="{Binding NamingPreviewSummary}"
+                           Visibility="{Binding ShowStandardTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_NamingPreviewSummary"
+                           AutomationProperties.Name="{Binding NamingPreviewSummary}"
+                           AutomationProperties.LiveSetting="Polite"
+                           Foreground="{DynamicResource EE.MutedForeground}" FontSize="{StaticResource EE.SubtitleFontSize}" VerticalAlignment="Center"
+                           Margin="{StaticResource EE.ButtonMargin}" TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding NamingPreviewSummary}" />
+                <TextBlock Text="{Binding LastBomPath}"
+                           Visibility="{Binding ShowAdvancedTools, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.AutomationId="ExpertExport_LastBomPath"
+                           AutomationProperties.Name="{Binding LastBomPath}"
+                           Foreground="{DynamicResource EE.MutedForeground}" FontSize="{StaticResource EE.SubtitleFontSize}" VerticalAlignment="Center"
+                           Margin="{StaticResource EE.ButtonMargin}" TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding LastBomPath}" />
+                <Button Content="Open Manifest" Command="{Binding OpenExportManifestCommand}"
+                        AutomationProperties.AutomationId="ExpertExport_OpenManifestBtn"
+                        AutomationProperties.Name="Open the latest export manifest in File Explorer"
+                        Width="115" Height="34" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}" />
+                <TextBlock Text="{Binding LastExportManifestPath}"
+                           AutomationProperties.AutomationId="ExpertExport_LastExportManifestPath"
+                           AutomationProperties.Name="{Binding LastExportManifestPath}"
+                           Foreground="{DynamicResource EE.MutedForeground}" FontSize="{StaticResource EE.SubtitleFontSize}" VerticalAlignment="Center"
+                           Margin="{StaticResource EE.ButtonMargin}" TextTrimming="CharacterEllipsis" MaxWidth="360"
+                           ToolTip="{Binding LastExportManifestPath}" />
+                <Button Content="{Binding VerifyActionText}" Command="{Binding VerifyDxfCommand}"
+                        AutomationProperties.AutomationId="ExpertExport_VerifyDxfBtn"
+                        AutomationProperties.Name="{Binding VerifyActionText}"
+                        Width="{StaticResource EE.MediumButtonWidth}" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.ButtonMargin}" VerticalAlignment="Center"
+                        Style="{StaticResource BlueButtonStyle}" />
+                <ProgressBar Width="120" Height="4" Minimum="0" Maximum="100" Margin="{StaticResource EE.ButtonMargin}"
+                             AutomationProperties.AutomationId="ExpertExport_ExportProgress"
+                             AutomationProperties.Name="Export progress"
+                             Value="{Binding ExportProgress, Mode=OneWay}" IsIndeterminate="{Binding IsBusy}" VerticalAlignment="Center"
+                             Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Success}" BorderThickness="0" />
+            </WrapPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Row="3">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Border Margin="0,0,0,8" Padding="{StaticResource EE.SectionPadding}" CornerRadius="{StaticResource EE.SectionCornerRadius}"
+                        Background="{DynamicResource EE.SecondaryBackground}"
+                        BorderBrush="{DynamicResource EE.Border}" BorderThickness="1"
+                        Visibility="{Binding HasAmbiguousSmartSource, Converter={StaticResource BooleanToVisibilityConverter}}"
+                        AutomationProperties.AutomationId="ExpertExport_SmartSourceChoices"
+                        AutomationProperties.Name="Smart source choices">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="240" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="190" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding SmartSourceMessage}" Foreground="{DynamicResource EE.Foreground}"
+                                   TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding SmartEligibleDocuments}"
+                                  SelectedItem="{Binding SelectedSmartDocument, Mode=TwoWay}"
+                                  DisplayMemberPath="Label" VerticalAlignment="Center"
+                                  AutomationProperties.AutomationId="ExpertExport_SmartDocumentChoice"
+                                  AutomationProperties.Name="Eligible open document"
+                                  Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}"
+                                  BorderBrush="{DynamicResource EE.Border}" Padding="6,4" />
+                        <Button Grid.Column="2" Content="Use Selected" Command="{Binding UseSelectedSmartDocumentCommand}"
+                                AutomationProperties.AutomationId="ExpertExport_UseSelectedSmartDocumentBtn"
+                                AutomationProperties.Name="Collect the selected Smart document"
+                                Width="112" Height="32" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource BlueButtonStyle}" />
+                        <Button Grid.Column="3" Content="Scan Configured Folder" Command="{Binding ScanConfiguredFolderCommand}"
+                                AutomationProperties.AutomationId="ExpertExport_ScanConfiguredFolderBtn"
+                                AutomationProperties.Name="Scan the configured source folder"
+                                Width="182" Height="32" Margin="{StaticResource EE.ButtonMargin}" Style="{StaticResource SecondaryButtonStyle}"
+                                Visibility="{Binding CanScanConfiguredFolder, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    </Grid>
+                </Border>
+
+            <DataGrid x:Name="CandidateGrid" Grid.Row="1" ItemsSource="{Binding Source={StaticResource CandidateView}}"
+                      AutoGenerateColumns="False" IsReadOnly="True"
+                      CanUserAddRows="False" CanUserDeleteRows="False"
+                      HeadersVisibility="Column"
+                      Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}"
+                      GridLinesVisibility="Horizontal" BorderBrush="{DynamicResource EE.Border}"
+                      SelectionMode="Extended" SelectionUnit="FullRow"
+                      HorizontalScrollBarVisibility="Auto" CanUserResizeColumns="False" CanUserResizeRows="False"
+                      AlternatingRowBackground="{DynamicResource EE.AlternatingRowBackground}" RowBackground="{DynamicResource EE.ControlBackground}">
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="{DynamicResource EE.HeaderBackground}" />
+                        <Setter Property="Foreground" Value="{DynamicResource EE.MutedForeground}" />
+                        <Setter Property="Padding" Value="9,7" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource EE.DisabledBackground}" />
+                        <Setter Property="BorderThickness" Value="0,0,1,1" />
+                        <Setter Property="FontWeight" Value="SemiBold" />
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding PreviewChanged}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource EE.WarningBackground}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.CellStyle>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="BorderThickness" Value="0" />
+                        <Setter Property="Padding" Value="7,5" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                    </Style>
+                </DataGrid.CellStyle>
+                <DataGrid.Columns>
+                    <DataGridCheckBoxColumn Header="Use" Binding="{Binding IsSelected, Mode=TwoWay}" Width="Auto" MinWidth="50" MaxWidth="70" />
+                    <DataGridTextColumn Header="{x:Static ui:UiText.Name}" Binding="{Binding DisplayName}" Width="Auto" MinWidth="140" MaxWidth="280" />
+                    <DataGridTextColumn Header="{x:Static ui:UiText.Material}" Binding="{Binding Material}" Width="Auto" MinWidth="100" MaxWidth="180" />
+                    <DataGridTextColumn Header="{x:Static ui:UiText.Thickness}" Binding="{Binding ThicknessDisplay}" SortMemberPath="ThicknessMm" Width="Auto" MinWidth="105" MaxWidth="135">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="ToolTip" Value="{Binding ThicknessTooltip}" />
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="{x:Static ui:UiText.CanonicalMm}" Binding="{Binding ThicknessCanonicalDisplay}" SortMemberPath="ThicknessMm"
+                                        Visibility="{Binding ShowCanonicalThickness, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                        Width="Auto" MinWidth="105" MaxWidth="135" />
+                    <DataGridTextColumn Header="Qty" Binding="{Binding Qty}" Width="Auto" MinWidth="50" MaxWidth="80" />
+                    <DataGridTextColumn Header="Model State" Binding="{Binding ModelState}" Width="Auto" MinWidth="110" MaxWidth="180" />
+                    <DataGridTextColumn Header="Naming Preview" Binding="{Binding NamingPreviewText}" Width="Auto" MinWidth="180" MaxWidth="420">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                <Setter Property="ToolTip" Value="{Binding PreviewChangeDetails}" />
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Rename" Binding="{Binding PreviewChangeLabel}" Width="Auto" MinWidth="80" MaxWidth="120">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                <Setter Property="ToolTip" Value="{Binding PreviewChangeDetails}" />
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Export Status" Binding="{Binding ExportStatus}" Width="Auto" MinWidth="90" MaxWidth="130" />
+                    <DataGridTextColumn Header="Export Result" Binding="{Binding ExportMessage}" Width="Auto" MinWidth="140" MaxWidth="280">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                <Setter Property="ToolTip" Value="{Binding ExportMessage}" />
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Verify Status" Binding="{Binding VerifyStatus}" Width="Auto" MinWidth="100" MaxWidth="140" />
+                    <DataGridTextColumn Header="Verify Result" Binding="{Binding VerifyMessage}" Width="Auto" MinWidth="160" MaxWidth="300">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                <Setter Property="ToolTip" Value="{Binding VerifyMessage}" />
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="{x:Static ui:UiText.Path}" Binding="{Binding FullPath}" Width="Auto" MinWidth="180" MaxWidth="360">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                <Setter Property="ToolTip" Value="{Binding FullPath}" />
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+            </Grid>
+
+            <Border Grid.Row="3" Background="{DynamicResource EE.WindowBackground}" BorderBrush="{DynamicResource EE.Border}" BorderThickness="1"
+                    CornerRadius="{StaticResource EE.SectionCornerRadius}" Padding="{StaticResource EE.InsetPadding}" Panel.ZIndex="10"
+                    Visibility="{Binding IsSummaryExpanded, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal">
+                        <TextBlock Text="SESSION SUMMARY" Foreground="{DynamicResource EE.Accent}" FontSize="16"
+                                   FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <Button Content="Close Summary" Command="{Binding CloseSummaryCommand}"
+                                AutomationProperties.AutomationId="ExpertExport_CloseSummaryBtn"
+                                AutomationProperties.Name="Close session summary"
+                                Width="120" Height="30" Margin="16,0,0,0"
+                                Style="{StaticResource SecondaryButtonStyle}" />
+                    </StackPanel>
+
+                    <TextBox Grid.Row="1" Margin="0,10,8,0" Text="{Binding SessionSummary, Mode=OneWay}"
+                             IsReadOnly="True"
+                             AutomationProperties.AutomationId="ExpertExport_SessionSummary"
+                             AutomationProperties.Name="{Binding SessionSummary}"
+                             Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}" BorderBrush="{DynamicResource EE.DisabledBackground}"
+                             Padding="8" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             HorizontalScrollBarVisibility="Disabled" FontFamily="Consolas" FontSize="{StaticResource EE.SubtitleFontSize}" />
+
+                    <StackPanel Grid.Row="1" Grid.Column="1" VerticalAlignment="Top" Margin="0,10,0,0">
+                        <Button Content="{x:Static ui:UiText.Copy}" Command="{Binding CopySummaryCommand}"
+                                AutomationProperties.AutomationId="ExpertExport_CopySummaryBtn"
+                                AutomationProperties.Name="Copy session summary to clipboard"
+                                Width="{StaticResource EE.MediumButtonWidth}" Height="{StaticResource EE.ActionButtonHeight}" Style="{StaticResource SecondaryButtonStyle}" />
+                        <Button Content="{x:Static ui:UiText.SaveTxt}" Command="{Binding SaveSummaryCommand}"
+                                AutomationProperties.AutomationId="ExpertExport_SaveSummaryBtn"
+                                AutomationProperties.Name="Save session summary as text file"
+                                Width="{StaticResource EE.MediumButtonWidth}" Height="{StaticResource EE.ActionButtonHeight}" Margin="{StaticResource EE.SectionMargin}" Style="{StaticResource BlueButtonStyle}" />
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding LastSummaryPath}"
+                               Foreground="{DynamicResource EE.MutedForeground}" Margin="{StaticResource EE.SectionMargin}" TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding LastSummaryPath}" />
+                </Grid>
+            </Border>
+
+            <Expander Grid.Row="4" Header="{Binding IssuesHeader}"
+                      Foreground="{DynamicResource EE.Warning}" Background="{DynamicResource EE.ControlBackground}" BorderBrush="{DynamicResource EE.Border}"
+                      Margin="{StaticResource EE.ControlMargin}" Padding="0">
+                <ListBox ItemsSource="{Binding Issues}" Background="{DynamicResource EE.ControlBackground}" Foreground="{DynamicResource EE.Foreground}"
+                         BorderThickness="0" MaxHeight="110">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="4,3">
+                                <TextBlock Text="{Binding Path}" Foreground="{DynamicResource EE.MutedForeground}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding Message}" Foreground="{DynamicResource EE.Warning}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Expander>
+
+            <local:SessionHistoryControl Grid.Row="5" />
+            <local:LocalInsightsControl Grid.Row="6" />
+            <local:TelemetryControl Grid.Row="7" />
+            <local:LoggingControl Grid.Row="8" />
+            <Border Grid.Row="9" Background="{DynamicResource EE.ControlBackground}" BorderThickness="1" CornerRadius="{StaticResource EE.SectionCornerRadius}"
+                    Padding="{StaticResource EE.SectionPadding}" Margin="{StaticResource EE.SectionMargin}">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="BorderBrush" Value="{DynamicResource EE.DisabledBackground}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding StatusTone}" Value="Success">
+                                <Setter Property="BorderBrush" Value="{DynamicResource EE.Success}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding StatusTone}" Value="Warning">
+                                <Setter Property="BorderBrush" Value="{DynamicResource EE.Warning}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding StatusTone}" Value="Error">
+                                <Setter Property="BorderBrush" Value="{DynamicResource EE.Error}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding StatusText}" AutomationProperties.AutomationId="ExpertExport_StatusText" AutomationProperties.LiveSetting="Polite" Foreground="{DynamicResource EE.Foreground}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{Binding LastScanText}" Foreground="{DynamicResource EE.MutedForeground}"
+                               VerticalAlignment="Center" Margin="16,0,0,0" TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding LastScanText}" />
+                    <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="{StaticResource EE.ControlMargin}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding ExportSummary}"
+                                   AutomationProperties.AutomationId="ExpertExport_ExportSummary"
+                                   AutomationProperties.Name="{Binding ExportSummary}"
+                                   AutomationProperties.LiveSetting="Polite"
+                                   Foreground="{DynamicResource EE.Accent}" TextTrimming="CharacterEllipsis"
+                                   ToolTip="{Binding ExportSummary}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding VerifySummary}"
+                                   AutomationProperties.AutomationId="ExpertExport_VerifySummary"
+                                   AutomationProperties.Name="{Binding VerifySummary}"
+                                   AutomationProperties.LiveSetting="Polite"
+                                   Foreground="{DynamicResource EE.Success}" TextTrimming="CharacterEllipsis"
+                                   ToolTip="{Binding VerifySummary}" VerticalAlignment="Center"
+                                   HorizontalAlignment="Right" Margin="{StaticResource EE.ButtonMargin}" />
+                    </Grid>
+                    <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding SmartPreviewSummary}"
+                               AutomationProperties.AutomationId="ExpertExport_SmartPreviewSummary"
+                               AutomationProperties.Name="{Binding SmartPreviewSummary}"
+                               AutomationProperties.LiveSetting="Polite"
+                               Foreground="{DynamicResource EE.Warning}" TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding SmartPreviewSummary}" Margin="{StaticResource EE.ControlMargin}" />
+                </Grid>
+            </Border>
+
+            <WrapPanel Grid.Row="9" HorizontalAlignment="Right" Margin="{StaticResource EE.SectionMargin}">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0">
+                    <TextBlock Text="{x:Static ui:UiText.Language}" Foreground="{DynamicResource EE.Border}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <ComboBox Width="170"
+                              ItemsSource="{Binding SupportedLanguages}"
+                              DisplayMemberPath="DisplayName"
+                              SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                              AutomationProperties.AutomationId="ExpertExport_LanguageCombo"
+                              AutomationProperties.Name="{x:Static ui:UiText.Language}"
+                              ToolTip="{x:Static ui:UiText.Language}"
+                              Padding="6,4" />
+                </StackPanel>
+                <Button Content="Help ▾" Click="OnHelpMenuRequested"
+                        AutomationProperties.AutomationId="ExpertExport_HelpMenuBtn"
+                        AutomationProperties.Name="Open Help menu"
+                        Width="{StaticResource EE.MediumButtonWidth}" Height="{StaticResource EE.ActionButtonHeight}" Margin="0,0,10,0" Style="{StaticResource SecondaryButtonStyle}">
+                    <Button.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="{x:Static ui:UiText.QuickStart}" Tag="QuickStart" Click="OnHelpRequested"
+                                      AutomationProperties.AutomationId="ExpertExport_HelpQuickStartItem" AutomationProperties.Name="Open Quick Start help"/>
+                            <MenuItem Header="{x:Static ui:UiText.KeyboardShortcuts}" Tag="Shortcuts" Click="OnHelpRequested"
+                                      AutomationProperties.AutomationId="ExpertExport_HelpShortcutsItem" AutomationProperties.Name="Open keyboard shortcuts"/>
+                            <MenuItem Header="{x:Static ui:UiText.Troubleshooting}" Tag="Troubleshooting" Click="OnHelpRequested"
+                                      AutomationProperties.AutomationId="ExpertExport_HelpTroubleshootingItem" AutomationProperties.Name="Open troubleshooting help"/>
+                            <Separator/>
+                            <MenuItem Header="{x:Static ui:UiText.OpenOutputFolder}" Click="OnOpenOutputFolderRequested"
+                                      AutomationProperties.AutomationId="ExpertExport_HelpOpenOutputItem" AutomationProperties.Name="{x:Static ui:UiText.OpenExportOutputFolder}"/>
+                            <MenuItem Header="{x:Static ui:UiText.OpenLogsFolder}" Click="OnOpenLogsFolderRequested"
+                                      AutomationProperties.AutomationId="ExpertExport_HelpOpenLogsItem" AutomationProperties.Name="{x:Static ui:UiText.OpenExpertExportLogsFolder}"/>
+                            <MenuItem Header="{x:Static ui:UiText.DiagnosticsSys}" Click="OnDiagnosticsRequested"
+                                      AutomationProperties.AutomationId="ExpertExport_HelpDiagnosticsItem" AutomationProperties.Name="Open system diagnostics"/>
+                            <Separator/>
+                            <MenuItem Header="{x:Static ui:UiText.About}" Click="OnAboutRequested"
+                                      AutomationProperties.AutomationId="ExpertExport_HelpAboutItem" AutomationProperties.Name="{x:Static ui:UiText.OpenAbout}"/>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+                <Button Content="Support ▾" Click="OnSupportMenuRequested"
+                        AutomationProperties.AutomationId="ExpertExport_SupportMenuBtn"
+                        AutomationProperties.Name="Open Support menu"
+                        Width="110" Height="34" Margin="0,0,10,0" Style="{StaticResource SecondaryButtonStyle}">
+                    <Button.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="Create Support Bundle" Click="OnSupportRequested"
+                                      AutomationProperties.AutomationId="ExpertExport_SupportBundleItem" AutomationProperties.Name="Create support bundle"/>
+                            <MenuItem Header="Send Feedback" Click="OnFeedbackRequested"
+                                      AutomationProperties.AutomationId="ExpertExport_SupportFeedbackItem" AutomationProperties.Name="Open feedback window"/>
+                            <Separator/>
+                            <MenuItem Header="{x:Static ui:UiText.OpenLogsFolder}" Click="OnOpenLogsFolderRequested"
+                                      AutomationProperties.AutomationId="ExpertExport_SupportOpenLogsItem" AutomationProperties.Name="{x:Static ui:UiText.OpenExpertExportLogsFolder}"/>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+                <Button Content="{x:Static ui:UiText.About}" Click="OnAboutRequested"
+                        AutomationProperties.AutomationId="ExpertExport_AboutBtn"
+                        AutomationProperties.Name="{x:Static ui:UiText.OpenAbout}"
+                        Width="{StaticResource EE.MediumButtonWidth}" Height="{StaticResource EE.ActionButtonHeight}" Margin="0,0,10,0" Style="{StaticResource SecondaryButtonStyle}" />
+                <Button Content="Summary" Command="{Binding SummaryCommand}"
+                        AutomationProperties.AutomationId="ExpertExport_SummaryBtn"
+                        AutomationProperties.Name="Generate session summary"
+                        Width="{StaticResource EE.MediumButtonWidth}" Height="{StaticResource EE.ActionButtonHeight}" Margin="0,0,10,0" Style="{StaticResource BlueButtonStyle}" />
+                <Button Content="{x:Static ui:UiText.Apply}" Command="{Binding ApplyCommand}" AutomationProperties.Name="Apply settings"
+                        AutomationProperties.AutomationId="ExpertExport_ApplyBtn" Width="{StaticResource EE.MediumButtonWidth}" Height="{StaticResource EE.ActionButtonHeight}"
+                        Margin="0,0,10,0" Style="{StaticResource BlueButtonStyle}" />
+                <Button Content="Reset to Defaults" Command="{Binding ResetToDefaultsCommand}"
+                        AutomationProperties.Name="Reset all Expert Export settings and local data to defaults"
+                        AutomationProperties.AutomationId="ExpertExport_ResetDefaultsBtn"
+                        ToolTip="Reset settings, presets, history and local usage data after confirmation."
+                        Width="{StaticResource EE.ExtraLargeButtonWidth}" Height="{StaticResource EE.ActionButtonHeight}" Margin="0,0,10,0" Style="{StaticResource SecondaryButtonStyle}" />
+                <Button Content="{x:Static ui:UiText.Close}" Command="{Binding CloseCommand}" AutomationProperties.Name="Close Expert Export"
+                        AutomationProperties.AutomationId="ExpertExport_CloseBtn" Width="{StaticResource EE.MediumButtonWidth}" Height="{StaticResource EE.ActionButtonHeight}"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+            </WrapPanel>
+
+            </Grid>
+            <Border x:Name="LoadingOverlay" Background="{DynamicResource EE.WindowBackground}">
+                <TextBlock Text="Loading..." Foreground="{DynamicResource EE.Foreground}" FontSize="16"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+        </Grid>
+    </Border>
+</Window>

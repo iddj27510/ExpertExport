@@ -1,0 +1,5 @@
+SOURCE_CONTRACT=PASS | async collector, Project scope collector and Cancel automation ID verified
+WINDOWS_11_HOME=PASS | Microsoft Windows 11 Home
+BUILD_HASHES=PASS | MainAddIn=3614045056FF596118ECA43B7325B0DF71ABB9FE786FF45CFC6AC000FCCB13D1
+PLUGIN_BACKUP=PASS | D:\www\ExpertExport-Plugin-Backup-20261228_164106.zip
+RUNTIME_ACCEPTANCE=FAIL | Access to the path 'C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027\Autodesk.Inventor.Interop.dll' is denied.

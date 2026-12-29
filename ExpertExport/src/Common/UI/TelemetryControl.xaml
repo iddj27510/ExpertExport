@@ -1,0 +1,73 @@
+<UserControl x:Class="InventorExport.UI.TelemetryControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/InventorExport.UI;component/MainWindowResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Expander Header="PRIVACY &amp; TELEMETRY"
+              AutomationProperties.AutomationId="ExpertExport_TelemetryExpander"
+              AutomationProperties.Name="Privacy and telemetry"
+              Foreground="{DynamicResource EE.Accent}"
+              Margin="0,8,0,0">
+        <Border Background="{DynamicResource EE.ControlBackground}"
+                BorderBrush="{DynamicResource EE.DisabledBackground}"
+                BorderThickness="1"
+                CornerRadius="{StaticResource EE.InsetCornerRadius}"
+                Padding="{StaticResource EE.InsetPadding}"
+                Margin="{StaticResource EE.InsetMargin}">
+            <StackPanel>
+                <TextBlock Text="Telemetry level"
+                           Foreground="{DynamicResource EE.Foreground}"
+                           FontWeight="SemiBold" />
+                <ComboBox x:Name="TelemetryLevelCombo" ItemsSource="{Binding TelemetryLevelOptions}"
+                          SelectedItem="{Binding SelectedTelemetryLevelOption, Mode=TwoWay}"
+                          DisplayMemberPath="DisplayName"
+                          AutomationProperties.AutomationId="ExpertExport_TelemetryLevelCombo"
+                          AutomationProperties.Name="Telemetry level"
+                          Margin="0,4,0,0"
+                          Padding="6,4" />
+                <TextBlock x:Name="TelemetryDescription" Text="{Binding SelectedTelemetryDescription}"
+                           AutomationProperties.AutomationId="ExpertExport_TelemetryDescription"
+                           Foreground="{DynamicResource EE.MutedForeground}"
+                           Margin="0,8,0,0"
+                           TextWrapping="Wrap" />
+                <TextBlock x:Name="TelemetryDeliveryNotice" Text="Telemetry is OFF by default. Telemetry is OFF by default. Network delivery is not configured. Aggregates remain in memory and are cleared when the add-in closes. No cloud backend, account or unique identifier is used."
+                           AutomationProperties.AutomationId="ExpertExport_TelemetryDeliveryNotice"
+                           Foreground="{DynamicResource EE.Warning}"
+                           Margin="0,8,0,0"
+                           TextWrapping="Wrap" />
+                <TextBlock x:Name="TelemetrySummary" Text="{Binding TelemetrySummary}"
+                           AutomationProperties.AutomationId="ExpertExport_TelemetrySummary"
+                           Foreground="{DynamicResource EE.MutedForeground}"
+                           Margin="0,8,0,0"
+                           TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button x:Name="CopyTelemetrySummaryButton" Content="Copy anonymous summary"
+                            Command="{Binding CopyTelemetrySummaryCommand}"
+                            AutomationProperties.AutomationId="ExpertExport_CopyTelemetrySummaryBtn"
+                            AutomationProperties.Name="Copy anonymous telemetry summary"
+                            Width="{StaticResource EE.SideButtonWidth}"
+                            Height="{StaticResource EE.SideActionButtonHeight}"
+                            Style="{StaticResource SecondaryButtonStyle}" />
+                    <Button x:Name="ClearTelemetryDataButton" Content="Clear in-memory data"
+                            Command="{Binding ClearTelemetryDataCommand}"
+                            AutomationProperties.AutomationId="ExpertExport_ClearTelemetryDataBtn"
+                            AutomationProperties.Name="Clear in-memory telemetry data"
+                            Width="{StaticResource EE.SideButtonWidth}"
+                            Height="{StaticResource EE.SideActionButtonHeight}"
+                            Margin="8,0,0,0"
+                            Style="{StaticResource SecondaryButtonStyle}" />
+                </StackPanel>
+                <TextBlock Text="{Binding TelemetryStatus}"
+                           AutomationProperties.AutomationId="ExpertExport_TelemetryStatus"
+                           Foreground="{DynamicResource EE.MutedForeground}"
+                           Margin="0,6,0,0"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+    </Expander>
+</UserControl>

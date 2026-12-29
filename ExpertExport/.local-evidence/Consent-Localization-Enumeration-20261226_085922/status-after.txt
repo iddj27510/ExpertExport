@@ -1,0 +1,23 @@
+ M documents/planning/Capability-Registry-v1.0.0.json
+ M documents/planning/Capability-Registry-v1.0.0.md
+ M src/Common/UI/ExportScopeViewModel.cs
+ M src/Common/UI/ExportScopeWindow.xaml
+ M src/Common/UI/ExportScopeWindow.xaml.cs
+ M src/Common/UI/Feedback/FeedbackWindow.xaml.cs
+ M src/Common/UI/Localization/Strings.resx
+ M src/Common/UI/Localization/Strings.sr-Latn-RS.resx
+ M src/Common/UI/MainViewModel.PresetsAndSettings.cs
+ M src/Common/UI/UiText.cs
+ M src/Features/Engines/ExportScope/ExportScopePolicy.cs
+ M src/Features/Engines/ExportScope/ExportScopeTraversalPolicy.cs
+ M src/Features/Engines/Feedback/FeedbackPackageService.cs
+ M src/MainAddIn/InventorDocumentCollector.cs
+ M tests/InventorExport.Engines.Tests/CapabilityRegistryTests.cs
+ M tests/InventorExport.Engines.Tests/ExportScopePolicyTests.cs
+ M tests/InventorExport.Engines.Tests/ExportScopeTraversalPolicyTests.cs
+ M tests/InventorExport.Engines.Tests/FeedbackPackageServiceTests.cs
+ M tests/InventorExport.Engines.Tests/SafeFileEnumerationTests.cs
+ M tests/InventorExport.UI.Tests/ExportScopeViewModelTests.cs
+?? src/Features/Engines/ExportScope/ProjectScopePathPolicy.cs
+?? src/Features/Engines/IInventorProjectStatusProvider.cs
+?? tests/InventorExport.Engines.Tests/ProjectScopePathPolicyTests.cs

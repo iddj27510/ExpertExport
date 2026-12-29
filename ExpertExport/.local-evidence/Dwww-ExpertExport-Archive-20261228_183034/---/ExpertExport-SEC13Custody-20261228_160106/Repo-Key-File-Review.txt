@@ -1,0 +1,30 @@
+=== CERTIFICATE EXPIRY ===
+CERT|CN=IDDJ\iddj2|thumb=F3A807CF8BA5446F1EE5A1504CD10D72D9C2566E|expires=2026-12-25T05:38:25.0000000Z|expired=True
+CERT|CN=IDDJ\iddj2|thumb=EDA6F2917EDA3B33E5B5C009CC9FB269820D3723|expires=2026-12-25T04:49:25.0000000Z|expired=True
+CERT|CN=IDDJ\iddj2|thumb=A706415122AB70B36DE528B21EA2877E02C8D37E|expires=2026-12-25T05:37:46.0000000Z|expired=True
+CERT|CN=localhost|thumb=975B94619E004B8F98DED081115EED89CCEB4AB5|expires=2027-01-14T08:26:19.0000000Z|expired=False
+CERT|CN=localhost|thumb=5484A0CE622587D2E2441388B61B6B50725F5985|expires=2026-12-16T21:12:18.0000000Z|expired=True
+=== REPO KEY FILES ===
+FILE=D:\projects\Autodesk\Add-in\ExpertExport\.local-secrets\issuer-key\private-key.pem
+TRACKED=NO
+IGNORED=YES | .git/info/exclude:8:.local-secrets/	"D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-secrets\\issuer-key\\private-key.pem"
+OWNER=BUILTIN\Administrators
+ACCESS=WORKSTATION-A1\iddj2 | FullControl | Allow | inherited=False
+EXISTS=True
+FILE=D:\projects\Autodesk\Add-in\ExpertExport\.local-secrets\license\license.key
+TRACKED=NO
+IGNORED=YES | .git/info/exclude:8:.local-secrets/	"D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-secrets\\license\\license.key"
+OWNER=BUILTIN\Administrators
+ACCESS=WORKSTATION-A1\iddj2 | FullControl | Allow | inherited=False
+EXISTS=True
+FILE=D:\projects\Autodesk\Add-in\ExpertExport\installer\signing\ExpertExport-Signing.pfx
+TRACKED=NO
+IGNORED=YES | .gitignore:50:/installer/signing/*.pfx	"D:\\projects\\Autodesk\\Add-in\\ExpertExport\\installer\\signing\\ExpertExport-Signing.pfx"
+OWNER=BUILTIN\Administrators
+ACCESS=BUILTIN\Administrators | FullControl | Allow | inherited=True
+ACCESS=NT AUTHORITY\SYSTEM | FullControl | Allow | inherited=True
+ACCESS=NT AUTHORITY\Authenticated Users | Modify, Synchronize | Allow | inherited=True
+ACCESS=BUILTIN\Users | ReadAndExecute, Synchronize | Allow | inherited=True
+EXISTS=True
+Backup: NONE | read-only
+Next: send only clipboard content to AI

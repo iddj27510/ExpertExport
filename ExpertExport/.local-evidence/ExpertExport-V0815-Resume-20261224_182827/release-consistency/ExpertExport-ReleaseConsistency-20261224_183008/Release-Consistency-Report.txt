@@ -1,0 +1,43 @@
+EXPERT EXPORT - RELEASE CONSISTENCY VERIFIER
+TIMESTAMP_LOCAL=2026-12-24T18:30:08+01:00
+REPOSITORY=D:\projects\Autodesk\Add-in\ExpertExport
+VERSION_CONSISTENCY=PASS | 0.8.15
+GIT_HEAD_FORMAT=PASS | 744320a7b1dd2d5ce061223d73fa40105d46008b
+WORKTREE_STATE=PASS | DIRTY_ALLOWED
+TAG_PRESENT=PENDING | v0.8.15 will be created after pre-release gates pass.
+CURRENT_CONTAINS_0_8_15=PASS | 0.8.15
+CURRENT_CONTAINS_v0_8_15=PASS | v0.8.15
+CURRENT_CONTAINS_https_github_com_iddj27510_Expert_Export_releases_tag_v0_8_15=PASS | https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15
+CURRENT_CONTAINS_ExpertExport_Release_0_8_15_zip=PASS | ExpertExport-Release-0.8.15.zip
+CURRENT_CONTAINS_ExpertExport_Setup_0_8_15_exe=PASS | ExpertExport-Setup-0.8.15.exe
+CURRENT_CONTAINS_ExpertExport_Setup_0_8_15_msi=PASS | ExpertExport-Setup-0.8.15.msi
+CURRENT_CONTAINS_Security_Audit=PASS | Security-Audit
+CURRENT_DOCUMENTS_HEAD=PASS | head=744320a7b1dd2d5ce061223d73fa40105d46008b documented=2d2766a55aded9f113857fa27e5d63416dbc6684,17ba1af7b0d359fcafb2161eacea70cebb7f4d4c,63b42334462eb705ec2d13d5a7cf56b43dd33bb7,138c12b3aec004e17bee1fa867224fa71c9597cf,af83fad8ab8839f84bd8ad482476066aae1ec9aa,63b65ec73f88b06d69f92c76d827a345a53bff88,17ba1af7b0d359fcafb2161eacea70cebb7f4d4c,63b42334462eb705ec2d13d5a7cf56b43dd33bb7
+INDEX_CONTAINS_RELEASE_URL=PASS | https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.15
+INDEX_LINKS_SECURITY_AUDIT=PASS | releases/v0.8.15/Security-Audit-20261224.md
+ASSET_ExpertExport-Release-0.8.15.zip=PASS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release\ExpertExport-Release-0.8.15.zip
+ASSET_ExpertExport-Setup-0.8.15.exe=PASS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release\ExpertExport-Setup-0.8.15.exe
+ASSET_ExpertExport-Setup-0.8.15.msi=PASS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release\ExpertExport-Setup-0.8.15.msi
+ASSET_SHA256SUMS.txt=PASS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release\SHA256SUMS.txt
+SHA256_ExpertExport-Release-0.8.15.zip=PASS | actual=AA43EA6428D4B63F585363EA165B0303778FE1DF8645164D28F285554E98E96D documented_in_Release-Info=True
+SHA256_ExpertExport-Setup-0.8.15.exe=PASS | actual=EA331360B4E01934C31FA3000C4A83B0FE25559D3219A4F4CCECC90941504EC4 documented_in_Release-Info=True
+SHA256_ExpertExport-Setup-0.8.15.msi=PASS | actual=639FBDC2880FEC1D4A5D8F34FFE3434D306A76C9CFD1088D19A3F8644DEECFA4 documented_in_Release-Info=True
+SHA256SUMS_ExpertExport-Release-0.8.15.zip=PASS | expected=AA43EA6428D4B63F585363EA165B0303778FE1DF8645164D28F285554E98E96D actual=AA43EA6428D4B63F585363EA165B0303778FE1DF8645164D28F285554E98E96D
+SHA256SUMS_ExpertExport-Setup-0.8.15.exe=PASS | expected=EA331360B4E01934C31FA3000C4A83B0FE25559D3219A4F4CCECC90941504EC4 actual=EA331360B4E01934C31FA3000C4A83B0FE25559D3219A4F4CCECC90941504EC4
+SHA256SUMS_ExpertExport-Setup-0.8.15.msi=PASS | expected=639FBDC2880FEC1D4A5D8F34FFE3434D306A76C9CFD1088D19A3F8644DEECFA4 actual=639FBDC2880FEC1D4A5D8F34FFE3434D306A76C9CFD1088D19A3F8644DEECFA4
+SIGNING_DOC_DEVELOPMENT_SELF_SIGNED=PASS | documents/operations/Code-Signing.txt
+SIGNING_DOC_PRODUCTION_GATE_OPEN=PASS | production signing remains open
+SIGNATURE=ExpertExport-Setup-0.8.15.exe | STATUS=UnknownError | SUBJECT=CN=Expert Export Development (Self-Signed)
+SIGNATURE=ExpertExport-Setup-0.8.15.msi | STATUS=UnknownError | SUBJECT=CN=Expert Export Development (Self-Signed)
+SIGNING_STATE=DEVELOPMENT_SELF_SIGNED
+SIGNING_STATE_MATCHES_DOC=PASS | DEVELOPMENT_SELF_SIGNED
+PRODUCTION_SIGNING=OPEN
+SECURITY_AUDIT_PASS_LOCAL=PASS | documents/releases/v0.8.15/Security-Audit-20261224.md
+VIRUSTOTAL_GATE_OPEN=PASS | VirusTotal remains open without valid API evidence.
+SMARTSCREEN_GATE_OPEN=PASS | SmartScreen remains open without clean-Windows evidence.
+INVENTOR_2022_2026_NOT_RUN=PASS | NOT RUN
+WINDOWS_10_NOT_RUN=PASS | NOT RUN
+APPRENTICE_NOT_RUN=PASS | NOT RUN
+RESULT=PASS
+REPORT=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\ExpertExport-V0815-Resume-20261224_182827\release-consistency\ExpertExport-ReleaseConsistency-20261224_183008\Release-Consistency-Report.txt
+UTC=2026-12-24T17:30:09.4093509Z

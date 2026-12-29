@@ -1,0 +1,15 @@
+EXPERT EXPORT v0.3.1 - UNSIGNED RELEASE NOTICE
+
+This package is not digitally signed with a trusted Authenticode certificate.
+
+Windows SmartScreen or User Account Control may display "Unknown publisher" or a similar warning. This is expected for an unsigned package.
+
+For safety:
+- Download Expert Export only from the official Autodesk Marketplace listing or the publisher's official distribution channel.
+- Verify the published SHA256 hash before installation.
+- Do not disable SmartScreen or Windows security features.
+- Scan the downloaded file with Microsoft Defender or another trusted security product.
+
+Official support: iddjiddj1@gmail.com
+
+The publisher intends to provide a trusted signed build when code signing becomes available.

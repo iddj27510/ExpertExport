@@ -1,0 +1,53 @@
+EXPERT EXPORT - MSI LIFECYCLE TEST
+Timestamp: 2026-12-23T22:44:59.1459960+01:00
+PASS: MSI_HASH_MATCH 2ADA2CCB36760F2D103BE033F43BD02F1DA1AD957D74F266955D097B3235B638
+PASS: MSI_SIGNER_PRESENT CN=Expert Export Development (Self-Signed)
+PASS: MSI_DEV_CERTIFICATE 67DCDE1885A7EB64420A49D63ACABF3A342C9007
+REPO_EVIDENCE_ROOT=D:\projects\Autodesk\Add-in\ExpertExport\artifacts\msi-test\e93ccf5745224f95b0c684be68ee44c5\lifecycle-20261223_224500
+EVIDENCE_ROOT=D:\www\ExpertExport-Group5Tests-20261223_224404
+METADATA=D:\projects\Autodesk\Add-in\ExpertExport\artifacts\msi-test\e93ccf5745224f95b0c684be68ee44c5\metadata.json
+MSI=D:\projects\Autodesk\Add-in\ExpertExport\artifacts\msi-test\e93ccf5745224f95b0c684be68ee44c5\ExpertExport-Setup-0.8.13-MsiTest.msi
+PRODUCT_CODE={1436E265-63D9-401B-B819-D82E99E2FA26}
+UPGRADE_CODE={C9F73A40-9188-40AB-96D0-1E1436C509AF}
+INSTALL_ROOT=C:\ProgramData\ExpertExport-MsiTest-e93ccf5745224f95b0c684be68ee44c5
+REGISTRY_KEY=HKLM\Software\ExpertExport\MSI-Test\e93ccf5745224f95b0c684be68ee44c5
+MSI_SHA256=2ADA2CCB36760F2D103BE033F43BD02F1DA1AD957D74F266955D097B3235B638
+INSTALL_EXIT=0
+PASS: FRESH_INSTALL exit=0
+PASS: INSTALL_ROOT_CREATED 
+PASS: FRESH_INSTALL_PAYLOAD_2022 folder=True marker=True dll=True hash=True
+PASS: FRESH_INSTALL_PAYLOAD_2023 folder=True marker=True dll=True hash=True
+PASS: FRESH_INSTALL_PAYLOAD_2024 folder=True marker=True dll=True hash=True
+PASS: FRESH_INSTALL_PAYLOAD_2025 folder=True marker=True dll=True hash=True
+PASS: FRESH_INSTALL_PAYLOAD_2026 folder=True marker=True dll=True hash=True
+PASS: FRESH_INSTALL_PAYLOAD_2027 folder=True marker=True dll=True hash=True
+PASS: FRESH_INSTALL_REGISTRY exists=True expected=True view=Registry64
+PASS: PRODUCT_REGISTRATION found=True expected=True
+REPAIR_EXIT=0
+PASS: REPAIR exit=0
+PASS: REPAIR_PAYLOAD_2022 folder=True marker=True dll=True hash=True
+PASS: REPAIR_PAYLOAD_2023 folder=True marker=True dll=True hash=True
+PASS: REPAIR_PAYLOAD_2024 folder=True marker=True dll=True hash=True
+PASS: REPAIR_PAYLOAD_2025 folder=True marker=True dll=True hash=True
+PASS: REPAIR_PAYLOAD_2026 folder=True marker=True dll=True hash=True
+PASS: REPAIR_PAYLOAD_2027 folder=True marker=True dll=True hash=True
+PASS: REPAIR_REGISTRY exists=True expected=True view=Registry64
+REINSTALL_EXIT=0
+PASS: SAME_VERSION_REINSTALL exit=0
+PASS: REINSTALL_PAYLOAD_2022 folder=True marker=True dll=True hash=True
+PASS: REINSTALL_PAYLOAD_2023 folder=True marker=True dll=True hash=True
+PASS: REINSTALL_PAYLOAD_2024 folder=True marker=True dll=True hash=True
+PASS: REINSTALL_PAYLOAD_2025 folder=True marker=True dll=True hash=True
+PASS: REINSTALL_PAYLOAD_2026 folder=True marker=True dll=True hash=True
+PASS: REINSTALL_PAYLOAD_2027 folder=True marker=True dll=True hash=True
+PASS: REINSTALL_REGISTRY exists=True expected=True view=Registry64
+UNINSTALL_EXIT=0
+PASS: UNINSTALL exit=0
+PASS: UNINSTALL_DIRECTORY_CLEAN 
+PASS: UNINSTALL_REGISTRY exists=False expected=False view=Registry64
+PASS: PRODUCT_REGISTRATION found=False expected=False
+PASS: NO_TEST_ROOT_RESIDUALS 
+PASS: PRODUCTION_DEPLOYMENT_UNCHANGED before=C990C3B3553C31D483AED2CE9E90839F1FB94FC1B9FD815552B38EC2E395172D after=C990C3B3553C31D483AED2CE9E90839F1FB94FC1B9FD815552B38EC2E395172D
+RESULT=PASS
+SUMMARY=D:\www\ExpertExport-Group5Tests-20261223_224404\Summary.json
+PASS: REPO_EVIDENCE_COPY D:\projects\Autodesk\Add-in\ExpertExport\artifacts\msi-test\e93ccf5745224f95b0c684be68ee44c5\lifecycle-20261223_224500

@@ -1,0 +1,9 @@
+Access to the path 'C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027\Autodesk.Inventor.Interop.dll' is 
+denied.
+At D:\projects\Autodesk\Add-in\ExpertExport\scripts\verification\inventor_2027_project_scope_acceptance.ps1:985 char:45
++ ... f ($null -ne $script:runtimeFailure) { throw $script:runtimeFailure }
++                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], UnauthorizedAccessException
+    + FullyQualifiedErrorId : Access to the path 'C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027\Autodes 
+   k.Inventor.Interop.dll' is denied.
+ 

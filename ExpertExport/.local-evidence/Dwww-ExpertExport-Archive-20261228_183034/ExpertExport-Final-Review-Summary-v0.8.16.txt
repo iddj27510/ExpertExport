@@ -1,0 +1,51 @@
+EXPERTEXPORT v0.8.16 — FINAL PUBLISHER / LEGAL / MEDIA REVIEW
+Review date: 2026-12-29
+Source HEAD: bcc24b4dbb12cd35356d93a76a664740bd3ad946
+Inner SHA256: 6AC40C964D6A4A4C2DE9DDB055BACC008BCAF8861B0C248B413FEA32DA2AF3FD
+Outer SHA256: 9DEEC74A54B48C34CBE7D2EBD998EF3DBF9DEBD969C1FE31D28D8C14D82AD2DC
+
+RESULT
+PUBLISHER_REVIEW=CONDITIONAL
+LEGAL_REVIEW=BLOCKED
+MEDIA_REVIEW=BLOCKED
+TECHNICAL_REVIEW=OPEN_GATES
+FINAL_REVIEW=FAIL_OPEN_GATES
+MARKETPLACE_SUBMISSION=NOT_APPROVED
+PRODUCTION_READINESS=FAIL
+
+PASS
+- Inventor 2027 runtime smoke PASS
+- Add-in load, Free edition, project scope select/preview/cancel PASS
+- Responsiveness and plugin rollback PASS
+- Registry-free add-in mechanism PASS
+- AppBundle structure and hashes PASS
+- Unsigned status explicitly disclosed
+
+BLOCKED / OPEN
+- EULA and Privacy Policy are DRAFT; legal approval/effective date not recorded
+- Actual legal documents were not available for line-by-line review
+- Marketplace icon, screenshots and optional video not provided
+- Listing draft contains mojibake and outdated installer/Apprentice claims
+- Quick-start/help page not verified in bundle
+- Third-party notices not verified in bundle
+- Real Autodesk AppBundle installer not tested; runtime harness manually deployed
+- Windows 10 support ambiguous; Marketplace requires all Inventor-supported Windows versions
+- Publisher legal identity, payment/tax setup and support channel not verified
+- Unsigned final Autodesk acceptance remains pending
+
+MANDATORY CORRECTIONS
+1. Provide actual EULA, Privacy Policy, listing, media checklist, help page and media assets
+2. Revise listing to Inventor 2027 AppBundle scope; remove unsupported runtime/signing/VirusTotal claims
+3. Add third-party notices and verify licence compatibility
+4. Test real AppBundle install → launch → export → uninstall on clean Windows 11 / Inventor 2027
+5. Resolve Windows 10 support with test or written Autodesk confirmation
+6. Obtain legal approval/effective date and publisher/payment/support sign-off
+7. Obtain new explicit approval before Marketplace submission
+
+COMMIT=NONE
+PUSH=NONE
+TAG=NONE
+RELEASE=NONE
+INSTALLER=NONE
+DEPLOY=NONE
+MARKETPLACE_PUBLICATION=NONE

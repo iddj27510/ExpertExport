@@ -1,0 +1,27 @@
+EXPERT EXPORT v0.8.13 - PUBLISHED PRERELEASE
+
+- Source version: 0.8.13 release line; Phase 1 branch changes are unreleased.
+- Release state: PUBLISHED PRERELEASE; commit, push, annotated tag, GitHub release and remote asset hashes PASS.
+- Release commit: 3b7d80d69a0629c2a5e4a780744a90ce70ab6ec5.
+- Release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.13
+- Task #48: COMMITTED_BUILD_TEST_PASS_RUNTIME_PENDING.
+- Task #49: COMMITTED_BUILD_TEST_PASS_RUNTIME_PENDING; Windows V1 gate PASS, Engine 798/798, UI 123/123, Performance gate PASS 1/1, UIAutomation gate PASS 5/5, Installer contract PASS, Installer Smoke PASS, isolated MSI lifecycle PASS, Cobertura baseline recorded, Inventor/CLI runtime PENDING_PRO_LICENSE.
+- Task #50: PASS_WITH_DOCUMENTED_PLATFORM_LIMIT; approved incremental overhead 49.537 ms PASS.
+- Task #51 local diagnostic logging: PASS.
+- Task #52 local crash/error reporting: COMPLETE, Inventor 2027 runtime PASS.
+- Task #53 optional telemetry: ENGINEERING AND INVENTOR 2027 RUNTIME PASS.
+- Telemetry network delivery: DISABLED.
+- Task #53 remaining gates: legal Level 1 approval, approved $0 anonymous receiver/transport, receiver retention/DPA/transfer approval.
+- FREE: 0 USD, unlimited exports, offline, no account or activation.
+- Pro: 45 USD one-time, offline machine-bound ECDSA entitlement for the persistent queue, CLI submit/status/cancel and ZIP delivery.
+- No subscription. Watch Folder, scheduling, advanced rules, automation profiles, Vault and priority support are Later capabilities.
+- Inventor 2027 on Windows 11: runtime-verified for the immutable v0.8.13 release line only.
+- Phase 1 source, including Tasks 48 and 49: RUNTIME=PENDING.
+- Inventor 2022-2026: build targets only, not runtime-verified.
+- Production signing, Windows 10 and Apprentice installed branch: NOT CLAIMED.
+- Installer Smoke evidence: D:\www\ExpertExport-Group5Tests-20261223_223246\installer_smoke.log.
+- MSI lifecycle evidence: D:\www\---\ExpertExport-Group5Tests-20261223_224404\msi_lifecycle.log.
+- Next action: install a valid machine-bound Pro licence, then rerun Phase 16.
+- Commit Task 49 only with relevant Task 49 files and documented Windows build/test evidence.
+Updated: 2026-12-23
+Canonical status: documents/CURRENT.md

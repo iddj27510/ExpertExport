@@ -1,0 +1,30 @@
+{
+  "result": "FAIL",
+  "repository": "D:\\projects\\Autodesk\\Add-in\\ExpertExport",
+  "deliveryRoot": "D:\\www\\ExpertExport-Section12-20261224_095019",
+  "runRoot": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-Section12-20261224_095019",
+  "backupRoot": "D:\\www\\ExpertExport-Section12-20261224_095019\\backup",
+  "patchPath": "D:\\www\\ExpertExport-Section12-20261224_095019\\Section12.patch",
+  "branchCreated": true,
+  "smokeEvidence": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-Section12-20261224_095019\\ExpertExport-ApprenticeAssistantUiSmoke-20261224_095019",
+  "gates": "UI_TESTS=FAIL; DOCUMENTATION_VERIFIER=PASS; RELEASE_CONSISTENCY=PASS; APPRENTICE_V1_BOUNDARY=PASS",
+  "steps": [
+    "ENVIRONMENT=PASS | Windows=Microsoft Windows NT 10.0.26300.0; PowerShell=7.6.11",
+    "GIT_HEAD=PASS | d3166a1a7aa0ecc697c4ec6e06edd640bdaa83d2",
+    "RELEVANT_FILES_CLEAN=PASS | No pre-existing changes in allowlisted files.",
+    "GIT_BRANCH=PASS | created=phase1/apprentice-ui-smoke-20261224_095019; preserved_dirty_files=2",
+    "BACKUP=PASS | D:\\www\\ExpertExport-Section12-20261224_095019\\backup",
+    "PATCH_APPLY=PASS | D:\\www\\ExpertExport-Section12-20261224_095019\\Section12.patch",
+    "UI_SMOKE=FAIL | exit=1; evidence=D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-Section12-20261224_095019\\ExpertExport-ApprenticeAssistantUiSmoke-20261224_095019",
+    "UI_TESTS=FAIL | exit=1; results=D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-Section12-20261224_095019\\ui-tests",
+    "DOCUMENTATION_VERIFIER=PASS | exit=0",
+    "RELEASE_CONSISTENCY=PASS | exit=0; evidence=D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-Section12-20261224_095019\\release-consistency",
+    "APPRENTICE_V1_BOUNDARY=PASS | exit=0; evidence=D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-Section12-20261224_095019\\apprentice-boundary",
+    "DOC_UPDATE=PASS | Engineering and runtime status documents updated with exact results."
+  ],
+  "commit": "NOT_PERFORMED",
+  "push": "NOT_PERFORMED",
+  "tag": "NOT_PERFORMED",
+  "release": "NOT_PERFORMED",
+  "marketplace": "NOT_PERFORMED"
+}

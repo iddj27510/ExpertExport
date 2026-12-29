@@ -1,0 +1,24 @@
+EXPERTEXPORT D:\www DELETE READINESS
+UTC=2026-12-28T17:32:01.5288522Z
+EXPERTEXPORT_ARCHIVE=PASS
+EXTRAS_ARCHIVED=PASS
+NON_EXPERTEXPORT_ITEMS_ARCHIVED=4
+DELETE_D_WWW=READY_AFTER_EXTERNAL_BACKUP
+
+=== EXTRAS ===
+Extras\Create-OuterSubmissionZip.ps1 | SRC_FILES=1 | DST_FILES=1
+Extras\---\D3_20261228_153733.ps1 | SRC_FILES=1 | DST_FILES=1
+Extras\plan | SRC_FILES=8 | DST_FILES=8
+
+=== PLAN TOP LEVEL ===
+ExpertExport-Consolidated-Master-Document-v1.95_20261228_135148.txt | DIR=False | LEN=332085 | 12/28/2026 14:52:32
+Inventor_Vault_master_i_strategija_dodatka.pdf | DIR=False | LEN=74849 | 12/28/2026 18:24:56
+Inventor_Vault_master_i_strategija_dodatka.xlsx | DIR=False | LEN=328992 | 12/28/2026 18:24:57
+inventor_vault_master_znanje_2022plus.xlsx | DIR=False | LEN=3737351 | 12/28/2026 18:27:16
+Predlog_i_strategija_Inventor_dodatka.pdf | DIR=False | LEN=60120 | 12/28/2026 18:17:41
+Predlog_i_strategija_Inventor_dodatka.xlsx | DIR=False | LEN=22733 | 12/28/2026 18:17:45
+Pregled_master_znanja_2022plus.pdf | DIR=False | LEN=50305 | 12/28/2026 18:07:24
+Pregled_master_znanja_2022plus.xlsx | DIR=False | LEN=16728 | 12/28/2026 18:07:13
+
+Original D:\www files were not deleted.
+Create an external backup before deleting D:\www.

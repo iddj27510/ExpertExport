@@ -1,0 +1,55 @@
+REPO=D:\projects\Autodesk\Add-in\ExpertExport
+WORK=D:\www\ExpertExport-V08x-Regression-20261217-005521-774
+SOURCE_HEAD=954cac145a194a01f59ecc88276ea2eb2f9c5e2a
+V080_TAG_COMMIT=954cac145a194a01f59ecc88276ea2eb2f9c5e2a
+V080_TAG_PRESENT=PASS
+SOURCE_AT_V080_TAG=PASS
+SOURCE_CLEAN=PASS
+DEPLOYED_FILES_PRESENT=PASS
+DEPLOYED_MAINADDIN_SHA256=121347F75D3E26B17F4B907EA9E119BB7633BF3872D9C368CD2CF3D9E916D8AA
+DEPLOYED_VERSION=0.8.0.0
+DEPLOYED_V080_HASH=PASS
+DEPLOYED_VERSION_080=PASS
+INSTALLED_V080_ENTRY=PASS | Expert Export 0.8.0|0.8.0.0|{7965F405-F677-438C-AA91-B002A470E4CA}
+VERSION_CONSISTENCY=PASS | 0.8.0
+[1/7] Unit tests
+UNIT_TESTS=PASS | passed=443 failed=0 exit=0
+[2/7] Inventor and automation doctor
+INVENTOR_PID=31836
+DOCTOR_READY=PASS
+[3/7] DXF positive control
+DXF_POSITIVE_SUCCEEDED=PASS | id=bae3b15e315744ac87e463447272a8ca status=Succeeded error=
+DXF_POSITIVE_VERIFIED=PASS | Geometric sanity PASS
+DXF_POSITIVE_FILE=PASS | D:\www\ExpertExport-V08x-Regression-20261217-005521-774\Positive\v0.8.dxf|263513
+[4/7] DXF idempotency
+DXF_IDEMPOTENT_SAME_JOB=PASS | first=bae3b15e315744ac87e463447272a8ca second=bae3b15e315744ac87e463447272a8ca
+[5/7] DXF empty-fixture control
+DXF_EMPTY_ERROR_CODE=PASS | E_DXF_NO_GEOMETRY: The sheet-metal part contains no body geometry. Open the source in Inventor and verify that its model is present before exporting DXF.
+DXF_EMPTY_NO_FILE=PASS | files=0
+[6/7] STEP positive control
+STEP_POSITIVE_SUCCEEDED=FAIL | id=6bd7850d08d5453b9e91d9336acd0a7b status=Failed error=E_VERIFY_STEP: STEP geometry verification failed: STEP contains conflicting length-unit declarations.
+STEP_POSITIVE_FILE=FAIL
+APPRENTICE_PREFLIGHT_LOGGED=PASS | lines=2
+LOG=17.12.2026 0:55:51 +01:00 | DXF APPRENTICE PREFLIGHT | status=NOT_INSTALLED | probe=NOT_REQUESTED | features=UNKNOWN | surface_bodies=UNKNOWN
+LOG=17.12.2026 0:56:30 +01:00 | DXF APPRENTICE PREFLIGHT | status=NOT_INSTALLED | probe=NOT_REQUESTED | features=UNKNOWN | surface_bodies=UNKNOWN
+[7/7] Apprentice/Sys/About/support harness
+HARNESS_EXIT=PASS | exit=0
+HARNESS=APPRENTICE_STATUS=NOT_INSTALLED
+HARNESS=APPRENTICE_POSITIVE_PROBE=NOT_REQUESTED
+HARNESS=APPRENTICE_POSITIVE_FEATURES=UNKNOWN
+HARNESS=APPRENTICE_POSITIVE_BODIES=UNKNOWN
+HARNESS=APPRENTICE_NEGATIVE_PROBE=NOT_REQUESTED
+HARNESS=APPRENTICE_NEGATIVE_FEATURES=UNKNOWN
+HARNESS=APPRENTICE_NEGATIVE_BODIES=UNKNOWN
+HARNESS=APPRENTICE_STATUS_VALID=PASS | NOT_INSTALLED
+HARNESS=SYS_APPRENTICE_SECTION=PASS | section
+HARNESS=SYS_APPRENTICE_STATUS=PASS | NOT_INSTALLED
+HARNESS=SYS_APPRENTICE_GUIDANCE=PASS | guidance
+HARNESS=SUPPORT_APPRENTICE_STATUS=PASS | ApprenticeServer=NOT_INSTALLED | ApprenticeServerProgId=Inventor.ApprenticeServerAddIn | ApprenticeServerVersion=UNKNOWN | ApprenticeServerProbe=NOT_REQUESTED | ApprenticeServerFeatureCount=UNKNOWN | ApprenticeServerSurfaceBodyCount=UNKNOWN | ApprenticeServerError=UNKNOWN | ApprenticeServerRole=Optional read-only diagnostics; full Inventor remains required for unfold and DXF export. | ApprenticeServerInstall=Autodesk Access or Inventor installation media > Modify/Install Components > enable Inventor API/Apprentice Server if offered. Component wording varies by Inventor version and licence. | ApprenticeServerPrivacy=Read-only local COM inspection; no document content is uploaded.
+HARNESS=GUIDANCE_DIAGRAM_TEXT=PASS | guidance
+HARNESS=ABOUT_APPRENTICE_TEXT=PASS | Not installed - optional. Open Sys for installation guidance.
+HARNESS=ABOUT_APPRENTICE=Not installed - optional. Open Sys for installation guidance.
+HARNESS=HARNESS_RESULT=PASS
+HARNESS_RESULT=PASS
+RESULT=FAIL
+REPORT=D:\www\ExpertExport-V08x-Regression-20261217-005521-774.txt

@@ -1,0 +1,44 @@
+EXPERT EXPORT v0.3.1 - PHASE 6 FINAL
+Timestamp: 2026-12-14T08:29:28.1655802+01:00
+Base HEAD: d622cd32d1ef234b1ebeeabd8805eed7c8c04b5d
+Status: COMPLETE — PASS
+
+BUILD
+- Unit tests: 74/74 PASS.
+- Net48 Engines build: PASS (0 warnings, 0 errors).
+- Net10.0-windows publish: PASS.
+- Inventor 2027 deploy: PASS; source/target AddIn SHA256 identical.
+
+FINAL SHA256
+- InventorExport.AddIn.dll: AF81ABB986215AE6B1D8293743E71E6BCE8119A5595756ED84F2BEB0CB7AF065
+- InventorExport.Core.dll: DA9CB68C10190F5A650ACAB20875A2EC8BD1E159424DAC1F32800DEC52DFC40F
+- InventorExport.UI.dll: 5F966FDEAEF0F576D431AF90C1B67475F62070159F600A5F0CA90EF90A56237D
+- InventorExport.Engines.dll: 0C17758DB2AF093DA399548C29CC0193D3C1851BE46DDA977E22D6907B5508E2
+- InventorExport.AddIn.deps.json: 2242D89E3FFEFF2713800104FB31D090EAE88832BA020B8BBADABE11FC2CA849
+
+RUNTIME
+- SYSTEM_UI_LANGUAGE=en-US; AUTOMATIC_LANGUAGE_CODE=en.
+- NO_LANGUAGE_SELECTOR=PASS.
+- NO_LANGUAGE_SETTING=PASS.
+- INVENTOR_13_LANGUAGES=PASS.
+- AUTOMATIC_LANGUAGE_WIRING=PASS.
+- ONBOARDING_WINDOW=PASS.
+- ONBOARDING_PERSISTENCE=PASS.
+- SCREEN_READER_NAMES=PASS.
+- REFRESH_COMMAND=PASS.
+- KEYBOARD_BINDINGS_SOURCE=PASS (F5, Ctrl+A, Ctrl+E, F6, Escape).
+- HIGH_CONTRAST=PASS.
+- DPI_LAYOUT_ROUNDING=PASS.
+- DPI_MANIFEST=PASS (PerMonitorV2, PerMonitor, longPathAware).
+- RESULT=PASS.
+
+LANGUAGE POLICY
+- Language is automatic only, derived from Windows UI culture.
+- No user-facing selector and no persisted Language setting.
+- Supported Inventor language-pack codes: en, pt-BR, cs, fr, de, it, ja, ko, pl, ru, zh-CN, es, zh-TW.
+- English is the source/fallback language until translated resource sets are supplied.
+
+EVIDENCE
+- documents/releases/v0.3.1/Phase6-Runtime-20261214-084057.txt
+- documents/testing/Runtime-Test-Status.txt
+- documents/operations/Release-Readiness-Plan-v0.3.1.md

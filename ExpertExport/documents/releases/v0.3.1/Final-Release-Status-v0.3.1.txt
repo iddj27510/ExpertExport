@@ -1,0 +1,31 @@
+EXPERT EXPORT - v0.3.1 RELEASE STATUS
+Updated: 2026-12-14
+Status: RELEASE CANDIDATE - UNSIGNED - PHASE 7 PACKAGE READY
+
+PASS
+- Version 0.3.1 across all projects and installers.
+- Unit tests: 74/74 PASS.
+- Publish net48, net8.0-windows and net10.0-windows: PASS, 0 warnings.
+- Fresh EXE build: PASS.
+- Fresh MSI build: PASS.
+- EXE/MSI/publish/CleanVM hash verification: PASS.
+- Inventor 2027 Phase 6 runtime: PASS for recorded tests.
+- Privacy Policy factual/technical review: PASS 19/19.
+- Fresh v0.3.1 local Inventor 2027 EXE/MSI lifecycle: PASS; original state restored.
+- Full Inventor 2027 runtime/telemetry suite at cbd252b4: PASS; original state restored.
+- Marketplace icon, four real UI screenshots and quick-start/help: PREPARED EXTERNALLY.
+
+PACKAGE HASHES
+- EXE SHA256: AF3F2C14E677C243DAF3968E4B7391D9C83FB846C1C8DC27ED9AEFCBE76D83CD
+- MSI SHA256: 9241EA5F51377981F94B26FDB4339FFC2C2A6A6CE17EE36ED670B11BE08C062D
+- AddIn SHA256: AF81ABB986215AE6B1D8293743E71E6BCE8119A5595756ED84F2BEB0CB7AF065
+
+PENDING / BLOCKED
+- Inventor 2022-2026 and Windows 10 clean-VM runtime.
+- Fresh v0.3.1 clean-VM installer lifecycle.
+- Autodesk confirmation that unsigned EXE/MSI packages are accepted.
+- Trusted signing only if financially possible; no certificate purchase is authorized.
+- Final EULA/Privacy Policy legal review, effective date and licence model.
+- Tag and publish approval.
+
+Do not tag or publish until the required approval and evidence gates are complete.

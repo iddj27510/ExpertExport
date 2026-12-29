@@ -1,0 +1,4 @@
+RELEASE_URL=https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.12
+PRERELEASE=True
+REMOTE_ASSET_HASHES=PASS
+RESULT=PASS

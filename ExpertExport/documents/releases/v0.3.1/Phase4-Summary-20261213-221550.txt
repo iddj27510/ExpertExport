@@ -1,0 +1,36 @@
+EXPERT EXPORT v0.3.1 - PHASE 4 SUMMARY
+Timestamp: 2026-12-13T22:15:50.1105468+01:00
+Base HEAD: 529bbf3782c07378ccb6ddd09d3a0beb587f0487
+Final assembly: InventorExport.AddIn.dll 0.3.1.0
+Final assembly SHA256: 5108F111F8E685C037248CD8AAFBF4D243FE3FE13C6EF2B43B987ACFC8D49780
+
+SOURCE INTEGRITY: PASS | SHA256 unchanged before/after workflow
+WORKFLOW: PASS | 24 exported | 24 verified | 0 skipped | 0 failed
+READ-ONLY VERIFY: PASS | DXF hash and LastWriteTimeUtc unchanged
+UNIT TESTS: PASS | 66/66
+VERIFY NEGATIVE CASES: PASS | valid, corrupt, missing, empty
+
+INDEPENDENT DXF READER: ezdxf 1.4.5
+DXF VERSION: AC1032
+UNITS: INSUNITS=4 (mm), MEASUREMENT=1 (metric)
+ENTITIES: 86 per DXF
+LAYERS: 0, IV_ARC_CENTERS, IV_BEND, IV_TANGENT
+COLORS: BYLAYER; used layers color 7
+LINETYPES: BYLAYER; used layers Continuous
+ORIENTATION: PASS | all geometry in XY plane | extents consistent across 24 files
+CLOSED PROFILES: PASS | layer 0 closed_components=1 | open_components=0
+CONSTRUCTION LAYERS: IV_BEND open=4 | IV_TANGENT open=8 (expected construction geometry)
+
+BUG FOUND AND FIXED:
+- ExportFileVerifier did not count the last ENTITIES record before ENDSEC.
+- Added regression tests for valid single-entity, corrupt, missing and empty DXF.
+- Automation verify harness now reports the same 86 entities as ezdxf.
+
+EVIDENCE FILES:
+Phase4-Verify-20261213-221231.txt
+Phase4-Verify-20261213-221231.json
+Phase4-Build-Deploy-20261213-221148.txt
+Phase4-Dxf-Audit-20261213-221426.json
+Phase4-Dxf-Audit-20261213-221426.txt
+Phase4-ClosedProfiles-20261213-221453.json
+Phase4-ClosedProfiles-20261213-221453.txt

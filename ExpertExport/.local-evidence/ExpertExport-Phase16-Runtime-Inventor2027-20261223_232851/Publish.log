@@ -1,0 +1,6 @@
+  InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net10.0-windows\InventorExport.Core.dll
+  InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\netstandard2.1\InventorExport.Core.dll
+  InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\netstandard2.1\InventorExport.Engines.dll
+  InventorExport.UI -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\UI\bin\Release\net10.0-windows\InventorExport.UI.dll
+  InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\bin\Release\net10.0-windows\InventorExport.MainAddIn.dll
+  InventorExport.MainAddIn -> D:\www\ExpertExport-Phase16-Publish-Inventor2027-20261223_232851\

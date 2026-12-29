@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About" xml:space="preserve"><value>O programu</value></data>
+  <data name="Copy Info" xml:space="preserve"><value>Kopiraj informacije</value></data>
+  <data name="Sys" xml:space="preserve"><value>Sistem</value></data>
+  <data name="Close" xml:space="preserve"><value>Zatvori</value></data>
+  <data name="System information" xml:space="preserve"><value>Informacije o sistemu</value></data>
+  <data name="Copy Report" xml:space="preserve"><value>Kopiraj izveštaj</value></data>
+  <data name="Copy Colors" xml:space="preserve"><value>Kopiraj boje</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Osveži</value></data>
+  <data name="Back" xml:space="preserve"><value>Nazad</value></data>
+  <data name="Publisher" xml:space="preserve"><value>Izdavač</value></data>
+  <data name="Copyright" xml:space="preserve"><value>Autorska prava</value></data>
+  <data name="Host application" xml:space="preserve"><value>Host aplikacija</value></data>
+  <data name="License" xml:space="preserve"><value>Licenca</value></data>
+  <data name="Website" xml:space="preserve"><value>Veb-sajt</value></data>
+  <data name="Support" xml:space="preserve"><value>Podrška</value></data>
+  <data name="Support page" xml:space="preserve"><value>Stranica podrške</value></data>
+
+  <data name="Expert Export - Crash / Error Report" xml:space="preserve"><value>Expert Export - Izveštaj o grešci</value></data>
+  <data name="Crash / Error Report" xml:space="preserve"><value>Izveštaj o grešci</value></data>
+  <data name="Local only. This report contains coarse technical context and no document content, paths, names or exception text. Nothing is uploaded automatically." xml:space="preserve"><value>Samo lokalno. Izveštaj sadrži grubu tehničku kontekstualnu informaciju bez sadržaja dokumenata, putanja, imena ili teksta izuzetka. Ništa se ne učitava automatski.</value></data>
+  <data name="Continue" xml:space="preserve"><value>Nastavi</value></data>
+  <data name="Close Application" xml:space="preserve"><value>Zatvori aplikaciju</value></data>
+  <data name="Add Screenshot" xml:space="preserve"><value>Dodaj snimak ekrana</value></data>
+  <data name="Remove Screenshot" xml:space="preserve"><value>Ukloni snimak ekrana</value></data>
+  <data name="Screenshot" xml:space="preserve"><value>Snimak ekrana</value></data>
+  <data name="A screenshot is optional and is captured only after you press Add Screenshot. Review it before sharing." xml:space="preserve"><value>Snimak ekrana je opcion i pravi se samo nakon što pritisnete Dodaj snimak ekrana. Pregledajte ga pre deljenja.</value></data>
+  <data name="Local report" xml:space="preserve"><value>Lokalni izveštaj</value></data>
+  <data name="A local report was saved. Nothing was uploaded." xml:space="preserve"><value>Lokalni izveštaj je sačuvan. Ništa nije otpremljeno.</value></data>
+  <data name="The local report could not be saved. You can still copy it." xml:space="preserve"><value>Lokalni izveštaj nije mogao da se sačuva. I dalje ga možete kopirati.</value></data>
+  <data name="Screenshot captured and metadata removed, but the local file could not be saved." xml:space="preserve"><value>Snimak ekrana je uhvaćen i metapodaci su uklonjeni, ali lokalni fajl nije mogao da se sačuva.</value></data>
+  <data name="Screenshot captured, metadata removed and saved locally." xml:space="preserve"><value>Snimak ekrana je uhvaćen, metapodaci su uklonjeni i fajl je sačuvan lokalno.</value></data>
+  <data name="Screenshot capture failed. You can still copy or continue." xml:space="preserve"><value>Uhvatanje snimka ekrana nije uspelo. I dalje možete kopirati ili nastaviti.</value></data>
+  <data name="Screenshot removed." xml:space="preserve"><value>Snimak ekrana je uklonjen.</value></data>
+  <data name="Screenshot removed from this report, but the local file could not be deleted." xml:space="preserve"><value>Snimak ekrana je uklonjen iz ovog izveštaja, ali lokalni fajl nije mogao da se obriše.</value></data>
+  <data name="The application could not be closed." xml:space="preserve"><value>Aplikacija nije mogla da se zatvori.</value></data>
+  <data name="Report copied to clipboard." xml:space="preserve"><value>Izveštaj je kopiran u clipboard.</value></data>
+  <data name="Clipboard unavailable. You can still continue or close the application." xml:space="preserve"><value>Clipboard nije dostupan. I dalje možete nastaviti ili zatvoriti aplikaciju.</value></data>
+
+  <data name="Active Project" xml:space="preserve"><value>Aktivni projekat</value></data>
+  <data name="ACTIVE INVENTOR PROJECT" xml:space="preserve"><value>AKTIVNI INVENTOR PROJEKAT</value></data>
+  <data name="Project" xml:space="preserve"><value>Projekat</value></data>
+  <data name="Project file" xml:space="preserve"><value>Projektni fajl</value></data>
+  <data name="Workspace" xml:space="preserve"><value>Radni prostor</value></data>
+  <data name="Project paths" xml:space="preserve"><value>Putanje projekta</value></data>
+  <data name="Include project library/workgroup paths" xml:space="preserve"><value>Uključi putanje biblioteka/radnih grupa projekta</value></data>
+  <data name="Refresh project" xml:space="preserve"><value>Osveži projekat</value></data>
+  <data name="Active Inventor project information" xml:space="preserve"><value>Informacije o aktivnom Inventor projektu</value></data>
+  <data name="Active Inventor project status" xml:space="preserve"><value>Status aktivnog Inventor projekta</value></data>
+  <data name="Include project library and workgroup paths" xml:space="preserve"><value>Uključi putanje biblioteka i radnih grupa projekta</value></data>
+  <data name="Refresh active Inventor project information" xml:space="preserve"><value>Osveži informacije o aktivnom Inventor projektu</value></data>
+  <data name="No active Inventor project." xml:space="preserve"><value>Nema aktivnog Inventor projekta.</value></data>
+  <data name="Active Inventor project detected." xml:space="preserve"><value>Aktivni Inventor projekat je otkriven.</value></data>
+  <data name="Active project has no workspace path." xml:space="preserve"><value>Aktivni projekat nema putanju radnog prostora.</value></data>
+  <data name="Active project workspace is a network path." xml:space="preserve"><value>Radni prostor aktivnog projekta je mrežna putanja.</value></data>
+  <data name="Active Inventor project is not accessible: " xml:space="preserve"><value>Aktivni Inventor projekat nije dostupan: </value></data>
+  <data name="Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable." xml:space="preserve"><value>Project mode uvek rekurzivno skenira putanje aktivnog projekta; rekurzija podfoldera se ne konfiguriše.</value></data>
+  <data name="Preview cancelled." space="preserve">
+    <value>Pregled otkazan.</value>
+  </data>
+</root>

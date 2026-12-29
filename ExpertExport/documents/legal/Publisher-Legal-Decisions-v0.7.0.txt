@@ -1,0 +1,9 @@
+# Publisher-Legal-Decisions-v0.7.0 — historical document
+
+Status: **SUPERSEDED / NOT CURRENT**
+
+The original document is preserved in `documents/history/legal/Publisher-Legal-Decisions-v0.7.0.txt`.
+
+It described superseded commercial, licensing, entitlement, telemetry or cloud behavior. Current product policy is generous FREE plus offline-entitlement Paid features. The active v0.8.13 runtime is local-first and offline, with optional anonymous in-memory telemetry and network delivery disabled.
+
+See `documents/CURRENT.md`, `documents/Release-Info.txt` and `documents/testing/Runtime-Test-Status.txt` for current truth.

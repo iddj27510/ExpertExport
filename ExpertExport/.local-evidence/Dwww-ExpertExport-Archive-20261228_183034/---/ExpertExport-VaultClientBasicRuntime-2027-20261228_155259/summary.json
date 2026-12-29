@@ -1,0 +1,11 @@
+{
+    "timestampUtc":  "2026-12-28T14:52:59.4331731Z",
+    "repository":  "D:\\projects\\Autodesk\\Add-in\\ExpertExport",
+    "expectedInventorYear":  2027,
+    "result":  "PENDING",
+    "vaultClientBasicInstalled":  false,
+    "vaultIntegrationScope":  "LATER_PREMIUM",
+    "evidenceDirectory":  "D:\\www\\ExpertExport-VaultClientBasicRuntime-2027-20261228_155259",
+    "compatibilityGateLog":  "D:\\www\\ExpertExport-VaultClientBasicRuntime-2027-20261228_155259\\Compatibility-Gate.log",
+    "next":  "Run on a Windows host with Vault Client Basic, Inventor and PowerShell 7 installed."
+}

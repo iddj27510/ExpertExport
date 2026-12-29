@@ -1,0 +1,17 @@
+SUGGESTED QUESTION FOR AUTODESK MARKETPLACE SUPPORT
+To: appsubmissions@autodesk.com
+Subject: Unsigned installer acceptance for Inventor add-in
+
+Hello,
+
+I am preparing an Inventor 2027 add-in for the Design and Make Marketplace. The current build is not signed with a trusted Authenticode certificate because the publisher is an individual and cannot currently purchase a code signing certificate.
+
+Could you please confirm:
+1. Does the Marketplace accept unsigned EXE/MSI packages for Inventor add-ins?
+2. Does Autodesk sign or repackage the installer during submission?
+3. Is a trusted Authenticode signature required by the Publisher Agreement or submission review?
+4. If unsigned packages are accepted, what disclosure should be included in the listing and quick-start page?
+
+Thank you,
+Jugoslav Ilić
+iddjiddj1@gmail.com

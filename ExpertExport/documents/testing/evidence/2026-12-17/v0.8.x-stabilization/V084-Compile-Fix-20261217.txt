@@ -1,0 +1,7 @@
+EXPERT EXPORT v0.8.4 COMPILE FIX
+REPO=D:\projects\Autodesk\Add-in\ExpertExport
+BACKUP=D:\projects\Autodesk\Add-in\ExpertExport\backups\v084-compile-fix-20261217-081946-879
+Evidence source: reconstructed from captured console output and verified session records because the original per-step report files were no longer present in D:\www.
+
+DISPATCHER_OPERATION_DISCARDED=PASS
+RESULT=PASS

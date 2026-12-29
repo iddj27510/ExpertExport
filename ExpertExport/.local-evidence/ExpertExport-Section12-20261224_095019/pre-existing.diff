@@ -1,0 +1,74 @@
+warning: in the working copy of 'documents/Expert Export.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'documents/ExpertExport-Status.txt', LF will be replaced by CRLF the next time Git touches it
+diff --git a/documents/Expert Export.txt b/documents/Expert Export.txt
+index 294a4a1..046a603 100644
+--- a/documents/Expert Export.txt	
++++ b/documents/Expert Export.txt	
+@@ -8,7 +8,7 @@ Installers: ExpertExport-Release-0.8.14.zip | ExpertExport-Setup-0.8.14.exe | Ex
+ Security audit: PASS_LOCAL
+ Signing: development self-signed; production signing OPEN
+ Open gates: production signing, VirusTotal, SmartScreen
+-=== END EXPORT RELEASE TRUTH 0.8.14 ===
++=== END EXPERT EXPORT RELEASE TRUTH 0.8.14 ===
+ 
+ # Expert Export ÔÇö historical document pointer
+ 
+@@ -16,7 +16,7 @@ Status: **SUPERSEDED / NOT CURRENT**
+ 
+ The original document is preserved in `documents/history/Expert Export.txt`.
+ 
+-It described superseded commercial, licensing, entitlement, telemetry or cloud behavior. Current product policy is a generous FREE edition plus optional offline-entitlement Paid features. The active v0.8.13 release is a published prerelease, local-first and offline, with no account, cloud licensing, telemetry network delivery or network activation.
++It described superseded commercial, licensing, entitlement, telemetry or cloud behavior. Current product policy is a generous FREE edition plus optional offline-entitlement Paid features. The active v0.8.14 release is a published prerelease, local-first and offline, with no account, cloud licensing, telemetry network delivery or network activation.
+ 
+ Current truth:
+ 
+@@ -24,8 +24,9 @@ Current truth:
+ - `documents/ExpertExport-Status.txt` ÔÇö short current status
+ - `documents/Release-Info.txt` ÔÇö source and release metadata
+ - `documents/testing/Runtime-Test-Status.txt` ÔÇö runtime verification limits
+-- `documents/testing/v0.8.13-Release-Evidence-20261223.md` ÔÇö current release evidence
+-- `documents/releases/v0.8.13/Release-Notes-v0.8.13.md` ÔÇö current release notes
+-- https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.13 ÔÇö published prerelease
++- `documents/releases/v0.8.14/Installer-Evidence-20261224.md` ÔÇö current installer evidence
++- `documents/releases/v0.8.14/Security-Audit-20261224.md` ÔÇö current security audit
++- `documents/releases/v0.8.14/Release-Notes-v0.8.14.md` ÔÇö current release notes
++- https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.14 ÔÇö published prerelease
+ 
+ Historical Phase 4, Phase 15 and v0.8.10 records remain archived and are not current authority.
+diff --git a/documents/ExpertExport-Status.txt b/documents/ExpertExport-Status.txt
+index 45f5296..0fee341 100644
+--- a/documents/ExpertExport-Status.txt
++++ b/documents/ExpertExport-Status.txt
+@@ -8,21 +8,26 @@ Installers: ExpertExport-Release-0.8.14.zip | ExpertExport-Setup-0.8.14.exe | Ex
+ Security audit: PASS_LOCAL
+ Signing: development self-signed; production signing OPEN
+ Open gates: production signing, VirusTotal, SmartScreen
+-=== END EXPORT RELEASE TRUTH 0.8.14 ===
++=== END EXPERT EXPORT RELEASE TRUTH 0.8.14 ===
+ 
+ EXPERT EXPORT v0.8.14 - PUBLISHED PRERELEASE
+ 
+ - Source version: 0.8.14 release line.
+-- Release state: PUBLISHED PRERELEASE; commit, push, annotated tag and GitHub prerelease PASS.
+-- Release commit: see annotated tag v0.8.14 after publication.
++- Release state: PUBLISHED PRERELEASE ÔÇö SOURCE + INSTALLERS.
++- Release commit: 2d2766a55aded9f113857fa27e5d63416dbc6684.
+ - Release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.8.14
++- Release ZIP, EXE and MSI assets: uploaded to the GitHub prerelease; hashes are recorded in documents/releases/v0.8.14/Installer-Evidence-20261224.md.
+ - Task #57 help: F1/Full Help runtime PASS.
+ - Task #58 preset store: transactional safety and single-instance round-trip runtime PASS.
+ - Phase 1 Inventor 2027 runtime matrix: PASS for DXF, STEP, PDF, missing-reference safety, dependency logs and UI state restore.
++- Apprentice install/repair assistant: IMPLEMENTED; Apprentice installed-branch runtime NOT_RUN.
+ - Telemetry network delivery: DISABLED.
+ - Inventor 2022-2026, Windows 10 and Apprentice installed branch: NOT RUN; required environments unavailable.
+-- Production signing: NOT CLAIMED.
+-- Installer and Marketplace publication: NONE for this source-only Git release.
+-- Next action: complete external release-readiness gates.
++- Security audit: PASS_LOCAL.
++- Production signing: NOT CLAIMED; published EXE/MSI use a development self-signed certificate.
++- VirusTotal and SmartScreen reputation: OPEN.
++- Autodesk Marketplace submission: NOT PERFORMED.
++- Existing v0.8.5 through v0.8.14 tags, releases and published assets: IMMUTABLE.
++- Next action: complete production signing, VirusTotal/SmartScreen evidence, Marketplace readiness and available runtime gates; do not create a new release without a new version, fresh gates and explicit approval.
+ Updated: 2026-12-24
+ Canonical status: documents/CURRENT.md

@@ -1,0 +1,11 @@
+ M AI-SESSION-MEMORY.md
+ M README.md
+ M documents/CURRENT.md
+ M documents/ExpertExport-Status.txt
+ M documents/HANDOFF.txt
+ M documents/INDEX.md
+ M documents/README.txt
+ M documents/Release-Info.txt
+ M documents/testing/Runtime-Test-Status.txt
+ M scripts/docs/verify_documentation.ps1
+ M scripts/tests/run_v1_acceptance.ps1

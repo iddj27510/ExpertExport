@@ -1,0 +1,12 @@
+BACKUP=D:\projects\Autodesk\Add-in\ExpertExport\backups\apprentice-build-fix-20261217-002643-481
+PATCH=using System.Globalization
+BUILD=START
+BUILD=PASS
+TESTS=START
+TESTS=PASS
+DIFF_CHECK=START
+DIFF_CHECK=PASS
+DEPLOY=NO
+COMMIT=NO
+RESULT=PASS
+REPORT=D:\www\ExpertExport-Apprentice-Build-Test-Fix-20261217-002643-481.txt

@@ -1,0 +1,220 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>InventorExport.Core</name>
+    </assembly>
+    <members>
+        <member name="T:InventorExport.Core.ApplicationPaths">
+            <summary>Canonical local application folders and file paths.</summary>
+        </member>
+        <member name="T:InventorExport.Core.Automation.AutomationErrorFormatter">
+            <summary>
+            Formats engine failures without discarding the detailed message needed for diagnosis.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.Automation.AutomationJobStore">
+            <summary>Cross-process local automation inbox. The CLI and add-in share one SQLite store.</summary>
+        </member>
+        <member name="T:InventorExport.Core.Automation.QuickExportRequestFactory">
+            <summary>Creates a normal automation job from the user's saved Quick Export settings.</summary>
+        </member>
+        <member name="T:InventorExport.Core.Diagnostics.CrashReportFormatter">
+            <summary>
+            Formats the fixed local crash/error schema. The formatter is allowlist-based and
+            never accepts exception messages, stack traces, paths, names or timestamps.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.Diagnostics.CrashReportTracker">
+            <summary>
+            Keeps only bounded, coarse operation context for local crash/error reports.
+            It never accepts paths, names, exception text or other free-form values.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.DocumentExtensions">
+            <summary>Canonical Autodesk Inventor document file extensions.</summary>
+        </member>
+        <member name="T:InventorExport.Core.ExportPreset">
+            <summary>Serializable export preset. Paths and templates are user-controlled values.</summary>
+        </member>
+        <member name="M:InventorExport.Core.ExportPreset.Clone">
+            <summary>Returns an isolated copy so callers cannot mutate stored state.</summary>
+        </member>
+        <member name="M:InventorExport.Core.ExportPreset.Validate">
+            <summary>Validates values that are unsafe or ambiguous when a preset is applied.</summary>
+        </member>
+        <member name="T:InventorExport.Core.ExportPresetStore">
+            <summary>
+            Atomic JSON-backed preset storage. Invalid entries are rejected and corrupt files are backed up.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.Edition">
+            <summary>
+            Product edition. Implemented FREE capabilities never depend on a licence file or network.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.EntitlementService">
+            <summary>
+            Deterministic offline entitlement evaluation. Any licence failure falls back to FREE.
+            Pro checks are intentionally re-evaluated from the validated local licence state.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.EntitlementServiceOptions">
+            <summary>Testable dependencies for offline licence validation.</summary>
+        </member>
+        <member name="T:InventorExport.Core.Feature">
+            <summary>
+            Stable feature identifiers used by the entitlement layer.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.FeatureAvailability">
+            <summary>
+            Distinguishes shipped capability from planned roadmap capability.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.FeatureCatalog">
+            <summary>
+            Deterministic V1 capability catalog. FREE features are available to every user.
+            The single ProAutomation flag requires a valid local Pro licence. Planned and Later
+            capabilities stay in the master plan and are not exposed by the runtime catalog.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.FeatureDefinition">
+            <summary>
+            Immutable metadata for one feature.
+            </summary>
+        </member>
+        <member name="P:InventorExport.Core.FeatureDefinition.Id">
+            <summary>Stable serialized feature ID used by licence payloads.</summary>
+        </member>
+        <member name="P:InventorExport.Core.FeatureDefinition.AcceptanceTestId">
+            <summary>Stable acceptance-test identifier for release evidence.</summary>
+        </member>
+        <member name="T:InventorExport.Core.LicenseKeyParser">
+            <summary>Parser for EE1.&lt;payload&gt;.&lt;signature&gt; licence keys.</summary>
+        </member>
+        <member name="T:InventorExport.Core.LicensePayload">
+            <summary>
+            Signed licence payload. The signature covers the exact decoded JSON bytes, not a
+            reserialized object, so whitespace and property-order changes are detected.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.LicensePublicKey">
+            <summary>Embedded public verification keys. The private issuer keys are never shipped.</summary>
+        </member>
+        <member name="T:InventorExport.Core.LicenseStatus">
+            <summary>Stable, non-sensitive licence validation status.</summary>
+        </member>
+        <member name="T:InventorExport.Core.LicenseStore">
+            <summary>Local licence and clock-state storage. No network calls are made.</summary>
+        </member>
+        <member name="T:InventorExport.Core.LicenseValidationResult">
+            <summary>Result of parsing and validating one licence key.</summary>
+        </member>
+        <member name="T:InventorExport.Core.MachineIdentity">
+            <summary>Stable machine binding without exposing the raw Windows identifier.</summary>
+        </member>
+        <member name="T:InventorExport.Core.LocalUsageInsightsOptions">
+            <summary>
+            Local-only usage pattern store. It records aggregate export outcomes and never accepts document paths or names.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.Platform.DocumentReopenSafety">
+            <summary>
+            Protects source documents from being closed and reopened when Inventor cannot
+            reliably report whether unsaved changes exist.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.Platform.FileAccessPolicy">
+            <summary>
+            Shared local-file access policy used by export, packaging and diagnostics code.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.Platform.InventorDependencyInspector">
+            <summary>Read-only, failure-isolated access to Inventor document dependency APIs.</summary>
+        </member>
+        <member name="T:InventorExport.Core.Platform.InventorDocumentUpdater">
+            <summary>Selects the newest usable document update API and falls back without hiding real failures.</summary>
+        </member>
+        <member name="T:InventorExport.Core.Platform.PortablePath">
+            <summary>Path helpers that keep Windows document paths meaningful in cross-platform test hosts.</summary>
+        </member>
+        <member name="T:InventorExport.Core.Platform.SafeFileEnumeration">
+            <summary>
+            Enumerates local files without following reparse points or failing on inaccessible child directories.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.Platform.SafePath">
+            <summary>
+            Central path canonicalization and reparse-point checks for local file access.
+            The checks fail closed: inaccessible path components are not treated as safe.
+            </summary>
+        </member>
+        <member name="M:InventorExport.Core.Platform.SafePath.ResolveWithinRootLexically(System.String,System.String)">
+            <summary>
+            Canonicalizes a path and enforces root containment without touching the file system.
+            Use this only for pure path planning; actual file access must use ResolveWithinRoot
+            or another FileAccessPolicy method that rejects reparse points.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.Platform.TemporaryFilePathFactory">
+            <summary>Creates unpredictable, collision-resistant temporary file paths.</summary>
+        </member>
+        <member name="T:InventorExport.Core.RuntimeDefaults">
+            <summary>Shared numeric defaults and limits used across Core, Engines and UI services.</summary>
+        </member>
+        <member name="T:InventorExport.Core.Telemetry.TelemetryTransportResult">
+            <summary>Delivery result for an anonymous aggregate batch.</summary>
+        </member>
+        <member name="T:InventorExport.Core.Telemetry.ITelemetryTransport">
+            <summary>
+            Transport boundary for anonymous aggregate telemetry. No network implementation is enabled
+            until a lawful, free and privacy-reviewed receiver has been approved.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.Telemetry.NullTelemetryTransport">
+            <summary>Default transport: deliberately performs no network or disk operation.</summary>
+        </member>
+        <member name="T:InventorExport.Core.Telemetry.TelemetryBatch">
+            <summary>
+            Immutable aggregate telemetry payload. It intentionally has no timestamp, batch identifier,
+            machine identifier, user identifier, path, document name, exception text or free-form field.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.Telemetry.TelemetryEnvironment">
+            <summary>
+            Coarse, non-identifying environment values allowed in a telemetry batch.
+            Values are sanitized to a small character set and never accept paths or machine names.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.Telemetry.TelemetryErrorCategory">
+            <summary>Closed set of broad error categories; raw exception text is never accepted.</summary>
+        </member>
+        <member name="T:InventorExport.Core.Telemetry.TelemetryFormat">
+            <summary>Closed set of export formats allowed in telemetry payloads.</summary>
+        </member>
+        <member name="T:InventorExport.Core.Telemetry.TelemetryLevel">
+            <summary>
+            User-selectable telemetry level. Essential anonymous telemetry contains aggregate counters only;
+            detailed opt-in telemetry adds aggregate error categories. Disabled stops all collection.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.Telemetry.TelemetryPrivacyFilter">
+            <summary>
+            Serializes only the fixed anonymous schema. The writer is intentionally allowlist-based so
+            future payload properties cannot leak paths, identifiers or free-form text by accident.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.Telemetry.TelemetryService">
+            <summary>
+            Thread-safe, in-memory aggregate telemetry collector. It never writes to disk, never accepts
+            free-form text and never creates a persistent or per-install identifier.
+            </summary>
+        </member>
+        <member name="T:InventorExport.Core.UserSettings">
+            <summary>
+            JSON-backed settings with Project > User > Machine precedence.
+            All mutations and writes are serialized; a failed write leaves the old file intact.
+            </summary>
+        </member>
+    </members>
+</doc>

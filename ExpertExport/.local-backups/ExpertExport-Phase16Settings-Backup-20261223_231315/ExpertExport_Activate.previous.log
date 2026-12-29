@@ -1,0 +1,1525 @@
+22.12.2026 16:23:21 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.9; Apprentice=NOT_INSTALLED
+22.12.2026 16:23:21 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T15:23:21.0387414+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 16:23:21 +01:00 | BuildIdentity: SourceCommit=184f4f81e2440b97a1e48cd47f5720ec56d05746; DeployedMainAddInSha256=2AD2FDCBE4CEEAB84756B22D749299AF59982DE5917E3B7921DC821F201C6D95
+22.12.2026 16:23:21 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 16:23:21 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 16:23:21 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 16:23:21 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 16:23:21 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 16:23:21 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 16:23:22 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 16:23:22 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 16:23:22 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 16:23:22 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 16:23:22 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 16:23:22 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 16:23:22 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 16:23:22 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 16:23:22 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 16:23:22 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 16:23:22 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 16:23:22 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 16:23:22 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 16:23:22 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 17:25:18 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.0; Apprentice=NOT_INSTALLED
+22.12.2026 17:25:18 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T16:25:18.4589371+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 17:25:18 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 17:25:19 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 17:25:19 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 17:25:19 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 17:25:19 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 17:25:19 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 17:25:19 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 17:25:20 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 17:25:20 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 17:25:20 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 17:25:20 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 17:25:20 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 17:25:21 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 17:25:21 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 17:25:21 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 17:25:21 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 17:25:21 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 17:25:22 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 17:25:22 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 17:25:22 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 17:25:22 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 17:31:10 +01:00 | Deactivate: complete
+22.12.2026 18:11:36 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=4.1; Apprentice=NOT_INSTALLED
+22.12.2026 18:11:36 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T17:11:36.8346502+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 18:11:37 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 18:11:37 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 18:11:38 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 18:11:38 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 18:11:38 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 18:11:38 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 18:11:38 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 18:11:38 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 18:11:38 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 18:11:38 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 18:11:38 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 18:11:39 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 18:11:39 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 18:11:39 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 18:11:39 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 18:11:40 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 18:11:40 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 18:11:40 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 18:11:40 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 18:11:40 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 18:11:40 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 18:11:46 +01:00 | Deactivate: complete
+22.12.2026 19:20:36 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=3.5; Apprentice=NOT_INSTALLED
+22.12.2026 19:20:36 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T18:20:36.2104664+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 19:20:36 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 19:20:37 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:20:37 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:20:37 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:20:37 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:20:37 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:20:37 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 19:20:37 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:20:37 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:20:38 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:20:38 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 19:20:38 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:20:38 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:20:38 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 19:20:39 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:20:39 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:20:39 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 19:20:39 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:20:39 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:20:40 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 19:20:40 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 19:20:48 +01:00 | DXF APPRENTICE PREFLIGHT | status=NOT_INSTALLED | probe=NOT_REQUESTED | features=UNKNOWN | surface_bodies=UNKNOWN
+22.12.2026 19:20:49 +01:00 | DXF STAGE | OPEN_DOCUMENT | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 19:21:18 +01:00 | DEPENDENCIES | format=DXF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=0 | descriptorMissing=0 | references=0 | unresolved=0 | missingKnown=True | missing=False
+22.12.2026 19:21:19 +01:00 | DXF UNITS | source=in | raw=Inch
+22.12.2026 19:21:19 +01:00 | DXF GEOMETRY PROBE | surface_bodies=1
+22.12.2026 19:21:19 +01:00 | DXF START | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-dfdd73a4468c41f2895697a18a093452\integration.dxf | model_state= | outer_layer=OUTER_RT | interior_layer=INNER_RT
+22.12.2026 19:21:19 +01:00 | DXF STAGE | WRITE_DATA_TO_FILE | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 19:21:21 +01:00 | DXF PASS | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-dfdd73a4468c41f2895697a18a093452\integration.dxf
+22.12.2026 19:26:59 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=3.2; Apprentice=NOT_INSTALLED
+22.12.2026 19:26:59 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T18:26:59.1588653+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 19:26:59 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 19:27:00 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:27:00 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:27:00 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:27:00 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:27:00 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:27:00 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 19:27:00 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:27:00 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:27:01 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:27:01 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 19:27:01 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:27:01 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:27:01 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 19:27:02 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:27:02 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:27:02 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 19:27:02 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:27:02 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:27:03 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 19:27:03 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 19:27:11 +01:00 | DXF APPRENTICE PREFLIGHT | status=NOT_INSTALLED | probe=NOT_REQUESTED | features=UNKNOWN | surface_bodies=UNKNOWN
+22.12.2026 19:27:11 +01:00 | DXF STAGE | OPEN_DOCUMENT | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 19:27:35 +01:00 | DEPENDENCIES | format=DXF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=0 | descriptorMissing=0 | references=0 | unresolved=0 | missingKnown=True | missing=False
+22.12.2026 19:27:35 +01:00 | DXF UNITS | source=in | raw=Inch
+22.12.2026 19:27:35 +01:00 | DXF GEOMETRY PROBE | surface_bodies=1
+22.12.2026 19:27:35 +01:00 | DXF START | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-29da5bb433da4664bb9b0d4b5b61674b\integration.dxf | model_state= | outer_layer=OUTER_RT | interior_layer=INNER_RT
+22.12.2026 19:27:35 +01:00 | DXF STAGE | WRITE_DATA_TO_FILE | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 19:27:36 +01:00 | DXF PASS | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-29da5bb433da4664bb9b0d4b5b61674b\integration.dxf
+22.12.2026 19:36:03 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=4.5; Apprentice=NOT_INSTALLED
+22.12.2026 19:36:03 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T18:36:03.1675568+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 19:36:03 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 19:36:04 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:36:04 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:36:04 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:36:04 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:36:04 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:36:04 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 19:36:04 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:36:05 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:36:05 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:36:05 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 19:36:05 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:36:05 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:36:05 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 19:36:06 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:36:06 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:36:06 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 19:36:06 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:36:07 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:36:07 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 19:36:07 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 19:36:15 +01:00 | DXF APPRENTICE PREFLIGHT | status=NOT_INSTALLED | probe=NOT_REQUESTED | features=UNKNOWN | surface_bodies=UNKNOWN
+22.12.2026 19:36:15 +01:00 | DXF STAGE | OPEN_DOCUMENT | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 19:36:42 +01:00 | DEPENDENCIES | format=DXF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=0 | descriptorMissing=0 | references=0 | unresolved=0 | missingKnown=True | missing=False
+22.12.2026 19:36:42 +01:00 | DXF UNITS | source=in | raw=Inch
+22.12.2026 19:36:42 +01:00 | DXF GEOMETRY PROBE | surface_bodies=1
+22.12.2026 19:36:42 +01:00 | DXF START | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-60f871c42d264eda99c2caaaa71dc426\integration.dxf | model_state= | outer_layer=OUTER_RT | interior_layer=INNER_RT
+22.12.2026 19:36:42 +01:00 | DXF STAGE | WRITE_DATA_TO_FILE | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 19:36:44 +01:00 | DXF PASS | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-60f871c42d264eda99c2caaaa71dc426\integration.dxf
+22.12.2026 19:49:22 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=4.0; Apprentice=NOT_INSTALLED
+22.12.2026 19:49:22 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T18:49:22.2653663+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 19:49:22 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 19:49:23 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:49:23 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:49:23 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:49:23 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:49:23 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:49:23 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 19:49:23 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:49:24 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:49:24 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 19:49:24 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 19:49:24 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:49:24 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:49:24 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 19:49:25 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:49:25 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:49:25 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 19:49:25 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 19:49:25 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 19:49:26 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 19:49:26 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 19:49:34 +01:00 | DXF APPRENTICE PREFLIGHT | status=NOT_INSTALLED | probe=NOT_REQUESTED | features=UNKNOWN | surface_bodies=UNKNOWN
+22.12.2026 19:49:34 +01:00 | DXF STAGE | OPEN_DOCUMENT | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 19:49:56 +01:00 | DEPENDENCIES | format=DXF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=0 | descriptorMissing=0 | references=0 | unresolved=0 | missingKnown=True | missing=False
+22.12.2026 19:49:56 +01:00 | DXF UNITS | source=in | raw=Inch
+22.12.2026 19:49:57 +01:00 | DXF GEOMETRY PROBE | surface_bodies=1
+22.12.2026 19:49:57 +01:00 | DXF START | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-f83b2472ff814be29178e898ba8d7580\integration.dxf | model_state= | outer_layer=OUTER_RT | interior_layer=INNER_RT
+22.12.2026 19:49:57 +01:00 | DXF STAGE | WRITE_DATA_TO_FILE | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 19:49:58 +01:00 | DXF PASS | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-f83b2472ff814be29178e898ba8d7580\integration.dxf
+22.12.2026 21:28:47 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=1.9; Apprentice=NOT_INSTALLED
+22.12.2026 21:28:47 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T20:28:47.9044690+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 21:28:48 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 21:28:48 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:28:48 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:28:48 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:28:48 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:28:48 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:28:48 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 21:28:49 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:28:49 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:28:49 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:28:49 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 21:28:50 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:28:50 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:28:50 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 21:28:50 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:28:50 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:28:51 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 21:28:51 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:28:51 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:28:51 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 21:28:51 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 21:29:00 +01:00 | DXF APPRENTICE PREFLIGHT | status=NOT_INSTALLED | probe=NOT_REQUESTED | features=UNKNOWN | surface_bodies=UNKNOWN
+22.12.2026 21:29:01 +01:00 | DXF STAGE | OPEN_DOCUMENT | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\task47-full-gates-20261222_212542\InventorSample\SheetMetal1.ipt
+22.12.2026 21:29:24 +01:00 | DEPENDENCIES | format=DXF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=0 | descriptorMissing=0 | references=0 | unresolved=0 | missingKnown=True | missing=False
+22.12.2026 21:29:24 +01:00 | DXF UNITS | source=mm | raw=Millimeter
+22.12.2026 21:29:24 +01:00 | DXF GEOMETRY PROBE | surface_bodies=1
+22.12.2026 21:29:24 +01:00 | DXF BASE FACE PROBE | a_side_status=106241 | a_face_null=True
+22.12.2026 21:29:24 +01:00 | DXF BASE FACE PROBE | part_definition_cast=True
+22.12.2026 21:29:24 +01:00 | DXF BASE FACE PROBE | solid_bodies=-1
+22.12.2026 21:29:24 +01:00 | DXF BASE FACE PROBE | surface_bodies=1
+22.12.2026 21:29:24 +01:00 | DXF BASE FACE PROBE | body_faces=6
+22.12.2026 21:29:25 +01:00 | DXF BASE FACE | source=SurfaceBodies
+22.12.2026 21:29:27 +01:00 | DXF START | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\task47-full-gates-20261222_212542\InventorSample\SheetMetal1.ipt | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-70ea46538034430496be08723943e811\integration.dxf | model_state= | outer_layer=OUTER_RT | interior_layer=INNER_RT
+22.12.2026 21:29:27 +01:00 | DXF STAGE | WRITE_DATA_TO_FILE | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\task47-full-gates-20261222_212542\InventorSample\SheetMetal1.ipt
+22.12.2026 21:29:29 +01:00 | DXF PASS | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-70ea46538034430496be08723943e811\integration.dxf
+22.12.2026 21:33:28 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=3.3; Apprentice=NOT_INSTALLED
+22.12.2026 21:33:28 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T20:33:28.5498183+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 21:33:28 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 21:33:29 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:33:29 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:33:29 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:33:29 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:33:29 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:33:29 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 21:33:30 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:33:30 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:33:30 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:33:30 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 21:33:30 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:33:31 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:33:31 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 21:33:31 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:33:31 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:33:31 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 21:33:32 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:33:32 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:33:32 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 21:33:32 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 21:33:40 +01:00 | DXF APPRENTICE PREFLIGHT | status=NOT_INSTALLED | probe=NOT_REQUESTED | features=UNKNOWN | surface_bodies=UNKNOWN
+22.12.2026 21:33:40 +01:00 | DXF STAGE | OPEN_DOCUMENT | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 21:34:02 +01:00 | DEPENDENCIES | format=DXF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=0 | descriptorMissing=0 | references=0 | unresolved=0 | missingKnown=True | missing=False
+22.12.2026 21:34:02 +01:00 | DXF UNITS | source=in | raw=Inch
+22.12.2026 21:34:03 +01:00 | DXF GEOMETRY PROBE | surface_bodies=1
+22.12.2026 21:34:03 +01:00 | DXF START | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-3b3215ef46c5479fbf0ceac4f32b6cfe\integration.dxf | model_state= | outer_layer=OUTER_RT | interior_layer=INNER_RT
+22.12.2026 21:34:03 +01:00 | DXF STAGE | WRITE_DATA_TO_FILE | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 21:34:05 +01:00 | DXF PASS | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-3b3215ef46c5479fbf0ceac4f32b6cfe\integration.dxf
+22.12.2026 21:37:22 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.5; Apprentice=NOT_INSTALLED
+22.12.2026 21:37:22 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T20:37:22.3117028+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 21:37:22 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 21:37:23 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:37:24 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:37:24 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:37:24 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:37:24 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:37:24 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 21:37:24 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:37:24 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:37:24 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:37:24 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 21:37:25 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:37:25 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:37:25 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 21:37:25 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:37:26 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:37:26 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 21:37:26 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:37:26 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:37:26 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 21:37:26 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 21:37:34 +01:00 | DXF APPRENTICE PREFLIGHT | status=NOT_INSTALLED | probe=NOT_REQUESTED | features=UNKNOWN | surface_bodies=UNKNOWN
+22.12.2026 21:37:35 +01:00 | DXF STAGE | OPEN_DOCUMENT | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 21:37:56 +01:00 | DEPENDENCIES | format=DXF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=0 | descriptorMissing=0 | references=0 | unresolved=0 | missingKnown=True | missing=False
+22.12.2026 21:37:56 +01:00 | DXF UNITS | source=in | raw=Inch
+22.12.2026 21:37:56 +01:00 | DXF GEOMETRY PROBE | surface_bodies=1
+22.12.2026 21:37:56 +01:00 | DXF START | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-644b8a1575be46a4a5c28d722edbb7f6\integration.dxf | model_state= | outer_layer=OUTER_RT | interior_layer=INNER_RT
+22.12.2026 21:37:56 +01:00 | DXF STAGE | WRITE_DATA_TO_FILE | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 21:37:58 +01:00 | DXF PASS | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-644b8a1575be46a4a5c28d722edbb7f6\integration.dxf
+22.12.2026 21:57:50 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=3.2; Apprentice=NOT_INSTALLED
+22.12.2026 21:57:50 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T20:57:50.0224870+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 21:57:50 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 21:57:50 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:57:51 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:57:51 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:57:51 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:57:51 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:57:51 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 21:57:51 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:57:51 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:57:51 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 21:57:51 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 21:57:52 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:57:52 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:57:52 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 21:57:52 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:57:53 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:57:53 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 21:57:53 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 21:57:53 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 21:57:53 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 21:57:53 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 21:58:01 +01:00 | DXF APPRENTICE PREFLIGHT | status=NOT_INSTALLED | probe=NOT_REQUESTED | features=UNKNOWN | surface_bodies=UNKNOWN
+22.12.2026 21:58:02 +01:00 | DXF STAGE | OPEN_DOCUMENT | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 22:05:35 +01:00 | DXF FAIL | stage=OPEN_DOCUMENT | hresult=0x800706BE | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt | System.Runtime.InteropServices.COMException (0x800706BE): The remote procedure call failed. (0x800706BE)
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHR(Int32 errorCode)
+   at Microsoft.CSharp.RuntimeBinder.ComInterop.ComRuntimeHelpers.CheckThrowException(Int32 hresult, ExcepInfo& excepInfo, UInt32 argErr, String message)
+   at CallSite.Target(Closure, CallSite, ComObject, String, Boolean)
+   at System.Dynamic.UpdateDelegates.UpdateAndExecute3[T0,T1,T2,TRet](CallSite site, T0 arg0, T1 arg1, T2 arg2)
+   at System.Dynamic.UpdateDelegates.UpdateAndExecute3[T0,T1,T2,TRet](CallSite site, T0 arg0, T1 arg1, T2 arg2)
+   at InventorExport.AddIn.InventorExportEngineSupport.OpenAndActivateDocument(Object application, String fullPath, String formatName, Boolean writeDetailedStages, Object& previousDocument, Boolean& openedByEngine, String& stage) in D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\InventorExportEngineSupport.cs:line 60
+   at CallSite.Target(Closure, CallSite, Type, Object, String, String, Boolean, Object&, Boolean&, String&)
+   at InventorExport.AddIn.DxfExportEngine.ExportCoreOnce(ExportRequest request, CancellationToken cancellationToken) in D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\DxfExportEngine.cs:line 116
+22.12.2026 22:09:51 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.1; Apprentice=NOT_INSTALLED
+22.12.2026 22:09:51 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:09:51.0355405+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:09:51 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 22:09:52 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:09:52 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:09:52 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:09:52 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:09:52 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:09:52 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 22:09:52 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:09:52 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:09:53 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:09:53 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 22:09:53 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:09:53 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:09:53 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 22:09:54 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:09:54 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:09:54 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 22:09:54 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:09:55 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:09:55 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 22:09:55 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 22:10:03 +01:00 | DXF APPRENTICE PREFLIGHT | status=NOT_INSTALLED | probe=NOT_REQUESTED | features=UNKNOWN | surface_bodies=UNKNOWN
+22.12.2026 22:10:04 +01:00 | DXF STAGE | OPEN_DOCUMENT | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 22:10:33 +01:00 | DEPENDENCIES | format=DXF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=0 | descriptorMissing=0 | references=0 | unresolved=0 | missingKnown=True | missing=False
+22.12.2026 22:10:34 +01:00 | DXF UNITS | source=in | raw=Inch
+22.12.2026 22:10:34 +01:00 | DXF GEOMETRY PROBE | surface_bodies=1
+22.12.2026 22:10:34 +01:00 | DXF START | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-70e594ca779d44088fa9d12ee8027da3\integration.dxf | model_state= | outer_layer=OUTER_RT | interior_layer=INNER_RT
+22.12.2026 22:10:34 +01:00 | DXF STAGE | WRITE_DATA_TO_FILE | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 22:10:37 +01:00 | DXF PASS | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-70e594ca779d44088fa9d12ee8027da3\integration.dxf
+22.12.2026 22:16:44 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=3.1; Apprentice=NOT_INSTALLED
+22.12.2026 22:16:44 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:16:44.2855148+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:16:44 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 22:16:45 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:16:45 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:16:45 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:16:45 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:16:45 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:16:45 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 22:16:45 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:16:46 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:16:46 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:16:46 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 22:16:46 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:16:46 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:16:46 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 22:16:47 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:16:47 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:16:47 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 22:16:47 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:16:48 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:16:48 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 22:16:48 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 22:16:57 +01:00 | Performance startup probe.
+22.12.2026 22:16:57 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:16:57.4194644+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:19:59 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=3.0; Apprentice=NOT_INSTALLED
+22.12.2026 22:19:59 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:19:59.0463770+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:19:59 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 22:19:59 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:20:00 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:20:00 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:20:00 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:20:00 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:20:00 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 22:20:00 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:20:00 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:20:00 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:20:00 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 22:20:01 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:20:01 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:20:01 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 22:20:01 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:20:02 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:20:02 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 22:20:02 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:20:02 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:20:02 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 22:20:02 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 22:20:11 +01:00 | Performance startup probe.
+22.12.2026 22:20:12 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:20:11.8018937+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:22:59 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=3.2; Apprentice=NOT_INSTALLED
+22.12.2026 22:22:59 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:22:59.0826893+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:22:59 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 22:23:00 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:23:00 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:23:00 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:23:00 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:23:00 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:23:00 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 22:23:00 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:23:00 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:23:01 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:23:01 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 22:23:01 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:23:01 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:23:01 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 22:23:02 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:23:02 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:23:02 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 22:23:02 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:23:02 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:23:03 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 22:23:03 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 22:23:12 +01:00 | Performance startup probe.
+22.12.2026 22:23:12 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:23:12.1082585+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:24:50 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=3.2; Apprentice=NOT_INSTALLED
+22.12.2026 22:24:50 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:24:50.0915460+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:24:50 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 22:24:51 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:24:51 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:24:51 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:24:51 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:24:51 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:24:51 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 22:24:51 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:24:51 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:24:52 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:24:52 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 22:24:52 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:24:52 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:24:52 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 22:24:52 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:24:53 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:24:53 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 22:24:53 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:24:53 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:24:53 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 22:24:53 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 22:25:01 +01:00 | Performance startup probe.
+22.12.2026 22:25:02 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:25:02.1840764+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:30:22 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=3.2; Apprentice=NOT_INSTALLED
+22.12.2026 22:30:22 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:30:22.4674931+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:30:22 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 22:30:23 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:30:23 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:30:23 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:30:23 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:30:23 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:30:23 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 22:30:24 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:30:24 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:30:24 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:30:24 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 22:30:24 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:30:24 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:30:25 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 22:30:25 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:30:25 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:30:25 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 22:30:26 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:30:26 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:30:26 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 22:30:26 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 22:30:34 +01:00 | Performance startup probe.
+22.12.2026 22:30:35 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:30:34.9555622+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:37:24 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=3.3; Apprentice=NOT_INSTALLED
+22.12.2026 22:37:24 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:37:24.6572839+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:37:25 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 22:37:25 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:37:25 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:37:25 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:37:25 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:37:25 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:37:25 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 22:37:26 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:37:26 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:37:26 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:37:26 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 22:37:27 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:37:27 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:37:27 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 22:37:27 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:37:27 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:37:27 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 22:37:28 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:37:28 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:37:28 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 22:37:28 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 22:37:37 +01:00 | Performance startup probe.
+22.12.2026 22:37:37 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:37:37.0561289+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:40:18 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.8; Apprentice=NOT_INSTALLED
+22.12.2026 22:40:18 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:40:18.7035958+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:40:19 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 22:40:19 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:40:19 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:40:19 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:40:19 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:40:19 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:40:19 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 22:40:20 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:40:20 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:40:20 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:40:20 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 22:40:21 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:40:21 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:40:21 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 22:40:21 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:40:21 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:40:21 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 22:40:22 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:40:22 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:40:22 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 22:40:22 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 22:40:31 +01:00 | Performance startup probe.
+22.12.2026 22:40:31 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:40:31.9140607+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 22:45:25 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.8; Apprentice=NOT_INSTALLED
+22.12.2026 22:45:25 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:45:25.1078653+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:45:25 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 22:45:26 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:45:26 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:45:26 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:45:26 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:45:26 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:45:26 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 22:45:26 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:45:26 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:45:27 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:45:27 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 22:45:27 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:45:27 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:45:27 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 22:45:28 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:45:28 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:45:28 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 22:45:28 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:45:28 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:45:28 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 22:45:28 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 22:45:37 +01:00 | Performance startup probe.
+22.12.2026 22:45:37 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:45:37.5592195+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 22:47:34 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.7; Apprentice=NOT_INSTALLED
+22.12.2026 22:47:35 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:47:34.9903459+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:47:35 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 22:47:35 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:47:36 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:47:36 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:47:36 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:47:36 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:47:36 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 22:47:36 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:47:36 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:47:36 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:47:36 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 22:47:37 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:47:37 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:47:37 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 22:47:37 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:47:38 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:47:38 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 22:47:38 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:47:38 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:47:38 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 22:47:38 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 22:47:47 +01:00 | Performance startup probe.
+22.12.2026 22:47:47 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:47:47.0335438+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 22:59:47 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=1.7; Apprentice=NOT_INSTALLED
+22.12.2026 22:59:47 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T21:59:47.5972276+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 22:59:47 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 22:59:48 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:59:48 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:59:48 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:59:48 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:59:48 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:59:48 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 22:59:49 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:59:49 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:59:49 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 22:59:49 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 22:59:50 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:59:50 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:59:50 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 22:59:50 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:59:50 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:59:50 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 22:59:51 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 22:59:51 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 22:59:51 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 22:59:51 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:00:00 +01:00 | Performance startup probe.
+22.12.2026 23:00:00 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:00:00.4897406+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:02:55 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=1.7; Apprentice=NOT_INSTALLED
+22.12.2026 23:02:55 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:02:55.3769858+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:02:55 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:02:56 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:02:56 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:02:56 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:02:56 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:02:56 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:02:56 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:02:57 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:02:57 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:02:57 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:02:57 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:02:57 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:02:57 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:02:57 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:02:58 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:02:58 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:02:58 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:02:59 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:02:59 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:02:59 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:02:59 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:03:06 +01:00 | Performance startup probe.
+22.12.2026 23:03:07 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:03:07.3156791+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:03:34 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=1.8; Apprentice=NOT_INSTALLED
+22.12.2026 23:03:34 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:03:34.5066663+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:03:34 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:03:35 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:03:35 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:03:35 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:03:35 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:03:35 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:03:35 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:03:36 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:03:36 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:03:36 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:03:36 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:03:36 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:03:37 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:03:37 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:03:37 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:03:37 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:03:37 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:03:38 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:03:38 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:03:38 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:03:38 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:03:46 +01:00 | Performance startup probe.
+22.12.2026 23:03:46 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:03:46.8348525+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:04:11 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.0; Apprentice=NOT_INSTALLED
+22.12.2026 23:04:11 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:04:11.8060657+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:04:12 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:04:12 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:04:12 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:04:12 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:04:13 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:04:13 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:04:13 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:04:13 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:04:13 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:04:13 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:04:13 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:04:14 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:04:14 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:04:14 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:04:14 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:04:15 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:04:15 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:04:15 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:04:15 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:04:15 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:04:15 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:04:23 +01:00 | Performance startup probe.
+22.12.2026 23:04:24 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:04:24.3579387+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:06:25 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=1.9; Apprentice=NOT_INSTALLED
+22.12.2026 23:06:25 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:06:25.4347426+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:06:25 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:06:26 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:06:26 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:06:26 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:06:26 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:06:26 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:06:26 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:06:27 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:06:27 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:06:27 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:06:27 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:06:27 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:06:27 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:06:28 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:06:28 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:06:28 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:06:28 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:06:29 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:06:29 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:06:29 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:06:29 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:06:38 +01:00 | Performance startup probe.
+22.12.2026 23:06:38 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:06:38.6295814+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:07:04 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=1.9; Apprentice=NOT_INSTALLED
+22.12.2026 23:07:05 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:07:04.9675123+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:07:05 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:07:05 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:07:06 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:07:06 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:07:06 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:07:06 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:07:06 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:07:06 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:07:06 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:07:07 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:07:07 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:07:07 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:07:07 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:07:07 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:07:08 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:07:08 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:07:08 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:07:08 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:07:08 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:07:09 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:07:09 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:07:17 +01:00 | Performance startup probe.
+22.12.2026 23:07:17 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:07:17.7995710+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:07:44 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=1.8; Apprentice=NOT_INSTALLED
+22.12.2026 23:07:44 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:07:44.6836579+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:07:45 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:07:45 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:07:45 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:07:45 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:07:45 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:07:45 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:07:45 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:07:46 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:07:46 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:07:46 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:07:46 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:07:47 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:07:47 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:07:47 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:07:47 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:07:47 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:07:47 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:07:48 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:07:48 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:07:48 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:07:48 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:07:56 +01:00 | Performance startup probe.
+22.12.2026 23:07:56 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:07:56.8844185+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:12:03 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=1.5; Apprentice=NOT_INSTALLED
+22.12.2026 23:12:03 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:12:03.0176084+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:12:03 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:12:03 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:12:04 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:12:04 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:12:04 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:12:04 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:12:04 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:12:04 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:12:04 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:12:05 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:12:05 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:12:05 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:12:05 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:12:05 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:12:06 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:12:06 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:12:06 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:12:06 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:12:06 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:12:06 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:12:06 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:12:14 +01:00 | Performance startup probe.
+22.12.2026 23:12:14 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:12:14.9078481+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:12:41 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.4; Apprentice=NOT_INSTALLED
+22.12.2026 23:12:41 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:12:41.2936171+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:12:41 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:12:42 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:12:42 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:12:42 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:12:42 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:12:42 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:12:42 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:12:43 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:12:43 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:12:43 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:12:43 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:12:43 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:12:43 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:12:43 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:12:44 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:12:44 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:12:44 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:12:44 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:12:45 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:12:45 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:12:45 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:12:53 +01:00 | Performance startup probe.
+22.12.2026 23:12:53 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:12:53.4193141+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:13:18 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.4; Apprentice=NOT_INSTALLED
+22.12.2026 23:13:18 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:13:18.7526701+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:13:19 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:13:19 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:13:19 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:13:19 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:13:19 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:13:20 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:13:20 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:13:20 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:13:20 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:13:20 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:13:20 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:13:21 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:13:21 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:13:21 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:13:21 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:13:22 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:13:22 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:13:22 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:13:22 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:13:22 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:13:22 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:13:30 +01:00 | Performance startup probe.
+22.12.2026 23:13:30 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:13:30.7075421+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:15:03 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.5; Apprentice=NOT_INSTALLED
+22.12.2026 23:15:04 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:15:03.9687395+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:15:04 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:15:04 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:15:05 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:15:05 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:15:05 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:15:05 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:15:05 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:15:05 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:15:05 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:15:05 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:15:05 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:15:06 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:15:06 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:15:06 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:15:06 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:15:07 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:15:07 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:15:07 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:15:07 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:15:07 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:15:07 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:15:15 +01:00 | Performance startup probe.
+22.12.2026 23:15:15 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:15:15.7101298+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:15:42 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.4; Apprentice=NOT_INSTALLED
+22.12.2026 23:15:42 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:15:42.0690209+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:15:42 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:15:43 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:15:43 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:15:43 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:15:43 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:15:43 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:15:43 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:15:43 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:15:43 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:15:44 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:15:44 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:15:44 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:15:44 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:15:44 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:15:45 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:15:45 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:15:45 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:15:45 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:15:45 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:15:45 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:15:45 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:15:54 +01:00 | Performance startup probe.
+22.12.2026 23:15:54 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:15:54.1954451+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:16:19 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.5; Apprentice=NOT_INSTALLED
+22.12.2026 23:16:19 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:16:19.7243181+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:16:20 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:16:20 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:16:20 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:16:20 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:16:20 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:16:20 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:16:20 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:16:21 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:16:21 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:16:21 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:16:21 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:16:22 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:16:22 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:16:22 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:16:22 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:16:22 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:16:22 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:16:23 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:16:23 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:16:23 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:16:23 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:16:31 +01:00 | Performance startup probe.
+22.12.2026 23:16:31 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:16:31.4381762+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:18:11 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.4; Apprentice=NOT_INSTALLED
+22.12.2026 23:18:11 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:18:11.8212926+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:18:12 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:18:12 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:18:12 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:18:12 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:18:13 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:18:13 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:18:13 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:18:13 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:18:13 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:18:13 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:18:13 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:18:14 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:18:14 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:18:14 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:18:14 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:18:15 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:18:15 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:18:15 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:18:15 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:18:15 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:18:15 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:18:23 +01:00 | Performance startup probe.
+22.12.2026 23:18:23 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:18:23.4716504+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:18:50 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.4; Apprentice=NOT_INSTALLED
+22.12.2026 23:18:50 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:18:50.6733434+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:18:51 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:18:51 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:18:51 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:18:51 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:18:51 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:18:51 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:18:51 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:18:52 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:18:52 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:18:52 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:18:52 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:18:53 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:18:53 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:18:53 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:18:53 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:18:53 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:18:54 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:18:54 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:18:54 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:18:54 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:18:54 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:19:02 +01:00 | Performance startup probe.
+22.12.2026 23:19:02 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:19:02.7600430+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:19:27 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.5; Apprentice=NOT_INSTALLED
+22.12.2026 23:19:28 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:19:27.9232455+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:19:28 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:19:28 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:19:29 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:19:29 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:19:29 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:19:29 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:19:29 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:19:29 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:19:29 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:19:29 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:19:29 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:19:30 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:19:30 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:19:30 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:19:30 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:19:31 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:19:31 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:19:31 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:19:31 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:19:31 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:19:31 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:19:40 +01:00 | Performance startup probe.
+22.12.2026 23:19:40 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:19:40.1424167+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:22:50 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=1.8; Apprentice=NOT_INSTALLED
+22.12.2026 23:22:50 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:22:50.7877143+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:22:51 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:22:51 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:22:51 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:22:52 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:22:52 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:22:52 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:22:52 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:22:52 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:22:52 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:22:52 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:22:52 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:22:53 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:22:53 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:22:53 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:22:53 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:22:54 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:22:54 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:22:54 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:22:54 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:22:54 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:22:54 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+22.12.2026 23:23:02 +01:00 | DXF APPRENTICE PREFLIGHT | status=NOT_INSTALLED | probe=NOT_REQUESTED | features=UNKNOWN | surface_bodies=UNKNOWN
+22.12.2026 23:23:03 +01:00 | DXF STAGE | OPEN_DOCUMENT | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 23:23:35 +01:00 | DEPENDENCIES | format=DXF | recursiveApi=True | fallbackTraversal=False | descriptorApi=True | referencedFilesApi=True | documentDescriptorsApi=True | descriptorReferences=0 | descriptorMissing=0 | references=0 | unresolved=0 | missingKnown=True | missing=False
+22.12.2026 23:23:35 +01:00 | DXF UNITS | source=in | raw=Inch
+22.12.2026 23:23:35 +01:00 | DXF GEOMETRY PROBE | surface_bodies=1
+22.12.2026 23:23:35 +01:00 | DXF START | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-62feebef6021443183ec58be28908f93\integration.dxf | model_state= | outer_layer=OUTER_RT | interior_layer=INNER_RT
+22.12.2026 23:23:35 +01:00 | DXF STAGE | WRITE_DATA_TO_FILE | D:\projects\Autodesk\- samples\Autodesk\autodesk_inventor_2022_samples\Models\Sheet Metal\Mounting Bracket\Mounting Bracket.ipt
+22.12.2026 23:23:38 +01:00 | DXF PASS | C:\Users\iddj2\AppData\Local\Temp\ExpertExport-InventorTest-62feebef6021443183ec58be28908f93\integration.dxf
+22.12.2026 23:23:46 +01:00 | Performance startup probe.
+22.12.2026 23:23:46 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:23:46.0857978+00:00
+Runtime enumeration: NOT_CAPTURED
+Pdf: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=NONE | reason=Native Inventor DataIO DXF export is available.
+Step: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Stl: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+Dwg: Unknown | source=UNKNOWN | translator=NONE | extensions=NONE | reason=Capability has not been probed.
+22.12.2026 23:49:40 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.5; Apprentice=NOT_INSTALLED
+22.12.2026 23:49:41 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T22:49:40.9508929+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+22.12.2026 23:49:41 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+22.12.2026 23:49:41 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:49:42 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:49:42 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:49:42 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:49:42 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:49:42 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+22.12.2026 23:49:42 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:49:42 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:49:42 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+22.12.2026 23:49:42 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+22.12.2026 23:49:43 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:49:43 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:49:43 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+22.12.2026 23:49:43 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:49:44 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:49:44 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+22.12.2026 23:49:44 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+22.12.2026 23:49:44 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+22.12.2026 23:49:44 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+22.12.2026 23:49:44 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003
+23.12.2026 0:05:52 +01:00 | SystemDetection: Inventor=2027; Supported=True; Vault=NOT_INSTALLED; OS=Microsoft Windows 10.0.26300; DotNet=.NET 10.0.16; MemoryAvailableGiB=2.8; Apprentice=NOT_INSTALLED
+23.12.2026 0:05:53 +01:00 | TRANSLATOR CAPABILITIES
+Captured UTC: 2026-12-22T23:05:53.0065465+00:00
+Runtime enumeration: CAPTURED
+Pdf: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.pdf | reason=Translator is installed; save-options member was not exposed.
+Dxf: Available | source=Native Inventor API | translator=NONE | extensions=.dxf | reason=Native Inventor DataIO DXF export is available.
+Step: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stp,*.ste,*.step,*.stpz | reason=Translator is installed; save-options member was not exposed.
+Stl: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.stl,*.stla,*.stlb | reason=Translator is installed; save-options member was not exposed.
+Dwg: Available | source=ApplicationAddIns runtime enumeration | translator=NONE | extensions=.dwg | reason=Translator is installed; save-options member was not exposed.
+23.12.2026 0:05:53 +01:00 | BuildIdentity: SourceCommit=75f3a75d6a427a7a20ac9df078b5133b1a3c0b38; DeployedMainAddInSha256=656E3CEA89A16821D8926A46CFE9B7AA70ACD3233EA783A648548D12A79C6DB1
+23.12.2026 0:05:53 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+23.12.2026 0:05:54 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+23.12.2026 0:05:54 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+23.12.2026 0:05:54 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+23.12.2026 0:05:54 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+23.12.2026 0:05:54 +01:00 | Ribbon: command=ExpertExport_QuickExportBtn; id=29000; shortcut=Ctrl+Alt+Shift+E; icon=InventorExport.AddIn.Ribbon.QuickExport.png
+23.12.2026 0:05:54 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+23.12.2026 0:05:54 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+23.12.2026 0:05:54 +01:00 | Ribbon property unavailable: Tab.Visible; hresult=0x80004005; Unspecified error (0x80004005 (E_FAIL))
+23.12.2026 0:05:54 +01:00 | Ribbon: command=ExpertExport_RunBtn; id=28999; shortcut=Ctrl+Alt+Shift+O; icon=InventorExport.AddIn.Ribbon.Settings.png
+23.12.2026 0:05:55 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+23.12.2026 0:05:55 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+23.12.2026 0:05:55 +01:00 | Ribbon: command=ExpertExport_HelpBtn; id=29001; shortcut=Ctrl+Alt+Shift+H; icon=InventorExport.AddIn.Ribbon.Help.png
+23.12.2026 0:05:56 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+23.12.2026 0:05:56 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+23.12.2026 0:05:56 +01:00 | Ribbon: command=ExpertExport_SupportBtn; id=29002; shortcut=Ctrl+Alt+Shift+S; icon=InventorExport.AddIn.Ribbon.Support.png
+23.12.2026 0:05:56 +01:00 | Ribbon icon assigned: StandardIcon; type=3; width=282; height=282; readback=True
+23.12.2026 0:05:56 +01:00 | Ribbon icon assigned: LargeIcon; type=3; width=564; height=564; readback=True
+23.12.2026 0:05:56 +01:00 | Ribbon: command=ExpertExport_FeedbackBtn; id=29003; shortcut=Ctrl+Alt+Shift+F; icon=InventorExport.AddIn.Ribbon.Feedback.png
+23.12.2026 0:05:56 +01:00 | Activate: PASS v0.8.10; context=ZeroDoc; SettingsCommandId=28999; QuickExportCommandId=29000; HelpCommandId=29001; SupportCommandId=29002; FeedbackCommandId=29003

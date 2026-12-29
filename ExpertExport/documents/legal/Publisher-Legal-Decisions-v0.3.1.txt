@@ -1,0 +1,28 @@
+HISTORICAL V0.3.1 LEGAL DECISIONS. Current final decisions are in documents/legal/Publisher-Legal-Decisions-v0.6.0.txt.
+
+EXPERT EXPORT v0.3.1 - PUBLISHER LEGAL DECISIONS
+Updated: 2026-12-15
+Status: PUBLISHER DECISIONS RECORDED; FINAL PUBLICATION APPROVAL PENDING
+
+- Distribution model: free version plus optional future monthly/yearly subscription.
+- Version 0.3.1: free of charge.
+- Donations: optional, voluntary and handled through an external provider link.
+- Donations are not required and unlock no features.
+- Donation provider: PayPal.
+- Donation URL: PENDING PUBLISHER INPUT.
+- Recurring payments: not active in version 0.3.1.
+- Support: best-effort; no guaranteed response time or outcome.
+- Governing law: Republic of Serbia if required by Marketplace, subject to mandatory user protections.
+- Attorney review: not performed.
+- Publisher identity: Jugoslav Ilic, Mihaila Milovanovica 78a, 11400 Mladenovac, Serbia.
+- Contact: iddjiddj1@gmail.com.
+
+FINAL APPROVAL STILL REQUIRED
+- Add the optional external donation URL to the listing/support page.
+- Confirm effective date.
+- Confirm Autodesk Marketplace required clauses and unsigned-installer acceptance.
+- Confirm final price/listing wording remains free for v0.3.1.
+- Confirm EULA and Privacy Policy match the shipped build.
+- Record explicit publisher approval before tag/publish/submit.
+
+This document records publisher decisions. It is not a legal opinion and does not claim attorney approval.

@@ -1,0 +1,106 @@
+[
+  {
+    "TFM": "net48",
+    "File": "CommunityToolkit.Mvvm.dll",
+    "Bytes": 115496,
+    "FileVersion": "8.3.2.1",
+    "ProductVersion": "8.3.2.1+5320d4f621",
+    "SHA256": "E899BB3F1C4C484E4E901BBB889AE9A4A51C0727499F576FE33FF40FFD9B862A"
+  },
+  {
+    "TFM": "net48",
+    "File": "Newtonsoft.Json.dll",
+    "Bytes": 711952,
+    "FileVersion": "13.0.3.27908",
+    "ProductVersion": "13.0.3+0a2e291c0d9c0c7675d445703e51750363a549ef",
+    "SHA256": "E1E27AF7B07EEEDF5CE71A9255F0422816A6FC5849A483C6714E1B472044FA9D"
+  },
+  {
+    "TFM": "net48",
+    "File": "Microsoft.Bcl.AsyncInterfaces.dll",
+    "Bytes": 26904,
+    "FileVersion": "8.0.23.53103",
+    "ProductVersion": "8.0.0+5535e31a712343a63f5d7d796cd874e563e5ac14",
+    "SHA256": "80678203BD0203A6594F4E330B22543C0DE5059382BB1C9334B7868B8F31B1BC"
+  },
+  {
+    "TFM": "net48",
+    "File": "System.Buffers.dll",
+    "Bytes": 20856,
+    "FileVersion": "4.6.28619.01",
+    "ProductVersion": "4.6.28619.01 @BuiltBy: dlab14-DDVSOWINAGE069 @Branch: release/2.1 @SrcCode: https://github.com/dotnet/corefx/tree/7601f4f6225089ffb291dc7d58293c7bbf5c5d4f",
+    "SHA256": "ACCCCFBE45D9F08FFEED9916E37B33E98C65BE012CFFF6E7FA7B67210CE1FEFB"
+  },
+  {
+    "TFM": "net48",
+    "File": "System.ComponentModel.Annotations.dll",
+    "Bytes": 43152,
+    "FileVersion": "4.6.26515.06",
+    "ProductVersion": "4.6.26515.06 @BuiltBy: dlab-DDVSOWINAGE059 @Branch: release/2.1 @SrcCode: https://github.com/dotnet/corefx/tree/30ab651fcb4354552bd4891619a0bdd81e0ebdbf",
+    "SHA256": "04113C8549185519F3202790CEB23DF609644872B9C249A56D2BCF59566102C4"
+  },
+  {
+    "TFM": "net48",
+    "File": "System.Memory.dll",
+    "Bytes": 142240,
+    "FileVersion": "4.6.31308.01",
+    "ProductVersion": "4.6.31308.01 @BuiltBy: cloudtest-841353dfc000000 @Branch: release/2.1-MSRC @SrcCode: https://github.com/dotnet/corefx/tree/32b491939fbd125f304031c35038b1e14b4e3958",
+    "SHA256": "BF3FB84664F4097F1A8A9BC71A51DCF8CF1A905D4080A4D290DA1730866E856F"
+  },
+  {
+    "TFM": "net48",
+    "File": "System.Numerics.Vectors.dll",
+    "Bytes": 115856,
+    "FileVersion": "4.6.26515.06",
+    "ProductVersion": "4.6.26515.06 @BuiltBy: dlab-DDVSOWINAGE059 @Branch: release/2.1 @SrcCode: https://github.com/dotnet/corefx/tree/30ab651fcb4354552bd4891619a0bdd81e0ebdbf",
+    "SHA256": "1D3EF8698281E7CF7371D1554AFEF5872B39F96C26DA772210A33DA041BA1183"
+  },
+  {
+    "TFM": "net48",
+    "File": "System.Runtime.CompilerServices.Unsafe.dll",
+    "Bytes": 18024,
+    "FileVersion": "6.0.21.52210",
+    "ProductVersion": "6.0.0+4822e3c3aa77eb82b2fb33c9321f923cf11ddde6",
+    "SHA256": "37768488E8EF45729BC7D9A2677633C6450042975BB96516E186DA6CB9CD0DCF"
+  },
+  {
+    "TFM": "net48",
+    "File": "System.Threading.Tasks.Extensions.dll",
+    "Bytes": 25984,
+    "FileVersion": "4.6.28619.01",
+    "ProductVersion": "4.6.28619.01 @BuiltBy: dlab14-DDVSOWINAGE069 @Branch: release/2.1 @SrcCode: https://github.com/dotnet/corefx/tree/7601f4f6225089ffb291dc7d58293c7bbf5c5d4f",
+    "SHA256": "4F81FFD0DC7204DB75AFC35EA4291769B07C440592F28894260EEA76626A23C6"
+  },
+  {
+    "TFM": "net8.0-windows",
+    "File": "CommunityToolkit.Mvvm.dll",
+    "Bytes": 120616,
+    "FileVersion": "8.3.2.1",
+    "ProductVersion": "8.3.2.1+5320d4f621",
+    "SHA256": "F278B6CDF2AFF2FFB27F01D83C88AB1AF540D45B41129274F367EEBC601AC00B"
+  },
+  {
+    "TFM": "net8.0-windows",
+    "File": "Newtonsoft.Json.dll",
+    "Bytes": 712464,
+    "FileVersion": "13.0.3.27908",
+    "ProductVersion": "13.0.3+0a2e291c0d9c0c7675d445703e51750363a549ef",
+    "SHA256": "22C649F75FCE5BE7C7CCDA8880473B634EF69ECF33F5D1AB8AD892CAF47D5A07"
+  },
+  {
+    "TFM": "net10.0-windows",
+    "File": "CommunityToolkit.Mvvm.dll",
+    "Bytes": 120616,
+    "FileVersion": "8.3.2.1",
+    "ProductVersion": "8.3.2.1+5320d4f621",
+    "SHA256": "F278B6CDF2AFF2FFB27F01D83C88AB1AF540D45B41129274F367EEBC601AC00B"
+  },
+  {
+    "TFM": "net10.0-windows",
+    "File": "Newtonsoft.Json.dll",
+    "Bytes": 712464,
+    "FileVersion": "13.0.3.27908",
+    "ProductVersion": "13.0.3+0a2e291c0d9c0c7675d445703e51750363a549ef",
+    "SHA256": "22C649F75FCE5BE7C7CCDA8880473B634EF69ECF33F5D1AB8AD892CAF47D5A07"
+  }
+]

@@ -1,0 +1,22 @@
+  InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net48\InventorExport.Core.dll
+  InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net8.0-windows\InventorExport.Core.dll
+  InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\netstandard2.1\InventorExport.Core.dll
+  InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net8.0\InventorExport.Core.dll
+  InventorExport.Core -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\Core\bin\Release\net10.0-windows\InventorExport.Core.dll
+  InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\net48\InventorExport.Engines.dll
+  InventorExport.Engines -> D:\projects\Autodesk\Add-in\ExpertExport\src\Features\Engines\bin\Release\netstandard2.1\InventorExport.Engines.dll
+  InventorExport.UI -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\UI\bin\Release\net48\InventorExport.UI.dll
+  InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\bin\Release\net48\InventorExport.MainAddIn.dll
+  ExpertExport.Automation.Cli -> D:\projects\Autodesk\Add-in\ExpertExport\src\Automation\ExpertExport.Automation.Cli\bin\Release\net8.0\ExpertExport.Automation.Cli.dll
+  InventorExport.UI -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\UI\bin\Release\net8.0-windows\InventorExport.UI.dll
+  InventorExport.UI -> D:\projects\Autodesk\Add-in\ExpertExport\src\Common\UI\bin\Release\net10.0-windows\InventorExport.UI.dll
+  InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\bin\Release\net8.0-windows\InventorExport.MainAddIn.dll
+  InventorExport.Engines.Tests -> D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.Engines.Tests\bin\Release\net8.0\InventorExport.Engines.Tests.dll
+  InventorExport.MainAddIn -> D:\projects\Autodesk\Add-in\ExpertExport\src\MainAddIn\bin\Release\net10.0-windows\InventorExport.MainAddIn.dll
+  InventorExport.UI.Tests -> D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.UI.Tests\bin\Release\net8.0-windows\InventorExport.UI.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.64

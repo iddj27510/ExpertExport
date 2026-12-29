@@ -1,0 +1,14 @@
+﻿[
+    {
+        "path":  "D:\\www\\ExpertExport-SEC13Custody-20261228_160106",
+        "exists":  false
+    },
+    {
+        "path":  "D:\\www\\ExpertExport-Backup-SEC13AclPfxTest-20261228_160942",
+        "exists":  false
+    },
+    {
+        "path":  "D:\\www\\ExpertExport-Backup-SEC13AclCrypto-20261228_161025",
+        "exists":  false
+    }
+]

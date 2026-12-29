@@ -1,0 +1,7 @@
+START Apprentice assistant UI smoke | 20261224_095019
+ENVIRONMENT=PASS | Windows=Microsoft Windows NT 10.0.26300.0; PowerShell=7.6.11
+UIAUTOMATION_MODULE=PASS | D:\projects\Autodesk\Add-in\ExpertExport\scripts\verification\..\lib\InventorUiAutomation.psm1
+RUNTIME_ERROR=FAIL | Inventor did not open its main window.
+RESULT=FAIL
+EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\ExpertExport-Section12-20261224_095019\ExpertExport-ApprenticeAssistantUiSmoke-20261224_095019
+END Apprentice assistant UI smoke

@@ -1,0 +1,133 @@
+PASS: required file: documents/INDEX.md
+PASS: required file: documents/README.txt
+PASS: required file: documents/HANDOFF.txt
+PASS: required file: documents/ExpertExport-Status.txt
+PASS: required file: documents/Release-Info.txt
+PASS: required file: documents/CHANGELOG.md
+PASS: required file: documents/governance/Documentation-Governance.md
+PASS: required file: documents/planning/Marketplace-Readiness-Audit-v1.0.0.md
+PASS: required file: documents/planning/Feedback-Attachments-Spec-v1.0.0.md
+PASS: required file: documents/history/README.md
+PASS: required file: scripts/README.md
+PASS: required file: scripts/docs/verify_documentation.ps1
+PASS: version consistency: 0.8.14
+PASS: v0.8.14 points to source commit: 2d2766a55aded9f113857fa27e5d63416dbc6684
+PASS: current HEAD descends from v0.8.14
+PASS: status names current version v0.8.14
+PASS: status distinguishes release candidate from publication
+PASS: release info includes v0.8.14
+PASS: release info includes SHA256 evidence
+PASS: index links marketplace audit
+PASS: index links feedback specification
+PASS: scripts README documents verification script
+PASS: local link: documents/INDEX.md -> ../scripts/verification/apprentice_v1_boundary_gate.ps1
+PASS: local link: documents/INDEX.md -> ../scripts/verification/verify_release_consistency.ps1
+PASS: local link: documents/INDEX.md -> governance/Documentation-Ownership-and-History-20261224.md
+PASS: local link: documents/INDEX.md -> ../README.md
+PASS: local link: documents/INDEX.md -> README.txt
+PASS: local link: documents/INDEX.md -> CURRENT.md
+PASS: local link: documents/INDEX.md -> HANDOFF.txt
+PASS: local link: documents/INDEX.md -> ExpertExport-Status.txt
+PASS: local link: documents/INDEX.md -> Release-Info.txt
+PASS: local link: documents/INDEX.md -> CHANGELOG.md
+PASS: local link: documents/INDEX.md -> testing/Runtime-Test-Status.txt
+PASS: local link: documents/INDEX.md -> testing/V1-Test-Acceptance-Matrix-v1.0.0.md
+PASS: local link: documents/INDEX.md -> testing/V1-Test-Classification-v1.0.0.json
+PASS: local link: documents/INDEX.md -> operations/Documentation-Sync-v0.8.13-20261223.md
+PASS: local link: documents/INDEX.md -> releases/v0.8.14/Release-Notes-v0.8.14.md
+PASS: local link: documents/INDEX.md -> releases/v0.8.14/Publication-20261224.md
+PASS: local link: documents/INDEX.md -> releases/v0.8.14/Installer-Evidence-20261224.md
+PASS: local link: documents/INDEX.md -> releases/v0.8.14/Security-Audit-20261224.md
+PASS: local link: documents/INDEX.md -> releases/v0.8.13/Release-Notes-v0.8.13.md
+PASS: local link: documents/INDEX.md -> releases/v0.8.13/Publication-20261223.md
+PASS: local link: documents/INDEX.md -> testing/v0.8.13-Release-Evidence-20261223.md
+PASS: local link: documents/INDEX.md -> testing/Task-52-Local-Crash-Report-Evidence-20261223.md
+PASS: local link: documents/INDEX.md -> testing/Task-53-Telemetry-Evidence-20261223.md
+PASS: local link: documents/INDEX.md -> testing/Group5-Test-Acceptance-Map-20261222.md
+PASS: local link: documents/INDEX.md -> releases/v0.8.12/Release-Notes-v0.8.12.md
+PASS: local link: documents/INDEX.md -> releases/v0.8.12/Publication-20261223.md
+PASS: local link: documents/INDEX.md -> testing/v0.8.12-Release-Evidence-20261223.md
+PASS: local link: documents/INDEX.md -> releases/v0.8.11/Release-Notes-v0.8.11.md
+PASS: local link: documents/INDEX.md -> testing/v0.8.11-Release-Evidence-20261223.md
+PASS: local link: documents/INDEX.md -> releases/v0.8.10/Release-Notes-v0.8.10.md
+PASS: local link: documents/INDEX.md -> releases/v0.8.10/Publication-20261222.md
+PASS: local link: documents/INDEX.md -> testing/v0.8.10-P0B-Release-Evidence-20261222.md
+PASS: local link: documents/INDEX.md -> engineering/ARCHITECTURE-DECISIONS-20261217.md
+PASS: local link: documents/INDEX.md -> engineering/CONSISTENCY-STANDARD.md
+PASS: local link: documents/INDEX.md -> engineering/Inventor-API-Capability-Matrix-20261219.md
+PASS: local link: documents/INDEX.md -> engineering/Phase15-Inventor-Ribbon-Audit-20261218.md
+PASS: local link: documents/INDEX.md -> legal/EULA.md
+PASS: local link: documents/INDEX.md -> legal/Privacy-Policy.md
+PASS: local link: documents/INDEX.md -> legal/Telemetry-Privacy-Analysis.md
+PASS: local link: documents/INDEX.md -> legal/Third-Party-Notices.md
+PASS: local link: documents/INDEX.md -> legal/SBOM-v1.0.0.cdx.json
+PASS: local link: documents/INDEX.md -> support/Known-Issues.md
+PASS: local link: documents/INDEX.md -> support/Support-Knowledge-Base.md
+PASS: local link: documents/INDEX.md -> support/Support-Instructions.md
+PASS: local link: documents/INDEX.md -> support/Troubleshooting.md
+PASS: local link: documents/INDEX.md -> support/Support-Email-Workflow.md
+PASS: local link: documents/INDEX.md -> product/User-Guide.txt
+PASS: local link: documents/INDEX.md -> product/help/index.html
+PASS: local link: documents/INDEX.md -> product/Settings-And-Presets-v1.0.0.md
+PASS: local link: documents/INDEX.md -> product/workflows/User-Workflows.txt
+PASS: local link: documents/INDEX.md -> operations/Installer-Info.txt
+PASS: local link: documents/INDEX.md -> operations/Code-Signing.txt
+PASS: local link: documents/INDEX.md -> operations/Interop-Matrix.txt
+PASS: local link: documents/INDEX.md -> operations/Clipboard-Report-Policy.txt
+PASS: local link: documents/INDEX.md -> operations/Local-Environment-And-PowerShell-Commands.txt
+PASS: local link: documents/INDEX.md -> operations/Script-Layout.md
+PASS: local link: documents/INDEX.md -> operations/Previous-Version-Cleanup-20261219.md
+PASS: local link: documents/INDEX.md -> testing/V1-Test-Acceptance-Matrix-v1.0.0.md
+PASS: local link: documents/INDEX.md -> testing/V1-Test-Classification-v1.0.0.json
+PASS: local link: documents/INDEX.md -> ../scripts/tests/run_v1_acceptance.ps1
+PASS: local link: documents/INDEX.md -> ../scripts/tests/assert_required_trx.ps1
+PASS: local link: documents/INDEX.md -> testing/V1.0.0-QA-and-Compatibility-Status.md
+PASS: local link: documents/INDEX.md -> testing/Test-Catalog-and-Expansion-Plan-v1.0.0.md
+PASS: local link: documents/INDEX.md -> testing/Accessibility-DPI-HighContrast-Audit-v1.0.0.md
+PASS: local link: documents/INDEX.md -> testing/External-VM-QA-Kit-v1.0.0.md
+PASS: local link: documents/INDEX.md -> testing/Inventor-2022-2026-Clean-VM-Runtime-Plan.txt
+PASS: local link: documents/INDEX.md -> testing/Inventor-2022-2026-Runtime-Matrix-Waiver-20261219.md
+PASS: local link: documents/INDEX.md -> testing/Phase6-Manual-Checklist-20261217.md
+PASS: local link: documents/INDEX.md -> ../scripts/verification/phase6_source_verify.ps1
+PASS: local link: documents/INDEX.md -> ../scripts/verification/phase6_runtime_verify.ps1
+PASS: local link: documents/INDEX.md -> ../scripts/verification/verify_release_consistency.ps1
+PASS: local link: documents/INDEX.md -> ../scripts/verification/inventor_compatibility_gate.ps1
+PASS: local link: documents/INDEX.md -> automation/V1-Automation-Contract.md
+PASS: local link: documents/INDEX.md -> automation/PowerShell-Module-v1.0.0.md
+PASS: local link: documents/INDEX.md -> automation/Quick-Export-v1.0.0.md
+PASS: local link: documents/INDEX.md -> history/automation/Automation-Architecture-v1.0.0.md
+PASS: local link: documents/INDEX.md -> history/automation/JSON-Workflows-v1.0.0.md
+PASS: local link: documents/INDEX.md -> planning/Marketplace-Readiness-Audit-v1.0.0.md
+PASS: local link: documents/INDEX.md -> planning/Feedback-Attachments-Spec-v1.0.0.md
+PASS: local link: documents/INDEX.md -> planning/v1.0.0-Roadmap.md
+PASS: local link: documents/INDEX.md -> planning/Licensing-Architecture-20261218.md
+PASS: local link: documents/INDEX.md -> testing/Licensing-Test-Plan-v1.0.0.md
+PASS: local link: documents/INDEX.md -> planning/Capability-Registry-v1.0.0.md
+PASS: local link: documents/INDEX.md -> research/README.md
+PASS: local link: documents/INDEX.md -> research/Competitor-Analysis-20261218.md
+PASS: local link: documents/INDEX.md -> research/Licensing-Audit-20261218.md
+PASS: local link: documents/INDEX.md -> testing/v0.8.10-P0B-Release-Evidence-20261222.md
+PASS: local link: documents/INDEX.md -> testing/UiIdentityAndEvidence-0.8.10-20261222.md
+PASS: local link: documents/INDEX.md -> planning/FREE-SUBSCRIPTION-Strategy-20261218.md
+PASS: local link: documents/INDEX.md -> history/README.md
+PASS: local link: documents/INDEX.md -> history/documentation-sync-20261223/README.md
+PASS: local link: documents/INDEX.md -> history/
+PASS: local link: documents/INDEX.md -> releases/v0.8.9/Release-Notes-v0.8.9.md
+PASS: local link: documents/INDEX.md -> testing/v0.8.9-STL-Acceptance-Evidence-20261220.md
+PASS: local link: documents/INDEX.md -> testing/v0.8.9-Release-Evidence-20261220.md
+PASS: no mojibake: README.md
+PASS: no mojibake: documents/CURRENT.md
+PASS: no mojibake: documents/INDEX.md
+PASS: no mojibake: documents/HANDOFF.txt
+PASS: no mojibake: documents/Release-Info.txt
+PASS: no mojibake: documents/ExpertExport-Status.txt
+PASS: no mojibake: documents/CHANGELOG.md
+PASS: canonical required files are not exact duplicates
+PASS: git diff --check
+warning: in the working copy of 'documents/Expert Export.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'documents/ExpertExport-Status.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'documents/testing/Runtime-Test-Status.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/Common/UI/DataGridColumnSizer.cs', LF will be replaced by CRLF the next time Git touches it
+RESULT: DOCUMENTATION VERIFY PASS
+UTC: 2026-12-24T09:20:43.0005361Z
+CLIPBOARD: PASS

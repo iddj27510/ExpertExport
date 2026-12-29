@@ -1,0 +1,43 @@
+Checked: 2026-12-13T21:58:46.3062926+01:00
+HEAD=f6d7cefecbb79963be1e71fc11cb85dee88ef837
+TEST_HOOK=1000
+
+=== CLOSE-DURING-EXPORT OUTPUT ===
+EXPERT EXPORT - INVENTOR CLOSE DURING EXPORT REGRESSION
+Timestamp: 2026-12-13T21:58:57.5643610+01:00
+
+TEST ROOT: C:\Users\iddj2\AppData\Local\Temp\ExpertExport-CloseDuringExport-20261213-215857
+SOURCE FOLDER: C:\Users\iddj2\AppData\Local\Temp\ExpertExport-CloseDuringExport-20261213-215857\source
+OUTPUT FOLDER: C:\Users\iddj2\AppData\Local\Temp\ExpertExport-CloseDuringExport-20261213-215857\output
+SOURCE_SHA256_BEFORE: CCC1CE7668C9CD2035AE5AF89BB47A142B77CC9636E39BF4E7ED177406EBED05
+[5%] Priprema vise redova i dugackih naziva
+PREPARED ROWS: 24
+[12%] Osiguravanje vidljive Inventor instance
+STARTED PID=1512
+INVENTOR PID: 1512
+[18%] Otvaranje sample dokumenta
+SAMPLE: D:\ExpertExport-CleanVM-Kit\models\TestPackage\Printer-Sheet-Metal\SheetMetalBracket.ipt
+[25%] Otvaranje Expert Export prozora
+ADDIN WINDOW: Expert Export 0.3.1
+DPI SCALE: 1.5
+[32%] Folder Scan i Auto Collect za vise redova
+COLLECT: 2026-12-13T21:59:27.0608001+01:00 | RESULT=PASS | candidates=24 | issues=0 | scanned=24
+MULTI ROW COLLECT: PASS
+[40%] Selektovanje svih kandidata i priprema output foldera
+PRE-EXPORT OUTPUT: C:\Users\iddj2\AppData\Local\Temp\ExpertExport-CloseDuringExport-20261213-215857\output
+PRE-EXPORT CHECKBOXES: checked=7 visibleExpectedUpTo=24
+BATCH_START: 2026-12-13T21:59:28.9809701+01:00 | BATCH_START | selected=24 | output=C:\Users\iddj2\AppData\Local\Temp\ExpertExport-CloseDuringExport-20261213-215857\output
+BATCH_START OBSERVED: PASS | elapsed_ms=149
+[50%] Zatvaranje Inventora tokom exporta
+INVENTOR_CLOSED: PASS | PID=1512 | remaining=0
+NO_FINAL_OUTPUT: PASS
+TEMP_FILES_AFTER_FORCE_CLOSE: 0 | names=
+SOURCE_SHA256_AFTER: CCC1CE7668C9CD2035AE5AF89BB47A142B77CC9636E39BF4E7ED177406EBED05
+SOURCE_UNCHANGED: PASS
+[100%] Zavrseno
+
+INVENTOR CLOSE DURING EXPORT TEST RESULT: PASS
+SETTINGS RESTORE: WARNING | Cannot convert null to type "System.IntPtr".
+CLIPBOARD: READY
+EXIT_CODE=0
+RESULT=PASS

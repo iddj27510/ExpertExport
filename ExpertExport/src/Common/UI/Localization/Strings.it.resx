@@ -1,0 +1,1060 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=" (attempt " space="preserve">
+    <value>(tentativo</value>
+  </data>
+  <data name="(none)" space="preserve">
+    <value>(nessuno)</value>
+  </data>
+  <data name="/" space="preserve">
+    <value>/</value>
+  </data>
+  <data name="A job id is required." space="preserve">
+    <value>È richiesto un ID lavoro.</value>
+  </data>
+  <data name="About" space="preserve">
+    <value>Circa</value>
+  </data>
+  <data name="Add selected candidates to the persistent export queue" space="preserve">
+    <value>Aggiungi i candidati selezionati alla coda di esportazione permanente</value>
+  </data>
+  <data name="Add to Queue" space="preserve">
+    <value>Aggiungi alla coda</value>
+  </data>
+  <data name="Advanced: batch/folder, queue, automation and history tools." space="preserve">
+    <value>Avanzato: strumenti batch/cartella, coda, automazione e cronologia.</value>
+  </data>
+  <data name="Applies to Feedback, Support and delivery ZIP packages." space="preserve">
+    <value>Si applica ai pacchetti ZIP di feedback, supporto e consegna.</value>
+  </data>
+  <data name="Applies to Feedback, Support and delivery ZIP packages. Standard is the recommended default." space="preserve">
+    <value>Si applica ai pacchetti ZIP di feedback, supporto e consegna. Standard è l'impostazione predefinita consigliata.</value>
+  </data>
+  <data name="Apply" space="preserve">
+    <value>Applicare</value>
+  </data>
+  <data name="Apply batch find and replace" space="preserve">
+    <value>Applicare Trova e sostituisci batch</value>
+  </data>
+  <data name="Apply batch rename to candidate names" space="preserve">
+    <value>Applicare la ridenominazione batch ai nomi dei candidati</value>
+  </data>
+  <data name="Apply batch rename to output filename template" space="preserve">
+    <value>Applica la ridenominazione batch al modello del nome del file di output</value>
+  </data>
+  <data name="Apply selected preset" space="preserve">
+    <value>Applica la preimpostazione selezionata</value>
+  </data>
+  <data name="Apply settings" space="preserve">
+    <value>Applicare le impostazioni</value>
+  </data>
+  <data name="Assemblies" space="preserve">
+    <value>Assemblee</value>
+  </data>
+  <data name="Auto Collect" space="preserve">
+    <value>Raccolta automatica</value>
+  </data>
+
+  <data name="AUTOMATION" space="preserve">
+    <value>AUTOMAZIONE</value>
+  </data>
+  <data name="Basic: essential output settings with refresh, export, cancel and verify." space="preserve">
+    <value>Di base: impostazioni di output essenziali con aggiornamento, esportazione, annullamento e verifica.</value>
+  </data>
+  <data name="Batch find text" space="preserve">
+    <value>Trova testo in batch</value>
+  </data>
+  <data name="Batch Rename" space="preserve">
+    <value>Rinomina batch</value>
+  </data>
+  <data name="Batch replacement text" space="preserve">
+    <value>Testo di sostituzione batch</value>
+  </data>
+  <data name="BOM CSV" space="preserve">
+    <value>BOM CSV</value>
+  </data>
+  <data name="BOM JSON" space="preserve">
+    <value>BOM JSON</value>
+  </data>
+  <data name="BOM report save failed: " space="preserve">
+    <value>Salvataggio del report della distinta base non riuscito:</value>
+  </data>
+  <data name="BOM report save failed: {0}" space="preserve">
+    <value>Salvataggio report distinta base non riuscito: {0}</value>
+  </data>
+  <data name="BOM report saved: " space="preserve">
+    <value>Report della distinta base salvato:</value>
+  </data>
+  <data name="BOM report saved: {0}" space="preserve">
+    <value>Report distinta base salvato: {0}</value>
+  </data>
+  <data name="BOM report saved: {path}" space="preserve">
+    <value>Report distinta base salvato: {percorso}</value>
+  </data>
+  <data name="BOM report: choose an existing output folder before saving." space="preserve">
+    <value>Rapporto BOM: scegli una cartella di output esistente prima di salvare.</value>
+  </data>
+  <data name="BOM report: no candidates." space="preserve">
+    <value>Rapporto BOM: nessun candidato.</value>
+  </data>
+  <data name="BOM total quantity: " space="preserve">
+    <value>Quantità totale distinta base:</value>
+  </data>
+  <data name="BOM total quantity: {0}" space="preserve">
+    <value>Quantità totale distinta base: {0}</value>
+  </data>
+  <data name="BOM total quantity: {bom.TotalQuantity}" space="preserve">
+    <value>Quantità totale distinta base: {bom.TotalQuantity}</value>
+  </data>
+  <data name="BY MATERIAL" space="preserve">
+    <value>PER MATERIALE</value>
+  </data>
+  <data name="BY SCOPE ROOT" space="preserve">
+    <value>PER RADICE DI AMBITO</value>
+  </data>
+  <data name="BY SOURCE FOLDER" space="preserve">
+    <value>PER CARTELLA ORIGINE</value>
+  </data>
+  <data name="Cancel" space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="Cancel export" space="preserve">
+    <value>Annulla l'esportazione</value>
+  </data>
+  <data name="Cancel requested. Waiting for the current Inventor operation to finish..." space="preserve">
+    <value>Annulla richiesta. In attesa del completamento dell'operazione corrente di Inventor...</value>
+  </data>
+  <data name="Candidate names" space="preserve">
+    <value>Nomi dei candidati</value>
+  </data>
+  <data name="Candidates" space="preserve">
+    <value>Candidati</value>
+  </data>
+  <data name="Candidates: " space="preserve">
+    <value>Candidati:</value>
+  </data>
+  <data name="Candidates: {0}" space="preserve">
+    <value>Candidati: {0}</value>
+  </data>
+  <data name="Canonical (mm)" space="preserve">
+    <value>Canonico (mm)</value>
+  </data>
+  <data name="Case sensitive" space="preserve">
+    <value>Con distinzione tra maiuscole e minuscole</value>
+  </data>
+  <data name="Case sensitive batch find and replace" space="preserve">
+    <value>Trova e sostituisci batch con distinzione tra maiuscole e minuscole</value>
+  </data>
+  <data name="Choose the workspace mode that fits the current task." space="preserve">
+    <value>Scegli la modalità dell'area di lavoro adatta all'attività corrente.</value>
+  </data>
+  <data name="Clear candidate selection" space="preserve">
+    <value>Selezione chiara dei candidati</value>
+  </data>
+  <data name="Close" space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="Close Expert Export" space="preserve">
+    <value>Chiudere Expert Export</value>
+  </data>
+  <data name="Close session summary" space="preserve">
+    <value>Chiudi il riepilogo della sessione</value>
+  </data>
+  <data name="Close Summary" space="preserve">
+    <value>Chiudi riepilogo</value>
+  </data>
+  <data name="Collect the selected Smart document" space="preserve">
+    <value>Raccogli il documento Smart selezionato</value>
+  </data>
+  <data name="Collision" space="preserve">
+    <value>Collisione</value>
+  </data>
+  <data name="Collision: " space="preserve">
+    <value>Collisione:</value>
+  </data>
+  <data name="CollisionMode" space="preserve">
+    <value>Modalità collisione</value>
+  </data>
+  <data name="Copy" space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="Copy session summary to clipboard" space="preserve">
+    <value>Copia il riepilogo della sessione negli appunti</value>
+  </data>
+  <data name="Create local support handoff for this profile" space="preserve">
+    <value>Crea un trasferimento di supporto locale per questo profilo</value>
+  </data>
+  <data name="Create Local Support Request" space="preserve">
+    <value>Crea richiesta di supporto locale</value>
+  </data>
+  <data name="Create support bundle" space="preserve">
+    <value>Crea pacchetto di supporto</value>
+  </data>
+
+  <data name="Creates a local JSON/text support request that can be attached to an email." space="preserve">
+    <value>Crea una richiesta di supporto JSON/testo locale che può essere allegata a un'e-mail.</value>
+  </data>
+  <data name="Creates a timestamped ZIP in the selected output folder. Source files remain untouched." space="preserve">
+    <value>Crea un ZIP con timestamp nella cartella di output selezionata. I file di origine rimangono intatti.</value>
+  </data>
+  <data name="csv" space="preserve">
+    <value>csv</value>
+  </data>
+  <data name="Delete" space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="Delete Profile" space="preserve">
+    <value>Elimina profilo</value>
+  </data>
+  <data name="Delete Schedule" space="preserve">
+    <value>Elimina pianificazione</value>
+  </data>
+  <data name="Delete selected preset" space="preserve">
+    <value>Elimina la preimpostazione selezionata</value>
+  </data>
+  <data name="Delivery" space="preserve">
+    <value>Consegna</value>
+  </data>
+  <data name="Delivery and local support" space="preserve">
+    <value>Consegna e supporto locale</value>
+  </data>
+  <data name="Description" space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="Dry-run diff is shown in Naming Preview: NEW, UNCHANGED or SOURCE_NEWER." space="preserve">
+    <value>La differenza di prova viene visualizzata in Anteprima denominazione: NEW, UNCHANGED o SOURCE_NEWER.</value>
+  </data>
+  <data name="DXF flat pattern, STEP AP214, PDF or binary STL in millimetres. DXF remains the default." space="preserve">
+    <value>Schema piatto DXF, STEP AP214, PDF o binario STL in millimetri. DXF rimane l'impostazione predefinita.</value>
+  </data>
+  <data name="DXF layer name for interior profiles. Default: 0." space="preserve">
+    <value>DXF Nome del livello per i profili interni. Impostazione predefinita: 0.</value>
+  </data>
+  <data name="DXF layer name for the outer profile. Default: 0." space="preserve">
+    <value>DXF Nome del livello per il profilo esterno. Impostazione predefinita: 0.</value>
+  </data>
+  <data name="DXF layers" space="preserve">
+    <value>Strati DXF</value>
+  </data>
+  <data name="DXF version" space="preserve">
+    <value>Versione DXF</value>
+  </data>
+  <data name="DxfVersion" space="preserve">
+    <value>Versione Dxf</value>
+  </data>
+  <data name="EE.Accent" space="preserve">
+    <value>EE.Accento</value>
+  </data>
+  <data name="EE.Border" space="preserve">
+    <value>EE.Confine</value>
+  </data>
+  <data name="EE.Error" space="preserve">
+    <value>EE.Errore</value>
+  </data>
+  <data name="EE.Foreground" space="preserve">
+    <value>EE.Primo piano</value>
+  </data>
+  <data name="EE.MutedForeground" space="preserve">
+    <value>EE.Primo piano disattivato</value>
+  </data>
+  <data name="EE.SecondaryBackground" space="preserve">
+    <value>EE.SecondaryBackground</value>
+  </data>
+  <data name="EE.Success" space="preserve">
+    <value>EE.Successo</value>
+  </data>
+  <data name="Eligible open document" space="preserve">
+    <value>Documento aperto idoneo</value>
+  </data>
+  <data name="Enabled" space="preserve">
+    <value>Abilitato</value>
+  </data>
+  <data name="Exclude pattern" space="preserve">
+    <value>Escludi modello</value>
+  </data>
+  <data name="EXPERT EXPORT" space="preserve">
+    <value>ESPORTAZIONE ESPERTA</value>
+  </data>
+  <data name="Expert Export - Quick Export" space="preserve">
+    <value>Expert Export - Esportazione rapida</value>
+  </data>
+  <data name="EXPERT EXPORT - SESSION SUMMARY" space="preserve">
+    <value>ESPORTAZIONE ESPERTI - RIASSUNTO DELLA SESSIONE</value>
+  </data>
+  <data name="Expert Export 0.8.10" space="preserve">
+    <value>Expert Export 0.8.10</value>
+  </data>
+  <data name="Expert Export Automation" space="preserve">
+    <value>Expert Export Automazione</value>
+  </data>
+  <data name="Export " space="preserve">
+    <value>Esportazione</value>
+  </data>
+  <data name="Export duration: " space="preserve">
+    <value>Durata dell'esportazione:</value>
+  </data>
+  <data name="Export duration: {0}" space="preserve">
+    <value>Durata dell'esportazione: {0}</value>
+  </data>
+  <data name="Export duration: {_lastExportDuration.Value:c}" space="preserve">
+    <value>Durata dell'esportazione: {_lastExportDuration.Value:c}</value>
+  </data>
+  <data name="Export Expert Export settings to a local JSON file" space="preserve">
+    <value>Esportare le impostazioni Expert Export in un file JSON locale</value>
+  </data>
+  <data name="Export filename template" space="preserve">
+    <value>Esporta modello di nome file</value>
+  </data>
+  <data name="Export format" space="preserve">
+    <value>Formato di esportazione</value>
+  </data>
+  <data name="Export manifest could not be opened: " space="preserve">
+    <value>Impossibile aprire il manifesto di esportazione:</value>
+  </data>
+  <data name="Export manifest could not be opened: {0}" space="preserve">
+    <value>Impossibile aprire il manifesto di esportazione: {0}</value>
+  </data>
+  <data name="Export manifest opened in File Explorer." space="preserve">
+    <value>Manifesto di esportazione aperto in Esplora file.</value>
+  </data>
+  <data name="Export manifest: " space="preserve">
+    <value>Manifesto dell'esportazione:</value>
+  </data>
+  <data name="Export manifest: {0}" space="preserve">
+    <value>Manifesto di esportazione: {0}</value>
+  </data>
+  <data name="Export output folder" space="preserve">
+    <value>Esporta cartella di output</value>
+  </data>
+  <data name="Export preset" space="preserve">
+    <value>Esporta preimpostazione</value>
+  </data>
+  <data name="Export progress" space="preserve">
+    <value>Esporta progresso</value>
+  </data>
+  <data name="Export Result" space="preserve">
+    <value>Esporta risultato</value>
+  </data>
+  <data name="Export result: " space="preserve">
+    <value>Risultato dell'esportazione:</value>
+  </data>
+  <data name="Export result: {0}" space="preserve">
+    <value>Risultato dell'esportazione: {0}</value>
+  </data>
+  <data name="Export result: {ExportSummary}" space="preserve">
+    <value>Risultato dell'esportazione: {ExportSummary}</value>
+  </data>
+  <data name="Export Settings" space="preserve">
+    <value>Impostazioni di esportazione</value>
+  </data>
+  <data name="Export Status" space="preserve">
+    <value>Stato dell'esportazione</value>
+  </data>
+  <data name="Export succeeded, but verification could not run: " space="preserve">
+    <value>L'esportazione è riuscita, ma non è stato possibile eseguire la verifica:</value>
+  </data>
+  <data name="Export succeeded, but verification failed: " space="preserve">
+    <value>Esportazione riuscita, ma verifica non riuscita:</value>
+  </data>
+  <data name="Export succeeded. Verifying output..." space="preserve">
+    <value>L'esportazione è riuscita. Verifica dell'output...</value>
+  </data>
+  <data name="Export {0}" space="preserve">
+    <value>Esporta {0}</value>
+  </data>
+  <data name="Exported: " space="preserve">
+    <value>Esportato:</value>
+  </data>
+  <data name="Exported: {0}" space="preserve">
+    <value>Esportato: {0}</value>
+  </data>
+  <data name="Exported: {exported}" space="preserve">
+    <value>Esportato: {esportato}</value>
+  </data>
+  <data name="ExportFormat" space="preserve">
+    <value>Formatoesportazione</value>
+  </data>
+  <data name="Failed: " space="preserve">
+    <value>Non riuscito:</value>
+  </data>
+  <data name="Failed: {0}" space="preserve">
+    <value>Non riuscito: {0}</value>
+  </data>
+  <data name="Failed: {failed}" space="preserve">
+    <value>Non riuscito: {non riuscito}</value>
+  </data>
+  <data name="Fast" space="preserve">
+    <value>Veloce</value>
+  </data>
+  <data name="Filename" space="preserve">
+    <value>Nome file</value>
+  </data>
+  <data name="Filename collision mode" space="preserve">
+    <value>Modalità di collisione dei nomi di file</value>
+  </data>
+  <data name="Filename template" space="preserve">
+    <value>Modello di nome file</value>
+  </data>
+  <data name="Find" space="preserve">
+    <value>Trova</value>
+  </data>
+  <data name="Flat writes to one folder. Mirror source folders preserves source subfolders. Per assembly folder groups outputs by parent assembly." space="preserve">
+    <value>Flat scrive in una cartella. Le cartelle di origine speculari conservano le sottocartelle di origine. La cartella Per assembly raggruppa gli output per assembly padre.</value>
+  </data>
+  <data name="Format" space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="Format: " space="preserve">
+    <value>Formato:</value>
+  </data>
+  <data name="Generate session summary" space="preserve">
+    <value>Genera riepilogo della sessione</value>
+  </data>
+  <data name="Generated: " space="preserve">
+    <value>generato:</value>
+  </data>
+  <data name="Generated: {0}" space="preserve">
+    <value>Generato: {0}</value>
+  </data>
+  <data name="Generated: {DateTime.Now:O}" space="preserve">
+    <value>Generato: {DateTime.Now:O}</value>
+  </data>
+  <data name="Help ▾" space="preserve">
+    <value>Aiuto ▾</value>
+  </data>
+  <data name="Import Expert Export settings from a local JSON file" space="preserve">
+    <value>Importa le impostazioni Expert Export da un file JSON locale</value>
+  </data>
+  <data name="Import Settings" space="preserve">
+    <value>Importa impostazioni</value>
+  </data>
+  <data name="Include pattern" space="preserve">
+    <value>Includi modello</value>
+  </data>
+  <data name="Include subfolders" space="preserve">
+    <value>Includi sottocartelle</value>
+  </data>
+  <data name="IncludeAssemblies" space="preserve">
+    <value>IncludeAssemblies</value>
+  </data>
+  <data name="IncludeSubfolders" space="preserve">
+    <value>Includi sottocartelle</value>
+  </data>
+  <data name="Input folder" space="preserve">
+    <value>Cartella di input</value>
+  </data>
+  <data name="Interior profiles layer" space="preserve">
+    <value>Strato profili interni</value>
+  </data>
+  <data name="InteriorProfilesLayer" space="preserve">
+    <value>LivelloProfiliInterni</value>
+  </data>
+  <data name="Issues" space="preserve">
+    <value>Problemi</value>
+  </data>
+  <data name="Issues ({0})" space="preserve">
+    <value>Problemi ({0})</value>
+  </data>
+  <data name="Job was not found." space="preserve">
+    <value>Il lavoro non è stato trovato.</value>
+  </data>
+  <data name="json" space="preserve">
+    <value>json</value>
+  </data>
+  <data name="Keep created flat pattern in open document" space="preserve">
+    <value>Mantieni il modello piatto creato nel documento aperto</value>
+  </data>
+  <data name="KeepFlatPattern" space="preserve">
+    <value>MantieniFlatPattern</value>
+  </data>
+  <data name="Keyboard Shortcuts" space="preserve">
+    <value>Scorciatoie da tastiera</value>
+  </data>
+  <data name="Language" space="preserve">
+    <value>Lingua</value>
+  </data>
+  <data name="Last run" space="preserve">
+    <value>Ultima corsa</value>
+  </data>
+  <data name="Literal text. Regular-expression characters have no special meaning." space="preserve">
+    <value>Testo letterale. I caratteri delle espressioni regolari non hanno un significato speciale.</value>
+  </data>
+  <data name="Local support handoff" space="preserve">
+    <value>Trasferimento del supporto locale</value>
+  </data>
+  <data name="Material" space="preserve">
+    <value>Materiale</value>
+  </data>
+  <data name="Maximum thickness in millimetres" space="preserve">
+    <value>Spessore massimo in millimetri</value>
+  </data>
+  <data name="Minimum thickness in millimetres" space="preserve">
+    <value>Spessore minimo in millimetri</value>
+  </data>
+  <data name="Mode" space="preserve">
+    <value>Modalità</value>
+  </data>
+  <data name="Model State" space="preserve">
+    <value>Stato modello</value>
+  </data>
+  <data name="Name" space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Name used when saving the current settings as a preset." space="preserve">
+    <value>Nome utilizzato quando si salvano le impostazioni correnti come preimpostazione.</value>
+  </data>
+  <data name="Naming Preview" space="preserve">
+    <value>Anteprima dei nomi</value>
+  </data>
+  <data name="No compression" space="preserve">
+    <value>Nessuna compressione</value>
+  </data>
+  <data name="No error detail was provided." space="preserve">
+    <value>Non è stato fornito alcun dettaglio dell'errore.</value>
+  </data>
+  <data name="Off by default. When off, a newly created flat pattern is rolled back after export; the source file is never saved." space="preserve">
+    <value>Disattivato per impostazione predefinita. Quando questa opzione è disattivata, il modello piatto appena creato viene ripristinato dopo l'esportazione; il file sorgente non viene mai salvato.</value>
+  </data>
+  <data name="Open About" space="preserve">
+    <value>Apri Informazioni</value>
+  </data>
+  <data name="Open batch find and replace" space="preserve">
+    <value>Apri batch trova e sostituisci</value>
+  </data>
+  <data name="Open Expert Export logs folder" space="preserve">
+    <value>Aprire la cartella dei registri Expert Export</value>
+  </data>
+  <data name="Open export output folder" space="preserve">
+    <value>Apri la cartella di output dell'esportazione</value>
+  </data>
+  <data name="Open export scope selector and preview" space="preserve">
+    <value>Apri il selettore dell'ambito di esportazione e l'anteprima</value>
+  </data>
+  <data name="Open feedback window" space="preserve">
+    <value>Apri la finestra di feedback</value>
+  </data>
+  <data name="Open Help menu" space="preserve">
+    <value>Apri il menu Aiuto</value>
+  </data>
+  <data name="Open keyboard shortcuts" space="preserve">
+    <value>Apri le scorciatoie da tastiera</value>
+  </data>
+  <data name="Open Logs Folder" space="preserve">
+    <value>Apri la cartella Registri</value>
+  </data>
+  <data name="Open Manifest" space="preserve">
+    <value>Apri manifesto</value>
+  </data>
+  <data name="Open Output Folder" space="preserve">
+    <value>Apri la cartella di output</value>
+  </data>
+  <data name="Open Quick Start help" space="preserve">
+    <value>Apri la guida di avvio rapido</value>
+  </data>
+  <data name="Open Support menu" space="preserve">
+    <value>Apri il menu Supporto</value>
+  </data>
+  <data name="Open system diagnostics" space="preserve">
+    <value>Aprire la diagnostica del sistema</value>
+  </data>
+  <data name="Open the latest export manifest in File Explorer" space="preserve">
+    <value>Apri l'ultimo manifest di esportazione in Esplora file</value>
+  </data>
+  <data name="Open the persistent export queue and watch folder controls" space="preserve">
+    <value>Apri la coda di esportazione persistente e controlla i controlli delle cartelle</value>
+  </data>
+  <data name="Open troubleshooting help" space="preserve">
+    <value>Apri la guida per la risoluzione dei problemi</value>
+  </data>
+  <data name="Outer / interior profile layer names" space="preserve">
+    <value>Nomi dei livelli del profilo esterno/interno</value>
+  </data>
+  <data name="Outer profile layer" space="preserve">
+    <value>Strato del profilo esterno</value>
+  </data>
+  <data name="OuterProfileLayer" space="preserve">
+    <value>Livelloprofiloesterno</value>
+  </data>
+  <data name="Output filename template" space="preserve">
+    <value>Modello del nome del file di output</value>
+  </data>
+  <data name="OUTPUT FILES" space="preserve">
+    <value>FILE DI USCITA</value>
+  </data>
+  <data name="Output folder" space="preserve">
+    <value>Cartella di output</value>
+  </data>
+  <data name="Output folder layout" space="preserve">
+    <value>Layout della cartella di output</value>
+  </data>
+  <data name="Output layout" space="preserve">
+    <value>Disposizione dell'uscita</value>
+  </data>
+  <data name="Output: " space="preserve">
+    <value>Uscita:</value>
+  </data>
+  <data name="OutputLayoutMode" space="preserve">
+    <value>Modalità layout di output</value>
+  </data>
+  <data name="Package Completed Outputs" space="preserve">
+    <value>Output del pacchetto completato</value>
+  </data>
+  <data name="Package completed queue outputs" space="preserve">
+    <value>Output della coda del pacchetto completato</value>
+  </data>
+  <data name="Package name" space="preserve">
+    <value>Nome del pacchetto</value>
+  </data>
+  <data name="Path" space="preserve">
+    <value>Percorso</value>
+  </data>
+  <data name="Pause" space="preserve">
+    <value>Pausa</value>
+  </data>
+  <data name="Pause export" space="preserve">
+    <value>Metti in pausa l'esportazione</value>
+  </data>
+  <data name="Pre-Flight: select at least one candidate." space="preserve">
+    <value>Pre-Volo: seleziona almeno un candidato.</value>
+  </data>
+  <data name="Pre-Flight: {0} candidate(s) valid and ready for DXF export." space="preserve">
+    <value>Pre-volo: candidati {0} validi e pronti per l'esportazione DXF.</value>
+  </data>
+  <data name="Pre-Flight: {0} selected candidate(s) failed validation." space="preserve">
+    <value>Pre-volo: la convalida dei candidati selezionati da {0} non è riuscita.</value>
+  </data>
+  <data name="Pre-Flight: {invalid.Count} selected candidate(s) failed validation." space="preserve">
+    <value>Pre-volo: {invalid.Count} candidati selezionati non hanno superato la convalida.</value>
+  </data>
+  <data name="Pre-Flight: {selected.Count} candidate(s) valid and ready for DXF export." space="preserve">
+    <value>Pre-volo: {selected.Count} candidati validi e pronti per l'esportazione DXF.</value>
+  </data>
+  <data name="Preset" space="preserve">
+    <value>Preimpostato</value>
+  </data>
+  <data name="Preset name" space="preserve">
+    <value>Nome preimpostato</value>
+  </data>
+  <data name="Preview Names" space="preserve">
+    <value>Anteprima dei nomi</value>
+  </data>
+  <data name="Preview planned export filenames" space="preserve">
+    <value>Anteprima dei nomi dei file di esportazione pianificati</value>
+  </data>
+  <data name="Profile" space="preserve">
+    <value>Profilo</value>
+  </data>
+  <data name="Profile name" space="preserve">
+    <value>Nome del profilo</value>
+  </data>
+  <data name="Profiles and rules" space="preserve">
+    <value>Profili e regole</value>
+  </data>
+  <data name="Qty" space="preserve">
+    <value>Qtà</value>
+  </data>
+  <data name="Queue / Watch" space="preserve">
+    <value>Coda / Guarda</value>
+  </data>
+  <data name="Queue paused." space="preserve">
+    <value>Coda in pausa.</value>
+  </data>
+  <data name="Queued..." space="preserve">
+    <value>In coda...</value>
+  </data>
+  <data name="QueuePaused" space="preserve">
+    <value>QueuePaused</value>
+  </data>
+  <data name="Quick Export" space="preserve">
+    <value>Esportazione rapida</value>
+  </data>
+  <data name="Quick Export output" space="preserve">
+    <value>Output di esportazione rapida</value>
+  </data>
+  <data name="QUICK EXPORT SETTINGS" space="preserve">
+    <value>QUICK IMPOSTAZIONI ESPORTAZIONE</value>
+  </data>
+  <data name="Quick Export uses these Expert Export settings: " space="preserve">
+    <value>L'esportazione rapida utilizza queste impostazioni Expert Export:</value>
+  </data>
+  <data name="Quick Export uses these Expert Export settings: {0} | {1} | {2} | {3}" space="preserve">
+    <value>L'esportazione rapida utilizza queste impostazioni di esportazione avanzata: {0} | {1} | {2} | {3}</value>
+  </data>
+  <data name="Quick Start" space="preserve">
+    <value>Avvio rapido</value>
+  </data>
+  <data name="Ready." space="preserve">
+    <value>Pronto.</value>
+  </data>
+  <data name="Recurrence" space="preserve">
+    <value>Ricorrenza</value>
+  </data>
+  <data name="Refresh" space="preserve">
+    <value>Aggiorna</value>
+  </data>
+  <data name="Refresh candidates" space="preserve">
+    <value>Aggiorna i candidati</value>
+  </data>
+  <data name="Rename" space="preserve">
+    <value>Rinominare</value>
+  </data>
+  <data name="Replace" space="preserve">
+    <value>Sostituisci</value>
+  </data>
+  <data name="Replacement may be empty to remove the find text." space="preserve">
+    <value>La sostituzione potrebbe essere vuota per rimuovere il testo trovato.</value>
+  </data>
+  <data name="Reset" space="preserve">
+    <value>Ripristina</value>
+  </data>
+  <data name="Reset all Expert Export settings and local data to defaults" space="preserve">
+    <value>Ripristina tutte le impostazioni Expert Export e i dati locali ai valori predefiniti</value>
+  </data>
+  <data name="Reset batch find and replace" space="preserve">
+    <value>Reimposta la ricerca e la sostituzione del batch</value>
+  </data>
+  <data name="Reset settings, presets, history and local usage data after confirmation." space="preserve">
+    <value>Ripristina impostazioni, preimpostazioni, cronologia e dati di utilizzo locale dopo la conferma.</value>
+  </data>
+  <data name="Reset to Defaults" space="preserve">
+    <value>Ripristina le impostazioni predefinite</value>
+  </data>
+  <data name="Resume" space="preserve">
+    <value>Riprendi</value>
+  </data>
+  <data name="Resume export" space="preserve">
+    <value>Riprendi l'esportazione</value>
+  </data>
+  <data name="Retry failed exports" space="preserve">
+    <value>Riprovare le esportazioni non riuscite</value>
+  </data>
+  <data name="Run at (local time)" space="preserve">
+    <value>Esegui alle (ora locale)</value>
+  </data>
+  <data name="Run at UTC" space="preserve">
+    <value>Corri a UTC</value>
+  </data>
+  <data name="Run Due Now" space="preserve">
+    <value>Esegui la scadenza adesso</value>
+  </data>
+  <data name="Run Now" space="preserve">
+    <value>Corri adesso</value>
+  </data>
+  <data name="Save" space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="Save as TXT" space="preserve">
+    <value>Salva come TXT</value>
+  </data>
+  <data name="Save BOM report as CSV" space="preserve">
+    <value>Salva report distinta base come CSV</value>
+  </data>
+  <data name="Save BOM report as JSON" space="preserve">
+    <value>Salva report distinta base come JSON</value>
+  </data>
+  <data name="Save current settings as preset" space="preserve">
+    <value>Salva le impostazioni correnti come preimpostate</value>
+  </data>
+  <data name="Save Profile" space="preserve">
+    <value>Salva profilo</value>
+  </data>
+  <data name="Save Schedule" space="preserve">
+    <value>Salva pianificazione</value>
+  </data>
+  <data name="Save session summary as text file" space="preserve">
+    <value>Salva il riepilogo della sessione come file di testo</value>
+  </data>
+  <data name="Scan Configured Folder" space="preserve">
+    <value>Scansione cartella configurata</value>
+  </data>
+  <data name="Scan the configured source folder" space="preserve">
+    <value>Scansiona la cartella di origine configurata</value>
+  </data>
+  <data name="Schedule name" space="preserve">
+    <value>Nome del programma</value>
+  </data>
+  <data name="Scheduled export" space="preserve">
+    <value>Esportazione pianificata</value>
+  </data>
+  <data name="Scheduled export · advanced rules · delivery · local support" space="preserve">
+    <value>Esportazione programmata · regole avanzate · consegna · supporto locale</value>
+  </data>
+  <data name="Scope Preview" space="preserve">
+    <value>Anteprima dell'ambito</value>
+  </data>
+  <data name="Select a preset, then choose Apply to load its settings." space="preserve">
+    <value>Seleziona una preimpostazione, quindi scegli Applica per caricarne le impostazioni.</value>
+  </data>
+  <data name="Select All" space="preserve">
+    <value>Seleziona tutto</value>
+  </data>
+  <data name="Select all candidates" space="preserve">
+    <value>Seleziona tutti i candidati</value>
+  </data>
+  <data name="Select None" space="preserve">
+    <value>Seleziona Nessuno</value>
+  </data>
+  <data name="Selected candidates" space="preserve">
+    <value>Candidati selezionati</value>
+  </data>
+  <data name="Selected: " space="preserve">
+    <value>Selezionato:</value>
+  </data>
+  <data name="Selected: {0}" space="preserve">
+    <value>Selezionato: {0}</value>
+  </data>
+  <data name="Selected: {selected}" space="preserve">
+    <value>Selezionato: {selezionato}</value>
+  </data>
+  <data name="Send Feedback" space="preserve">
+    <value>Invia feedback</value>
+  </data>
+  <data name="SESSION SUMMARY" space="preserve">
+    <value>RIASSUNTO DELLA SESSIONE</value>
+  </data>
+  <data name="Session-only transform. Preview and export use the same active options." space="preserve">
+    <value>Trasformazione di sola sessione. L'anteprima e l'esportazione utilizzano le stesse opzioni attive.</value>
+  </data>
+  <data name="Show canonical thickness column" space="preserve">
+    <value>Mostra la colonna dello spessore canonico</value>
+  </data>
+  <data name="Skipped" space="preserve">
+    <value>Saltato</value>
+  </data>
+  <data name="Skipped: " space="preserve">
+    <value>Saltato:</value>
+  </data>
+  <data name="Skipped: {0}" space="preserve">
+    <value>Saltato: {0}</value>
+  </data>
+  <data name="Skipped: {skipped}" space="preserve">
+    <value>Saltato: {saltato}</value>
+  </data>
+  <data name="Smart sheet-metal discovery | Collect + Pre-Flight + Export + Verify" space="preserve">
+    <value>Scoperta intelligente della lamiera | Raccogli + Pre-volo + Esporta + Verifica</value>
+  </data>
+  <data name="Smart source choices" space="preserve">
+    <value>Scelte intelligenti delle fonti</value>
+  </data>
+  <data name="Smart uses the active part/assembly, then the only eligible open document, then the configured or most recent valid folder. It never guesses between multiple eligible documents." space="preserve">
+    <value>Smart utilizza la parte/assieme attivo, quindi l'unico documento aperto idoneo, quindi la cartella valida configurata o più recente. Non indovina mai tra più documenti idonei.</value>
+  </data>
+  <data name="Smart: active part/assembly first; sole eligible open document second; configured/recent folder last. Ambiguous open documents require explicit activation." space="preserve">
+    <value>Intelligente: prima la parte/assieme attivo; unico documento aperto idoneo secondo; cartella configurata/recente per ultima. I documenti aperti ambigui richiedono l'attivazione esplicita.</value>
+  </data>
+  <data name="Source file is never saved" space="preserve">
+    <value>Il file di origine non viene mai salvato</value>
+  </data>
+  <data name="Source folder" space="preserve">
+    <value>Cartella di origine</value>
+  </data>
+  <data name="Source mode" space="preserve">
+    <value>Modalità sorgente</value>
+  </data>
+  <data name="Source: " space="preserve">
+    <value>Fonte:</value>
+  </data>
+  <data name="SourceMode" space="preserve">
+    <value>SourceMode</value>
+  </data>
+  <data name="Standard: source selection, presets, naming, validation and retry controls." space="preserve">
+    <value>Standard: selezione della sorgente, preimpostazioni, denominazione, convalida e controlli di ripetizione.</value>
+  </data>
+  <data name="Status refresh failed: " space="preserve">
+    <value>Aggiornamento dello stato non riuscito:</value>
+  </data>
+  <data name="Status refresh failed: {0}" space="preserve">
+    <value>Aggiornamento dello stato non riuscito: {0}</value>
+  </data>
+  <data name="Subject" space="preserve">
+    <value>Oggetto</value>
+  </data>
+  <data name="Succeeded and verified: " space="preserve">
+    <value>Riuscito e verificato:</value>
+  </data>
+  <data name="Summary" space="preserve">
+    <value>Riepilogo</value>
+  </data>
+  <data name="Support â–ľ" space="preserve">
+    <value>Supporto â–¾</value>
+  </data>
+  <data name="Support ▾" space="preserve">
+    <value>Supporto ▾</value>
+  </data>
+  <data name="System Diagnostics" space="preserve">
+    <value>Diagnostica del sistema</value>
+  </data>
+  <data name="Template: " space="preserve">
+    <value>Modello:</value>
+  </data>
+  <data name="Test resize Name column" space="preserve">
+    <value>Testare il ridimensionamento della colonna Nome</value>
+  </data>
+  <data name="Thickness" space="preserve">
+    <value>Spessore</value>
+  </data>
+  <data name="Thickness (mm)" space="preserve">
+    <value>Spessore (mm)</value>
+  </data>
+  <data name="Time (HH:mm)" space="preserve">
+    <value>Ora (HH:mm)</value>
+  </data>
+  <data name="Tokens: {doc:Name}, {prop:PartNumber}, {custom:PropertyName}, {date:yyyy-MM-dd}, {time:HH-mm-ss}, {counter:000}, {user}, {machine}." space="preserve">
+    <value>Gettoni: {doc:Name}, {PartNumber} or {prop:PartNumber}, {Revision}, {Description}, {Material}, {Thickness}, {Length}, {Width}, {Format}, {Author}, {custom:PropertyName}, {date:yyyy-MM-dd}, {time:HH-mm-ss}, {counter:000}, {sheet:Number}, {sheet:Name}, {user}, {machine}.</value>
+  </data>
+  <data name="Troubleshooting" space="preserve">
+    <value>Risoluzione dei problemi</value>
+  </data>
+  <data name="Undo" space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="Undo batch find and replace" space="preserve">
+    <value>Annulla la ricerca e la sostituzione batch</value>
+  </data>
+  <data name="Use" space="preserve">
+    <value>Utilizzare</value>
+  </data>
+  <data name="Use Selected" space="preserve">
+    <value>Usa selezionato</value>
+  </data>
+  <data name="Used by Quick Export and normal Expert Export. Export files are written to this folder. Temporary files stay in the output folder for normal paths and in the system temp folder for long paths, then are removed after verification." space="preserve">
+    <value>Utilizzato da Quick Export e normale Expert Export. I file di esportazione vengono scritti in questa cartella. I file temporanei rimangono nella cartella di output per i percorsi normali e nella cartella temporanea del sistema per i percorsi lunghi, quindi vengono rimossi dopo la verifica.</value>
+  </data>
+  <data name="Validate" space="preserve">
+    <value>Convalidare</value>
+  </data>
+  <data name="Validate selected candidates" space="preserve">
+    <value>Convalida i candidati selezionati</value>
+  </data>
+  <data name="Verified" space="preserve">
+    <value>Verificato</value>
+  </data>
+  <data name="Verified: " space="preserve">
+    <value>Verificato:</value>
+  </data>
+  <data name="Verified: {0}" space="preserve">
+    <value>Verificato: {0}</value>
+  </data>
+  <data name="Verified: {verified}" space="preserve">
+    <value>Verificato: {verificato}</value>
+  </data>
+  <data name="Verify " space="preserve">
+    <value>Verifica</value>
+  </data>
+  <data name="Verify duration: " space="preserve">
+    <value>Verifica durata:</value>
+  </data>
+  <data name="Verify duration: {0}" space="preserve">
+    <value>Verifica durata: {0}</value>
+  </data>
+  <data name="Verify duration: {_lastVerifyDuration.Value:c}" space="preserve">
+    <value>Verifica la durata: {_lastVerifyDuration.Value:c}</value>
+  </data>
+  <data name="Verify Result" space="preserve">
+    <value>Verifica risultato</value>
+  </data>
+  <data name="Verify result: " space="preserve">
+    <value>Verifica risultato:</value>
+  </data>
+  <data name="Verify result: {0}" space="preserve">
+    <value>Verifica risultato: {0}</value>
+  </data>
+  <data name="Verify result: {VerifySummary}" space="preserve">
+    <value>Verifica il risultato: {VerifySummary}</value>
+  </data>
+  <data name="Verify Status" space="preserve">
+    <value>Verifica stato</value>
+  </data>
+  <data name="Verify {0}" space="preserve">
+    <value>Verificare {0}</value>
+  </data>
+  <data name="Version creates _v0001 suffixes. Skip leaves existing files untouched." space="preserve">
+    <value>La versione crea suffissi _v0001. Salta lascia intatti i file esistenti.</value>
+  </data>
+  <data name="WatchFolder" space="preserve">
+    <value>GuardaCartella</value>
+  </data>
+  <data name="WatchSubfolders" space="preserve">
+    <value>Guarda sottocartelle</value>
+  </data>
+  <data name="Workspace mode" space="preserve">
+    <value>Modalità area di lavoro</value>
+  </data>
+  <data name="ZIP compression" space="preserve">
+    <value>Compressione ZIP</value>
+  </data>
+  <data name="ZIP compression level" space="preserve">
+    <value>Livello di compressione ZIP</value>
+  </data>
+  <data name="ZipCompression" space="preserve">
+    <value>ZipCompressione</value>
+  </data>
+  <data name="{0} (attempt {1})" space="preserve">
+    <value>{0} (tentativo {1})</value>
+  </data>
+  <data name="{0} | candidates={1} | quantity={2}" space="preserve">
+    <value>{0} | candidati={1} | quantità={2}</value>
+  </data>
+  <data name="{DateTime.Now:O} | SMART_DECISION | code={result.Decision?.ReasonCode} | source={result.Decision?.SourceMode} | document={result.Decision?.DocumentPath} | folder={result.Decision?.FolderPath} | recent={result.Decision?.UsedRecentFolder}" space="preserve">
+    <value>{DateTime.Now:O} | SMART_DECISION | code={risultato.Decision?.ReasonCode} | source={risultato.Decision?.SourceMode} | documento={risultato.Decision?.DocumentPath} | cartella={risultato.Decisione?.FolderPath} | recente={risultato.Decisione?.UsedRecentFolder}</value>
+  </data>
+  <data name="{DateTime.Now:O} | START | mode={mode} | folder={folder}" space="preserve">
+    <value>{DateTime.Now:O} | INIZIO | modalità={modalità} | cartella={cartella}</value>
+  </data>
+  <data name="{group.Key} | candidates={group.CandidateCount} | quantity={group.TotalQuantity}" space="preserve">
+    <value>{gruppo.Chiave} | candidati={group.CandidateCount} | quantità={gruppo.QuantitàTotale}</value>
+  </data>
+<data name="Copy Info" xml:space="preserve"><value>Copy Info</value></data><data name="Sys" xml:space="preserve"><value>Sys</value></data><data name="System information" xml:space="preserve"><value>System information</value></data><data name="Copy Report" xml:space="preserve"><value>Copy Report</value></data><data name="Copy Colors" xml:space="preserve"><value>Copy Colors</value></data><data name="Back" xml:space="preserve"><value>Back</value></data><data name="Publisher" xml:space="preserve"><value>Publisher</value></data><data name="Copyright" xml:space="preserve"><value>Copyright</value></data><data name="Host application" xml:space="preserve"><value>Host application</value></data><data name="License" xml:space="preserve"><value>License</value></data><data name="Website" xml:space="preserve"><value>Website</value></data><data name="Support" xml:space="preserve"><value>Support</value></data><data name="Support page" xml:space="preserve"><value>Support page</value></data>  <data name="Expert Export - Crash / Error Report" xml:space="preserve"><value>Expert Export - Rapporto su arresto anomalo / errore</value></data>
+  <data name="Crash / Error Report" xml:space="preserve"><value>Rapporto su arresto anomalo / errore</value></data>
+  <data name="Local only. This report contains coarse technical context and no document content, paths, names or exception text. Nothing is uploaded automatically." xml:space="preserve"><value>Solo locale. Questo rapporto contiene contesto tecnico generale e non contiene contenuti del documento, percorsi, nomi o testi di eccezioni. Nulla viene caricato automaticamente.</value></data>
+  <data name="Continue" xml:space="preserve"><value>Continua</value></data>
+  <data name="Close Application" xml:space="preserve"><value>Chiudi applicazione</value></data>
+  <data name="Add Screenshot" xml:space="preserve"><value>Aggiungi screenshot</value></data>
+  <data name="Remove Screenshot" xml:space="preserve"><value>Rimuovi screenshot</value></data>
+  <data name="Screenshot" xml:space="preserve"><value>Screenshot</value></data>
+  <data name="A screenshot is optional and is captured only after you press Add Screenshot. Review it before sharing." xml:space="preserve"><value>Lo screenshot è facoltativo e viene acquisito solo dopo aver premuto Aggiungi screenshot. Controllalo prima di condividerlo.</value></data>
+  <data name="Local report" xml:space="preserve"><value>Rapporto locale</value></data>
+  <data name="A local report was saved. Nothing was uploaded." xml:space="preserve"><value>È stato salvato un rapporto locale. Nulla è stato caricato.</value></data>
+  <data name="The local report could not be saved. You can still copy it." xml:space="preserve"><value>Impossibile salvare il rapporto locale. Puoi ancora copiarlo.</value></data>
+  <data name="Screenshot captured and metadata removed, but the local file could not be saved." xml:space="preserve"><value>Screenshot acquisito e metadati rimossi, ma impossibile salvare il file locale.</value></data>
+  <data name="Screenshot captured, metadata removed and saved locally." xml:space="preserve"><value>Screenshot acquisito, metadati rimossi e salvato localmente.</value></data>
+  <data name="Screenshot capture failed. You can still copy or continue." xml:space="preserve"><value>Acquisizione dello screenshot non riuscita. Puoi ancora copiare o continuare.</value></data>
+  <data name="Screenshot removed." xml:space="preserve"><value>Screenshot rimosso.</value></data>
+  <data name="Screenshot removed from this report, but the local file could not be deleted." xml:space="preserve"><value>Screenshot rimosso da questo rapporto, ma impossibile eliminare il file locale.</value></data>
+  <data name="The application could not be closed." xml:space="preserve"><value>Impossibile chiudere l’applicazione.</value></data>
+  <data name="Report copied to clipboard." xml:space="preserve"><value>Rapporto copiato negli appunti.</value></data>
+  <data name="Clipboard unavailable. You can still continue or close the application." xml:space="preserve"><value>Appunti non disponibili. Puoi ancora continuare o chiudere l’applicazione.</value></data>
+  <data name="ACTIVE INVENTOR PROJECT" xml:space="preserve"><value>ACTIVE INVENTOR PROJECT</value></data>
+  <data name="Active Inventor project detected." xml:space="preserve"><value>Active Inventor project detected.</value></data>
+  <data name="Active Inventor project information" xml:space="preserve"><value>Active Inventor project information</value></data>
+  <data name="Active Inventor project is not accessible: " xml:space="preserve"><value>Active Inventor project is not accessible: </value></data>
+  <data name="Active Inventor project status" xml:space="preserve"><value>Active Inventor project status</value></data>
+  <data name="Active Project" xml:space="preserve"><value>Active Project</value></data>
+  <data name="Active project has no workspace path." xml:space="preserve"><value>Active project has no workspace path.</value></data>
+  <data name="Active project workspace is a network path." xml:space="preserve"><value>Active project workspace is a network path.</value></data>
+  <data name="Include project library and workgroup paths" xml:space="preserve"><value>Include project library and workgroup paths</value></data>
+  <data name="Include project library/workgroup paths" xml:space="preserve"><value>Include project library/workgroup paths</value></data>
+  <data name="No active Inventor project." xml:space="preserve"><value>No active Inventor project.</value></data>
+  <data name="Project" xml:space="preserve"><value>Project</value></data>
+  <data name="Project file" xml:space="preserve"><value>Project file</value></data>
+  <data name="Project paths" xml:space="preserve"><value>Project paths</value></data>
+  <data name="Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable." xml:space="preserve"><value>Project scope always scans the active project paths recursively; folder subfolder recursion is not configurable.</value></data>
+  <data name="Refresh active Inventor project information" xml:space="preserve"><value>Refresh active Inventor project information</value></data>
+  <data name="Refresh project" xml:space="preserve"><value>Refresh project</value></data>
+  <data name="Workspace" xml:space="preserve"><value>Workspace</value></data>
+  <data name="Preview cancelled." space="preserve">
+    <value>Preview cancelled.</value>
+  </data>
+</root>

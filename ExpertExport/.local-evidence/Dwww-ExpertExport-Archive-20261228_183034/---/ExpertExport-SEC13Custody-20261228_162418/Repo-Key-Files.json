@@ -1,0 +1,83 @@
+﻿[
+    {
+        "path":  "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-secrets\\issuer-key\\private-key.pem",
+        "exists":  true,
+        "tracked":  false,
+        "ignored":  true,
+        "owner":  "BUILTIN\\Administrators",
+        "access":  [
+                       {
+                           "id":  "NT AUTHORITY\\SYSTEM",
+                           "rights":  "FullControl",
+                           "type":  "Allow",
+                           "inherited":  false
+                       },
+                       {
+                           "id":  "BUILTIN\\Administrators",
+                           "rights":  "FullControl",
+                           "type":  "Allow",
+                           "inherited":  false
+                       },
+                       {
+                           "id":  "WORKSTATION-A1\\iddj2",
+                           "rights":  "FullControl",
+                           "type":  "Allow",
+                           "inherited":  false
+                       }
+                   ]
+    },
+    {
+        "path":  "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-secrets\\license\\license.key",
+        "exists":  true,
+        "tracked":  false,
+        "ignored":  true,
+        "owner":  "BUILTIN\\Administrators",
+        "access":  [
+                       {
+                           "id":  "NT AUTHORITY\\SYSTEM",
+                           "rights":  "FullControl",
+                           "type":  "Allow",
+                           "inherited":  false
+                       },
+                       {
+                           "id":  "BUILTIN\\Administrators",
+                           "rights":  "FullControl",
+                           "type":  "Allow",
+                           "inherited":  false
+                       },
+                       {
+                           "id":  "WORKSTATION-A1\\iddj2",
+                           "rights":  "FullControl",
+                           "type":  "Allow",
+                           "inherited":  false
+                       }
+                   ]
+    },
+    {
+        "path":  "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\installer\\signing\\ExpertExport-Signing.pfx",
+        "exists":  true,
+        "tracked":  false,
+        "ignored":  true,
+        "owner":  "BUILTIN\\Administrators",
+        "access":  [
+                       {
+                           "id":  "NT AUTHORITY\\SYSTEM",
+                           "rights":  "FullControl",
+                           "type":  "Allow",
+                           "inherited":  false
+                       },
+                       {
+                           "id":  "BUILTIN\\Administrators",
+                           "rights":  "FullControl",
+                           "type":  "Allow",
+                           "inherited":  false
+                       },
+                       {
+                           "id":  "WORKSTATION-A1\\iddj2",
+                           "rights":  "FullControl",
+                           "type":  "Allow",
+                           "inherited":  false
+                       }
+                   ]
+    }
+]

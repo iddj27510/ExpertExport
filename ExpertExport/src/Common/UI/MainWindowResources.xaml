@@ -1,0 +1,92 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Design tokens for MainWindow. Values are documented where non-obvious. -->
+    <Thickness x:Key="EE.WindowOuterMargin">8</Thickness>
+    <Thickness x:Key="EE.WindowPadding">16</Thickness>
+    <CornerRadius x:Key="EE.WindowCornerRadius">10</CornerRadius>
+
+    <Thickness x:Key="EE.SectionPadding">12</Thickness>
+    <Thickness x:Key="EE.SectionMargin">0,8,0,8</Thickness>
+    <CornerRadius x:Key="EE.SectionCornerRadius">8</CornerRadius>
+
+    <Thickness x:Key="EE.InsetPadding">10</Thickness>
+    <Thickness x:Key="EE.InsetMargin">0,0,0,10</Thickness>
+    <CornerRadius x:Key="EE.InsetCornerRadius">6</CornerRadius>
+
+    <Thickness x:Key="EE.ControlPadding">7,5</Thickness>
+    <Thickness x:Key="EE.ControlMargin">0,6,0,0</Thickness>
+
+    <Thickness x:Key="EE.ButtonMargin">0,0,10,0</Thickness>
+
+    <FontFamily x:Key="EE.MonospaceFontFamily">Consolas</FontFamily>
+    <sys:Double x:Key="EE.MonospaceFontSize">12</sys:Double>
+    <sys:Double x:Key="EE.TitleFontSize">26</sys:Double>
+    <sys:Double x:Key="EE.SubtitleFontSize">12</sys:Double>
+    <sys:Double x:Key="EE.SectionHeaderFontSize">12</sys:Double>
+    <sys:Double x:Key="EE.BodyFontSize">12</sys:Double>
+
+    <sys:Double x:Key="EE.ProgressBarWidth">120</sys:Double>
+    <sys:Double x:Key="EE.ThicknessFilterWidth">55</sys:Double>
+    <sys:Double x:Key="EE.SideButtonWidth">120</sys:Double>
+    <sys:Double x:Key="EE.ActionButtonHeight">34</sys:Double>
+    <sys:Double x:Key="EE.SideActionButtonHeight">32</sys:Double>
+    <sys:Double x:Key="EE.SmallButtonWidth">75</sys:Double>
+    <sys:Double x:Key="EE.MediumButtonWidth">100</sys:Double>
+    <sys:Double x:Key="EE.LargeButtonWidth">120</sys:Double>
+    <sys:Double x:Key="EE.ExtraLargeButtonWidth">150</sys:Double>
+
+    <Thickness x:Key="EE.ListBoxItemMargin">4,3</Thickness>
+    <Thickness x:Key="EE.HistoryButtonMargin">0,6,0,0</Thickness>
+    <Thickness x:Key="EE.StatusBarMargin">0,8,0,0</Thickness>
+    <Thickness x:Key="EE.BottomBarMargin">0,8,0,0</Thickness>
+
+
+            <!-- Shared button styles used by MainWindow and extracted controls. -->
+            <ControlTemplate x:Key="DarkButtonTemplate" TargetType="Button">
+                <Border x:Name="RootBorder" Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="4">
+                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      RecognizesAccessKey="True" />
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="RootBorder" Property="Opacity" Value="0.88" />
+                    </Trigger>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter TargetName="RootBorder" Property="Opacity" Value="0.72" />
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter TargetName="RootBorder" Property="Background" Value="{DynamicResource EE.DisabledBackground}" />
+                        <Setter TargetName="RootBorder" Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+                        <Setter TargetName="RootBorder" Property="Opacity" Value="1" />
+                        <Setter Property="Foreground" Value="{DynamicResource EE.MutedForeground}" />
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+            <Style x:Key="BaseButtonStyle" TargetType="Button">
+                <Setter Property="Template" Value="{StaticResource DarkButtonTemplate}" />
+                <Setter Property="Cursor" Value="Hand" />
+            </Style>
+            <Style x:Key="GreenButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+                <Setter Property="Background" Value="{DynamicResource EE.Success}" />
+                <Setter Property="Foreground" Value="{DynamicResource EE.AccentForeground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource EE.Success}" />
+            </Style>
+            <Style x:Key="BlueButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+                <Setter Property="Background" Value="{DynamicResource EE.Accent}" />
+                <Setter Property="Foreground" Value="{DynamicResource EE.AccentForeground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource EE.Accent}" />
+            </Style>
+            <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+                <Setter Property="Background" Value="{DynamicResource EE.SecondaryBackground}" />
+                <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+            </Style>
+            <Style x:Key="CancelButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+                <Setter Property="Background" Value="{DynamicResource EE.Error}" />
+                <Setter Property="Foreground" Value="{DynamicResource EE.AccentForeground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+            </Style>
+</ResourceDictionary>

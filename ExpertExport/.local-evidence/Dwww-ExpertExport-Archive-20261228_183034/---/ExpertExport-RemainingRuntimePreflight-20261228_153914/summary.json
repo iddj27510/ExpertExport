@@ -1,0 +1,16 @@
+{
+    "timestampUtc":  "2026-12-28T15:39:14Z",
+    "repository":  "D:\\projects\\Autodesk\\Add-in\\ExpertExport",
+    "head":  "bcc24b4dbb12cd35356d93a76a664740bd3ad946",
+    "branch":  "security/harden-sec11-bounds-20261228_123310",
+    "dirtyFiles":  11,
+    "inventor2027":  "PASS",
+    "inventor2022to2026":  "PENDING",
+    "inventor2022to2026Reason":  "No installed host detected",
+    "vaultClientBasic":  "PENDING",
+    "vaultReason":  "Vault Client Basic not detected; dedicated runtime harness not present",
+    "inventorCompatibilityGateYears":  "2022-2027",
+    "result":  "PENDING",
+    "evidenceDirectory":  "D:\\www\\ExpertExport-RemainingRuntimePreflight-20261228_153914",
+    "next":  "Run compatibility gate on each Inventor 2022-2026 host; implement and run Vault runtime harness on Vault host."
+}

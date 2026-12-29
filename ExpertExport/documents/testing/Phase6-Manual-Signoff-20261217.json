@@ -1,0 +1,260 @@
+{
+  "timestampUtc": "2026-12-23T08:13:44.0590932Z",
+  "sourceCommit": "91503170827e7375fc718128947d0fe757a6a66f",
+  "version": "0.8.13",
+  "result": "PASS",
+  "checks": {
+    "quickExport": true,
+    "watchFolder": true,
+    "scheduling": true,
+    "deliveryPackaging": true,
+    "resetToDefaults": true,
+    "escapeClosesMainWindow": true,
+    "onboardingPersistence": true,
+    "offlineExport": true,
+    "dpi150": true,
+    "dpi200": true,
+    "highContrast": true,
+    "screenReader": false,
+    "installerFreshInstall": true,
+    "installerUpgrade": true,
+    "installerRepair": true,
+    "installerReinstall": true,
+    "installerUninstall": true,
+    "settingsPreservation": true,
+    "inventor2027Runtime": true,
+    "inventor2022to2026Runtime": false,
+    "windows10Runtime": false,
+    "apprenticeInstalledBranch": false,
+    "productionSigning": false,
+    "publisherLegalApproval": true
+  },
+  "evidence": [
+    {
+      "type": "installer-lifecycle",
+      "path": "D:\\www\\ExpertExport-InstallerLifecycle-v086-20261217-114136-941",
+      "result": "PASS",
+      "version": "0.8.6"
+    },
+    {
+      "type": "quick-export-uia",
+      "path": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-114435\\QuickExport-UIA-20261217-115302-204",
+      "result": "PASS",
+      "version": "0.8.6",
+      "formats": [
+        "DXF",
+        "STEP"
+      ]
+    },
+    {
+      "type": "watch-folder-uia",
+      "path": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-114435\\WatchProjectContext-20261217-163725-554",
+      "result": "PASS",
+      "version": "0.8.6",
+      "jobId": "e48c3b08acf64539a901a36ba3f327d2",
+      "verify": "Geometric sanity PASS"
+    },
+    {
+      "type": "environment",
+      "path": "D:\\www\\ExpertExport-DX12-RecoverDX11-20261217-163702-616.txt",
+      "result": "PASS",
+      "note": "Inventor 2027 recovery selected DirectX 11 after DX12 driver crash."
+    },
+    {
+      "type": "scheduling-delivery-uia",
+      "path": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-114435\\Scheduling-Delivery-20261217-164958-460",
+      "result": "PASS",
+      "version": "0.8.6",
+      "zipSha256": "34004483004AF3A019B25015B45E67C01CD2A86A675E33AB22A5E76341D4CD1C"
+    },
+    {
+      "type": "reset-escape-onboarding-uia",
+      "path": "D:\\www\\ExpertExport-Smart-Reset-Onboarding-0.8.6-20261217-173855-107",
+      "result": "PASS",
+      "version": "0.8.6",
+      "report": "D:\\www\\ExpertExport-Smart-Reset-Onboarding-0.8.6-20261217-173855-107\\Smart-Reset-Onboarding.txt"
+    },
+    {
+      "type": "offline-export-firewall",
+      "path": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-114435\\OfflineExport-20261217-174155-785",
+      "result": "PASS",
+      "version": "0.8.6",
+      "report": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-114435\\OfflineExport-20261217-174155-785\\Report.txt",
+      "dxfSha256": "34B2DBF693FE91549CF730A7B9CD62FFEBF131D46175CA38F34CAA6D952819CD"
+    },
+    {
+      "type": "dpi150-uia",
+      "path": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-182324-394\\DPI150-20261217-182324-394",
+      "result": "PASS",
+      "version": "0.8.6",
+      "report": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-182324-394\\DPI150-20261217-182324-394\\Report.txt",
+      "screenshot": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-182324-394\\DPI150-20261217-182324-394\\ExpertExport-DPI150.png",
+      "systemDpi": 192,
+      "windowDpi": 144,
+      "scalePercent": 150,
+      "note": "Per-monitor window DPI is 144; system DPI is 192.",
+      "recordedAtUtc": "2026-12-17T17:25:21.108269Z"
+    },
+    {
+      "type": "highcontrast-uia",
+      "path": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-185719-066\\HighContrast-20261217-185719-066",
+      "result": "PASS",
+      "version": "0.8.6",
+      "report": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-185719-066\\HighContrast-20261217-185719-066\\Report.txt",
+      "normalScreenshot": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-185719-066\\HighContrast-20261217-185719-066\\ExpertExport-Normal.png",
+      "highContrastScreenshot": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-185719-066\\HighContrast-20261217-185719-066\\ExpertExport-HighContrast.png",
+      "uiaSnapshot": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-185719-066\\HighContrast-20261217-185719-066\\UiaSnapshot-HighContrast.json",
+      "normalScreenshotSha256": "2E972A2A27325629CF7BFDC93F7A137967598F5ABD57987DC9A3C4E9109ECA2B",
+      "highContrastScreenshotSha256": "B45CE1FE711C9339A1D89B17FF685A1C7E16BA4E0D5123B70C40F5FBE2373718",
+      "accessibilityServiceSha256": "F5D31F88A0B4FE026989BD0BD0B90A65280256D569E22E36E98693E037ECC3AD",
+      "controls": [
+        "ExpertExport_ModeCombo",
+        "ExpertExport_QuickExportSettingsSummary",
+        "ExpertExport_RefreshBtn",
+        "ExpertExport_ExportDxfBtn",
+        "ExpertExport_VerifyDxfBtn",
+        "ExpertExport_StatusText"
+      ],
+      "restored": true,
+      "recordedAtUtc": "2026-12-17T18:00:06.3066738Z"
+    },
+    {
+      "type": "dpi200-uia",
+      "path": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-190440-684\\DPI200-20261217-190440-684",
+      "result": "PASS",
+      "version": "0.8.6",
+      "report": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-190440-684\\DPI200-20261217-190440-684\\Report.txt",
+      "screenshot": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-190440-684\\DPI200-20261217-190440-684\\ExpertExport-DPI200.png",
+      "uiaSnapshot": "D:\\www\\ExpertExport-Manual-0.8.6-20261217-190440-684\\DPI200-20261217-190440-684\\UiaSnapshot.json",
+      "screenshotSha256": "84426907B50A7A8914B46BBB73F1269856B95D53C3570C3F02A06C624C616AFA",
+      "uiaSnapshotSha256": "8F0E538552EBF03FCC769C9B8426DDB501B13CFC214F728759482EAE76F2C51B",
+      "systemDpi": 144,
+      "windowDpi": 192,
+      "scalePercent": 200,
+      "note": "Per-monitor window DPI is 192; system DPI is 144.",
+      "recordedAtUtc": "2026-12-17T18:06:20.3773787Z"
+    },
+    {
+      "type": "screenreader-scope",
+      "result": "N/A",
+      "version": "0.8.6",
+      "note": "Screen reader transcript testing with NVDA was not completed. The user elected to proceed without NVDA. Accessibility evidence is limited to UIA control/role checks, DPI 150%/200% and High Contrast.",
+      "relatedEvidence": [
+        "DPI 150% UIA controls and screenshot",
+        "DPI 200% UIA controls and screenshot",
+        "High Contrast UIA controls, screenshots and snapshot"
+      ],
+      "recordedAtUtc": "2026-12-17T18:53:20.0130861Z"
+    },
+    {
+      "type": "publisher-legal-approval",
+      "result": "PASS",
+      "version": "0.8.6",
+      "approvedBy": "User / project publisher",
+      "approval": "Publisher release 0.8.6 approved",
+      "note": "The user explicitly approved publisher release 0.8.6 in chat.",
+      "recordedAtUtc": "2026-12-17T18:55:26.4634539Z"
+    },
+    {
+      "type": "source-remediation-hashes",
+      "result": "RECORDED",
+      "version": "0.8.6",
+      "files": {
+        "src/Features/Engines/WatchFolderMonitor.cs": "EF900D61124AAA4C0CF76FFC5A4EF8A802091F45BB9036DEDFFE2271DFDACEFE",
+        "src/Common/UI/MainViewModel.QueueAndAutomation.cs": "4327B2E3CD2EC3BF8BE168F41BDDE541CFC8BCFCE38F3331744A64FB1EE7225F",
+        "src/Common/Core/Licensing/EntitlementService.cs": "58D3A63EE8AF963A96AEF0F3EA9C41F54BEAE44B4E21485B526D1C2C8D61A03E"
+      },
+      "recordedAtUtc": "2026-12-17T18:57:05.8783477Z"
+    },
+    {
+      "type": "phase6-source",
+      "path": "D:\\www\\ExpertExport-Phase6-Source-20261217-212730-695",
+      "result": "PASS",
+      "version": "0.8.6",
+      "head": "9332a53c29a9240b623823bdb682d929e50c3da1",
+      "recordedAtUtc": "2026-12-17T20:31:54.7739084Z"
+    },
+    {
+      "type": "phase6-runtime",
+      "path": "D:\\www\\ExpertExport-Phase6-Runtime-20261217-212805-262",
+      "result": "PASS",
+      "version": "0.8.6",
+      "deployedMainAddInSha256": "2663E0D481A4075110D4B815EE8DF3FCBB572E1135AE67E607A02B0615FA8A04",
+      "deployedVersion": "0.8.6.0",
+      "recordedAtUtc": "2026-12-17T20:31:54.7761892Z"
+    },
+    {
+      "type": "release-package",
+      "path": "D:\\Projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release",
+      "result": "PASS",
+      "version": "0.8.6",
+      "assets": [
+        "ExpertExport-Release-0.8.6.zip",
+        "ExpertExport-Setup-0.8.6.exe",
+        "ExpertExport-Setup-0.8.6.msi",
+        "SHA256SUMS.txt",
+        "ExpertExport-0.8.6-EXPECTED.json",
+        "ExpertExport-0.8.6-Release-Notes.md"
+      ],
+      "recordedAtUtc": "2026-12-17T20:31:54.7762629Z"
+    },
+    {
+      "type": "phase6-finalization",
+      "result": "PASS",
+      "version": "0.8.6",
+      "sourceCommit": "9332a53c29a9240b623823bdb682d929e50c3da1",
+      "sourceEvidence": "D:\\www\\ExpertExport-Phase6-Source-20261217-212730-695",
+      "runtimeEvidence": "D:\\www\\ExpertExport-Phase6-Runtime-20261217-212805-262",
+      "releaseEvidence": "D:\\Projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release",
+      "finalizedAtUtc": "2026-12-17T20:31:54.776299Z"
+    },
+    {
+      "type": "task53-runtime",
+      "path": "D:\\www\\---\\ExpertExport-V0813-Gates-20261223_090557",
+      "result": "PASS",
+      "version": "0.8.13",
+      "networkDelivery": "Disabled"
+    },
+    {
+      "type": "installer-smoke",
+      "path": "D:\\www\\---",
+      "result": "PASS",
+      "version": "0.8.13"
+    },
+    {
+      "type": "msi-lifecycle",
+      "path": "D:\\www\\---\\ExpertExport-MsiLifecycle-0.8.13-20261223_091011",
+      "result": "PASS",
+      "version": "0.8.13"
+    },
+    {
+      "type": "release-package",
+      "path": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release",
+      "result": "PASS",
+      "version": "0.8.13",
+      "assets": [
+        "ExpertExport-Release-0.8.13.zip",
+        "ExpertExport-Setup-0.8.13.exe",
+        "ExpertExport-Setup-0.8.13.msi",
+        "SHA256SUMS.txt",
+        "ExpertExport-0.8.13-EXPECTED.json",
+        "ExpertExport-0.8.13-Release-Notes.md"
+      ]
+    }
+  ],
+  "notApplicable": [
+    "apprenticeInstalledBranch",
+    "inventor2022to2026Runtime",
+    "productionSigning",
+    "windows10Runtime",
+    "screenReader"
+  ],
+  "notApplicableReasons": {
+    "apprenticeInstalledBranch": "Autodesk Apprentice installed branch is not a claimed runtime target.",
+    "windows10Runtime": "Release 0.8.6 claims Windows 11 only; Windows 10 is not claimed.",
+    "inventor2022to2026Runtime": "Release 0.8.6 claims runtime support only for Inventor 2027; Inventor 2022-2026 are not claimed.",
+    "productionSigning": "Free unsigned distribution; no paid code-signing certificate is purchased.",
+    "screenReader": "Screen reader transcript testing with NVDA was not completed. The user elected to proceed without NVDA. Accessibility evidence is limited to UIA control/role checks, DPI 150%/200% and High Contrast."
+  },
+  "deployedMainAddInSha256": "444CAF139B35BF06E1009F801F7DF98249653CAD69B0CB69617B30F0517455DF"
+}

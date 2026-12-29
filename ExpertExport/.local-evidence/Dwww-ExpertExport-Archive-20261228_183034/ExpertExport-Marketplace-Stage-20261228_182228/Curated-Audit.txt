@@ -1,0 +1,21 @@
+EXPERTEXPORT CURATED STAGE AUDIT
+UTC=2026-12-28T17:25:47.5313980Z
+
+=== ADDED ARTIFACTS ===
+ADDED | 03-Evidence\Runtime-Result-v0.8.16.txt
+ADDED | 03-Evidence\SEC13Custody-Report-20261228_160106.txt
+ADDED | 05-LegalReview\PublisherReview-Input-20261228_180600.txt
+ADDED | 05-LegalReview\Marketplace-Final-Status-v0.8.16.txt
+ADDED | 06-Tools\Collect-ExpertExportPublisherReview.ps1
+ADDED | 06-Tools\RuntimeSmoke
+ADDED | 06-Tools\RuntimeSmoke.zip
+ADDED | 06-Tools\FinalizeSubmissionAfterRuntime.zip
+
+=== HASH COMPARISONS ===
+Final-Review-v2=MISSING_ONE_SIDE
+Final-Review-Summary-v2=MISSING_ONE_SIDE
+Patch-Result=MISSING_ONE_SIDE
+PublisherLegalPatch-ZIP=MISSING_ONE_SIDE
+
+Historical backups, fixtures and one-off scripts were intentionally not copied.
+Original files remain unchanged in D:\www.

@@ -1,0 +1,289 @@
+EXPERTEXPORT STAGE COMPLETENESS AUDIT
+UTC=2026-12-28T17:24:21.1820646Z
+STAGE=D:\www\ExpertExport-Marketplace-Stage-20261228_182228
+FOUND_ITEMS=181
+UNSTAGED_FILES=98
+RESULT=REVIEW
+
+=== UNSTAGED FILES ===
+D:\www\---\ExpertExport_MarketplaceDocsPatch_20261228_171230.ps1
+D:\www\---\ExpertExport_MarketplaceDocsPatch_20261228_171359.ps1
+D:\www\---\ExpertExport_Phase6FinalInspect_20261228_171514.ps1
+D:\www\---\ExpertExport_Phase6ParamFixAndRun_20261228_171439.ps1
+D:\www\---\ExpertExport_SEC13AcceptedCleanup_20261228_163116.ps1
+D:\www\---\ExpertExport_SEC13AclAfterInspect_20261228_160853.ps1
+D:\www\---\ExpertExport_SEC13AclHardening_20261228_160819.ps1
+D:\www\---\ExpertExport_SEC13ActualInspect_20261228_172148.ps1
+D:\www\---\ExpertExport_SEC13AzureSigningPreflight_20261228_164622.ps1
+D:\www\---\ExpertExport_SEC13CryptoAclHardening_20261228_161025.ps1
+D:\www\---\ExpertExport_SEC13CustodyCollector_20261228_160105.ps1
+D:\www\---\ExpertExport_SEC13DocsContext_20261228_161417.ps1
+D:\www\---\ExpertExport_SEC13DocsUpdate_20261228_161220.ps1
+D:\www\---\ExpertExport_SEC13EvidenceInspect_20261228_172040.ps1
+D:\www\---\ExpertExport_SEC13EvidenceRecursiveInspect_20261228_172105.ps1
+D:\www\---\ExpertExport_SEC13FinalVerify_20261228_161129.ps1
+D:\www\---\ExpertExport_SEC13Locate_20261228_172125.ps1
+D:\www\---\ExpertExport_SEC13MsixFeasibilityPreflight_20261228_165404.ps1
+D:\www\---\ExpertExport_SEC13OssDocsUpdate_20261228_165241.ps1
+D:\www\---\ExpertExport_SEC13OssRejection_20261228_165149.ps1
+D:\www\---\ExpertExport_SEC13PfxAclTest_20261228_160942.ps1
+D:\www\---\ExpertExport_SEC13RepoKeyReview_20261228_160450.ps1
+D:\www\---\ExpertExport_SEC13Review_20261228_160143.ps1
+D:\www\---\ExpertExport_SEC13ReviewCompact_20261228_160329.ps1
+D:\www\---\ExpertExport_SEC13ReviewCompact_20261228_160407.ps1
+D:\www\---\ExpertExport_SEC13SigningDecisionA1_20261228_163658.ps1
+D:\www\---\ExpertExport_SEC13SigningDecisionMiniA1_20261228_164024.ps1
+D:\www\---\ExpertExport_SEC13SigningDocsUpdate_20261228_164421.ps1
+D:\www\---\ExpertExport_SEC13SigningMiniA2_20261228_164103.ps1
+D:\www\---\ExpertExport_SEC13SigningMiniB1_20261228_164135.ps1
+D:\www\---\ExpertExport_SEC13SigningMiniB2_20261228_164203.ps1
+D:\www\---\ExpertExport_SEC13SigningMiniB2Fix_20261228_164258.ps1
+D:\www\---\ExpertExport_SEC13UnsignedDecisionUpdate_20261228_172228.ps1
+D:\www\---\ExpertExport_SEC13ZeroCostDocsUpdate_20261228_165025.ps1
+D:\www\---\ExpertExport_SEC13ZeroCostRevision_20261228_164817.ps1
+D:\www\---\ExpertExport-Backup-MarketplaceDocs-20261228_171359\documents\ExpertExport-Status.txt
+D:\www\---\ExpertExport-Backup-PreMarketplaceBuild-20261228_170243\automation\ExpertExport.Automation.Cli.runtimeconfig.json
+D:\www\---\ExpertExport-Backup-RuntimeCleanup-20261228_154805\ExpertExport_RuntimeDocsUpdate_20261228_154339.ps1
+D:\www\---\ExpertExport-Backup-RuntimeCleanup-20261228_154805\ExpertExport_RuntimeDocsUpdate_20261228_154427.ps1
+D:\www\---\ExpertExport-Backup-RuntimeCleanup-20261228_154805\ExpertExport_RuntimeDocsUpdate_20261228_154706.ps1
+D:\www\---\ExpertExport-Backup-RuntimeCleanup-20261228_154805\ExpertExport_RuntimeEvidence_20261228_154234.ps1
+D:\www\---\ExpertExport-Backup-RuntimeCleanup-20261228_154805\ExpertExport_RuntimePreflight_20261228_153913.ps1
+D:\www\---\ExpertExport-Backup-RuntimeDocs-20261228_154339\ExpertExport-Status.txt
+D:\www\---\ExpertExport-Backup-RuntimeDocs-20261228_154428\ExpertExport-Status.txt
+D:\www\---\ExpertExport-Backup-RuntimeDocs-20261228_154706\ExpertExport-Status.txt
+D:\www\---\ExpertExport-Backup-SEC11Cleanup-20261228_153733\ExpertExport_SEC11_PatchTestRun_20261228_152828.ps1
+D:\www\---\ExpertExport-Backup-SEC11Docs-20261228_153504\ExpertExport-Status.txt
+D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_161642\ExpertExport_SEC13DocsUpdateV2_20261228_161513.ps1
+D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_161642\ExpertExport_SEC13PostDocsVerify_20261228_161611.ps1
+D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13AcceptedFinalVerify_20261228_162917.ps1
+D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13AttestationWrite_20261228_162149.ps1
+D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13AttestationWriteV2_20261228_162503.ps1
+D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13BeforeBackupMarker_20261228_163034.ps1
+D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13CheckArtifacts_20261228_162323.ps1
+D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13Cleanup_20261228_161642.ps1
+D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13DocsUpdateCompact_20261228_162801.ps1
+D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13DocsUpdateV3_20261228_162616.ps1
+D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13EncodingDiag_20261228_162950.ps1
+D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13EvidenceList_20261228_162232.ps1
+D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13FindEvidence_20261228_162255.ps1
+D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13FreshCollector_20261228_162418.ps1
+D:\www\---\ExpertExport-Backup-SEC13Docs-20261228_161220\ExpertExport-Status.txt
+D:\www\---\ExpertExport-Backup-SEC13Docs-20261228_161514\ExpertExport-Status.txt
+D:\www\---\ExpertExport-Backup-SEC13Docs-20261228_162616\ExpertExport-Status.txt
+D:\www\---\ExpertExport-Backup-SEC13Docs-20261228_162801\ExpertExport-Status.txt
+D:\www\---\ExpertExport-Backup-SEC13OssDocs-20261228_165241\ExpertExport-Status.txt
+D:\www\---\ExpertExport-Backup-SEC13SigningDocs-20261228_164421\ExpertExport-Status.txt
+D:\www\---\ExpertExport-Backup-SEC13ZeroCostDocs-20261228_165026\ExpertExport-Status.txt
+D:\www\---\ExpertExport-Backup-VaultCleanup-20261228_155658\ExpertExport_RuntimeCleanup_20261228_154805.ps1
+D:\www\---\ExpertExport-Backup-VaultDocs-20261228_155419\ExpertExport-Status.txt
+D:\www\---\ExpertExport-Backup-VaultDocs-20261228_155504\ExpertExport-Status.txt
+D:\www\---\ExpertExport-Inventor2027-BundleRuntimeSmoke\README-ExpertExportBundleRuntime.txt
+D:\www\---\ExpertExport-Inventor2027-BundleRuntimeSmoke\Run-ExpertExportBundleRuntime.cmd
+D:\www\---\ExpertExport-Inventor2027-BundleRuntimeSmoke\Test-ExpertExportBundleRuntime.ps1
+D:\www\---\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164247\Workspace\ExpertExportRuntimeAcceptance.ipj
+D:\www\---\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164247\Workspace\OldVersions\ExpertExportRuntimeAcceptance.ipj.bak
+D:\www\---\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164909\Workspace\ExpertExportRuntimeAcceptance.ipj
+D:\www\---\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164909\Workspace\OldVersions\ExpertExportRuntimeAcceptance.ipj.bak
+D:\www\---\ExpertExport-SEC11-Detailed-20261228_152609.log
+D:\www\---\ExpertExport-SEC11-PatchTestRun-20261228_152921.log
+D:\www\---\ExpertExport-SEC13Custody-Report-20261228_160106.txt
+D:\www\Collect-ExpertExportPublisherReview.ps1
+D:\www\ExpertExport-Final-Publisher-Legal-Media-Review-v0.8.16-v2.md
+D:\www\ExpertExport-Final-Publisher-Legal-Media-Review-v0.8.16.md
+D:\www\ExpertExport-Final-Review-Summary-v0.8.16-v2.txt
+D:\www\ExpertExport-Final-Review-Summary-v0.8.16.txt
+D:\www\ExpertExport-FinalizeSubmissionAfterRuntime.zip
+D:\www\ExpertExport-Inventor2027-BundleRuntimeSmoke.zip
+D:\www\ExpertExport-Inventor2027-Runtime-Result-v0.8.16.txt
+D:\www\ExpertExport-Marketplace-Final-Status-v0.8.16.txt
+D:\www\ExpertExport-PublisherLegalPatch-Result-v0.8.16.txt
+D:\www\ExpertExport-PublisherLegalPatch-v0.8.16.zip
+D:\www\ExpertExport-PublisherLegalPatch-v0.8.16\Apply-ExpertExportPublisherLegalPatch.ps1
+D:\www\ExpertExport-PublisherReview-Input-20261228_180600.txt
+D:\www\ExpertExport-SubmissionBundle-v0.8.16-20261228_172555.zip
+D:\www\README-ExpertExportBundleRuntime.txt
+D:\www\Run-ExpertExportBundleRuntime.cmd
+D:\www\Test-ExpertExportBundleRuntime.ps1
+
+=== ALL RELEVANT ITEMS ===
+FILE | STAGED=NO | D:\www\---\ExpertExport_MarketplaceDocsPatch_20261228_171230.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_MarketplaceDocsPatch_20261228_171359.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_Phase6FinalInspect_20261228_171514.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_Phase6ParamFixAndRun_20261228_171439.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13AcceptedCleanup_20261228_163116.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13AclAfterInspect_20261228_160853.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13AclHardening_20261228_160819.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13ActualInspect_20261228_172148.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13AzureSigningPreflight_20261228_164622.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13CryptoAclHardening_20261228_161025.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13CustodyCollector_20261228_160105.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13DocsContext_20261228_161417.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13DocsUpdate_20261228_161220.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13EvidenceInspect_20261228_172040.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13EvidenceRecursiveInspect_20261228_172105.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13FinalVerify_20261228_161129.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13Locate_20261228_172125.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13MsixFeasibilityPreflight_20261228_165404.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13OssDocsUpdate_20261228_165241.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13OssRejection_20261228_165149.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13PfxAclTest_20261228_160942.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13RepoKeyReview_20261228_160450.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13Review_20261228_160143.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13ReviewCompact_20261228_160329.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13ReviewCompact_20261228_160407.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13SigningDecisionA1_20261228_163658.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13SigningDecisionMiniA1_20261228_164024.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13SigningDocsUpdate_20261228_164421.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13SigningMiniA2_20261228_164103.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13SigningMiniB1_20261228_164135.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13SigningMiniB2_20261228_164203.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13SigningMiniB2Fix_20261228_164258.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13UnsignedDecisionUpdate_20261228_172228.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13ZeroCostDocsUpdate_20261228_165025.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport_SEC13ZeroCostRevision_20261228_164817.ps1
+FILE | STAGED=YES | D:\www\---\ExpertExport-0.8.16-Inventor2027.bundle.zip
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-MarketplaceDocs-20261228_171230
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-MarketplaceDocs-20261228_171359
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-MarketplaceDocs-20261228_171359\documents\ExpertExport-Status.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-Phase6Param-20261228_171439
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-PreMarketplaceBuild-20261228_170243
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-PreMarketplaceBuild-20261228_170243\automation\ExpertExport.Automation.Cli.runtimeconfig.json
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-RuntimeCleanup-20261228_154805
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-RuntimeCleanup-20261228_154805\ExpertExport_RuntimeDocsUpdate_20261228_154339.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-RuntimeCleanup-20261228_154805\ExpertExport_RuntimeDocsUpdate_20261228_154427.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-RuntimeCleanup-20261228_154805\ExpertExport_RuntimeDocsUpdate_20261228_154706.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-RuntimeCleanup-20261228_154805\ExpertExport_RuntimeEvidence_20261228_154234.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-RuntimeCleanup-20261228_154805\ExpertExport_RuntimePreflight_20261228_153913.ps1
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-RuntimeDocs-20261228_154339
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-RuntimeDocs-20261228_154339\ExpertExport-Status.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-RuntimeDocs-20261228_154428
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-RuntimeDocs-20261228_154428\ExpertExport-Status.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-RuntimeDocs-20261228_154706
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-RuntimeDocs-20261228_154706\ExpertExport-Status.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Cleanup-20261228_153733
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC11Cleanup-20261228_153733\ExpertExport_SEC11_PatchTestRun_20261228_152828.ps1
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Cleanup-20261228_153733\ExpertExport-SEC11AutomationUI-20261228_140922
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Cleanup-20261228_153733\ExpertExport-SEC11AutomationUI-20261228_141013
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Cleanup-20261228_153733\ExpertExport-SEC11AutomationUI-20261228_141610
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Cleanup-20261228_153733\ExpertExport-SEC11AutomationUI-20261228_150922
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Cleanup-20261228_153733\ExpertExport-SEC11AutomationUI-20261228_151013
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Cleanup-20261228_153733\ExpertExport-SEC11AutomationUI-20261228_151610
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Docs-20261228_153504
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC11Docs-20261228_153504\ExpertExport-Status.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Docs2-20261228_153544
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Runner-20261228_150922
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Runner-20261228_151013
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Runner-20261228_151309
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Runner-20261228_151610
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Test-20261228_152828
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC11Test-20261228_152921
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC13Acl-20261228_160819
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC13AclCrypto-20261228_161025
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC13AclPfxTest-20261228_160942
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_161642
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_161642\ExpertExport_SEC13DocsUpdateV2_20261228_161513.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_161642\ExpertExport_SEC13PostDocsVerify_20261228_161611.ps1
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13AcceptedFinalVerify_20261228_162917.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13AttestationWrite_20261228_162149.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13AttestationWriteV2_20261228_162503.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13BeforeBackupMarker_20261228_163034.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13CheckArtifacts_20261228_162323.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13Cleanup_20261228_161642.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13DocsUpdateCompact_20261228_162801.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13DocsUpdateV3_20261228_162616.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13EncodingDiag_20261228_162950.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13EvidenceList_20261228_162232.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13FindEvidence_20261228_162255.ps1
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Cleanup-20261228_163117\ExpertExport_SEC13FreshCollector_20261228_162418.ps1
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC13Docs-20261228_161220
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Docs-20261228_161220\ExpertExport-Status.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC13Docs-20261228_161514
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Docs-20261228_161514\ExpertExport-Status.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC13Docs-20261228_162616
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Docs-20261228_162616\ExpertExport-Status.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC13Docs-20261228_162801
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13Docs-20261228_162801\ExpertExport-Status.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC13OssDocs-20261228_165241
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13OssDocs-20261228_165241\ExpertExport-Status.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC13SigningDocs-20261228_164421
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13SigningDocs-20261228_164421\ExpertExport-Status.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC13UnsignedDecision-20261228_172228
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-SEC13ZeroCostDocs-20261228_165026
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-SEC13ZeroCostDocs-20261228_165026\ExpertExport-Status.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-VaultCleanup-20261228_155658
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-VaultCleanup-20261228_155658\ExpertExport_RuntimeCleanup_20261228_154805.ps1
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-VaultDocs-20261228_155419
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-VaultDocs-20261228_155419\ExpertExport-Status.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Backup-VaultDocs-20261228_155504
+FILE | STAGED=NO | D:\www\---\ExpertExport-Backup-VaultDocs-20261228_155504\ExpertExport-Status.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleBuild-20261228_171805
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleBuild-20261228_171805\stage\ExpertExport-0.8.16-Inventor2027.bundle
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleRuntime-20261228_173729
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleRuntime-20261228_173729\BundleExtract\ExpertExport-0.8.16-Inventor2027.bundle
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleRuntime-20261228_173821
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleRuntime-20261228_173821\BundleExtract\ExpertExport-0.8.16-Inventor2027.bundle
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleRuntime-20261228_173937
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleRuntime-20261228_173937\BundleExtract\ExpertExport-0.8.16-Inventor2027.bundle
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleRuntime-20261228_174102
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleRuntime-20261228_174102\BundleExtract\ExpertExport-0.8.16-Inventor2027.bundle
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleRuntime-20261228_174241
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleRuntime-20261228_174241\BundleExtract\ExpertExport-0.8.16-Inventor2027.bundle
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleRuntime-20261228_174440
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleRuntime-20261228_174741
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleRuntime-20261228_174904
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-BundleRuntime-20261228_174904\BundleExtract\ExpertExport-0.8.16-Inventor2027.bundle
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-CreateOuterSubmissionZip
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Inventor2027-BundleRuntimeSmoke
+FILE | STAGED=NO | D:\www\---\ExpertExport-Inventor2027-BundleRuntimeSmoke\README-ExpertExportBundleRuntime.txt
+FILE | STAGED=NO | D:\www\---\ExpertExport-Inventor2027-BundleRuntimeSmoke\Run-ExpertExportBundleRuntime.cmd
+FILE | STAGED=NO | D:\www\---\ExpertExport-Inventor2027-BundleRuntimeSmoke\Test-ExpertExportBundleRuntime.ps1
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164247
+FILE | STAGED=NO | D:\www\---\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164247\Workspace\ExpertExportRuntimeAcceptance.ipj
+FILE | STAGED=NO | D:\www\---\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164247\Workspace\OldVersions\ExpertExportRuntimeAcceptance.ipj.bak
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164909
+FILE | STAGED=NO | D:\www\---\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164909\Workspace\ExpertExportRuntimeAcceptance.ipj
+FILE | STAGED=NO | D:\www\---\ExpertExport-Inventor2027-ProjectScope-Fixture-20261228_164909\Workspace\OldVersions\ExpertExportRuntimeAcceptance.ipj.bak
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-MarketplaceBuild-20261228_170243
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-MarketplacePhase6Fix-20261228_171439
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-MarketplacePhase6Fix-20261228_171439\ExpertExport-Phase6-Source-20261228-171439-848
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-MarketplaceStaticFix-20261228_171013
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-MarketplaceTests-20261228_170739
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-MarketplaceTests-20261228_170739\static\ExpertExport-Phase6-Source-20261228-170823-138
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Plugin-Backup-20261228_164247
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-RemainingRuntimePreflight-20261228_153914
+FILE | STAGED=NO | D:\www\---\ExpertExport-SEC11-Detailed-20261228_152609.log
+FILE | STAGED=NO | D:\www\---\ExpertExport-SEC11-PatchTestRun-20261228_152921.log
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-SEC11AutomationUI-20261228_142921
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-SEC13Custody-20261228_160106
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-SEC13Custody-20261228_162418
+FILE | STAGED=NO | D:\www\---\ExpertExport-SEC13Custody-Report-20261228_160106.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-Submission-v0.8.16-20261228_172555
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-VaultClientBasicRuntime-2027-20261228_155259
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\---\ExpertExport-VaultClientBasicRuntime-2027-20261228_155755
+FILE | STAGED=NO | D:\www\Collect-ExpertExportPublisherReview.ps1
+FILE | STAGED=YES | D:\www\ExpertExport-0.8.16-Inventor2027.bundle.zip
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\ExpertExport-Backup-DirtyMarkers-20261228_181534
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\ExpertExport-Backup-PublisherLegalPatch-20261228_181328
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\ExpertExport-BundleBinaryScan-20261228_181928
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\ExpertExport-BundleBinaryScan-20261228_181928\Extract\ExpertExport-0.8.16-Inventor2027.bundle
+FILE | STAGED=NO | D:\www\ExpertExport-Final-Publisher-Legal-Media-Review-v0.8.16-v2.md
+FILE | STAGED=NO | D:\www\ExpertExport-Final-Publisher-Legal-Media-Review-v0.8.16.md
+FILE | STAGED=NO | D:\www\ExpertExport-Final-Review-Summary-v0.8.16-v2.txt
+FILE | STAGED=NO | D:\www\ExpertExport-Final-Review-Summary-v0.8.16.txt
+FILE | STAGED=NO | D:\www\ExpertExport-FinalizeSubmissionAfterRuntime.zip
+FILE | STAGED=NO | D:\www\ExpertExport-Inventor2027-BundleRuntimeSmoke.zip
+FILE | STAGED=NO | D:\www\ExpertExport-Inventor2027-Runtime-Result-v0.8.16.txt
+FILE | STAGED=NO | D:\www\ExpertExport-Marketplace-Final-Status-v0.8.16.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\ExpertExport-Phase6-Source-20261228-181328-886
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\ExpertExport-Phase6-Source-20261228-181535-284
+FILE | STAGED=NO | D:\www\ExpertExport-PublisherLegalPatch-Result-v0.8.16.txt
+DIR | STAGED=DIRECTORY_NOT_HASH_COMPARED | D:\www\ExpertExport-PublisherLegalPatch-v0.8.16
+FILE | STAGED=NO | D:\www\ExpertExport-PublisherLegalPatch-v0.8.16.zip
+FILE | STAGED=NO | D:\www\ExpertExport-PublisherLegalPatch-v0.8.16\Apply-ExpertExportPublisherLegalPatch.ps1
+FILE | STAGED=NO | D:\www\ExpertExport-PublisherReview-Input-20261228_180600.txt
+FILE | STAGED=NO | D:\www\ExpertExport-SubmissionBundle-v0.8.16-20261228_172555.zip
+FILE | STAGED=YES | D:\www\ExpertExport-SubmissionBundle-v0.8.16-20261228_175839.zip
+FILE | STAGED=NO | D:\www\README-ExpertExportBundleRuntime.txt
+FILE | STAGED=NO | D:\www\Run-ExpertExportBundleRuntime.cmd
+FILE | STAGED=NO | D:\www\Test-ExpertExportBundleRuntime.ps1

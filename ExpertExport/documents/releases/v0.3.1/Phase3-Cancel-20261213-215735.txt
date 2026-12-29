@@ -1,0 +1,41 @@
+Checked: 2026-12-13T21:57:35.8430751+01:00
+HEAD=f6d7cefecbb79963be1e71fc11cb85dee88ef837
+TEST_HOOK=1000
+
+=== CANCEL TEST OUTPUT ===
+EXPERT EXPORT - BATCH DXF CANCEL REGRESSION
+Timestamp: 2026-12-13T21:57:47.1550277+01:00
+
+TEST ROOT: C:\Users\iddj2\AppData\Local\Temp\ExpertExport-SmartSizing-20261213-215747
+SOURCE FOLDER: C:\Users\iddj2\AppData\Local\Temp\ExpertExport-SmartSizing-20261213-215747\source
+OUTPUT FOLDER: C:\Users\iddj2\AppData\Local\Temp\ExpertExport-SmartSizing-20261213-215747\output
+[5%] Priprema vise redova i dugackih naziva
+PREPARED ROWS: 24
+[12%] Osiguravanje vidljive Inventor instance
+STARTED PID=36548
+INVENTOR PID: 36548
+[18%] Otvaranje sample dokumenta
+SAMPLE: D:\ExpertExport-CleanVM-Kit\models\TestPackage\Printer-Sheet-Metal\SheetMetalBracket.ipt
+[25%] Otvaranje Expert Export prozora
+ADDIN WINDOW: Expert Export 0.3.1
+DPI SCALE: 1.5
+[32%] Folder Scan i Auto Collect za vise redova
+COLLECT: 2026-12-13T21:58:16.3250729+01:00 | RESULT=PASS | candidates=24 | issues=0 | scanned=24
+MULTI ROW COLLECT: PASS
+[40%] Selektovanje svih kandidata i priprema output foldera
+PRE-EXPORT OUTPUT: C:\Users\iddj2\AppData\Local\Temp\ExpertExport-SmartSizing-20261213-215747\output
+PRE-EXPORT CHECKBOXES: checked=7 visibleExpectedUpTo=24
+BATCH_START: 2026-12-13T21:58:18.8238477+01:00 | BATCH_START | selected=24 | output=C:\Users\iddj2\AppData\Local\Temp\ExpertExport-SmartSizing-20261213-215747\output
+BATCH_START OBSERVED: PASS | elapsed_ms=114
+CANCEL INVOKED: PASS | elapsed_ms=190
+CANCEL RESULT: PASS | 2026-12-13T21:58:19.0060978+01:00 | BATCH_RESULT=CANCELED | success=0 | skipped=24 | failed=0
+CANCEL UI SUMMARY: 0 exported | 24 skipped | 0 failed
+CANCEL TEMP CLEANUP: PASS
+CANCEL OUTPUT FILES: 0 | expected_success=0
+[100%] Zavrseno
+
+BATCH CANCEL TEST RESULT: PASS
+NOTE: Cancel je pozvan nakon BATCH_START na 24 kandidata; success=0.
+CLIPBOARD: READY
+EXIT_CODE=0
+RESULT=PASS

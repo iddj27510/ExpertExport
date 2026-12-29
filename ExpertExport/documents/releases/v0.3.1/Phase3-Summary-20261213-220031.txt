@@ -1,0 +1,27 @@
+EXPERT EXPORT v0.3.1 - PHASE 3 SUMMARY
+Timestamp: 2026-12-13T22:00:31.8292121+01:00
+Base HEAD: f6d7cefecbb79963be1e71fc11cb85dee88ef837
+Final assembly: InventorExport.AddIn.dll 0.3.1.0
+Final assembly SHA256: 6D0C8628446725E8FEBDAE74B52A4ED53D82F6E1EB0A524D4311FB7E51E40A5D
+
+UNIT TESTS: PASS | 62/62
+FILESYSTEM SUITE: PASS | checks=73 | failed=0
+CANCEL DURING EXPORT: PASS | success=0 | skipped=24 | failed=0
+INVENTOR CLOSES DURING EXPORT: PASS | no final output | no temp output | source unchanged
+BUILD/DEPLOY: PASS | correct project=InventorExport.AddIn.csproj | FileVersion=0.3.1.0
+
+NOTES:
+- Inventor 2027 was switched to DirectX 11 after a DX12 graphics-driver stop-responding event.
+- Long path 646 failed before the patch with E_DXF_EXPORT/COM HRESULT; final staging fix passed.
+- Disk-full simulation used an isolated 32 MB VHD with 131072 bytes free.
+- Forced Inventor close during export left no final DXF and no temp DXF; source SHA256 was unchanged.
+- UI title was corrected from 0.0.13 to 0.3.1 and is now version-checked by release packaging.
+
+EVIDENCE FILES:
+Phase3-Filesystem-20261213-215531.txt
+Phase3-Filesystem-20261213-215531.json
+Phase3-Cancel-20261213-215735.txt
+Phase3-Cancel-20261213-215735.json
+Phase3-InventorClose-20261213-215846.txt
+Phase3-InventorClose-20261213-215846.json
+Phase3-Build-Deploy-20261213-214619.txt

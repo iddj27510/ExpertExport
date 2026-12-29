@@ -1,0 +1,34 @@
+EXPERT EXPORT - RELEASE CANDIDATE v0.0.13
+Updated: 2026-12-12
+Baseline: v0.0.12
+Status: PUBLISHED / VERIFIED
+
+SCOPE
+- GitHub Actions CI and CodeQL automation.
+- Private-repository CodeQL SARIF artifact fallback.
+- Deterministic 24-row cancel test hook.
+- Installer dynamic version and output guards.
+- Static validator and security hardening.
+- Source-only release packaging and hash verification.
+
+FINAL GATES
+- Version bump: PASS.
+- Build all TFMs: PASS.
+- Unit tests: PASS.
+- Static/source-only/security validation: PASS.
+- CI: PASS.
+- CodeQL: PASS.
+- Release ZIP validation: PASS | 109 entries | 25 publish DLLs | 0 forbidden files.
+- EXE installer smoke: PASS.
+- MSI installer smoke: PASS.
+- UPGRADE v0.0.12 -> v0.0.13: PASS.
+- Installed runtime and DXF export: PASS.
+- Deterministic cancel: PASS.
+- Original deployment restored: PASS.
+- Published asset digest verification: PASS.
+
+RELEASE
+- Tag: v0.0.13.
+- Release commit: 37379dd5a2e30d2e83c04dc6873a3e0610ce7051.
+- Current source baseline after release: d130f7acebf18a922c41e0ec42404aec77484764.
+- URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.0.13

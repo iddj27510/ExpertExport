@@ -1,0 +1,8 @@
+Test run for D:\projects\Autodesk\Add-in\ExpertExport\tests\InventorExport.Engines.Tests\bin\Release\net8.0\InventorExport.Engines.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Results File: D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\engines\engine-v1.trx
+
+Passed!  - Failed:     0, Passed:  1016, Skipped:     0, Total:  1016, Duration: 3 s - InventorExport.Engines.Tests.dll (net8.0)
+
+Attachments:
+  D:\www\ExpertExport-MarketplaceTests-20261228_170739\v1\engines\0163d810-104f-48f7-bc40-ceaff656d30b\coverage.cobertura.xml

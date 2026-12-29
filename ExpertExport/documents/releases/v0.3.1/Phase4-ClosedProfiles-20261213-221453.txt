@@ -1,0 +1,12 @@
+Checked: 2026-12-13T22:14:54.1386297+01:00
+FILE=SheetMetalBracket.dxf
+READER=ezdxf 1.4.5
+TOTAL_CLOSED_COMPONENTS=1
+TOTAL_CIRCLES=7
+TOTAL_OPEN_COMPONENTS=12
+JSON=D:\www\ExpertExport-v031-Phase4-ClosedProfiles-20261213-221453.json
+LAYER=0 | entities=53 | closed=1 | open=0 | circles=7 | graph_edges=46
+LAYER=IV_ARC_CENTERS | entities=21 | closed=0 | open=0 | circles=0 | graph_edges=0
+LAYER=IV_BEND | entities=4 | closed=0 | open=4 | circles=0 | graph_edges=4
+LAYER=IV_TANGENT | entities=8 | closed=0 | open=8 | circles=0 | graph_edges=8
+RESULT=PASS

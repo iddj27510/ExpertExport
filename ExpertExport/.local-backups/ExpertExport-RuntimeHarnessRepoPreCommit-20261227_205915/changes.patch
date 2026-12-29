@@ -1,0 +1,13 @@
+diff --git a/scripts/verification/inventor_2027_project_scope_acceptance.ps1 b/scripts/verification/inventor_2027_project_scope_acceptance.ps1
+index 5d4b4ea..58627ec 100644
+--- a/scripts/verification/inventor_2027_project_scope_acceptance.ps1
++++ b/scripts/verification/inventor_2027_project_scope_acceptance.ps1
+@@ -17,7 +17,7 @@ param(
+ # ExpertExport_ScopeCancelPreviewBtn and Windows 11 Home compatibility evidence.
+ # The script never commits, pushes, tags, releases or installs an MSI.
+ $ErrorActionPreference = 'Stop'
+-`$repo = [System.IO.Path]::GetFullPath($Repo)
++$repo = [System.IO.Path]::GetFullPath($Repo)
+ 
+ $expectedBranch = 'feat/quick-status-accessibility-20261226_005000'
+ $pluginDir = 'C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027'

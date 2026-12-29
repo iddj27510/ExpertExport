@@ -1,0 +1,63 @@
+name: CodeQL
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: '37 4 * * 1'
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+jobs:
+  analyze:
+    name: CodeQL C# analysis
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: csharp
+          build-mode: manual
+
+      - name: Fetch Autodesk Inventor interop for compile-only analysis
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/installer/ci_fetch_interop.ps1
+
+      - name: Build for CodeQL
+        shell: pwsh
+        run: dotnet build ExpertExport.sln --configuration Release --verbosity minimal -p:NuGetAudit=false
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@v4
+        with:
+          upload-database: false
+          category: '/language:csharp'
+          output: ${{ runner.temp }}/codeql-results
+          upload: never
+
+      - name: Upload CodeQL SARIF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: codeql-results
+          path: ${{ runner.temp }}/codeql-results/csharp.sarif
+          if-no-files-found: error

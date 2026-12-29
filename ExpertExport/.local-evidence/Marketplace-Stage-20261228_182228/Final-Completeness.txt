@@ -1,0 +1,10 @@
+EXPERTEXPORT FINAL STAGE COMPLETENESS
+UTC=2026-12-28T17:26:42.1980313Z
+REQUIRED=26
+MISSING=0
+RESULT=PASS
+RUNTIME_SOURCE=D:\www\---\ExpertExport-BundleRuntime-20261228_174904
+SCAN_SOURCE=D:\www\Scan-ExpertExportBundle.ps1
+
+Historical backups, fixtures and one-off scripts were intentionally excluded.
+Original files remain unchanged in D:\www.

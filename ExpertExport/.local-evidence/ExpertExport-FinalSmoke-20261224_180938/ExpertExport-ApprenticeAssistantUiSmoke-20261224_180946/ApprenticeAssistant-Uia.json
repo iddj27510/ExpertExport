@@ -1,0 +1,366 @@
+[
+  {
+    "name": "Expert Export - Apprentice Server Assistant",
+    "automation_id": "TitleBar",
+    "control_type": "ControlType.TitleBar",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "System Menu Bar",
+    "automation_id": "SystemMenuBar",
+    "control_type": "ControlType.MenuBar",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "System",
+    "automation_id": "Item 1",
+    "control_type": "ControlType.MenuItem",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Minimize",
+    "automation_id": "Minimize",
+    "control_type": "ControlType.Button",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Maximize",
+    "automation_id": "Maximize",
+    "control_type": "ControlType.Button",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Close",
+    "automation_id": "Close",
+    "control_type": "ControlType.Button",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "APPRENTICE SERVER ASSISTANT",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Optional read-only Inventor file access for standalone tools and diagnostics. Full Inventor remains required for sheet-metal unfold and DXF export.",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "control_type": "ControlType.Pane",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Current status",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Current Apprentice Server status",
+    "automation_id": "ExpertExport_ApprenticeStatus",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Version: DISABLED | Apprentice COM is disabled in Expert Export V1.",
+    "automation_id": "VersionTextBlock",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Registration tool: NOT_FOUND",
+    "automation_id": "RegistrationToolTextBlock",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Inventor version",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Inventor version for Apprentice Server",
+    "automation_id": "ExpertExport_ApprenticeYear",
+    "control_type": "ControlType.ComboBox",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "System and disk requirements",
+    "automation_id": "ExpertExport_ApprenticeRequirements",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "What it provides",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Apprentice Server provides native read-only access to Inventor documents without an Inventor licence. Expert Export V1 does not activate its COM component; this assistant only installs, registers and checks installation status.",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Assisted installation",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Installation steps",
+    "automation_id": "ExpertExport_ApprenticeInstructions",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Open the official Autodesk Apprentice Server download page",
+    "automation_id": "ExpertExport_ApprenticeDownloadBtn",
+    "control_type": "ControlType.Button",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Open official Autodesk download",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Open the Apprentice Server installation folder",
+    "automation_id": "ExpertExport_ApprenticeOpenFolderBtn",
+    "control_type": "ControlType.Button",
+    "is_enabled": false,
+    "is_offscreen": false
+  },
+  {
+    "name": "Open install folder",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": false,
+    "is_offscreen": false
+  },
+  {
+    "name": "Downloaded Autodesk installer path",
+    "automation_id": "ExpertExport_ApprenticeInstallerPath",
+    "control_type": "ControlType.Edit",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "",
+    "automation_id": "VerticalScrollBar",
+    "control_type": "ControlType.ScrollBar",
+    "is_enabled": false,
+    "is_offscreen": true
+  },
+  {
+    "name": "",
+    "automation_id": "HorizontalScrollBar",
+    "control_type": "ControlType.ScrollBar",
+    "is_enabled": false,
+    "is_offscreen": true
+  },
+  {
+    "name": "Select the downloaded Autodesk installer",
+    "automation_id": "ExpertExport_ApprenticeBrowseBtn",
+    "control_type": "ControlType.Button",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Select installer...",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Installer signature verification result",
+    "automation_id": "ExpertExport_ApprenticeSignature",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Verify the installer Authenticode signature",
+    "automation_id": "ExpertExport_ApprenticeVerifyInstallerBtn",
+    "control_type": "ControlType.Button",
+    "is_enabled": false,
+    "is_offscreen": false
+  },
+  {
+    "name": "Verify installer",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": false,
+    "is_offscreen": false
+  },
+  {
+    "name": "Run the verified Autodesk installer with administrator rights",
+    "automation_id": "ExpertExport_ApprenticeInstallBtn",
+    "control_type": "ControlType.Button",
+    "is_enabled": false,
+    "is_offscreen": false
+  },
+  {
+    "name": "Install with UAC",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": false,
+    "is_offscreen": false
+  },
+  {
+    "name": "Run ApprenticeRegSvr.exe install with administrator rights",
+    "automation_id": "ExpertExport_ApprenticeRegisterBtn",
+    "control_type": "ControlType.Button",
+    "is_enabled": false,
+    "is_offscreen": false
+  },
+  {
+    "name": "Register / repair",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": false,
+    "is_offscreen": false
+  },
+  {
+    "name": "Verify Apprentice Server COM registration and installation status; V1 runtime probing remains disabled",
+    "automation_id": "ExpertExport_ApprenticeVerifyBtn",
+    "control_type": "ControlType.Button",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Verify installation",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Installation progress",
+    "automation_id": "ExpertExport_ApprenticeProgress",
+    "control_type": "ControlType.ProgressBar",
+    "is_enabled": true,
+    "is_offscreen": true
+  },
+  {
+    "name": "Installation action status",
+    "automation_id": "ExpertExport_ApprenticeActionStatus",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Autodesk licensing terms apply. Expert Export does not bundle the installer, bypass the EULA or hide UAC. Nothing is uploaded automatically.",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "",
+    "automation_id": "VerticalScrollBar",
+    "control_type": "ControlType.ScrollBar",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "",
+    "automation_id": "PART_LineUpButton",
+    "control_type": "ControlType.Button",
+    "is_enabled": false,
+    "is_offscreen": false
+  },
+  {
+    "name": "",
+    "automation_id": "PageUp",
+    "control_type": "ControlType.Button",
+    "is_enabled": false,
+    "is_offscreen": false
+  },
+  {
+    "name": "",
+    "automation_id": "PageDown",
+    "control_type": "ControlType.Button",
+    "is_enabled": false,
+    "is_offscreen": false
+  },
+  {
+    "name": "",
+    "automation_id": "",
+    "control_type": "ControlType.Thumb",
+    "is_enabled": false,
+    "is_offscreen": false
+  },
+  {
+    "name": "",
+    "automation_id": "PART_LineDownButton",
+    "control_type": "ControlType.Button",
+    "is_enabled": false,
+    "is_offscreen": false
+  },
+  {
+    "name": "",
+    "automation_id": "HorizontalScrollBar",
+    "control_type": "ControlType.ScrollBar",
+    "is_enabled": false,
+    "is_offscreen": true
+  },
+  {
+    "name": "Copy the Apprentice Server installation report",
+    "automation_id": "ExpertExport_ApprenticeCopyReportBtn",
+    "control_type": "ControlType.Button",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Copy report",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Close the Apprentice Server assistant",
+    "automation_id": "ExpertExport_ApprenticeCloseBtn",
+    "control_type": "ControlType.Button",
+    "is_enabled": true,
+    "is_offscreen": false
+  },
+  {
+    "name": "Close",
+    "automation_id": "",
+    "control_type": "ControlType.Text",
+    "is_enabled": true,
+    "is_offscreen": false
+  }
+]

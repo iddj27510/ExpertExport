@@ -1,0 +1,4 @@
+SUPERSEDED — CANONICAL POINTER
+
+This dated document is archived at documents/archive/2026-12-16/User-Level-Behavior-Matrix.txt.
+Canonical document: documents/testing/User-Level-Behavior-Matrix.md

@@ -1,0 +1,52 @@
+EXPERT EXPORT - LOCAL LIFECYCLE AND FULL RUNTIME EVIDENCE
+Updated: 2026-12-14
+Source HEAD: cbd252b4fc2ed0f7a6145915c566d2e90ab3144c
+Runtime/package baseline: 6acdfb1799279073524637ec7b7ef392a1b4eb04
+Environment: Windows 11 Home build 26300 x64; Inventor 2027 only
+Published baseline: v0.0.13 IMMUTABLE
+
+INSTALLER LIFECYCLE
+Result: PASS
+Evidence: D:\ExpertExport-Lifecycle-Evidence\20261214-154543\Lifecycle-Result.json
+Backup: D:\ExpertExport-Lifecycle-Backups\20261214-153846
+Covered:
+- Existing EXE/MSI registration removed.
+- EXE clean application-state install, activation module load, reinstall and uninstall.
+- MSI clean application-state install, activation module load, full repair and uninstall.
+- EXE and MSI upgrade 0.3.0 -> 0.3.1.
+- Single addin manifest, deployed hashes and version 0.3.1.0 after operations.
+- settings.json and privacy/settings.json preserved.
+- Original installers restored; deployment and appdata matched backup exactly.
+- Two installer entries restored. MSI ProductCode may be newly generated.
+
+FULL RUNTIME/TELEMETRY SUITE
+Result: PASS
+Evidence: D:\ExpertExport-Runtime-Evidence\20261214-161011\2027-20261214-161013\suite-result.json
+Backup: D:\ExpertExport-Runtime-Evidence\20261214-161011\wrapper-state-backup
+Covered:
+- Build PASS at cbd252b4; deployed AddIn hash matched.
+- Onboarding, main window and add-in deactivation.
+- Privacy default OFF, explicit ON/OFF toggles and restart persistence.
+- Collect: 24 planned, 0 skipped, 0 errors.
+- Export DXF, Verify and Session Summary UI evidence.
+- Local queue creation and analyzer validation.
+- Evidence collector and evidence write.
+- Exact pre-suite deployment/appdata restore; installer registration unchanged.
+
+PACKAGE HASHES
+EXE: AF3F2C14E677C243DAF3968E4B7391D9C83FB846C1C8DC27ED9AEFCBE76D83CD
+MSI: 9241EA5F51377981F94B26FDB4339FFC2C2A6A6CE17EE36ED670B11BE08C062D
+AddIn: AF81ABB986215AE6B1D8293743E71E6BCE8119A5595756ED84F2BEB0CB7AF065
+
+HARNESS-ONLY COMMITS
+35ce6695e867b1d758c6730c209eb94f83de9507 - onboarding optional on restart.
+cbd252b4fc2ed0f7a6145915c566d2e90ab3144c - Summary validated through its UI contract.
+No runtime source behavior or installer binary changed.
+
+LIMITS
+- Inventor 2022-2026 runtime: NOT VERIFIED.
+- Windows 10 runtime: NOT VERIFIED.
+- Clean-VM install/upgrade/repair/uninstall: NOT RUN.
+- This local evidence is not a substitute for clean-VM evidence.
+- EXE/MSI remain unsigned; no Autodesk submission without written acceptance.
+- No tag, release, publish or deployment was performed by the evidence wrappers.

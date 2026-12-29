@@ -1,0 +1,440 @@
+{
+  "Product": "Expert Export",
+  "Version": "0.3.1",
+  "Phase": 2,
+  "Timestamp": "2026-12-13T21:00:19.4357582+01:00",
+  "Head": "72db4170e7793acd76e917d038e08633a88d6995",
+  "Pass": true,
+  "Restored": true,
+  "OriginalHadEntries": 2,
+  "OriginalHadDeployment": 8,
+  "Checks": [
+    {
+      "Timestamp": "2026-12-13T20:59:54.1808856+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "ADMIN_PRIVILEGES",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T20:59:54.1924575+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "INVENTOR_CLOSED",
+      "Passed": true,
+      "Details": "Close Autodesk Inventor before running lifecycle tests."
+    },
+    {
+      "Timestamp": "2026-12-13T20:59:54.1940766+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "ARTIFACT_EXISTS",
+      "Passed": true,
+      "Details": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release-v0.3.1\\ExpertExport-Setup-0.3.1.exe"
+    },
+    {
+      "Timestamp": "2026-12-13T20:59:54.1945771+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "ARTIFACT_EXISTS",
+      "Passed": true,
+      "Details": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release-v0.3.1\\ExpertExport-Setup-0.3.1.msi"
+    },
+    {
+      "Timestamp": "2026-12-13T20:59:54.1949657+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "ARTIFACT_EXISTS",
+      "Passed": true,
+      "Details": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release-v0.3.1\\ExpertExport-Release-0.3.1.zip"
+    },
+    {
+      "Timestamp": "2026-12-13T20:59:54.1954532+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "ARTIFACT_EXISTS",
+      "Passed": true,
+      "Details": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release\\ExpertExport-Setup-0.3.0.exe"
+    },
+    {
+      "Timestamp": "2026-12-13T20:59:54.1959328+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "ARTIFACT_EXISTS",
+      "Passed": true,
+      "Details": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release\\ExpertExport-Setup-0.3.0.msi"
+    },
+    {
+      "Timestamp": "2026-12-13T20:59:58.5005335+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "BASELINE-UNINSTALL_ALL",
+      "Passed": true,
+      "Details": "Entries=2"
+    },
+    {
+      "Timestamp": "2026-12-13T20:59:58.5056501+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "BASELINE-NO_PLUGIN_DIRS",
+      "Passed": true,
+      "Details": "Dirs="
+    },
+    {
+      "Timestamp": "2026-12-13T20:59:58.6005379+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "BASELINE-NO_UNINSTALL_ENTRIES",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T20:59:58.6036390+01:00",
+      "Scenario": "PREFLIGHT",
+      "Check": "BASELINE-NO_INNO_UNINSTALLER",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T20:59:58.6059886+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-INSTALL-030-ARTIFACT_EXISTS",
+      "Passed": true,
+      "Details": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release\\ExpertExport-Setup-0.3.0.exe"
+    },
+    {
+      "Timestamp": "2026-12-13T20:59:59.6069622+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-INSTALL-030-EXIT_CODE",
+      "Passed": true,
+      "Details": "ExitCode=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:00.4025380+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-030-EXE_COUNT",
+      "Passed": true,
+      "Details": "Count=1"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:00.4195947+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-030-EXE_VERSION",
+      "Passed": true,
+      "Details": "Version=0.3.0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:00.4304713+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-030-BINARY-VERSION",
+      "Passed": true,
+      "Details": "FileVersion=0.3.0.0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:00.5047460+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-UPGRADE-031-ARTIFACT_EXISTS",
+      "Passed": true,
+      "Details": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release-v0.3.1\\ExpertExport-Setup-0.3.1.exe"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:01.1488071+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-UPGRADE-031-EXIT_CODE",
+      "Passed": true,
+      "Details": "ExitCode=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:01.8467292+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-031-EXE_COUNT",
+      "Passed": true,
+      "Details": "Count=1"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:01.8489504+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-031-EXE_VERSION",
+      "Passed": true,
+      "Details": "Version=0.3.1"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:01.8879859+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-UPGRADE-DEPLOYMENT_HASHES",
+      "Passed": true,
+      "Details": "Actual=8 Expected=8 Diff=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:01.8891121+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-UPGRADE-VERSION",
+      "Passed": true,
+      "Details": "FileVersion=0.3.1.0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:01.8933269+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-UPGRADE-SETTINGS_PRESERVED",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:01.8949123+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-REINSTALL-031-ARTIFACT_EXISTS",
+      "Passed": true,
+      "Details": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release-v0.3.1\\ExpertExport-Setup-0.3.1.exe"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:02.4577334+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-REINSTALL-031-EXIT_CODE",
+      "Passed": true,
+      "Details": "ExitCode=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:02.8279751+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-REINSTALL-DEPLOYMENT_HASHES",
+      "Passed": true,
+      "Details": "Actual=8 Expected=8 Diff=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:02.8303207+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-REINSTALL-VERSION",
+      "Passed": true,
+      "Details": "FileVersion=0.3.1.0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:02.8331003+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-REINSTALL-SETTINGS_PRESERVED",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:06.4620374+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-UNINSTALL-UNINSTALL_ALL",
+      "Passed": true,
+      "Details": "Entries=1"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:06.4684706+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-UNINSTALL-NO_PLUGIN_DIRS",
+      "Passed": true,
+      "Details": "Dirs="
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:07.0027823+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-UNINSTALL-NO_UNINSTALL_ENTRIES",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:07.0058230+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-UNINSTALL-NO_INNO_UNINSTALLER",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:07.0174128+01:00",
+      "Scenario": "EXE",
+      "Check": "EXE-UNINSTALL-SETTINGS_PRESERVED",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:07.0249351+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-INSTALL-030-ARTIFACT_EXISTS",
+      "Passed": true,
+      "Details": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release\\ExpertExport-Setup-0.3.0.msi"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:07.6602326+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-INSTALL-030-EXIT_CODE",
+      "Passed": true,
+      "Details": "ExitCode=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:08.2231545+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-030-MSI_COUNT",
+      "Passed": true,
+      "Details": "Count=1"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:08.2268910+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-030-MSI_VERSION",
+      "Passed": true,
+      "Details": "Version=0.3.0.0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:08.6412750+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-030-BINARY-VERSION",
+      "Passed": true,
+      "Details": "FileVersion=0.3.0.0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:09.2031812+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-UPGRADE-031-ARTIFACT_EXISTS",
+      "Passed": true,
+      "Details": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release-v0.3.1\\ExpertExport-Setup-0.3.1.msi"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:11.0393414+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-UPGRADE-031-EXIT_CODE",
+      "Passed": true,
+      "Details": "ExitCode=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:11.2350907+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-031-MSI_COUNT",
+      "Passed": true,
+      "Details": "Count=1"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:11.2398870+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-031-MSI_VERSION",
+      "Passed": true,
+      "Details": "Version=0.3.1.0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:11.3277860+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-UPGRADE-NEW-PRODUCTCODE",
+      "Passed": true,
+      "Details": "Old={07EAE8CA-A5B7-4492-A16E-0A37A4C56613} New={3F694336-6293-42E7-A5C7-DD25993895B9}"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:12.5699362+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-UPGRADE-DEPLOYMENT_HASHES",
+      "Passed": true,
+      "Details": "Actual=8 Expected=8 Diff=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:12.5709297+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-UPGRADE-VERSION",
+      "Passed": true,
+      "Details": "FileVersion=0.3.1.0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:12.5727814+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-UPGRADE-SETTINGS_PRESERVED",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:12.7592559+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-REPAIR-EXIT-CODE",
+      "Passed": true,
+      "Details": "ExitCode=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:13.8892636+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-REPAIR-DEPLOYMENT_HASHES",
+      "Passed": true,
+      "Details": "Actual=8 Expected=8 Diff=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:13.8913274+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-REPAIR-VERSION",
+      "Passed": true,
+      "Details": "FileVersion=0.3.1.0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:13.8931313+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-REPAIR-SETTINGS_PRESERVED",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:15.9254450+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-UNINSTALL-UNINSTALL_ALL",
+      "Passed": true,
+      "Details": "Entries=1"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:15.9310148+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-UNINSTALL-NO_PLUGIN_DIRS",
+      "Passed": true,
+      "Details": "Dirs="
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:16.4719221+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-UNINSTALL-NO_UNINSTALL_ENTRIES",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:16.4755494+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-UNINSTALL-NO_INNO_UNINSTALLER",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:16.4777594+01:00",
+      "Scenario": "MSI",
+      "Check": "MSI-UNINSTALL-SETTINGS_PRESERVED",
+      "Passed": true,
+      "Details": ""
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:18.3421003+01:00",
+      "Scenario": "RESTORE",
+      "Check": "RESTORE-CLEANUP-UNINSTALL_ALL",
+      "Passed": true,
+      "Details": "Entries=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:18.3469686+01:00",
+      "Scenario": "RESTORE",
+      "Check": "RESTORE-EXE-ARTIFACT_EXISTS",
+      "Passed": true,
+      "Details": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release-v0.3.1\\ExpertExport-Setup-0.3.1.exe"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:18.9058348+01:00",
+      "Scenario": "RESTORE",
+      "Check": "RESTORE-EXE-EXIT_CODE",
+      "Passed": true,
+      "Details": "ExitCode=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:18.9083100+01:00",
+      "Scenario": "RESTORE",
+      "Check": "RESTORE-MSI-ARTIFACT_EXISTS",
+      "Passed": true,
+      "Details": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\artifacts\\release-v0.3.1\\ExpertExport-Setup-0.3.1.msi"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:19.4098738+01:00",
+      "Scenario": "RESTORE",
+      "Check": "RESTORE-MSI-EXIT_CODE",
+      "Passed": true,
+      "Details": "ExitCode=0"
+    },
+    {
+      "Timestamp": "2026-12-13T21:00:19.4277831+01:00",
+      "Scenario": "RESTORE",
+      "Check": "ORIGINAL-STATE-RESTORED",
+      "Passed": true,
+      "Details": ""
+    }
+  ]
+}

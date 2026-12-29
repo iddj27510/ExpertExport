@@ -1,0 +1,19 @@
+{
+  "changed": [
+    "scripts/verification/phase15_ribbon_runtime_verify.ps1"
+  ],
+  "new": [],
+  "deleted": [],
+  "verification": {
+    "timestamp_utc": "2026-12-28T21:32:55Z",
+    "source_head": "bcc24b4dbb12cd35356d93a76a664740bd3ad946",
+    "branch": "docs/sync-dirty-markers-20261228_193408",
+    "worktree": "DIRTY",
+    "dirty_tracked_files": 30,
+    "untracked_files": 4,
+    "dirty_total": 34,
+    "manifest_status": "HISTORICAL_PATCH_MANIFEST_ALREADY_INCLUDED_IN_CURRENT_HEAD",
+    "phase15_ribbon_runtime": "PENDING",
+    "note": "The listed verifier is already present at the current HEAD. No current git diff exists for this file. Runtime verification is not claimed."
+  }
+}

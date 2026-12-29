@@ -1,0 +1,155 @@
+<UserControl x:Class="InventorExport.UI.SessionHistoryControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:InventorExport.UI"
+        xmlns:ui="clr-namespace:InventorExport.UI">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/InventorExport.UI;component/MainWindowResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Expander Header="LOCAL SESSION HISTORY"
+              Visibility="{Binding ShowHistoryAndInsights, Converter={StaticResource BooleanToVisibilityConverter}}"
+              AutomationProperties.AutomationId="ExpertExport_HistoryExpander"
+              AutomationProperties.Name="Local session history"
+              Foreground="{DynamicResource EE.Accent}"
+              Background="{DynamicResource EE.ControlBackground}"
+              BorderBrush="{DynamicResource EE.Border}"
+              Margin="0,6,0,0"
+              Padding="0">
+        <Grid Margin="10" Background="{DynamicResource EE.ControlBackground}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal">
+                <CheckBox Content="Enable local history"
+                          IsChecked="{Binding HistoryEnabled, Mode=TwoWay}"
+                          AutomationProperties.AutomationId="ExpertExport_HistoryEnabled"
+                          AutomationProperties.Name="Enable local session history"
+                          Foreground="{DynamicResource EE.Foreground}"
+                          VerticalAlignment="Center" />
+                <TextBlock Text="{Binding HistoryRecordingStatus}"
+                           AutomationProperties.AutomationId="ExpertExport_HistoryRecordingStatus"
+                           Foreground="{DynamicResource EE.MutedForeground}"
+                           Margin="16,0,0,0"
+                           TextWrapping="Wrap"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+            <ListBox Grid.Row="1"
+                     Margin="0,8,8,0"
+                     MaxHeight="140"
+                     ItemsSource="{Binding HistoryRecords}"
+                     SelectedItem="{Binding SelectedHistoryRecord, Mode=TwoWay}"
+                     Background="{DynamicResource EE.WindowBackground}"
+                     Foreground="{DynamicResource EE.Foreground}"
+                     BorderBrush="{DynamicResource EE.DisabledBackground}"
+                     AutomationProperties.AutomationId="ExpertExport_HistoryList"
+                     AutomationProperties.Name="Local session history">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="4,3">
+                            <TextBlock Foreground="{DynamicResource EE.Foreground}">
+                                <Run Text="{Binding Session.EndedUtc, Mode=OneWay, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}" />
+                                <Run Text=" | " />
+                                <Run Text="{Binding Session.ExportedCount, Mode=OneWay}" />
+                                <Run Text=" exported | " />
+                                <Run Text="{Binding Session.VerifiedCount, Mode=OneWay}" />
+                                <Run Text=" verified" />
+                            </TextBlock>
+                            <TextBlock Text="{Binding Session.Summary, Mode=OneWay}"
+                                       Foreground="{DynamicResource EE.MutedForeground}"
+                                       TextTrimming="CharacterEllipsis"
+                                       MaxWidth="700" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel Grid.Row="1" Grid.Column="1"
+                        VerticalAlignment="Top"
+                        Margin="0,8,0,0">
+                <Button Content="Save Current"
+                        Command="{Binding SaveHistoryCommand}"
+                        AutomationProperties.AutomationId="ExpertExport_SaveHistoryBtn"
+                        AutomationProperties.Name="Save current session to local history"
+                        Width="{StaticResource EE.SideButtonWidth}"
+                        Height="{StaticResource EE.SideActionButtonHeight}"
+                        Style="{StaticResource BlueButtonStyle}" />
+                <Button Content="{x:Static ui:UiText.Refresh}"
+                        Command="{Binding RefreshHistoryCommand}"
+                        AutomationProperties.AutomationId="ExpertExport_RefreshHistoryBtn"
+                        AutomationProperties.Name="Refresh local session history"
+                        Width="{StaticResource EE.SideButtonWidth}"
+                        Height="{StaticResource EE.SideActionButtonHeight}"
+                        Margin="{StaticResource EE.HistoryButtonMargin}"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+                <Button Content="Export JSON"
+                        Command="{Binding ExportHistoryCommand}"
+                        AutomationProperties.AutomationId="ExpertExport_ExportHistoryBtn"
+                        AutomationProperties.Name="Export local session history as JSON"
+                        Width="{StaticResource EE.SideButtonWidth}"
+                        Height="{StaticResource EE.SideActionButtonHeight}"
+                        Margin="{StaticResource EE.HistoryButtonMargin}"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+                <Button Content="Backup DB"
+                        Command="{Binding BackupHistoryCommand}"
+                        AutomationProperties.AutomationId="ExpertExport_BackupHistoryBtn"
+                        AutomationProperties.Name="Backup local session history database"
+                        Width="{StaticResource EE.SideButtonWidth}"
+                        Height="{StaticResource EE.SideActionButtonHeight}"
+                        Margin="{StaticResource EE.HistoryButtonMargin}"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+                <Button Content="Restore DB"
+                        Command="{Binding RestoreHistoryCommand}"
+                        AutomationProperties.AutomationId="ExpertExport_RestoreHistoryBtn"
+                        AutomationProperties.Name="Restore local session history database"
+                        Width="{StaticResource EE.SideButtonWidth}"
+                        Height="{StaticResource EE.SideActionButtonHeight}"
+                        Margin="{StaticResource EE.HistoryButtonMargin}"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+                <Button Content="{x:Static ui:UiText.Delete}"
+                        Command="{Binding DeleteHistoryCommand}"
+                        AutomationProperties.AutomationId="ExpertExport_DeleteHistoryBtn"
+                        AutomationProperties.Name="Delete selected local history session"
+                        Width="{StaticResource EE.SideButtonWidth}"
+                        Height="{StaticResource EE.SideActionButtonHeight}"
+                        Margin="{StaticResource EE.HistoryButtonMargin}"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+                <Button Content="Delete All"
+                        Command="{Binding DeleteAllHistoryCommand}"
+                        AutomationProperties.AutomationId="ExpertExport_DeleteAllHistoryBtn"
+                        AutomationProperties.Name="Delete all local session history"
+                        Width="{StaticResource EE.SideButtonWidth}"
+                        Height="{StaticResource EE.SideActionButtonHeight}"
+                        Margin="{StaticResource EE.HistoryButtonMargin}"
+                        Style="{StaticResource CancelButtonStyle}" />
+            </StackPanel>
+            <TextBlock Grid.Row="2" Grid.ColumnSpan="2"
+                       AutomationProperties.AutomationId="ExpertExport_HistoryStatus"
+                       Text="{Binding HistoryStatus}"
+                       Foreground="{DynamicResource EE.MutedForeground}"
+                       Margin="0,8,0,0"
+                       TextWrapping="Wrap" />
+            <TextBlock Grid.Row="3" Grid.ColumnSpan="2"
+                       Foreground="{DynamicResource EE.MutedForeground}"
+                       Margin="0,4,0,0"
+                       TextWrapping="Wrap"
+                       Text="Local only. Nothing is uploaded. Recording, export, backup, restore and delete are free." />
+            <TextBlock Grid.Row="3" Grid.ColumnSpan="2"
+                       Text="{Binding HistoryDatabasePath}"
+                       Foreground="{DynamicResource EE.MutedForeground}"
+                       Margin="0,22,0,0"
+                       TextTrimming="CharacterEllipsis"
+                       ToolTip="{Binding HistoryDatabasePath}" />
+        </Grid>
+    </Expander>
+</UserControl>

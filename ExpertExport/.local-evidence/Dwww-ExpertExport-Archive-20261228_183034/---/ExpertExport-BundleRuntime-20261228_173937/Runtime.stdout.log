@@ -1,0 +1,5 @@
+RUNTIME_ACCEPTANCE=FAIL | ExpectedBranch is required for runtime.
+RUNTIME_ACCEPTANCE=FAIL | ExpectedBranch is required for runtime.
+[10/10] Rollback i clipboard
+CLIPBOARD_READBACK=PASS
+RUNTIME_FLOW=FAIL

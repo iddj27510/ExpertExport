@@ -1,0 +1,19 @@
+BACKUP=D:\projects\Autodesk\Add-in\ExpertExport\backups\v083-version-bump-20261217-074228-298
+BUMPED=src/Common/Core/InventorExport.Core.csproj
+BUMPED=src/Common/UI/InventorExport.UI.csproj
+BUMPED=src/Features/Engines/InventorExport.Engines.csproj
+BUMPED=src/MainAddIn/InventorExport.MainAddIn.csproj
+BUMPED=src/MainAddIn/AddInDefinition.cs
+BUMPED=src/MainAddIn/app.manifest
+BUMPED=installer/ExpertExport.iss
+BUMPED=installer/wix/ExpertExport.wxs
+BUMPED=src/Common/UI/MainWindow.xaml
+BUMPED=src/Common/Core/Licensing/HttpWebRequestEntitlementTransport.cs
+WROTE=documents/releases/v0.8.3/Release-Notes-v0.8.3.md
+WROTE=documents/legal/Third-Party-Notices-v0.8.3.md
+VERSION_CONSISTENCY=PASS | version=0.8.3
+COMMIT=NO
+TAG=NO
+RELEASE=NO
+RESULT=PASS
+REPORT=D:\www\ExpertExport-V083-VersionBump-20261217-074228-298.txt

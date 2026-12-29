@@ -1,0 +1,16 @@
+{
+  "timestampUtc": "2026-12-24T08:52:20.8305454+00:00",
+  "result": "FAIL",
+  "evidenceDirectory": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-Section12-20261224_095019\\ExpertExport-ApprenticeAssistantUiSmoke-20261224_095019",
+  "inventorProcessId": 34488,
+  "launchedInventor": false,
+  "apprenticeModulesBefore": [],
+  "apprenticeModulesDelta": [],
+  "moduleCheckStatus": "PENDING",
+  "steps": [
+    "ENVIRONMENT=PASS | Windows=Microsoft Windows NT 10.0.26300.0; PowerShell=7.6.11",
+    "UIAUTOMATION_MODULE=PASS | D:\\projects\\Autodesk\\Add-in\\ExpertExport\\scripts\\verification\\..\\lib\\InventorUiAutomation.psm1",
+    "RUNTIME_ERROR=FAIL | Inventor did not open its main window."
+  ],
+  "nextStep": "Preserve evidence, inspect the failed or pending step, and rerun on Windows with Inventor 2027."
+}

@@ -1,0 +1,71 @@
+EXPERT EXPORT v0.3.1 - INSTALLER LIFECYCLE TESTS
+Timestamp: 2026-12-13T21:00:19.5203605+01:00
+HEAD: 72db4170e7793acd76e917d038e08633a88d6995
+Original uninstall entries: 2
+Original deployment files: 8
+
+PASS | PREFLIGHT | ADMIN_PRIVILEGES | 
+PASS | PREFLIGHT | INVENTOR_CLOSED | Close Autodesk Inventor before running lifecycle tests.
+PASS | PREFLIGHT | ARTIFACT_EXISTS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release-v0.3.1\ExpertExport-Setup-0.3.1.exe
+PASS | PREFLIGHT | ARTIFACT_EXISTS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release-v0.3.1\ExpertExport-Setup-0.3.1.msi
+PASS | PREFLIGHT | ARTIFACT_EXISTS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release-v0.3.1\ExpertExport-Release-0.3.1.zip
+PASS | PREFLIGHT | ARTIFACT_EXISTS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release\ExpertExport-Setup-0.3.0.exe
+PASS | PREFLIGHT | ARTIFACT_EXISTS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release\ExpertExport-Setup-0.3.0.msi
+PASS | PREFLIGHT | BASELINE-UNINSTALL_ALL | Entries=2
+PASS | PREFLIGHT | BASELINE-NO_PLUGIN_DIRS | Dirs=
+PASS | PREFLIGHT | BASELINE-NO_UNINSTALL_ENTRIES | 
+PASS | PREFLIGHT | BASELINE-NO_INNO_UNINSTALLER | 
+PASS | EXE | EXE-INSTALL-030-ARTIFACT_EXISTS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release\ExpertExport-Setup-0.3.0.exe
+PASS | EXE | EXE-INSTALL-030-EXIT_CODE | ExitCode=0
+PASS | EXE | EXE-030-EXE_COUNT | Count=1
+PASS | EXE | EXE-030-EXE_VERSION | Version=0.3.0
+PASS | EXE | EXE-030-BINARY-VERSION | FileVersion=0.3.0.0
+PASS | EXE | EXE-UPGRADE-031-ARTIFACT_EXISTS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release-v0.3.1\ExpertExport-Setup-0.3.1.exe
+PASS | EXE | EXE-UPGRADE-031-EXIT_CODE | ExitCode=0
+PASS | EXE | EXE-031-EXE_COUNT | Count=1
+PASS | EXE | EXE-031-EXE_VERSION | Version=0.3.1
+PASS | EXE | EXE-UPGRADE-DEPLOYMENT_HASHES | Actual=8 Expected=8 Diff=0
+PASS | EXE | EXE-UPGRADE-VERSION | FileVersion=0.3.1.0
+PASS | EXE | EXE-UPGRADE-SETTINGS_PRESERVED | 
+PASS | EXE | EXE-REINSTALL-031-ARTIFACT_EXISTS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release-v0.3.1\ExpertExport-Setup-0.3.1.exe
+PASS | EXE | EXE-REINSTALL-031-EXIT_CODE | ExitCode=0
+PASS | EXE | EXE-REINSTALL-DEPLOYMENT_HASHES | Actual=8 Expected=8 Diff=0
+PASS | EXE | EXE-REINSTALL-VERSION | FileVersion=0.3.1.0
+PASS | EXE | EXE-REINSTALL-SETTINGS_PRESERVED | 
+PASS | EXE | EXE-UNINSTALL-UNINSTALL_ALL | Entries=1
+PASS | EXE | EXE-UNINSTALL-NO_PLUGIN_DIRS | Dirs=
+PASS | EXE | EXE-UNINSTALL-NO_UNINSTALL_ENTRIES | 
+PASS | EXE | EXE-UNINSTALL-NO_INNO_UNINSTALLER | 
+PASS | EXE | EXE-UNINSTALL-SETTINGS_PRESERVED | 
+PASS | MSI | MSI-INSTALL-030-ARTIFACT_EXISTS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release\ExpertExport-Setup-0.3.0.msi
+PASS | MSI | MSI-INSTALL-030-EXIT_CODE | ExitCode=0
+PASS | MSI | MSI-030-MSI_COUNT | Count=1
+PASS | MSI | MSI-030-MSI_VERSION | Version=0.3.0.0
+PASS | MSI | MSI-030-BINARY-VERSION | FileVersion=0.3.0.0
+PASS | MSI | MSI-UPGRADE-031-ARTIFACT_EXISTS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release-v0.3.1\ExpertExport-Setup-0.3.1.msi
+PASS | MSI | MSI-UPGRADE-031-EXIT_CODE | ExitCode=0
+PASS | MSI | MSI-031-MSI_COUNT | Count=1
+PASS | MSI | MSI-031-MSI_VERSION | Version=0.3.1.0
+PASS | MSI | MSI-UPGRADE-NEW-PRODUCTCODE | Old={07EAE8CA-A5B7-4492-A16E-0A37A4C56613} New={3F694336-6293-42E7-A5C7-DD25993895B9}
+PASS | MSI | MSI-UPGRADE-DEPLOYMENT_HASHES | Actual=8 Expected=8 Diff=0
+PASS | MSI | MSI-UPGRADE-VERSION | FileVersion=0.3.1.0
+PASS | MSI | MSI-UPGRADE-SETTINGS_PRESERVED | 
+PASS | MSI | MSI-REPAIR-EXIT-CODE | ExitCode=0
+PASS | MSI | MSI-REPAIR-DEPLOYMENT_HASHES | Actual=8 Expected=8 Diff=0
+PASS | MSI | MSI-REPAIR-VERSION | FileVersion=0.3.1.0
+PASS | MSI | MSI-REPAIR-SETTINGS_PRESERVED | 
+PASS | MSI | MSI-UNINSTALL-UNINSTALL_ALL | Entries=1
+PASS | MSI | MSI-UNINSTALL-NO_PLUGIN_DIRS | Dirs=
+PASS | MSI | MSI-UNINSTALL-NO_UNINSTALL_ENTRIES | 
+PASS | MSI | MSI-UNINSTALL-NO_INNO_UNINSTALLER | 
+PASS | MSI | MSI-UNINSTALL-SETTINGS_PRESERVED | 
+PASS | RESTORE | RESTORE-CLEANUP-UNINSTALL_ALL | Entries=0
+PASS | RESTORE | RESTORE-EXE-ARTIFACT_EXISTS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release-v0.3.1\ExpertExport-Setup-0.3.1.exe
+PASS | RESTORE | RESTORE-EXE-EXIT_CODE | ExitCode=0
+PASS | RESTORE | RESTORE-MSI-ARTIFACT_EXISTS | D:\projects\Autodesk\Add-in\ExpertExport\artifacts\release-v0.3.1\ExpertExport-Setup-0.3.1.msi
+PASS | RESTORE | RESTORE-MSI-EXIT_CODE | ExitCode=0
+PASS | RESTORE | ORIGINAL-STATE-RESTORED | 
+
+RESTORED=True
+JSON=D:\www\ExpertExport-v031-Installer-Lifecycle-20261213-205954\result.json
+RESULT=PASS

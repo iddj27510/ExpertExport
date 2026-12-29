@@ -1,0 +1,25 @@
+{
+  "result": "FAIL",
+  "repository": "D:\\projects\\Autodesk\\Add-in\\ExpertExport",
+  "deliveryRoot": "D:\\www\\ExpertExport-Section12-20261224_094909",
+  "runRoot": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-Section12-20261224_094909",
+  "backupRoot": "D:\\www\\ExpertExport-Section12-20261224_094909\\backup",
+  "patchPath": "D:\\www\\ExpertExport-Section12-20261224_094909\\Section12.patch",
+  "branchCreated": true,
+  "smokeEvidence": "NOT_RUN",
+  "gates": "NOT_RUN",
+  "steps": [
+    "ENVIRONMENT=PASS | Windows=Microsoft Windows NT 10.0.26300.0; PowerShell=7.6.11",
+    "GIT_HEAD=PASS | d3166a1a7aa0ecc697c4ec6e06edd640bdaa83d2",
+    "RELEVANT_FILES_CLEAN=PASS | No pre-existing changes in allowlisted files.",
+    "GIT_BRANCH=PASS | created=phase1/apprentice-ui-smoke-20261224_094909; preserved_dirty_files=2",
+    "BACKUP=PASS | D:\\www\\ExpertExport-Section12-20261224_094909\\backup",
+    "PATCH_APPLY=FAIL | error: corrupt patch at D:/www/ExpertExport-Section12-20261224_094909/Section12.patch:307",
+    "SCRIPT_ERROR=FAIL | git apply --check failed."
+  ],
+  "commit": "NOT_PERFORMED",
+  "push": "NOT_PERFORMED",
+  "tag": "NOT_PERFORMED",
+  "release": "NOT_PERFORMED",
+  "marketplace": "NOT_PERFORMED"
+}

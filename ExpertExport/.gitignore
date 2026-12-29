@@ -1,0 +1,66 @@
+## Build output
+**/bin/
+**/obj/
+**/artifacts/
+**/backups/
+**/TestResults/
+**/releases/*.zip
+**/releases/*.exe
+
+## Interop binaries are stored in the external InteropArchive
+**/lib/interop/*/Autodesk.Inventor.Interop.dll
+**/lib/interop/*/Autodesk.Inventor.Interop.xml
+
+## IDE and user files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Temporary files
+.tmp/
+*.tmp
+.wrangler/
+
+## Local verification sign-off (contains the tested commit hash)
+
+## Root fallback Interop binaries
+/lib/*.dll
+
+## Generated WiX harvest files
+**/installer/wix/stage/
+**/installer/wix/year*.wxs
+
+## Binary release artifacts
+/installer/*.msi
+/HANDOFF-MANIFEST.sha256
+/releases/*.msi
+/releases/*.wixpdb
+/releases/*.exe
+/releases/*.zip
+/installer/*.exe
+/installer/**/*.bak-*
+/scripts/**/*.bak-*
+/releases/*-EXPECTED.json
+/releases/*-PREPARE-PASS.txt
+/releases/*-INSTALLER-SMOKE-*.txt
+
+## Installer signing secrets
+/installer/signing/*.pfx
+/installer/signing/*.json
+/installer/signing/*.cer
+/installer/signing/*.pvk
+
+## ExpertExport local archives and backups - untracked 2026-12-12
+**/_archive/
+**/archive/
+**/document-backups/
+**/script-backups/
+**/backups/
+**/*.bak-*
+**/*.bak
+**/*.pre-fix
+**/*.pre-clean-rewrite
+**/*.backup
+tests/ExpertExport.*.Smoke/packages.lock.json

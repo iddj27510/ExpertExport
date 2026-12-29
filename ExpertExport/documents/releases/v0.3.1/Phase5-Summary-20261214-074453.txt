@@ -1,0 +1,32 @@
+EXPERT EXPORT v0.3.1 - PHASE 5 SUMMARY
+Timestamp: 2026-12-14T07:44:53.5789076+01:00
+Base HEAD: 039a17df2c0ba73aeff96b7cb5dd5b671252c4b5
+Final assembly: InventorExport.AddIn.dll 0.3.1.0
+Final assembly SHA256: CA89FF5F82B70D3E6E63B90C152628805E29B8649F08A9B75E82B7F68FA3C5EB
+Core SHA256: AF822C8C05A0EC1EBE55D79236154C99BB1A7FEFF375216CB661A864028EE5A7
+UI SHA256: 7EE1CAF8BBF0EDBF911A5F39F527EEB6DAAA93ED5F04AE8E7D2BAECD5FE07278
+Engines SHA256: 00BA146CD0009F9CA5A54C59757A01D9125030B0F1783E742F8C3B39C23ED446
+
+UNIT TESTS: PASS | 74/74
+NET48 ENGINES BUILD: PASS | 0 warnings | 0 errors
+NET10 PUBLISH/DEPLOY: PASS | source and target hashes match
+
+SUPPORT BUNDLE UI: PASS | preview, safe-settings toggle, ZIP creation, result hash
+SUPPORT ZIP: PASS | logs, environment, support report, manifest, safe settings, addin manifest
+SUPPORT ZIP SHA256: 69403AF42FE6E54220AF84144EC497534DCCA6E7CA35F1C68B514BD167F7BAA3
+SUPPORT EMAIL WORKFLOW: PASS | email draft copied with bundle name and SHA256
+LOG ROTATION: PASS | 1 MiB default limit | 5 retained files | runtime proof kept 3 files at 2 retained
+STANDALONE COLLECTOR: PASS | 2 MB/file | 10 MB total | truncation and total-limit warnings verified
+
+PRIVACY-SAFE SUPPORT DOCUMENTATION:
+- documents/support/Support-Instructions.md
+- documents/support/Troubleshooting.md
+- documents/support/Known-Issues.md
+- documents/support/Support-Email-Workflow.md
+
+NOTE: The generated support ZIP is intentionally not committed because it contains local log paths.
+
+EVIDENCE FILES:
+Phase5-Build-Deploy-20261214-073520.txt
+Phase5-Support-Runtime-20261214-074225.txt
+scripts/test_phase5_support_runtime_20261214.ps1

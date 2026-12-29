@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>InventorExport.MainAddIn</name>
+    </assembly>
+    <members>
+        <member name="T:InventorExport.AddIn.BitmapPictureDisp">
+            <summary>Creates native OLE icon picture objects for Inventor ribbon icons.</summary>
+        </member>
+        <member name="T:InventorExport.AddIn.DxfExportEngine">
+            <summary>
+            Inventor-specific DXF exporter. All COM calls are made synchronously on the caller's STA thread.
+            The caller yields between items so the WPF UI can process input.
+            </summary>
+        </member>
+        <member name="T:InventorExport.AddIn.FormatExportEngine">
+            <summary>Routes export requests to the supported Inventor-specific engine.</summary>
+        </member>
+        <member name="T:InventorExport.AddIn.InventorDependencyGuard">
+            <summary>Stops exports with known missing dependencies while keeping old Inventor fallbacks usable.</summary>
+        </member>
+        <member name="T:InventorExport.AddIn.InventorExportEngineSupport">
+            <summary>Shared request, document-lifetime and COM-release operations for Inventor export engines.</summary>
+        </member>
+        <member name="T:InventorExport.AddIn.InventorUnitReader">
+            <summary>Read-only Inventor unit metadata probe. It never changes document units or geometry.</summary>
+        </member>
+        <member name="T:InventorExport.AddIn.PdfExportEngine">
+            <summary>Inventor-specific PDF exporter. All COM calls stay on the caller's STA thread.</summary>
+        </member>
+        <member name="T:InventorExport.AddIn.RibbonBuilder">
+            <summary>Builds the standard Expert Export ribbon by using the newest API available at runtime.</summary>
+        </member>
+        <member name="T:InventorExport.AddIn.StepExportEngine">
+            <summary>Inventor-specific STEP AP214 exporter. All COM calls stay on the caller's STA thread.</summary>
+        </member>
+        <member name="T:InventorExport.AddIn.StlExportEngine">
+            <summary>Inventor-specific binary STL exporter. All COM calls stay on the caller's STA thread.</summary>
+        </member>
+    </members>
+</doc>

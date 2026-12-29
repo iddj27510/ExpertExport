@@ -1,0 +1,21 @@
+{
+  "timestampUtc": "2026-12-24T17:06:17.1925047+00:00",
+  "result": "FAIL",
+  "evidenceDirectory": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-SmokeGateFix-20261224_180522\\ExpertExport-ApprenticeAssistantUiSmoke-20261224_180529",
+  "inventorProcessId": 17980,
+  "launchedInventor": true,
+  "inventorProcesses": [],
+  "apprenticeModulesBefore": [],
+  "apprenticeModulesDelta": [],
+  "moduleCheckStatus": "PASS",
+  "steps": [
+    "ENVIRONMENT=PASS | Windows=Microsoft Windows NT 10.0.26300.0; PowerShell=7.6.11",
+    "UIAUTOMATION_MODULE=PASS | D:\\projects\\Autodesk\\Add-in\\ExpertExport\\scripts\\verification\\..\\lib\\InventorUiAutomation.psm1",
+    "INVENTOR_PROCESS=PASS | pid=17980; launched=True",
+    "APPRENTICE_MODULE_BASELINE=PASS | count=0",
+    "EXPERT_EXPORT_WINDOW=PASS | Expert Export 0.8.14",
+    "ABOUT_WINDOW=PASS | About Expert Export",
+    "RUNTIME_ERROR=FAIL | Window not found for process 17980 with name containing 'Apprentice Server Assistant'."
+  ],
+  "nextStep": "Preserve evidence, inspect the failed or pending step, and rerun on Windows with Inventor 2027."
+}

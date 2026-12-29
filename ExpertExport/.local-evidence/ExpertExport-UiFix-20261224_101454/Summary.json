@@ -1,0 +1,24 @@
+{
+  "result": "FAIL",
+  "repository": "D:\\projects\\Autodesk\\Add-in\\ExpertExport",
+  "deliveryRoot": "D:\\www\\ExpertExport-UiFix-20261224_101454",
+  "runRoot": "D:\\projects\\Autodesk\\Add-in\\ExpertExport\\.local-evidence\\ExpertExport-UiFix-20261224_101454",
+  "backupRoot": "D:\\www\\ExpertExport-UiFix-20261224_101454\\backup",
+  "patchPath": "D:\\www\\ExpertExport-UiFix-20261224_101454\\UiFix.patch",
+  "branchCreated": false,
+  "smokeEvidence": "NOT_RUN",
+  "uiResults": "NOT_RUN",
+  "gates": "NOT_RUN",
+  "steps": [
+    "ENVIRONMENT=PASS | Windows=Microsoft Windows NT 10.0.26300.0; PowerShell=7.6.11; Apartment=STA",
+    "CLEANUP_OLD_RUNNERS=PASS | removed=2",
+    "GIT_HEAD=PASS | d3166a1a7aa0ecc697c4ec6e06edd640bdaa83d2",
+    "INPUT_FILES=FAIL | src/Common/UI/DataGridColumnSizer.cs expected=b8b83825e1b55894d64ce1617c9b9293ef1098a7f3e7358485697e65a38cb69b actual=64d2b2e269ee61eda1703b19c035f844e27c5b5f19d7d83a69395f77c4532784",
+    "SCRIPT_ERROR=FAIL | Input file hash mismatch. No files were overwritten."
+  ],
+  "commit": "NOT_PERFORMED",
+  "push": "NOT_PERFORMED",
+  "tag": "NOT_PERFORMED",
+  "release": "NOT_PERFORMED",
+  "marketplace": "NOT_PERFORMED"
+}
