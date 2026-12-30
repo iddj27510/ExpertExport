@@ -1,4 +1,12 @@
 # Expert Export - Changelog
+## Unreleased - 2026-12-30T04:56:17Z - Local release-state commit and post-commit security audit
+
+- Local product source commit `aa0533c98c2e30085cd5d3f3dd046f36006479df` on branch `chore/release-state-20261230_045214`; 25 files; worktree clean at audit; no push, tag, release, signing, deploy or publish.
+- Exposed issuer private-key worktree copy deleted; metadata-only evidence `D:\www\ExpertExport-PrivateKeyDeletion-20261230_055155`; backup contains no private-key material.
+- Root `.gitignore` now ignores `ExpertExportReleaseArtifacts/`.
+- Post-commit security audit PASS: commit added-line secret scan PASS, backup secret scan PASS, worktree private-key count 0.
+- Main history still contains the exposed key; history rewrite and key revocation remain pending.
+
 
 ## Unreleased - 2026-12-30T04:14:11Z - Final rebuilt artifacts, runtime/privacy, Vault waiver and security audit
 
