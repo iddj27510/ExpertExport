@@ -74,6 +74,52 @@ public sealed class SessionHistoryServiceTests : IDisposable
     }
 
     [Fact]
+    public void ExplicitPruneRemovesSessionsOutsideRetention()
+    {
+        var path = Path.Combine(_root, "sessions.db");
+        var initial = new SessionHistoryStore(
+            new SessionHistoryOptions(path, retentionDays: 500, maxSessions: 500), () => _now);
+        initial.Record(CreateRecord("old", _now.AddDays(-31)));
+        initial.Record(CreateRecord("new", _now));
+
+        var pruned = new SessionHistoryStore(
+            new SessionHistoryOptions(path, retentionDays: 30, maxSessions: 500), () => _now);
+        pruned.Prune();
+
+        Assert.Equal("new", Assert.Single(pruned.GetRecent()).Session.Id);
+        Assert.Null(pruned.Get("old"));
+    }
+
+    [Fact]
+    public void ExplicitPruneEnforcesMaximumSessionCount()
+    {
+        var path = Path.Combine(_root, "sessions.db");
+        var initial = new SessionHistoryStore(
+            new SessionHistoryOptions(path, retentionDays: 90, maxSessions: 500), () => _now);
+        initial.Record(CreateRecord("one", _now.AddMinutes(-3)));
+        initial.Record(CreateRecord("two", _now.AddMinutes(-2)));
+        initial.Record(CreateRecord("three", _now.AddMinutes(-1)));
+
+        var pruned = new SessionHistoryStore(
+            new SessionHistoryOptions(path, retentionDays: 90, maxSessions: 2), () => _now);
+        pruned.Prune();
+
+        Assert.Equal(new[] { "three", "two" }, pruned.GetRecent().Select(record => record.Session.Id).ToArray());
+        Assert.Null(pruned.Get("one"));
+    }
+
+    [Fact]
+    public void ExplicitPruneDoesNotCreateMissingDatabase()
+    {
+        var path = Path.Combine(_root, "missing", "sessions.db");
+        var store = new SessionHistoryStore(new SessionHistoryOptions(path), () => _now);
+
+        store.Prune();
+
+        Assert.False(File.Exists(path));
+    }
+
+    [Fact]
     public void DeleteRemovesOutputsWithSession()
     {
         var store = new SessionHistoryStore(new SessionHistoryOptions(Path.Combine(_root, "sessions.db")), () => _now);

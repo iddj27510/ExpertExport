@@ -153,6 +153,7 @@ VALUES
             using var connection = OpenConnection();
             EnsureSchema(connection);
             using var transaction = connection.BeginTransaction();
+            PruneCore(connection, transaction, _utcNow());
             transaction.Commit();
         }
     }
