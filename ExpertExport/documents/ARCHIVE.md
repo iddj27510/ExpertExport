@@ -11,7 +11,7 @@ Timestamped documents and scripts are historical evidence, not current instructi
 
 Current entry points are listed in `documents/INDEX.md` and `documents/CURRENT.md`.
 
-Current source and documented HEAD: `f63d9c990d0ccf47ff2a50d3f25b8c34499985f8`; branch `main`; 20 tracked dirty items preserved. The original `main` history still contains the exposed key; no push or force-push has been performed.
+Current source and documented HEAD: `aa0533c98c2e30085cd5d3f3dd046f36006479df`; branch `chore/release-state-20261230_045214`; worktree clean at post-commit audit.
 
 Current security status: `FORMAL_SECURITY_AUDIT=PASS_LOCAL`; evidence `D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-FinalSecurityAudit-20261230_051411\Summary.txt`. Historical `DRAFT_NOT_PASS` records do not override this result.
 

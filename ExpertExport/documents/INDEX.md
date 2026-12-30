@@ -2,12 +2,12 @@
 
 === EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 / FINAL REBUILT ARTIFACTS / RUNTIME_PRIVACY_PASS / SECURITY_AUDIT_PASS_LOCAL / NOT_PUBLISHED ===
 LATEST_TIMESTAMP_UTC=2026-12-30T04:14:11Z
-DOCUMENTATION_REFRESH_TIMESTAMP=2026-12-30T04:14:11Z
+DOCUMENTATION_REFRESH_TIMESTAMP=2026-12-30T05:04:29Z
 LATEST_PRODUCT_EVIDENCE_TIMESTAMP_UTC=2026-12-30T04:14:11Z
 LATEST_DIAGNOSTIC_TIMESTAMP_UTC=2026-12-30T04:14:11Z
-CURRENT_SOURCE_HEAD=f63d9c990d0ccf47ff2a50d3f25b8c34499985f8
-DOCUMENTED_SOURCE_HEAD=f63d9c990d0ccf47ff2a50d3f25b8c34499985f8
-CURRENT_BRANCH=
+CURRENT_SOURCE_HEAD=aa0533c98c2e30085cd5d3f3dd046f36006479df
+DOCUMENTED_SOURCE_HEAD=aa0533c98c2e30085cd5d3f3dd046f36006479df
+CURRENT_BRANCH=chore/release-state-20261230_045214
 TAGGED_SOURCE_COMMIT=c2f88be94f74e29e0c799701d3cc2c9d86f30a80 | historical reference
 TAG_V0816_LOCAL=MISSING
 BASELINE_SOURCE_HEAD=162135791ea6ce0676ec62bbf26dd3729ed6b174
@@ -22,7 +22,7 @@ MAIN_TRACKED_STATUS_SHA256=C45044BA726FEDA2DC2A62793751437B63197BA38A8B993825F04
 RELEASE_STATE=EXISTING_TAG / CLEAN_HEAD_BASELINE_VERIFIED / UI_R8_BUILD_TEST_RUNTIME_PASS / ANONYMOUS_USAGE_STATS_RUNTIME_PRIVACY_PASS / ISSUER_KEY_ROTATION_LOCAL_PASS / FINAL_REBUILT_RELEASE_ARTIFACTS_PASS / INSTALLER_UPGRADE_LIFECYCLE_PASS / SBOM_PASS / FORMAL_SECURITY_AUDIT_PASS_LOCAL / VAULT_WAIVED_BY_USER_NOT_AVAILABLE / SOURCE_DIRTY_PRESERVED / NOT_PUBLISHED
 V0.8.16_PUBLICATION=PENDING
 PUBLISHED_RELEASE=v0.8.15 GitHub prerelease (historical)
-COMMIT=
+COMMIT=aa0533c98c2e30085cd5d3f3dd046f36006479df | LOCAL_ONLY
 PUSH=NONE
 TAG=NONE_PUBLISHED | LOCAL_V0816_TAG_MISSING
 RELEASE=NONE
@@ -207,7 +207,7 @@ NEXT=Run the read-only production signing preflight. Do not use the relocated de
 - `RELEASE_READINESS=BLOCKED_OPEN_GATES`; `RELEASE_STATE=NOT_PUBLISHED`. No push, force-push, tag, release, production deploy or network-delivery change has been performed.
 - Next: run the production signing preflight, then continue with external signing, reputation, legal and release approval gates.
 <!-- EXPERT_EXPORT_RELEASE_TRUTH_0.8.16 -->
-> **Current source truth:** Expert Export 0.8.16; current source HEAD `f63d9c990d0ccf47ff2a50d3f25b8c34499985f8`; documented HEAD matches; branch `main`.
+> **Current source truth:** Expert Export 0.8.16; product source commit `aa0533c98c2e30085cd5d3f3dd046f36006479df`; branch `chore/release-state-20261230_045214`; worktree clean at post-commit audit.
 > Historical tagged source commit: `c2f88be94f74e29e0c799701d3cc2c9d86f30a80`; local `v0.8.16` tag is currently missing.
 > Sanitized release branch: `security/remove-tracked-private-key-20261229` at `cc7c7ed05ed81ec6e11074788022abab4ca88e9e`.
 > Release publication: PENDING. Existing v0.8.15 and earlier releases remain immutable.
@@ -439,7 +439,7 @@ Status: UI_SMOKE=FAIL at test-harness window discovery; product window confirmed
 EXPERTEXPORT_ASYNC_SCOPE_PATCH_20261226
 Timestamp UTC: 2026-12-26T10:23:14Z
 HEAD: a168cd9170eeac4bcf7082393649edb55235e9e9
-Branch: security/harden-sec11-bounds-20261228_123310
+Branch: chore/release-state-20261230_045214
 Build: Release net48, 0 warnings, 0 errors
 Engine tests: 982 passed, 0 failed, 0 skipped
 UI tests: 182 passed, 0 failed, 7 skipped, 189 total
