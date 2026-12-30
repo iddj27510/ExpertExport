@@ -3,34 +3,56 @@
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
     <!-- Design tokens for MainWindow. Values are documented where non-obvious. -->
-    <Thickness x:Key="EE.WindowOuterMargin">8</Thickness>
-    <Thickness x:Key="EE.WindowPadding">16</Thickness>
-    <CornerRadius x:Key="EE.WindowCornerRadius">10</CornerRadius>
+    <!-- R8 visual direction: fixed dark palette for the main workspace. -->
+    <SolidColorBrush x:Key="R8.WindowBackground" Color="#0B1016" />
+    <SolidColorBrush x:Key="R8.PanelBackground" Color="#111821" />
+    <SolidColorBrush x:Key="R8.CardBackground" Color="#17202B" />
+    <SolidColorBrush x:Key="R8.CardBackground2" Color="#1C2734" />
+    <SolidColorBrush x:Key="R8.CardBackground3" Color="#22303F" />
+    <SolidColorBrush x:Key="R8.Border" Color="#2B3948" />
+    <SolidColorBrush x:Key="R8.BorderSoft" Color="#22303D" />
+    <SolidColorBrush x:Key="R8.Foreground" Color="#EEF4FB" />
+    <SolidColorBrush x:Key="R8.MutedForeground" Color="#93A4B7" />
+    <SolidColorBrush x:Key="R8.FaintForeground" Color="#64748B" />
+    <SolidColorBrush x:Key="R8.Accent" Color="#5B8CFF" />
+    <SolidColorBrush x:Key="R8.Accent2" Color="#7AA2FF" />
+    <SolidColorBrush x:Key="R8.AccentSoft" Color="#145B8CFF" />
+    <SolidColorBrush x:Key="R8.Success" Color="#35D0A2" />
+    <SolidColorBrush x:Key="R8.SuccessSoft" Color="#1435D0A2" />
+    <SolidColorBrush x:Key="R8.SuccessForeground" Color="#05251D" />
+    <SolidColorBrush x:Key="R8.Warning" Color="#F5B84B" />
+    <SolidColorBrush x:Key="R8.WarningSoft" Color="#14F5B84B" />
+    <SolidColorBrush x:Key="R8.Danger" Color="#F47474" />
+    <SolidColorBrush x:Key="R8.White" Color="#FFFFFF" />
 
-    <Thickness x:Key="EE.SectionPadding">12</Thickness>
-    <Thickness x:Key="EE.SectionMargin">0,8,0,8</Thickness>
-    <CornerRadius x:Key="EE.SectionCornerRadius">8</CornerRadius>
+    <Thickness x:Key="EE.WindowOuterMargin">12</Thickness>
+    <Thickness x:Key="EE.WindowPadding">22</Thickness>
+    <CornerRadius x:Key="EE.WindowCornerRadius">18</CornerRadius>
 
-    <Thickness x:Key="EE.InsetPadding">10</Thickness>
-    <Thickness x:Key="EE.InsetMargin">0,0,0,10</Thickness>
-    <CornerRadius x:Key="EE.InsetCornerRadius">6</CornerRadius>
+    <Thickness x:Key="EE.SectionPadding">16</Thickness>
+    <Thickness x:Key="EE.SectionMargin">0,12,0,12</Thickness>
+    <CornerRadius x:Key="EE.SectionCornerRadius">14</CornerRadius>
 
-    <Thickness x:Key="EE.ControlPadding">7,5</Thickness>
-    <Thickness x:Key="EE.ControlMargin">0,6,0,0</Thickness>
+    <Thickness x:Key="EE.InsetPadding">12</Thickness>
+    <Thickness x:Key="EE.InsetMargin">0,0,0,12</Thickness>
+    <CornerRadius x:Key="EE.InsetCornerRadius">10</CornerRadius>
+
+    <Thickness x:Key="EE.ControlPadding">10,7</Thickness>
+    <Thickness x:Key="EE.ControlMargin">0,8,0,0</Thickness>
 
     <Thickness x:Key="EE.ButtonMargin">0,0,10,0</Thickness>
 
-    <FontFamily x:Key="EE.MonospaceFontFamily">Consolas</FontFamily>
+    <FontFamily x:Key="EE.MonospaceFontFamily">Cascadia Mono, Consolas</FontFamily>
     <sys:Double x:Key="EE.MonospaceFontSize">12</sys:Double>
-    <sys:Double x:Key="EE.TitleFontSize">26</sys:Double>
-    <sys:Double x:Key="EE.SubtitleFontSize">12</sys:Double>
-    <sys:Double x:Key="EE.SectionHeaderFontSize">12</sys:Double>
-    <sys:Double x:Key="EE.BodyFontSize">12</sys:Double>
+    <sys:Double x:Key="EE.TitleFontSize">23</sys:Double>
+    <sys:Double x:Key="EE.SubtitleFontSize">12.5</sys:Double>
+    <sys:Double x:Key="EE.SectionHeaderFontSize">11</sys:Double>
+    <sys:Double x:Key="EE.BodyFontSize">12.5</sys:Double>
 
     <sys:Double x:Key="EE.ProgressBarWidth">120</sys:Double>
     <sys:Double x:Key="EE.ThicknessFilterWidth">55</sys:Double>
     <sys:Double x:Key="EE.SideButtonWidth">120</sys:Double>
-    <sys:Double x:Key="EE.ActionButtonHeight">34</sys:Double>
+    <sys:Double x:Key="EE.ActionButtonHeight">36</sys:Double>
     <sys:Double x:Key="EE.SideActionButtonHeight">32</sys:Double>
     <sys:Double x:Key="EE.SmallButtonWidth">75</sys:Double>
     <sys:Double x:Key="EE.MediumButtonWidth">100</sys:Double>
@@ -46,7 +68,7 @@
             <!-- Shared button styles used by MainWindow and extracted controls. -->
             <ControlTemplate x:Key="DarkButtonTemplate" TargetType="Button">
                 <Border x:Name="RootBorder" Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="4">
+                        BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="9">
                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
                                       RecognizesAccessKey="True" />
                 </Border>
@@ -68,25 +90,27 @@
             <Style x:Key="BaseButtonStyle" TargetType="Button">
                 <Setter Property="Template" Value="{StaticResource DarkButtonTemplate}" />
                 <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Padding" Value="12,7" />
+                <Setter Property="FontSize" Value="12.5" />
             </Style>
             <Style x:Key="GreenButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
-                <Setter Property="Background" Value="{DynamicResource EE.Success}" />
-                <Setter Property="Foreground" Value="{DynamicResource EE.AccentForeground}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource EE.Success}" />
+                <Setter Property="Background" Value="{DynamicResource R8.Success}" />
+                <Setter Property="Foreground" Value="{DynamicResource R8.SuccessForeground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource R8.Success}" />
             </Style>
             <Style x:Key="BlueButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
-                <Setter Property="Background" Value="{DynamicResource EE.Accent}" />
-                <Setter Property="Foreground" Value="{DynamicResource EE.AccentForeground}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource EE.Accent}" />
+                <Setter Property="Background" Value="{DynamicResource R8.Accent}" />
+                <Setter Property="Foreground" Value="{DynamicResource R8.White}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource R8.Accent}" />
             </Style>
             <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
-                <Setter Property="Background" Value="{DynamicResource EE.SecondaryBackground}" />
-                <Setter Property="Foreground" Value="{DynamicResource EE.Foreground}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+                <Setter Property="Background" Value="{DynamicResource R8.CardBackground2}" />
+                <Setter Property="Foreground" Value="{DynamicResource R8.Foreground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource R8.Border}" />
             </Style>
             <Style x:Key="CancelButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
-                <Setter Property="Background" Value="{DynamicResource EE.Error}" />
-                <Setter Property="Foreground" Value="{DynamicResource EE.AccentForeground}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource EE.Border}" />
+                <Setter Property="Background" Value="{DynamicResource R8.Danger}" />
+                <Setter Property="Foreground" Value="{DynamicResource R8.White}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource R8.Border}" />
             </Style>
 </ResourceDictionary>
