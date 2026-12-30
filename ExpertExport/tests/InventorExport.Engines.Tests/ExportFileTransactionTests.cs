@@ -96,6 +96,43 @@ public sealed class ExportFileTransactionTests : IDisposable
     }
 
     [Fact]
+    public void VerifyAndCommitCopiesValidTemporaryFileForLongPathStaging()
+    {
+        var finalPath = Path.Combine(_root, "part.pdf");
+        var tempPath = Path.Combine(_root, "temporary.pdf");
+        File.WriteAllText(tempPath, "%PDF-1.7\n%%EOF\n");
+        var staging = new ExportStagingPath(finalPath, tempPath, true);
+
+        var result = ExportFileTransaction.VerifyAndCommit(
+            new ExportFileVerifier(), staging, ExportFormat.Pdf, CancellationToken.None,
+            "PDF", null, _ => { });
+
+        Assert.True(result.Success, result.ErrorMessage);
+        Assert.Equal(finalPath, result.OutputPath);
+        Assert.True(File.Exists(finalPath));
+        Assert.False(File.Exists(tempPath));
+    }
+
+    [Fact]
+    public void VerifyAndCommitReturnsOutputCommitFailureWhenLongPathDestinationIsDirectory()
+    {
+        var finalPath = Path.Combine(_root, "part.pdf");
+        var tempPath = Path.Combine(_root, "temporary.pdf");
+        Directory.CreateDirectory(finalPath);
+        File.WriteAllText(tempPath, "%PDF-1.7\n%%EOF\n");
+        var staging = new ExportStagingPath(finalPath, tempPath, true);
+
+        var result = ExportFileTransaction.VerifyAndCommit(
+            new ExportFileVerifier(), staging, ExportFormat.Pdf, CancellationToken.None,
+            "PDF", null, _ => { });
+
+        Assert.False(result.Success);
+        Assert.Equal("E_OUTPUT_COMMIT", result.ErrorCode);
+        Assert.True(Directory.Exists(finalPath));
+        Assert.True(File.Exists(tempPath));
+    }
+
+    [Fact]
     public void VerifyAndCommitCancelledTokenDoesNotMoveTemporaryFile()
     {
         var finalPath = Path.Combine(_root, "part.pdf");

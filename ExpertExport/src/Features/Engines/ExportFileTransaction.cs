@@ -101,13 +101,35 @@ public static class ExportFileTransaction
 
         if (staging.UseLongPathStaging)
         {
-            File.Copy(staging.TempPath, staging.FinalPath, overwrite: false);
-            File.Delete(staging.TempPath);
+            try
+            {
+                CopyToNewFile(staging.TempPath, staging.FinalPath);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                return ExportResult.Fail("E_OUTPUT_COMMIT", $"The verified temporary file could not be committed: {ex.Message}");
+            }
+
+            try
+            {
+                File.Delete(staging.TempPath);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                log($"{formatName} temp cleanup after commit failed: {staging.TempPath} | {ex.Message}");
+            }
         }
         else
         {
-            // Same-directory move is atomic on the same volume and never overwrites an existing file.
-            File.Move(staging.TempPath, staging.FinalPath);
+            try
+            {
+                // Same-directory move is atomic on the same volume and never overwrites an existing file.
+                File.Move(staging.TempPath, staging.FinalPath);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                return ExportResult.Fail("E_OUTPUT_COMMIT", $"The verified temporary file could not be committed: {ex.Message}");
+            }
         }
 
 #if EXPERTEXPORT_RUNTIME_ACCEPTANCE
@@ -129,6 +151,31 @@ public static class ExportFileTransaction
             : ExportResult.Fail(
                 finalVerified.ErrorCode ?? verificationCode,
                 finalVerified.ErrorMessage ?? $"Final {formatName} verification failed.");
+    }
+
+    private static void CopyToNewFile(string source, string destination)
+    {
+        var created = false;
+        try
+        {
+            using var input = new FileStream(source, FileMode.Open, FileAccess.Read, FileShare.Read);
+            using var output = new FileStream(destination, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+            created = true;
+            input.CopyTo(output);
+            output.Flush(flushToDisk: true);
+        }
+        catch
+        {
+            if (created)
+            {
+                try { File.Delete(destination); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    // Preserve the original commit failure. Cleanup is best-effort.
+                }
+            }
+            throw;
+        }
     }
 
     public static void CleanupStagingPath(string tempPath, string formatName, Action<string> log)
