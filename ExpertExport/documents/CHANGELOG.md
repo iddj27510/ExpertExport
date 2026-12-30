@@ -1,5 +1,53 @@
 # Expert Export - Changelog
 
+## Unreleased - 2026-12-30T04:14:11Z - Final rebuilt artifacts, runtime/privacy, Vault waiver and security audit
+
+- Current source HEAD remains `f63d9c990d0ccf47ff2a50d3f25b8c34499985f8` on `main`; 20 tracked dirty items are preserved.
+- Refreshed `Add-Ins.txt` to v3.17 and `Lekcije.txt` to the same current truth: final rebuilt artifacts, full export runtime, installer upgrade lifecycles, AnonymousUsageStats runtime/privacy, Vault waiver and formal local security audit PASS_LOCAL; production signing and external release gates remain open.
+- Gate markers: `ANONYMOUS_USAGE_STATS_RUNTIME_GATE=PASS`; `VAULT_GATE=WAIVED_BY_USER_NOT_AVAILABLE`; `FORMAL_SECURITY_AUDIT=PASS_LOCAL`; `PRODUCTION_SIGNING=PENDING`; `ORIGINAL_ROTATED_ZIP=MISSING`; `OPEN_GATE_COUNT=8`.
+
+- Final rebuilt release artifacts verified: ZIP SHA256 `A2F6B5EECE123F5CFE8FF75C47CD2F0AA50CB81D0CCFBB492607C3F087F569F4`; EXE SHA256 `749D3CA39F7DAFF85833D6A897B5ED408B57A2529190C55737FB0314873AD2CF`; MSI SHA256 `CC5CA105702513303F81D43B0C2A60C0C404D110C56512B07458C5DDD702C515`; SBOM SHA256 `CF7714D75018705539FA70E7C2244EA34F52EFE8C70FA4ADF23301830F11E56F`.
+- Inventor 2027 full export runtime PASS for DXF, STEP and PDF; evidence `D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-Inventor2027FullExport-20261230_011525\Summary.txt`.
+- EXE and MSI upgrade lifecycles `0.8.15 -> 0.8.16` PASS.
+- AnonymousUsageStats runtime/privacy gate PASS; local counters, closed schema, allowlist, checkpoint, persistence, Off/Clear/re-enable, reload and production isolation verified. Network delivery remains disabled.
+- Vault Client Basic gate closed as `WAIVED_BY_USER_NOT_AVAILABLE`; accepted evidence gap, not runtime PASS.
+- Formal local security audit `PASS_LOCAL`; evidence `D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-FinalSecurityAudit-20261230_051411\Summary.txt`.
+- Untracked development signing PFX relocated outside the repository; source absent; hash unchanged; ACL restricted to user and SYSTEM.
+- Production signing preflight prepared; EXE and MSI remain `NotSigned`; development PFX is forbidden for production use.
+- Original rotated ZIP remains missing and was not recreated; rebuilt ZIP is a new artifact.
+- `OPEN_GATE_COUNT=8`; `RELEASE_STATE=NOT_PUBLISHED`; no push, tag, release, production deploy or network-delivery change performed.
+
+
+## Unreleased - 2026-12-29T21:49:41Z - Issuer key rotation, local licence reissue and rotated release ZIP
+
+- Windows 11 Home x64 preflight and final local security/licence verification: PASS; OS `10.0.26300`; .NET SDK `10.0.405`.
+- Rotated issuer key to `ISSUER-KEY-20261229-02`; new public key SHA256 `C46CF2D3678A56D31900EE0E2DC3116BF01051B7137EEE4F353C050E4E3ED8D9`; reissued licence SHA256 `7CCFC3C20018C6A4F4E734A0BCEB99178D3BCE4CB207B61FAA00D3B7A2440B5C`; `LICENSE_REISSUE=PASS_LOCAL`; `KEY_ROTATION_VERIFICATION=PASS`.
+- Kept the new private key outside the repository in user-local ACL-restricted storage. The previous backup bundle was intentionally deleted by the user; `BACKUP_BUNDLE_HASH=NOT_APPLICABLE`.
+- Sanitized branch `security/remove-tracked-private-key-20261229` is at `cc7c7ed05ed81ec6e11074788022abab4ca88e9e`; local rewritten `v0.9.0` tag is at `7c264b2d164d045fa3325c3a1c3948d4adc1d3a3`; sanitized blob leak count `0`; path leak count `0`.
+- Original `main` remains at `f63d9c990d0ccf47ff2a50d3f25b8c34499985f8` with 20 dirty files preserved; its history still contains the exposed key and has not been pushed or force-pushed.
+- Rotated Inventor 2027 build/runtime: PASS; evidence `D:\www\ExpertExport-RotatedBranchBuildAndRuntimeValidation-20261229_223013`; production plugin unchanged; rotated plugin leftovers `0`.
+- Rebuilt the release ZIP from an isolated source copy with the rotated public key: `D:\www\ExpertExport-ReleaseArtifactRebuild-20261229_224941\ExpertExport-Release-0.8.16-rotated.zip`; SHA256 `A64B5E86D133557C86EA3FFD85ACAA3092621535B502578D4F6F07B35B9B837F`; 19,778,531 bytes; 57 files.
+- Release-build validation: old licence rejected; new licence accepted; `KEY_ROTATION_BUILD_VALIDATION=PASS`; publish warnings `0`; ZIP secret entries `0`.
+- The previous release ZIP SHA256 `4AC7518A912E8DB4BB87C7E6CC2FC9397B80C5851A62ABC9F6E3D0D53CCB6862` is a stale pre-rotation artifact; `RELEASE_ZIP_REBUILD_REQUIRED=NO` for the new ZIP.
+- Inventor 2022-2026: `WAIVED_BY_USER_NOT_AVAILABLE`, not PASS. Vault: `VAULT_RUNTIME=NOT_RUN_NOT_INSTALLED`; `VAULT_GATE=PENDING_USER_DECISION`.
+- Installer build: `NOT_RUN`; SBOM regeneration: `PENDING`; old-key revocation: `PENDING_NEW_BUILD_DISTRIBUTION`.
+- AnonymousUsageStats remains isolated with runtime window `FAIL_RUNTIME_WINDOW_NOT_OPENED_AFTER_RUN`, Privacy UI/counter runtime validation `NOT_RUN`, and network delivery disabled.
+- `RELEASE_READINESS=BLOCKED_OPEN_GATES`; no push, force-push, published tag/release change, production deploy or network-delivery change was performed.
+
+## Unreleased - 2026-12-29T15:13:49Z - R8 runtime PASS and AnonymousUsageStats runtime diagnostics
+
+- R8 baseline Inventor 2027 runtime is PASS at `2026-12-29T14:04:30Z`: ZeroDoc Quick Settings, folder-only Quick Export, unchanged-document Quick Export, WPF theme/WCAG AA and zero MessageBox checks passed. Evidence: `ExpertExport-R8-Runtime-Validation-20261229.md`.
+- R8 runtime settings were restored; the main repository and production deployment remained unchanged.
+- Added the separate `AnonymousUsageStats` layer in isolated recovery/runtime worktrees: local aggregate counters, Privacy UI toggle/summary/copy/clear, allowlisted payload filtering and a disabled-by-default network transport.
+- `AnonymousUsageStats` build/test PASS on recovery and runtime copies; `BUILD_EXIT=0`; UI total 203 per target.
+- Runtime assembly isolation PASS; distinct assembly identities; `SIDE_BY_SIDE_SAFE=PASS`; production plugin not loaded.
+- Runtime window validation FAIL: `RUNTIME_WINDOW_NOT_OPENED_AFTER_RUN`. The Run control is found and invoked, but the main window does not open.
+- Focused source inspection confirmed a duplicate `AnonymousUsageStats` initialization block in `MainViewModel`. Corrective patch and V7 master patch are prepared but not run; causality for the window failure is not proven.
+- Diagnostic logging was enabled with a settings backup; the corrected read-only startup-log inspection is still required to expose the swallowed `ShowMainWindow` exception.
+- Privacy UI, local counter, Clear, Off and re-enable runtime validation remain NOT_RUN.
+- Network delivery remains `DISABLED_UNTIL_APPROVED_HTTPS_ENDPOINT`; legal/Autodesk review, receiver/retention approval and no-IP/no-fingerprint server evidence remain OPEN.
+- No commit, push, tag, release, installer, AppBundle, signing, private-key export or Marketplace action was performed.
+
 ## Unreleased - 2026-12-29T06:53:26Z - UI R8 Quick Settings, Quick Export ZeroDoc and Auto Collect always-on
 
 - R8 applied in isolated worktree `D:\www\ExpertExport-UI-Worktree-AutoCollectAlwaysOn-20261229_064809`, branch `ui/auto-collect-always-on-20261229_064809`, HEAD `fdbb992d5dab4c50b7b5c1f3a23c94770f9321b6`; 48 expected paths preserved.

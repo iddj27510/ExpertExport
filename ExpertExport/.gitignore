@@ -64,3 +64,9 @@
 **/*.pre-clean-rewrite
 **/*.backup
 tests/ExpertExport.*.Smoke/packages.lock.json
+
+.local-secrets/
+.local-secrets/issuer-key/private-key.pem
+installer/signing/*.pfx
+*.p12
+*.snk

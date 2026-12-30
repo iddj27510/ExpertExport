@@ -17,15 +17,20 @@ Open gates: production signing, VirusTotal, SmartScreen, remote asset re-verific
 === END EXPORT RELEASE TRUTH 0.8.15 ===
 # Expert Export Installer Info
 
-Updated: 2026-12-24
+Updated: 2026-12-30
 Status: CURRENT
+
+- Current source version: 0.8.16, `NOT_PUBLISHED`.
+- Final rebuilt EXE/MSI upgrade lifecycles `0.8.15 -> 0.8.16`: PASS.
+- Production signing: PENDING; EXE and MSI are NotSigned.
+- Installer publication: NONE.
 
 ## Installers
 
 - Primary: Inno Setup EXE, installer/ExpertExport.iss.
 - Secondary: WiX MSI, installer/wix/ExpertExport.wxs.
 - Version source: installer/ExpertExport.version and project/package version markers.
-- v0.8.15 EXE/MSI use a development self-signed certificate; production signing is not claimed.
+- Historical v0.8.15 EXE/MSI used a development self-signed certificate; that state does not apply to the current 0.8.16 artifacts.
 
 ## Previous-version guard
 

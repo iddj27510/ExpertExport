@@ -1,6 +1,6 @@
 # Historical Documents and Scripts
 
-Updated: 2026-12-29T06:53:26Z
+Updated: 2026-12-30T04:14:11Z
 
 Timestamped documents and scripts are historical evidence, not current instructions.
 
@@ -11,14 +11,16 @@ Timestamped documents and scripts are historical evidence, not current instructi
 
 Current entry points are listed in `documents/INDEX.md` and `documents/CURRENT.md`.
 
-Current source and documented HEAD: `162135791ea6ce0676ec62bbf26dd3729ed6b174`; branch `fix/sbom-raw-nupkg-hash-20261228_231125`; source worktree DIRTY with 41 files and preserved.
+Current source and documented HEAD: `f63d9c990d0ccf47ff2a50d3f25b8c34499985f8`; branch `main`; 20 tracked dirty items preserved. The original `main` history still contains the exposed key; no push or force-push has been performed.
 
-Current security evidence is indexed in `ExpertExport-Security-Audit-Evidence-Index-v4-20261228.md`; historical `PASS_LOCAL` records do not override the current `SECURITY_AUDIT=DRAFT_NOT_PASS` status.
+Current security status: `FORMAL_SECURITY_AUDIT=PASS_LOCAL`; evidence `D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-FinalSecurityAudit-20261230_051411\Summary.txt`. Historical `DRAFT_NOT_PASS` records do not override this result.
 
-The verified handover `D:\www\ExpertExport-Handover-20261228_222238.zip` is historical and predates the clean HEAD baseline and R8 UI work. Baseline build evidence is `D:\www\ExpertExport-CleanHeadRebuild-20261229_001300`; baseline accepted Inventor 2027 runtime evidence is `D:\www\ExpertExport-Inventor2027CleanHeadRuntime-20261229_001502`.
+Final rebuilt release artifacts are verified at `D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-FinalReleaseArtifacts-20261230_002706`. ZIP SHA256 `A2F6B5EECE123F5CFE8FF75C47CD2F0AA50CB81D0CCFBB492607C3F087F569F4`; EXE SHA256 `749D3CA39F7DAFF85833D6A897B5ED408B57A2529190C55737FB0314873AD2CF`; MSI SHA256 `CC5CA105702513303F81D43B0C2A60C0C404D110C56512B07458C5DDD702C515`; SBOM SHA256 `CF7714D75018705539FA70E7C2244EA34F52EFE8C70FA4ADF23301830F11E56F`.
 
-Latest UI R8 worktree is `D:\www\ExpertExport-UI-Worktree-AutoCollectAlwaysOn-20261229_064809` on `ui/auto-collect-always-on-20261229_064809`, HEAD `fdbb992d5dab4c50b7b5c1f3a23c94770f9321b6`, DIRTY_PRESERVED with 48 expected paths. R8 Windows evidence is `D:\www\ExpertExport-WindowsUiRefresh-WCAG-20261229_065125`: build PASS, Engine 1022/1022, UI required 185/185, WCAG AA 9/9, UI Automation 14/14, publish PASS and MESSAGEBOX_COUNT=0. R8 net10 deploy PASS with backup `D:\www\ExpertExport-PluginBackup-20261229_065326`. R8 Inventor visual/runtime remains PENDING_NOT_RUN.
+Inventor 2027 full export runtime, EXE upgrade lifecycle and MSI upgrade lifecycle are PASS. AnonymousUsageStats runtime/privacy is PASS as a separate R8 gate. Vault is `WAIVED_BY_USER_NOT_AVAILABLE`, not a runtime PASS.
 
-`CLEAN_HEAD_BUILD_TEST=PASS`, `INVENTOR_2027_CLEAN_HEAD_RUNTIME=PASS`, `PLUGIN_ROLLBACK=PASS` and `CURRENT_PLUGIN_ORIGINAL_HASH=PASS` are verified. `SEC13_RECOVERY_TEST=N/A_UNSIGNED_FREE_RELEASE`, `SEC13_ROTATION_POLICY=N/A_UNSIGNED_FREE_RELEASE`, `PRODUCTION_SIGNING=BLOCKED_NOT_REQUIRED_FOR_UNSIGNED_RELEASE` and `PAID_SERVICES=NONE` are the current free-release decisions.
+The original rotated ZIP remains missing and was not recreated. The rebuilt ZIP is a new artifact. Production signing, VirusTotal, SmartScreen, legal/Marketplace approval, old-key revocation, local `v0.8.16` tag and final release approval remain open. `RELEASE_STATE=NOT_PUBLISHED`; `OPEN_GATE_COUNT=8`.
 
-Open release gates remain: `INVENTOR_RUNTIME=PENDING_NOT_RUN` for R8, `INSTALLER_BUILD=PENDING_NOT_RUN`, `SECURITY_AUDIT=DRAFT_NOT_PASS`, `SECRETS_SCAN=PENDING_RELEASE_GATE`, `SBOM_HASH_EVIDENCE=PENDING_RELEASE_GATE`, `FORMAL_CLOSURE_SEC01_SEC03=OPEN`, `VAULT_RUNTIME=OPEN`, `PRODUCTION_READINESS=FAIL_OPEN_GATES`, `VIRUSTOTAL=OPEN`, `SMARTSCREEN=OPEN`, `LEGAL_REVIEW=OPEN`, `MARKETPLACE_LEGAL=OPEN` and `MARKETPLACE_SUBMISSION=NOT_APPROVED`.
+The untracked development signing PFX was relocated to `C:\Users\iddj2\AppData\Local\ExpertExport\Signing\ExpertExport-Signing.pfx`; source absent; hash `587602C5D99FFFD8AE4CA639F7D35E5A925D39DEF099B3C621DB6A5BA1AC2A23`; ACL restricted to user and SYSTEM.
+
+No push, tag, release, production deploy or network-delivery change has been performed.

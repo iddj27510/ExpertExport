@@ -1,19 +1,22 @@
-=== EXPERT EXPORT RELEASE TRUTH 0.8.16 ===
+=== EXPERT EXPORT CURRENT SOURCE TRUTH 0.8.16 ===
 Version: 0.8.16
-Status: PUBLISHED PRERELEASE
-Tag: v0.8.16
-Release commit: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
-Installers: ExpertExport-Release-0.8.16.zip | ExpertExport-Setup-0.8.16.exe | ExpertExport-Setup-0.8.16.msi
-=== END EXPORT RELEASE TRUTH 0.8.16 ===
+Status: NOT_PUBLISHED
+Tag: v0.8.16 historical reference | TAG_V0816_LOCAL=MISSING
+Release commit: c2f88be94f74e29e0c799701d3cc2c9d86f30a80 | historical reference
+Current source HEAD: f63d9c990d0ccf47ff2a50d3f25b8c34499985f8
+Published release: v0.8.15 GitHub prerelease (historical)
+Installers: final rebuilt local artifacts | NotSigned | publication NONE
+=== END EXPORT CURRENT SOURCE TRUTH 0.8.16 ===
 
 # Expert Export Code Signing
 
-Updated: 2026-12-28
+Updated: 2026-12-30
 Status: CURRENT
 
-- v0.8.16 is published as a GitHub prerelease.
-- Published v0.8.16 EXE and MSI are unsigned (`NotSigned`) under the zero-cost `UNSIGNED_PUBLIC` policy.
+- Current v0.8.16 source is `NOT_PUBLISHED`; the published release remains v0.8.15.
+- Final rebuilt v0.8.16 EXE and MSI are `NotSigned`; production signing is `PENDING`.
 - Do not describe the v0.8.16 installers as development-signed or production-signed.
+- The relocated development PFX is forbidden for production use.
 - Production signing and trusted Authenticode certificate procurement remain OPEN.
 - VirusTotal vendor review and SmartScreen evidence remain OPEN.
 - Published release assets and hashes remain immutable.

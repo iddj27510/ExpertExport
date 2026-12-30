@@ -16,7 +16,7 @@ LOCAL ENVIRONMENT
 - Source root: D:\Projects\Autodesk\Add-in\ExpertExport
 - Canonical documents: D:\Projects\Autodesk\Add-in\ExpertExport\documents
 - Canonical scripts: D:\Projects\Autodesk\Add-in\ExpertExport\scripts
-- Current product version: v0.8.15 published prerelease
+- Current product version: v0.8.16 main worktree, NOT_PUBLISHED; published release remains v0.8.15
 - Do not touch D:\www\---.
 
 BUILD AND TEST

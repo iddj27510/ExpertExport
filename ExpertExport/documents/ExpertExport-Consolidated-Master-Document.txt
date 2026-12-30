@@ -1,50 +1,74 @@
 ======================================================================
-EXPERT EXPORT KONSOLIDOVANI MASTER DOKUMENT - CURRENT TRUTH v2.00
+EXPERT EXPORT KONSOLIDOVANI MASTER DOKUMENT - CURRENT TRUTH v2.03
 ======================================================================
-TIMESTAMP_UTC: 2026-12-29T06:53:26Z
-REPORT_DATE: 2026-12-29
-DOCUMENT_VERSION: 2.00
-PREVIOUS_DOCUMENT_VERSION: 1.99
-LAST_UPDATED_UTC: 2026-12-29T06:53:26Z
+TIMESTAMP_UTC: 2026-12-30T04:14:11Z
+REPORT_DATE: 2026-12-30
+DOCUMENT_VERSION: 2.03
+PREVIOUS_DOCUMENT_VERSION: 2.02
+LAST_UPDATED_UTC: 2026-12-30T04:14:11Z
 MASTER_DOCUMENT_SOURCE: ExpertExport-Consolidated-Master-Document.txt
 REPOSITORY: D:\projects\Autodesk\Add-in\ExpertExport
-CURRENT_HEAD: 162135791ea6ce0676ec62bbf26dd3729ed6b174
-CURRENT_BRANCH: fix/sbom-raw-nupkg-hash-20261228_231125
-DOCUMENTED_SOURCE_HEAD: 162135791ea6ce0676ec62bbf26dd3729ed6b174
-CURRENT_TAG: v0.8.16
+CURRENT_HEAD: f63d9c990d0ccf47ff2a50d3f25b8c34499985f8
+CURRENT_BRANCH: main
+DOCUMENTED_SOURCE_HEAD: f63d9c990d0ccf47ff2a50d3f25b8c34499985f8
+CURRENT_TAG: v0.8.16 | historical reference; local tag missing
 TAG_COMMIT: c2f88be94f74e29e0c799701d3cc2c9d86f30a80
-CURRENT_HEAD_AFTER_TAG: 162135791ea6ce0676ec62bbf26dd3729ed6b174
-CURRENT_WORKTREE: DIRTY | DIRTY_TOTAL=41 | SOURCE_DIRTY_PRESERVED=true
-ACTIVE_EXECUTION_TRACK: UI_R8_INVENTOR_VISUAL_RUNTIME_VERIFICATION
-CURRENT_NEXT_ACTION: Start Inventor 2027 and verify R8 Quick Settings, automatic candidate refresh, manual Collect, ZeroDoc Quick Export and Quick Settings, folder-only flow, unchanged document flow, consistent WPF windows and zero MessageBox usage. Record actual runtime evidence. Do not tag or release.
-COMMIT: NONE
+CURRENT_HEAD_AFTER_TAG: f63d9c990d0ccf47ff2a50d3f25b8c34499985f8
+CURRENT_WORKTREE: DIRTY | DIRTY_TOTAL=20 | SOURCE_DIRTY_PRESERVED=true
+ACTIVE_EXECUTION_TRACK: PRODUCTION_SIGNING_PREFLIGHT_AND_EXTERNAL_RELEASE_GATES
+CURRENT_NEXT_ACTION: Run the read-only production signing preflight, then continue with external signing, reputation, legal and release approval gates. Keep release NOT_PUBLISHED and do not publish, deploy, push, tag or deliver over the network without explicit approval.
+COMMIT: NONE_IN_LATEST_ACTION | SANITIZED_BRANCH_LOCAL_ONLY
 PUSH: NONE
-TAG: NONE
+TAG: NONE_PUBLISHED | LOCAL_V0816_TAG_MISSING | LOCAL_SANITIZED_V090_REWRITE_ONLY
 RELEASE: NONE
 RELEASE_DEPLOY: NONE
-INSTALLER_BUILD: PENDING_NOT_RUN
+INSTALLER_BUILD: PASS | EXE/MSI upgrade lifecycles PASS
+SBOM_REGENERATION: PASS | CycloneDX 1.5 | 37 components
+LICENSE_REISSUE: PASS_LOCAL
+KEY_ROTATION_VERIFICATION: PASS
+INVENTOR_2027_FULL_EXPORT_RUNTIME: PASS | DXF+STEP+PDF
+INVENTOR_2027_ROTATED_BUILD_RUNTIME: PASS
+RELEASE_ARTIFACT_REBUILD: PASS
 MARKETPLACE_ACTION: NONE
-INVENTOR_RUNTIME: PENDING_NOT_RUN | scope=R8 UI refresh
+INVENTOR_R8_BASELINE_RUNTIME: PASS | timestamp=2026-12-29T14:04:30Z
+INVENTOR_ANONYMOUS_USAGE_STATS_RUNTIME: PASS | runtime/privacy gate 20261230_050559
 SEC13_RECOVERY_TEST: N/A_UNSIGNED_FREE_RELEASE
 SEC13_ROTATION_POLICY: N/A_UNSIGNED_FREE_RELEASE
+SANITIZED_RELEASE_BRANCH: security/remove-tracked-private-key-20261229
+SANITIZED_RELEASE_HEAD: cc7c7ed05ed81ec6e11074788022abab4ca88e9e
+SANITIZED_V090_TAG_COMMIT: 7c264b2d164d045fa3325c3a1c3948d4adc1d3a3
+MAIN_HISTORY_REWRITE: PENDING_NOT_PUSHED
+RELEASE_READINESS: BLOCKED_OPEN_GATES
 RESTRICTED_ACTIONS: NONE
 
-=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 / CLEAN HEAD BASELINE / UI R8 BUILD_TEST_PASS / R8 RUNTIME PENDING ===
-LATEST_TIMESTAMP_UTC=2026-12-29T06:53:26Z
-DOCUMENTATION_REFRESH_TIMESTAMP=2026-12-29T06:53:26Z
-CURRENT_SOURCE_HEAD=162135791ea6ce0676ec62bbf26dd3729ed6b174
-DOCUMENTED_SOURCE_HEAD=162135791ea6ce0676ec62bbf26dd3729ed6b174
-CURRENT_BRANCH=fix/sbom-raw-nupkg-hash-20261228_231125
-TAGGED_SOURCE_COMMIT=c2f88be94f74e29e0c799701d3cc2c9d86f30a80
-RELEASE_STATE=EXISTING_TAG / CLEAN_HEAD_BASELINE_VERIFIED / UI_R8_BUILD_TEST_PASS_RUNTIME_PENDING / SOURCE_DIRTY_PRESERVED / NOT_PUBLISHED
+=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 / FINAL REBUILT ARTIFACTS / RUNTIME_PRIVACY_PASS / SECURITY_AUDIT_PASS_LOCAL / NOT_PUBLISHED ===
+LATEST_TIMESTAMP_UTC=2026-12-30T04:14:11Z
+DOCUMENTATION_REFRESH_TIMESTAMP=2026-12-30T04:14:11Z
+LATEST_PRODUCT_EVIDENCE_TIMESTAMP_UTC=2026-12-30T04:14:11Z
+LATEST_DIAGNOSTIC_TIMESTAMP_UTC=2026-12-30T04:14:11Z
+CURRENT_SOURCE_HEAD=f63d9c990d0ccf47ff2a50d3f25b8c34499985f8
+DOCUMENTED_SOURCE_HEAD=f63d9c990d0ccf47ff2a50d3f25b8c34499985f8
+CURRENT_BRANCH=main
+TAGGED_SOURCE_COMMIT=c2f88be94f74e29e0c799701d3cc2c9d86f30a80 | historical reference
+TAG_V0816_LOCAL=MISSING
+BASELINE_SOURCE_HEAD=162135791ea6ce0676ec62bbf26dd3729ed6b174
+BASELINE_BRANCH=fix/sbom-raw-nupkg-hash-20261228_231125
+SANITIZED_RELEASE_BRANCH=security/remove-tracked-private-key-20261229
+SANITIZED_RELEASE_HEAD=cc7c7ed05ed81ec6e11074788022abab4ca88e9e
+SANITIZED_V090_TAG_COMMIT=7c264b2d164d045fa3325c3a1c3948d4adc1d3a3
+MAIN_HISTORY_REWRITE=PENDING_NOT_PUSHED
+MAIN_HISTORY_SECRET_SCAN=FAIL_EXPOSED_KEY_PRESENT
+MAIN_TRACKED_STATUS_COUNT=20
+MAIN_TRACKED_STATUS_SHA256=C45044BA726FEDA2DC2A62793751437B63197BA38A8B993825F04FD611D86681
+RELEASE_STATE=EXISTING_TAG / CLEAN_HEAD_BASELINE_VERIFIED / UI_R8_BUILD_TEST_RUNTIME_PASS / ANONYMOUS_USAGE_STATS_RUNTIME_PRIVACY_PASS / ISSUER_KEY_ROTATION_LOCAL_PASS / FINAL_REBUILT_RELEASE_ARTIFACTS_PASS / INSTALLER_UPGRADE_LIFECYCLE_PASS / SBOM_PASS / FORMAL_SECURITY_AUDIT_PASS_LOCAL / VAULT_WAIVED_BY_USER_NOT_AVAILABLE / SOURCE_DIRTY_PRESERVED / NOT_PUBLISHED
 V0.8.16_PUBLICATION=PENDING
 PUBLISHED_RELEASE=v0.8.15 GitHub prerelease (historical)
-COMMIT=NONE
+COMMIT=NONE_IN_LATEST_ACTION
 PUSH=NONE
-TAG=NONE
+TAG=NONE_PUBLISHED | LOCAL_V0816_TAG_MISSING
 RELEASE=NONE
 RELEASE_DEPLOY=NONE
-INSTALLER=NONE
+INSTALLER=LOCAL_BUILD_PASS | EXE/MSI upgrade lifecycles PASS | publication NONE
 APPBUNDLE=NONE
 MARKETPLACE_ACTION=NONE
 MARKETPLACE_SUBMISSION=NOT_APPROVED
@@ -77,33 +101,114 @@ UI_R8_QUICK_EXPORT_ZERODOC=PASS
 UI_R8_AUTO_COLLECT=ALWAYS_ON | checkbox removed | manual Collect retained
 UI_R8_DEPLOY=PASS | target=C:\ProgramData\Autodesk\ApplicationPlugins\ExpertExport-2027
 UI_R8_DEPLOY_BACKUP=D:\www\ExpertExport-PluginBackup-20261229_065326
-UI_R8_DEPLOY_MAINADDIN_SHA256=47628761079dec1c980caa4feb7771e00b124d82ae404c81d64971d1b89f6774
-UI_R8_DEPLOY_CORE_SHA256=22f630b9288f51d953b5971acce2b695770fae32db78d94e8e29738b8a665e43
-UI_R8_DEPLOY_UI_SHA256=f75429d224d46b04c186af30e0e7581455ff3b944ade407e4c522f51d34bb54c
-UI_R8_DEPLOY_ENGINES_SHA256=d45a574de7d1e5f52abd8cbf26ceb4aeceb480a96cfbee9fad8a1a26de50d2c0
 UI_R8_DELIVERY_ZIP=D:\www\ExpertExport-UiExperience-QuickSettings-Compact-AutoCollectAlwaysOn-Delivery-20261229_064809.zip
 UI_R8_DELIVERY_ZIP_SHA256=df0abcf9b94aac17621be5aea3aed87def01437147dc2fddb3aa6a120dfa2657
-UI_R8_PATCH_SHA256=82baee8d28592dd98ab14f3137aba4e5c16033259625a34a03d259763a1e0870
-UI_R8_RUNTIME=PENDING_NOT_RUN
-INVENTOR_RUNTIME=PENDING_NOT_RUN | scope=R8 UI refresh
-INSTALLER_BUILD=PENDING_NOT_RUN
+UI_R8_RUNTIME=PASS | timestamp=2026-12-29T14:04:30Z | scope=ZeroDoc Quick Settings, folder-only Quick Export, unchanged-document Quick Export, WPF theme and zero MessageBox
+UI_R8_RUNTIME_EVIDENCE=ExpertExport-R8-Runtime-Validation-20261229.md
+UI_R8_RUNTIME_SOURCE=D:\ExpertExport-R8-RuntimeTest-20261229_132237\ExpertExport
+UI_R8_RUNTIME_PLUGIN=C:\Users\iddj2\AppData\Roaming\Autodesk\ApplicationPlugins\ExpertExport-R8-RuntimeTest-20261229_132237
+UI_R8_RUNTIME_SETTINGS_RESTORED=PASS
+UI_R8_RUNTIME_MAIN_REPO_UNCHANGED=PASS
+UI_R8_RUNTIME_PRODUCTION_DEPLOYMENT_UNCHANGED=PASS
 
-WORKTREE=DIRTY
-DIRTY_FILES=41
-SOURCE_DIRTY_PRESERVED=true
+INVENTOR_R8_BASELINE_RUNTIME=PASS
+INVENTOR_2027_FULL_EXPORT_RUNTIME=PASS | DXF+STEP+PDF executed and independently verified | evidence=D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-Inventor2027FullExport-20261230_011525\Summary.txt
+INVENTOR_2027_ROTATED_BUILD_RUNTIME=PASS | historical evidence=D:\www\ExpertExport-RotatedBranchBuildAndRuntimeValidation-20261229_223013
+INVENTOR_2022_2026_RUNTIME=WAIVED_BY_USER_NOT_AVAILABLE
+WINDOWS_10=OUT_OF_TARGET
+APPRENTICE_V1_BOUNDARY=PASS_V1_DISABLED_BOUNDARY
+INSTALLER_BUILD=PASS | EXE and MSI rebuilt
+EXE_UPGRADE_LIFECYCLE=PASS | 0.8.15 -> 0.8.16 | evidence=D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-ExeUpgrade-20261230_013256\Summary.txt
+MSI_UPGRADE_LIFECYCLE=PASS | 0.8.15 -> 0.8.16 | evidence=D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-MsiUpgrade-20261230_013315\Summary.txt
+SBOM_REGENERATION=PASS | CycloneDX 1.5 | components=37 | runtime=22 | test=14 | file=1
+FORMAL_SECURITY_AUDIT=PASS_LOCAL | evidence=D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-FinalSecurityAudit-20261230_051411\Summary.txt
+SECRETS_SCAN=PASS_LOCAL_FINAL_REBUILT_ARTIFACTS_AND_SOURCE
+FORMAL_CLOSURE_SEC01_SEC03=PASS_LOCAL | covered by final local security audit
+VAULT_GATE=WAIVED_BY_USER_NOT_AVAILABLE | user-approved evidence gap; not a runtime PASS
+VAULT_WAIVER_EVIDENCE=D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-VaultGatePreflight-20261230_050835\Summary.txt
+VAULT_RUNTIME=NOT_RUN_NOT_INSTALLED
+
+ANONYMOUS_USAGE_STATS_SCOPE=ISOLATED_R8_RUNTIME_PRIVACY_GATE | separate from final release ZIP
+ANONYMOUS_USAGE_STATS_RUNTIME_SOURCE=D:\ExpertExport-R8-RuntimeTest-20261229_132237\ExpertExport
+ANONYMOUS_USAGE_STATS_RUNTIME_PLUGIN=C:\Users\iddj2\AppData\Roaming\Autodesk\ApplicationPlugins\ExpertExport-R8-RuntimeTest-20261229_132237
+ANONYMOUS_USAGE_STATS_DEFAULT_LOCAL_COLLECTION=ON
+ANONYMOUS_USAGE_STATS_BUILD_TEST=PASS | BUILD_EXIT=0 | UI_TOTAL=203_PER_TARGET
+ANONYMOUS_USAGE_STATS_RUNTIME_ISOLATION=PASS | SIDE_BY_SIDE_SAFE=PASS
+ANONYMOUS_USAGE_STATS_RUNTIME_GATE=PASS | evidence=D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-AnonymousUsageStatsRuntimePrivacy-20261230_050559\Summary.txt
+ANONYMOUS_USAGE_STATS_RUNTIME_WINDOW=PASS
+ANONYMOUS_USAGE_STATS_STARTUP_EXCEPTION=RESOLVED
+ANONYMOUS_USAGE_STATS_DUPLICATE_INIT=NOT_CONFIRMED_IN_RUNTIME | runtime init count=1; recovery init count=2
+ANONYMOUS_USAGE_STATS_PRIVACY_UI_RUNTIME=PASS
+ANONYMOUS_USAGE_STATS_CLEAR_OFF_REENABLE=PASS
+ANONYMOUS_USAGE_STATS_LOCAL_SCHEMA=PASS | schemaVersion+counters only
+ANONYMOUS_USAGE_STATS_NETWORK_DELIVERY=DISABLED_UNTIL_APPROVED_HTTPS_ENDPOINT
+ANONYMOUS_USAGE_STATS_LEGAL_AUTODESK_GATE=OPEN
+ANONYMOUS_USAGE_STATS_PAYLOAD=COARSE_VERSIONS_AND_ALLOWLIST_COUNTERS_ONLY
+ANONYMOUS_USAGE_STATS_FORBIDDEN=IDENTIFIERS_TIMESTAMPS_IP_PATHS_DOCUMENTS_PROJECTS_FREE_FORM_EXCEPTIONS_STACK_WORKFLOW_SEQUENCES_AI_TRAINING
+RUNTIME_DIAGNOSTIC_LOGGING=LEGACY_STATE_UNCHANGED | final audit confirms settings hash unchanged; no new restore claim
+
+LOCAL_SECURITY_LICENSE_VERIFICATION=PASS
+FINAL_LOCAL_SECURITY_VERIFICATION=PASS
+WINDOWS_11_X64=PASS | OS_VERSION=10.0.26300 | DOTNET_SDK=10.0.405
+LICENSE_REISSUE=PASS_LOCAL
+KEY_ROTATION_VERIFICATION=PASS
+ISSUER_KEY_ID=ISSUER-KEY-20261229-02
+PREVIOUS_ISSUER_KEY_ID=ISSUER-KEY-20261229-01
+NEW_PUBLIC_KEY_SHA256=C46CF2D3678A56D31900EE0E2DC3116BF01051B7137EEE4F353C050E4E3ED8D9
+REISSUED_LICENSE_SHA256=7CCFC3C20018C6A4F4E734A0BCEB99178D3BCE4CB207B61FAA00D3B7A2440B5C
+PRIVATE_KEY_STORAGE=USER_LOCAL_ACL_RESTRICTED_OUTSIDE_REPOSITORY
+SANITIZED_BRANCH_BLOB_LEAK_COUNT=0
+SANITIZED_BRANCH_PATH_LEAK_COUNT=0
+BACKUP_BUNDLE_DISPOSITION=CONFIRMED_DELETED_BY_USER
+BACKUP_BUNDLE_HASH=NOT_APPLICABLE
+OLD_KEY_BACKUP_REMOVED=YES
+OLD_KEY_REVOCATION=PENDING_NEW_BUILD_DISTRIBUTION
+PRODUCTION_PLUGIN_MANIFEST_UNCHANGED=PASS | sha256=3BAE3C5E27F16790455E1AF4C7BDB8120857442A4D9236FE17CFB506B1F7307E
+PRODUCTION_MAINADDIN_UNCHANGED=PASS | sha256=0BCA3F814F04B5C5185957A0F04487DE0EE8E83D159ED83B5A52FF8B20742A3D
+REAL_STATS_FILE_UNCHANGED=PASS | sha256=A24E3D403447F8ADE29D8FA53A101C0E647FD9BD99C2F852287526BE812B7AF1
+SETTINGS_FILE_UNCHANGED=PASS | sha256=3F0F4125ED9FDD33699B0F4FF08A6C3F85C52F35D484FDE992E677C378BDD888
+MAIN_UNCHANGED=PASS
+WORKTREE_PRESERVED=PASS
+SETTINGS_UNCHANGED=PASS
+PRODUCTION_PLUGIN_UNCHANGED=PASS
+REISSUED_LICENSE_UNCHANGED=PASS
+
+ORIGINAL_ROTATED_ZIP=MISSING | not recreated; accepted evidence gap only
+ORIGINAL_ROTATED_ZIP_HISTORICAL_PATH=D:\www\ExpertExport-ReleaseArtifactRebuild-20261229_224941\ExpertExport-Release-0.8.16-rotated.zip
+ORIGINAL_ROTATED_ZIP_HISTORICAL_SHA256=A64B5E86D133557C86EA3FFD85ACAA3092621535B502578D4F6F07B35B9B837F
+PRE_ROTATION_RELEASE_ZIP_SHA256=4AC7518A912E8DB4BB87C7E6CC2FC9397B80C5851A62ABC9F6E3D0D53CCB6862 | historical stale artifact
+FINAL_RELEASE_ARTIFACT_DIR=D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-FinalReleaseArtifacts-20261230_002706
+FINAL_RELEASE_ZIP=D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-FinalReleaseArtifacts-20261230_002706\ExpertExport-Release-0.8.16-rebuilt-20261230_002706.zip
+FINAL_RELEASE_ZIP_SHA256=A2F6B5EECE123F5CFE8FF75C47CD2F0AA50CB81D0CCFBB492607C3F087F569F4
+FINAL_RELEASE_ZIP_SIZE_BYTES=19857855
+FINAL_RELEASE_ZIP_FILE_COUNT=57
+FINAL_RELEASE_ZIP_SECRET_SCAN=PASS | secret entries=0
+FINAL_EXE=D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-FinalReleaseArtifacts-20261230_002706\ExpertExport-Setup-0.8.16.exe
+FINAL_EXE_SHA256=749D3CA39F7DAFF85833D6A897B5ED408B57A2529190C55737FB0314873AD2CF
+FINAL_EXE_SIZE_BYTES=25123557
+FINAL_MSI=D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-FinalReleaseArtifacts-20261230_002706\ExpertExport-Setup-0.8.16.msi
+FINAL_MSI_SHA256=CC5CA105702513303F81D43B0C2A60C0C404D110C56512B07458C5DDD702C515
+FINAL_MSI_SIZE_BYTES=20743473
+FINAL_SBOM=D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-FinalReleaseArtifacts-20261230_002706\SBOM-0.8.16-rebuilt-20261230_002706.cdx.json
+FINAL_SBOM_SHA256=CF7714D75018705539FA70E7C2244EA34F52EFE8C70FA4ADF23301830F11E56F
+EXE_SIGNATURE=NotSigned
+MSI_SIGNATURE=NotSigned
+
+SIGNING_PFX_RELOCATION=PASS | evidence=D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-SigningPfxRelocation-20261230_051348\Summary.txt
+SIGNING_PFX_SOURCE_PRESENT=False
+SIGNING_PFX_DESTINATION=C:\Users\iddj2\AppData\Local\ExpertExport\Signing\ExpertExport-Signing.pfx
+SIGNING_PFX_SHA256=587602C5D99FFFD8AE4CA639F7D35E5A925D39DEF099B3C621DB6A5BA1AC2A23
+PRODUCTION_SIGNING=PENDING | EXE and MSI are NotSigned
+PRODUCTION_SIGNING_PREFLIGHT_HARNESS=READY | D:\www\ExpertExport-ProductionSigningPreflight-20261230_051600.ps1
+PRODUCTION_SIGNING_PREFLIGHT_HARNESS_SHA256=baf118dcba69881b90a1c72f648d4ea6e66216fdf6763dc47177b3fec7428a34
+DEVELOPMENT_PFX_PRODUCTION_USE=FORBIDDEN
 
 MANUAL_REVIEW=COMPLETE_FOR_COLLECTED_SCOPE
-SECURITY_AUDIT=DRAFT_NOT_PASS
-SECRETS_SCAN=PENDING_RELEASE_GATE
-SBOM_HASH_EVIDENCE=PENDING_RELEASE_GATE
-SEC01_SEC03_REMEDIATION=REMEDIATED_VERIFIED_WORKING_TREE
+SECURITY_AUDIT=PASS_LOCAL
 SEC04_SEC15_REMEDIATION=COMMITTED_VERIFIED_WITH_OPEN_GATES
 SEC13_CERTIFICATE_CLASSIFICATION=SELF_SIGNED_DEV_TEST_ONLY
 SEC13_RECOVERY_TEST=N/A_UNSIGNED_FREE_RELEASE
 SEC13_ROTATION_POLICY=N/A_UNSIGNED_FREE_RELEASE
-PRODUCTION_SIGNING=BLOCKED_NOT_REQUIRED_FOR_UNSIGNED_RELEASE
-FORMAL_CLOSURE_SEC01_SEC03=OPEN
-VAULT_RUNTIME=OPEN
 RELEASE_CONSISTENCY=FAIL_OPEN_GATES
 PRODUCTION_READINESS=FAIL_OPEN_GATES
 VIRUSTOTAL=OPEN
@@ -114,16 +219,85 @@ GITHUB_ACTIONS=BLOCKED | account billing/spending-limit blocker remains
 TELEMETRY_NETWORK_DELIVERY=DISABLED
 EVIDENCE_COMPLETE=False
 RELEASE_READINESS=BLOCKED_OPEN_GATES
-NEXT_1=Start Inventor 2027 and verify R8 Quick Settings has no Auto Collect checkbox.
-NEXT_2=Verify document, folder, subfolder and assembly changes refresh candidates automatically and manual Collect works.
-NEXT_3=Verify Quick Export and Quick Settings in ZeroDoc, folder-only flow and unchanged document flow.
-NEXT_4=Verify consistent WPF windows and zero MessageBox usage, then record actual runtime evidence.
-NEXT_5=Keep release gates open; do not tag or release.
-NEXT=Perform R8 Inventor 2027 visual/runtime verification. Build/test PASS is not runtime proof.
+OPEN_GATE_COUNT=8
+OPEN_GATES=ORIGINAL_ROTATED_ZIP,PRODUCTION_SIGNING,VIRUSTOTAL,SMARTSCREEN,LEGAL_MARKETPLACE,OLD_KEY_REVOCATION,TAG_V0816_LOCAL,RELEASE_APPROVAL
+PUSH=NONE
+FORCE_PUSH=NONE
+TAG_CHANGE=NONE
+RELEASE_CHANGE=NONE
+PRODUCTION_DEPLOY_CHANGE=NONE
+NETWORK_DELIVERY_CHANGE=NONE
+WORKTREE=DIRTY
+DIRTY_FILES=20
+SOURCE_DIRTY_PRESERVED=true
+NEXT=Run the read-only production signing preflight. Do not use the relocated development PFX for production. After signing, rerun artifact integrity/runtime checks, then handle VirusTotal, SmartScreen, legal/Marketplace, old-key revocation, local tag and final release approval. Keep release NOT_PUBLISHED and do not publish, deploy, push, tag or deliver over the network without explicit approval.
 === END LATEST CONFIRMED STATE ===
 
+## Current release and security truth - 2026-12-30T04:14:11Z
+
+- Final rebuilt release artifacts: **PASS**. ZIP SHA256 `A2F6B5EECE123F5CFE8FF75C47CD2F0AA50CB81D0CCFBB492607C3F087F569F4`; EXE SHA256 `749D3CA39F7DAFF85833D6A897B5ED408B57A2529190C55737FB0314873AD2CF`; MSI SHA256 `CC5CA105702513303F81D43B0C2A60C0C404D110C56512B07458C5DDD702C515`; SBOM SHA256 `CF7714D75018705539FA70E7C2244EA34F52EFE8C70FA4ADF23301830F11E56F`.
+- Inventor 2027 full export runtime: **PASS** for DXF, STEP and PDF; evidence `D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-Inventor2027FullExport-20261230_011525\Summary.txt`.
+- EXE and MSI upgrade lifecycles `0.8.15 -> 0.8.16`: **PASS**.
+- AnonymousUsageStats runtime/privacy gate: **PASS**; local counters, closed schema, allowlist, threshold checkpoint, Dispose persistence, Off/Clear/re-enable, reload and production isolation verified. Network delivery remains disabled.
+- Vault Client Basic gate: **WAIVED_BY_USER_NOT_AVAILABLE**. This is an accepted evidence gap, not a Vault runtime PASS.
+- Formal local security audit: **PASS_LOCAL**; evidence `D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-FinalSecurityAudit-20261230_051411\Summary.txt`.
+- Untracked development signing PFX was relocated outside the repository to `C:\Users\iddj2\AppData\Local\ExpertExport\Signing\ExpertExport-Signing.pfx`; source absent; hash unchanged; ACL restricted to user and SYSTEM.
+- Original rotated ZIP remains **MISSING** and was not recreated. The rebuilt ZIP is a new artifact and is not represented as the original.
+- Production signing remains **PENDING**: EXE and MSI are `NotSigned`. A read-only signing preflight is ready; the development PFX must not be used for production.
+- Remaining open gates: `ORIGINAL_ROTATED_ZIP`, `PRODUCTION_SIGNING`, `VIRUSTOTAL`, `SMARTSCREEN`, `LEGAL_MARKETPLACE`, `OLD_KEY_REVOCATION`, `TAG_V0816_LOCAL`, `RELEASE_APPROVAL`.
+- `RELEASE_READINESS=BLOCKED_OPEN_GATES`; `RELEASE_STATE=NOT_PUBLISHED`. No push, force-push, tag, release, production deploy or network-delivery change has been performed.
+- Next: run the production signing preflight, then continue with external signing, reputation, legal and release approval gates.
 ======================================================================
-CURRENT UPDATE 2026-12-29T06:53:26Z
+CURRENT UPDATE 2026-12-30T04:14:11Z
+======================================================================
+
+- Final rebuilt release artifacts verified: ZIP SHA256 A2F6B5EECE123F5CFE8FF75C47CD2F0AA50CB81D0CCFBB492607C3F087F569F4; EXE SHA256 749D3CA39F7DAFF85833D6A897B5ED408B57A2529190C55737FB0314873AD2CF; MSI SHA256 CC5CA105702513303F81D43B0C2A60C0C404D110C56512B07458C5DDD702C515; SBOM SHA256 CF7714D75018705539FA70E7C2244EA34F52EFE8C70FA4ADF23301830F11E56F.
+- Inventor 2027 full export runtime PASS for DXF, STEP and PDF. EXE and MSI upgrade lifecycles 0.8.15 -> 0.8.16 PASS.
+- AnonymousUsageStats runtime/privacy PASS as a separate R8 gate; network delivery remains disabled.
+- Vault gate WAIVED_BY_USER_NOT_AVAILABLE; accepted evidence gap, not runtime PASS.
+- Formal local security audit PASS_LOCAL; final rebuilt artifacts and source secret scans PASS.
+- Untracked development signing PFX relocated outside the repository; source absent; hash unchanged; ACL restricted to user and SYSTEM.
+- Original rotated ZIP remains MISSING and was not recreated. Production signing, VirusTotal, SmartScreen, legal/Marketplace, old-key revocation, local v0.8.16 tag and final release approval remain open.
+- RELEASE_READINESS=BLOCKED_OPEN_GATES; OPEN_GATE_COUNT=8; RELEASE_STATE=NOT_PUBLISHED. No push, tag, release, production deploy or network-delivery change performed.
+
+======================================================================
+CURRENT UPDATE 2026-12-29T21:49:41Z - SUPERSEDED
+======================================================================
+
+- Current main worktree is HEAD f63d9c990d0ccf47ff2a50d3f25b8c34499985f8 on branch main; DIRTY_TOTAL=20; source worktree preserved.
+- Sanitized release branch security/remove-tracked-private-key-20261229 is at cc7c7ed05ed81ec6e11074788022abab4ca88e9e; local rewritten v0.9.0 tag is at 7c264b2d164d045fa3325c3a1c3948d4adc1d3a3; sanitized blob/path leak counts are 0.
+- Issuer key rotation and local licence reissue are PASS. Active issuer key is ISSUER-KEY-20261229-02; new public key SHA256 C46CF2D3678A56D31900EE0E2DC3116BF01051B7137EEE4F353C050E4E3ED8D9; reissued licence SHA256 7CCFC3C20018C6A4F4E734A0BCEB99178D3BCE4CB207B61FAA00D3B7A2440B5C.
+- The new private key is outside the repository in user-local ACL-restricted storage. The previous backup bundle was intentionally deleted by the user; no backup PASS is claimed.
+- Original main history still contains the exposed key; no push or force-push has been performed.
+- Rotated Inventor 2027 runtime is PASS at D:\www\ExpertExport-RotatedBranchBuildAndRuntimeValidation-20261229_223013; production plugin unchanged; rotated plugin leftovers 0.
+- Rotated release ZIP is PASS at D:\www\ExpertExport-ReleaseArtifactRebuild-20261229_224941\ExpertExport-Release-0.8.16-rotated.zip; SHA256 A64B5E86D133557C86EA3FFD85ACAA3092621535B502578D4F6F07B35B9B837F; 19,778,531 bytes; 57 files; secret entries 0.
+- Previous release ZIP SHA256 4AC7518A912E8DB4BB87C7E6CC2FC9397B80C5851A62ABC9F6E3D0D53CCB6862 is stale/pre-rotation. Release-build old-licence rejection, new-licence acceptance and key-rotation validation are PASS; publish warnings 0.
+- Inventor 2022-2026 is WAIVED_BY_USER_NOT_AVAILABLE, not PASS. Vault is NOT_RUN_NOT_INSTALLED and its gate awaits user decision.
+- Installer build is NOT_RUN; SBOM regeneration is PENDING; old-key revocation is PENDING_NEW_BUILD_DISTRIBUTION.
+- AnonymousUsageStats remains isolated with runtime window FAIL_RUNTIME_WINDOW_NOT_OPENED_AFTER_RUN, Privacy UI/counter runtime validation NOT_RUN and network delivery disabled.
+- RELEASE_READINESS=BLOCKED_OPEN_GATES. No push, force-push, published tag/release change, production deploy or network-delivery change was performed.
+
+======================================================================
+CURRENT UPDATE 2026-12-29T15:13:49Z - SUPERSEDED
+======================================================================
+
+- Baseline source truth remains HEAD 162135791ea6ce0676ec62bbf26dd3729ed6b174 on branch fix/sbom-raw-nupkg-hash-20261228_231125; main worktree remains DIRTY with 41 files and is preserved.
+- Existing v0.8.16 tag remains at c2f88be94f74e29e0c799701d3cc2c9d86f30a80; current source is not published. Published release remains v0.8.15 GitHub prerelease.
+- R8 baseline Inventor 2027 runtime is PASS at 2026-12-29T14:04:30Z: ZeroDoc Quick Settings, folder-only Quick Export, unchanged-document Quick Export, WPF theme/WCAG AA and zero MessageBox checks passed. Evidence: ExpertExport-R8-Runtime-Validation-20261229.md.
+- R8 runtime settings were restored; the main repository and production deployment remained unchanged.
+- The separate AnonymousUsageStats layer was added only in isolated recovery/runtime worktrees. It is independent from TelemetryService and AI consent, defaults ON for local aggregate counters, and implements Privacy UI toggle/summary/copy/clear.
+- AnonymousUsageStats payload is limited to coarse versions and allowlisted counters. Identifiers, per-event timestamps, IP addresses, paths, documents, projects, free-form values, exceptions/stack traces, workflow sequences and AI training data are forbidden.
+- AnonymousUsageStats build/test PASS on recovery and runtime copies; BUILD_EXIT=0; UI total=203 per target. Runtime assembly isolation PASS; SIDE_BY_SIDE_SAFE=PASS; production plugin not loaded.
+- AnonymousUsageStats runtime window validation is FAIL_RUNTIME_WINDOW_NOT_OPENED_AFTER_RUN. The Run control is found and invoked, but the main window does not open.
+- Focused source inspection confirmed a duplicate AnonymousUsageStats initialization block in MainViewModel. Corrective patch and V7 master patch are prepared but not run; causality for the window failure is not proven.
+- Diagnostic logging was enabled with a settings backup. The corrected read-only startup-log inspection is still required to expose the swallowed ShowMainWindow exception.
+- Privacy UI, local counter, Clear, Off and re-enable runtime validation remain NOT_RUN.
+- Network delivery remains DISABLED_UNTIL_APPROVED_HTTPS_ENDPOINT. Legal/Autodesk review, approved receiver/retention and no-IP/no-fingerprint server evidence remain OPEN.
+- Open release gates remain: AnonymousUsageStats runtime/privacy validation, installer build, security audit, SecretsScan, SBOM/hash evidence, formal SEC-01-SEC-03 closure, Vault runtime, VirusTotal, SmartScreen, legal and Marketplace approval.
+- No commit, push, tag, release, installer, AppBundle, signing, private-key export or Marketplace action was performed.
+
+======================================================================
+CURRENT UPDATE 2026-12-29T06:53:26Z - SUPERSEDED
 ======================================================================
 
 - Baseline source truth remains HEAD 162135791ea6ce0676ec62bbf26dd3729ed6b174 on branch fix/sbom-raw-nupkg-hash-20261228_231125; main worktree remains DIRTY with 41 files and is preserved.
@@ -143,13 +317,15 @@ CURRENT UPDATE 2026-12-29T06:53:26Z
 REVIZIJE
 ======================================================================
 
+- 2.02 | 2026-12-29T21:49:41Z: Recorded issuer-key rotation, local licence reissue, sanitized branch/tag evidence, rotated Inventor 2027 runtime PASS and rotated release ZIP rebuild PASS. Installer/SBOM remain pending; Vault decision, old-key revocation and explicit release authorization remain open. v2.01 retained as historical snapshot.
+- 2.01 | 2026-12-29T15:13:49Z: Recorded R8 baseline Inventor 2027 runtime PASS and the separate AnonymousUsageStats development layer. AnonymousUsageStats build/test and runtime isolation PASS; runtime window FAIL_RUNTIME_WINDOW_NOT_OPENED_AFTER_RUN; duplicate init confirmed; corrective patch prepared not run; Privacy UI/counter runtime validation NOT_RUN; network delivery disabled pending legal/Autodesk/receiver gates. v2.00 retained as historical snapshot.
 - 2.00 | 2026-12-29T06:53:26Z: Added R7/R8 UI truth, Quick Export ZeroDoc, separate Quick Settings, Auto Collect always-on, WCAG AA and zero-MessageBox evidence, R8 deploy and delivery verification. R8 Inventor visual/runtime remains PENDING_NOT_RUN. v1.99 retained as historical snapshot.
 - 1.99 | 2026-12-28T23:33:51Z: Historical snapshot retained below.
 
 ======================================================================
 HISTORICAL SNAPSHOT v1.99 BEGINS
 ======================================================================
-The content below is preserved from the attached v1.99 file. Statements about older UI worktrees, prepared-not-applied patches, test counts, pending actions and release states are historical and are superseded by the v2.00 current-truth section above.
+The content below is preserved from the attached v1.99 file. Statements about older UI worktrees, prepared-not-applied patches, test counts, pending actions and release states are historical and are superseded by the v2.02 current-truth section above.
 ======================================================================
 
 ======================================================================
@@ -604,7 +780,7 @@ BUNDLE_BYTES: 18023020
 BUNDLE_SHA256: 6AC40C964D6A4A4C2DE9DDB055BACC008BCAF8861B0C248B413FEA32DA2AF3FD
 BUNDLE_MAINADDIN_SHA256: 3614045056FF596118ECA43B7325B0DF71ABB9FE786FF45CFC6AC000FCCB13D1
 INVENTOR_2027_BUNDLE_RUNTIME: HISTORICAL_PASS
-BUNDLE_RUNTIME_EVIDENCE: D:\www\---\ExpertExport-BundleRuntime-20261228_174904\Runtime.log
+BUNDLE_RUNTIME_EVIDENCE: D:\www\ExpertExport-BundleRuntime-20261228_174904\Runtime.log
 OUTER_SUBMISSION_ZIP: HISTORICAL_PASS
 OUTER_PATH: D:\www\ExpertExport-SubmissionBundle-v0.8.16-20261228_175839.zip
 OUTER_ENTRIES: 12
@@ -797,7 +973,7 @@ BUNDLE_SHA256: 6AC40C964D6A4A4C2DE9DDB055BACC008BCAF8861B0C248B413FEA32DA2AF3FD
 BUNDLE_MAINADDIN_SHA256: 3614045056FF596118ECA43B7325B0DF71ABB9FE786FF45CFC6AC000FCCB13D1
 
 INVENTOR_2027_BUNDLE_RUNTIME: PASS
-RUNTIME_EVIDENCE: D:\www\---\ExpertExport-BundleRuntime-20261228_174904\Runtime.log
+RUNTIME_EVIDENCE: D:\www\ExpertExport-BundleRuntime-20261228_174904\Runtime.log
 ADDIN_LOADED: PASS
 EDITION_FREE: PASS
 PROJECT_SCOPE_SELECT: PASS
@@ -969,12 +1145,12 @@ BUNDLE: D:\www\ExpertExport-0.8.16-Inventor2027.bundle.zip
 BUNDLE_SHA256: 6AC40C964D6A4A4C2DE9DDB055BACC008BCAF8861B0C248B413FEA32DA2AF3FD
 OUTER_SUBMISSION: D:\www\ExpertExport-SubmissionBundle-v0.8.16-20261228_175839.zip
 OUTER_SHA256: 9DEEC74A54B48C34CBE7D2EBD998EF3DBF9DEBD969C1FE31D28D8C14D82AD2DC
-RUNTIME_LOG: D:\www\---\ExpertExport-BundleRuntime-20261228_174904\Runtime.log
+RUNTIME_LOG: D:\www\ExpertExport-BundleRuntime-20261228_174904\Runtime.log
 PHASE6_EVIDENCE: D:\www\ExpertExport-Phase6-Source-20261228-181535-284
 BINARY_SCAN_EVIDENCE: D:\www\ExpertExport-BundleBinaryScan-20261228_181928
 SEC13_ORIGINAL_BEFORE_BACKUP: PASS | artifacts=D:\www\ExpertExport-SEC13BackupAudit-20261228_195800; files=3; Acl-Before.json+sddl confirmed
-SEC13_EVIDENCE: D:\www\---\ExpertExport-SEC13Custody-20261228_162418
-SUBMISSION_DOCS: D:\www\---\ExpertExport-Submission-v0.8.16-20261228_172555
+SEC13_EVIDENCE: D:\www\ExpertExport-SEC13Custody-20261228_162418
+SUBMISSION_DOCS: D:\www\ExpertExport-Submission-v0.8.16-20261228_172555
 FINAL_REVIEW_V2: D:\www\ExpertExport-Final-Publisher-Legal-Media-Review-v0.8.16-v2.md
 FINAL_REVIEW_SUMMARY_V2: D:\www\ExpertExport-Final-Review-Summary-v0.8.16-v2.txt
 MARKETPLACE_STAGE: D:\projects\Autodesk\Add-in\ExpertExport\.local-evidence\Marketplace-Stage-20261228_182228
@@ -1160,8 +1336,8 @@ AUDIT_REQUIRED_V1: PASS | Engine 957/957; UI 173/173; 0 failed; 0 skipped | D:\w
 AUDIT_FULL_TESTS: PASS | Engine 989/989; UI 183 passed, 7 expected runtime skips
 AUDIT_STATIC_GATES: PASS | static, licensing, security i format
 AUDIT_DOCS_VERIFIER: PASS | finalni 10-dokument verifier; documented ancestor HEAD inference; BOM i mojibake cleanup; char-code markeri; pre-commit i post-commit prolaz
-AUDIT_RUNTIME: PASS | Inventor 2027 CLI Phase 2 za source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; runtime nije ponovo pokretan na docs-only commitovima 6ae9fe7ab3600ebd46db8f2d7d9da3c8d022a3bd i 53eaa8ed9dd588d7cc535f1ff162fae9d18fd63f | D:\www\---\ExpertExport-CLIPhase2-df80fd5-20261227-230502
-AUDIT_CLI_PHASE2_RUNTIME: PASS | Inventor 2027; source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; /?, single-file DXF, recursive mixed-folder STEP, --queue-directory, 3/3 jobs Succeeded, 1 DXF + 2 STEP outputs, Inventor responsive, rollback PASS | D:\www\---\ExpertExport-CLIPhase2-df80fd5-20261227-230502
+AUDIT_RUNTIME: PASS | Inventor 2027 CLI Phase 2 za source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; runtime nije ponovo pokretan na docs-only commitovima 6ae9fe7ab3600ebd46db8f2d7d9da3c8d022a3bd i 53eaa8ed9dd588d7cc535f1ff162fae9d18fd63f | D:\www\ExpertExport-CLIPhase2-df80fd5-20261227-230502
+AUDIT_CLI_PHASE2_RUNTIME: PASS | Inventor 2027; source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; /?, single-file DXF, recursive mixed-folder STEP, --queue-directory, 3/3 jobs Succeeded, 1 DXF + 2 STEP outputs, Inventor responsive, rollback PASS | D:\www\ExpertExport-CLIPhase2-df80fd5-20261227-230502
 AUDIT_CLI_PHASE2_MAINADDIN_SHA256: 351C0D931C83FE02C00A90573AC61AB3B950D4B3CB420D8FFC87E5B749A50A22
 AUDIT_CLI_PHASE2_CLI_SHA256: D6A049F34C30A0FBCB88A765304DE31B78A88C98B34EEDBCA41B987C5F525919
 INVENTOR_MATRIX_PREFLIGHT: PASS | Windows 11 Home x64 je primarni OS; Inventor Professional 2027 je primarni target; Inventor 2022+ je podržani target range; runtime se dokazuje odvojeno po verziji; Windows 10 je OUT OF TARGET; Vault Client Basic je supported detection target; git DIRTY
@@ -1190,13 +1366,13 @@ UNSIGNED_RELEASE_BUILD_V3: FAILED AT EXE BUILD | evidence D:\www\ExpertExport-Un
 INSTALLER_PAYLOAD_DIAG: CONFIRMED | canonical scripts found: scripts/build/publish.ps1, scripts/build/build_all.ps1, scripts/installer/ci_package_release.ps1; artifacts missing in detached worktree
 PAYLOAD_SCRIPTS_DIAG: CONFIRMED | canonical scripts/build/publish.ps1 restores/cleans/publishes net48, net8.0-windows, net10.0-windows and Automation CLI; installer README confirms publish must run before installer build
 UNSIGNED_RELEASE_BUILD_V4: FAILED IN HARNESS VERIFICATION | evidence D:\www\ExpertExport-UnsignedReleaseV4-20261227_225143; payload publish PASS; SQLite provider copy, manifest copy and CLI native copy PASS; harness stopped because it required non-canonical SQLitePCLRaw.provider.e_sqlite3.dll in net48 add-in payload; no installer build started
-UNSIGNED_RELEASE_BUILD_V5: PASS | evidence D:\www\---\ExpertExport-UnsignedReleaseV5-20261227_225410; source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; payload publish and verification PASS; MainAddIn product version 0.8.16+df80fd587c0cc18191d2f5113f4d668ec411d9cb; EXE/MSI built with -Unsigned; both signatures NotSigned; SHA256 manifest and UNSIGNED-NOTICE.txt PASS; main worktree CLEAN; no commit/push/tag/release
+UNSIGNED_RELEASE_BUILD_V5: PASS | evidence D:\www\ExpertExport-UnsignedReleaseV5-20261227_225410; source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; payload publish and verification PASS; MainAddIn product version 0.8.16+df80fd587c0cc18191d2f5113f4d668ec411d9cb; EXE/MSI built with -Unsigned; both signatures NotSigned; SHA256 manifest and UNSIGNED-NOTICE.txt PASS; main worktree CLEAN; no commit/push/tag/release
 UNSIGNED_RELEASE_ARTIFACTS: EXE ExpertExport-Setup-0.8.16.exe | 25,098,699 bytes | SHA256 4F355845A9A02B3C0D800E56CA5B06873EE7FF1C25314E9F6B57A90EFAB4167A; MSI ExpertExport-Setup-0.8.16.msi | 20,706,619 bytes | SHA256 9D11B63D23FD995776374D1D190AAF88544F994C8AF19CCB631691811CB21A65
 UNSIGNED_PAYLOAD_HASHES: MainAddIn 8F0B58AA975401CDEBEF4D6B916F1C9A43B9B72CCCB4E39CD32B1CEDE055BC3A; Automation CLI 532909237EED94BB3A9D8BC044FA16E0A8B48B862B9F01E02D3212A449B3DFBF
 INSTALLER_LIFECYCLE_DIAG: CONFIRMED | Inno smoke test uses random AppId + /EXPERTEXPORTTESTMODE + custom install root, but builds its own dev-signed installer; MSI lifecycle requires build_msi.ps1 -TestMode metadata
 MSI_LIFECYCLE_DIAG: CONFIRMED | test mode uses isolated %ProgramData%\ExpertExport-MsiTest-<id> root, Software\ExpertExport\MSI-Test\<id> registry key and random UpgradeCode; lifecycle requires elevated Administrator; original test asserts dev certificate and must be adapted for NotSigned
-UNSIGNED_INSTALLER_LIFECYCLE: PASS | evidence D:\www\---\ExpertExport-UnsignedInstallerLifecycle-20261227-230040; unsigned Inno smoke PASS; unsigned MSI test build PASS; MSI test SHA256 797CE41DAB553CD5756A6E4385C2289A61E0DAC3EDA6FACCFDB2A19DFA198196; unsigned MSI lifecycle PASS; main worktree CLEAN before/after
-RUNTIME_DF80FD5: PASS | evidence D:\www\---\ExpertExport-CLIPhase2-df80fd5-20261227-230502; strict Release build 0 warnings/0 errors; MainAddIn product version 0.8.16+df80fd587c0cc18191d2f5113f4d668ec411d9cb; Inventor 2027 add-in activated; CLI help, single-file DXF, recursive mixed-folder STEP and custom queue PASS; rollback and final clean worktree PASS
+UNSIGNED_INSTALLER_LIFECYCLE: PASS | evidence D:\www\ExpertExport-UnsignedInstallerLifecycle-20261227-230040; unsigned Inno smoke PASS; unsigned MSI test build PASS; MSI test SHA256 797CE41DAB553CD5756A6E4385C2289A61E0DAC3EDA6FACCFDB2A19DFA198196; unsigned MSI lifecycle PASS; main worktree CLEAN before/after
+RUNTIME_DF80FD5: PASS | evidence D:\www\ExpertExport-CLIPhase2-df80fd5-20261227-230502; strict Release build 0 warnings/0 errors; MainAddIn product version 0.8.16+df80fd587c0cc18191d2f5113f4d668ec411d9cb; Inventor 2027 add-in activated; CLI help, single-file DXF, recursive mixed-folder STEP and custom queue PASS; rollback and final clean worktree PASS
 RUNTIME_DF80FD5_HASHES: MainAddIn 351C0D931C83FE02C00A90573AC61AB3B950D4B3CB420D8FFC87E5B749A50A22; Automation CLI D6A049F34C30A0FBCB88A765304DE31B78A88C98B34EEDBCA41B987C5F525919
 RELEASE_EVIDENCE_AUDIT: PASS | EXE/MSI manifest hashes match and both signatures are NotSigned; UNSIGNED-NOTICE.txt updated with unsigned/SmartScreen/SHA-256 warning; release notes now use UNSIGNED_PUBLIC; legal/Marketplace findings recorded
 LEKCIJE_SOURCE: /workspace/downloads/Lekcije-20261228-Updated-v1.92.txt | SHA256 15C20E764FD160389F15B69865B9346584BDECC5728A368018207CD3677A4F82 | 272 lekcije i 49 critical provera; current v1.92 scope/security addendum; SEC-01–SEC-03 remediated verified
@@ -1234,7 +1410,7 @@ CURRENT_DOCS_DIAG: PASS_ON_CLEAN_HEAD | clean HEAD f4048b7 documentation verifie
 LOCAL_COMMITS_20261228: 8b71f9fcdba0e3b6fa6ccda6f11d68e990b13d59; 28c1cc379e85341818a75eb4ccc934cb9f5e1f81; 2f445ddfa7a48786de8b2a7bd16da891cf28d40c; a74c57602a095083e9cae79197653836f2cb4efa; bbfb587c024c621d46c0b21317725c9bb9064c53; 7eb72bd658d148d25e468f18b867e5782a9821c6; f4048b7904987ba1734e37306c00b859f3828590
 HISTORICAL_MARKETPLACE_UNSIGNED_ACCEPTANCE: historical v0.6.0 audit records APS Support request 36147 unsigned acceptance PASS; this is historical and not current Marketplace approval
 DOCS_SYNC_DF80FD5: PASS | 11 files changed; docs/static/licensing/security/strict build/V1/documentation gates PASS; no commit
-UNSIGNED_BUILD_EVIDENCE_CORRECTED: D:\www\---\ExpertExport-UnsignedReleaseV5-20261227_225410
+UNSIGNED_BUILD_EVIDENCE_CORRECTED: D:\www\ExpertExport-UnsignedReleaseV5-20261227_225410
 UNSIGNED_NOTICE: UPDATED | SHA256 73A4FC7D60453299E94ADDA8E06607C365B65EFB7CA23C26C9E1A6788ABC0EEA | contains unsigned + SmartScreen + SHA-256 warning
 V1_EVIDENCE_DF80FD5: D:\www\ExpertExport-V1Acceptance-20261227_232024 | Engine 957/957; UI 173/173; 0 failed; 0 skipped
 ZERO_COST_CHECKLIST: v1.2 | /workspace/downloads/ExpertExport-Zero-Cost-Release-Checklist-v1.2_20261227_222200.md | SHA256 4dc1f7ea64907141cdeef2292cce49276c149bbe591e6f96adc46e9eb28c10a8
@@ -1332,8 +1508,8 @@ PRO_AUTOMATION_ZIP_FIX_PHASE2: PASS | publish all TFM, deploy Inventor 2027, dep
 PRO_AUTOMATION_ZIP_RUNTIME: PASS | Nested/DimpleSimple_Metric.dxf, ZIP entry length 263324, ZIP SHA256 BEAB4142D2502F15C37D5D206C96A5FC8401737608BC283E1F0669B8F7971908, queue persistence after restart PASS | D:\www\ExpertExport-ZipPersistence-Fresh-20261227_162921
 PRO_AUTOMATION_QUEUE_PAUSE_RUNTIME: PASS | job stayed Pending 8.4 s while paused, then Succeeded after resume | D:\www\ExpertExport-QueuePause-20261227_164516
 PRO_AUTOMATION_CLI_CONTRACT_PHASE1: PASS | follow-up applied, build 0 warnings/0 errors, CLI contract 20/20, Engine 989/989, UI 182 passed + 7 expected skips | D:\www\ExpertExport-CliContract-Phase1-Resume-20261227_165031
-PRO_AUTOMATION_CLI_RUNTIME: PASS | Inventor 2027; source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; /?, single-file DXF, recursive mixed-folder STEP and --queue-directory verified; 3/3 jobs Succeeded; 1 DXF + 2 STEP outputs; rollback PASS | D:\www\---\ExpertExport-CLIPhase2-df80fd5-20261227-230502
-PRO_AUTOMATION_CLI_RUNTIME_EVIDENCE: D:\www\---\ExpertExport-CLIPhase2-df80fd5-20261227-230502
+PRO_AUTOMATION_CLI_RUNTIME: PASS | Inventor 2027; source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; /?, single-file DXF, recursive mixed-folder STEP and --queue-directory verified; 3/3 jobs Succeeded; 1 DXF + 2 STEP outputs; rollback PASS | D:\www\ExpertExport-CLIPhase2-df80fd5-20261227-230502
+PRO_AUTOMATION_CLI_RUNTIME_EVIDENCE: D:\www\ExpertExport-CLIPhase2-df80fd5-20261227-230502
 PRO_AUTOMATION_CLI_RUNTIME_MAINADDIN_SHA256: 351C0D931C83FE02C00A90573AC61AB3B950D4B3CB420D8FFC87E5B749A50A22
 PRO_AUTOMATION_CLI_RUNTIME_CLI_SHA256: D6A049F34C30A0FBCB88A765304DE31B78A88C98B34EEDBCA41B987C5F525919
 PRO_AUTOMATION_CLI_RUNTIME_OUTPUTS: 1 DXF + 2 STEP
@@ -1352,7 +1528,7 @@ IMPLEMENTATION_STATUS: HANDOVER V5 PASS; CURRENT DOC ARTIFACTS UPDATED; R0 PASS;
 MARKETPLACE_PUBLICATION: NOT PERFORMED
 SCOPE_ALIGNMENT_STATUS: APPLIED_AND_VERIFIED | Option A; local scope alignment commit bbfb587c024c621d46c0b21317725c9bb9064c53; no push/tag/release/deploy/installer/Marketplace publication
 SCOPE_POLICY_FILE: documents/planning/Scope-Policy-20261228.json | APPROVED_SCOPE_DIRECTION; approvedOption=A; proAutomationDisposition=RETAIN_AS_PAID_PREMIUM
-SCOPE_ALIGNMENT_EVIDENCE: D:\www\ExpertExport-ScopeAlignment_20261228_042419_364; backup D:\www\---\ExpertExport-ScopeAlignmentBackup_20261228_042419_171
+SCOPE_ALIGNMENT_EVIDENCE: D:\www\ExpertExport-ScopeAlignment_20261228_042419_364; backup D:\www\ExpertExport-ScopeAlignmentBackup_20261228_042419_171
 SCOPE_ALIGNMENT_VERIFICATION: D:\www\ExpertExport-DirtyVerification_20261228_051001_991 | CLEAN HEAD f4048b7; PASS_WITH_OPEN_GATES; build/tests/V1/Apprentice/docs PASS; release consistency scope checks i asset hashes PASS; samo stvarni release gateovi ostaju OPEN
 RELEASE_CONSISTENCY: FAIL_OPEN_GATES | verifier je usklađen sa Option A; v0.8.16 release URL i sva tri asset hash-a su dokumentovani; Windows 10 OUT_OF_TARGET, Apprentice disabled boundary i Vault detection boundary PASS; OPEN: production signing, security audit, Inventor 2022-2026 runtime
 TELEMETRY_POLICY: BASIC_ANONYMOUS_ALLOWLIST_ONLY_AFTER_LEGAL_APPROVAL; ADVANCED_EXPLICIT_OPT_IN; NETWORK_DELIVERY=DISABLED
@@ -1361,7 +1537,7 @@ INVENTOR_SUPPORT_POLICY: Inventor Professional 2027 primary; Inventor 2022+ supp
 WINDOWS_SUPPORT_POLICY: Windows 11 Home x64 primary; Windows 10 OUT_OF_TARGET
 SCOPE_ALIGNMENT_COMMIT: bbfb587c024c621d46c0b21317725c9bb9064c53 | local scope alignment commit; SEC-01–SEC-03 remediation commit NONE
 
-UNSIGNED_REBUILD_20261228: PASS | source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; strict Release, required/full tests, publish, EXE/MSI, installer lifecycle i Inventor 2027 runtime PASS | D:\www\---\ExpertExport-UnsignedRebuild-20261228_002712
+UNSIGNED_REBUILD_20261228: PASS | source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; strict Release, required/full tests, publish, EXE/MSI, installer lifecycle i Inventor 2027 runtime PASS | D:\www\ExpertExport-UnsignedRebuild-20261228_002712
 UNSIGNED_REBUILD_EXE: 25,112,352 bytes | SHA256 C8D170EE20AE442F3ED62B7BC7DF6883F4329CBBD5B16CB89EE8758C67D386BF | NotSigned
 UNSIGNED_REBUILD_MSI: 20,707,089 bytes | SHA256 849BDAE988B5514FF3CB504C7F843D571D2580CBCDFEFA49FD24F0568787107D | NotSigned
 GRID_AUTO_SIZE: PASS | CandidateGrid i QueueGrid uvek auto-size redovi/kolone; ručni resize isključen; targeted UI 8/8; full UI 185 passed, 7 expected skips, 0 C# warnings
@@ -1425,7 +1601,7 @@ REVIZIJE
 - 1.87 | 2026-12-27T23:53:01Z: Pripremljen je read-only release gate review za VirusTotal, signing, legal i Marketplace readiness. Review: ExpertExport-Release-Gate-Review-v0.8.16-20261227_235240.md, SHA256 55d8e313bc951dd4fa660264384d88ef0a21c4ad3f4cb01c07bf2295ce2b6ac6. Pripremljen je Windows VirusTotal evidence runner: ExpertExport-VirusTotal-Evidence-20261227_235240.ps1, SHA256 e15c505034b28624bbb79c7f4e03366ac976f25f56c3d8fb8b58d477093436fd; PowerShell parse PASS, Linux failure-path PASS, Windows success-path NOT RUN. Runner ne upload-uje bez -Submit -IUnderstandUploadIsExternal. Nema upload-a, commita, push/tag/release ili Marketplace objave. Release readiness ostaje FAIL.
 - 1.86 | 2026-12-27T23:11:50Z: Master je usklađen sa dva odobrena lokalna docs/verifier commita. Prvi commit 6ae9fe7ab3600ebd46db8f2d7d9da3c8d022a3bd je sinhronizovao 12 fajlova (508 insertions/267 deletions). Drugi commit 53eaa8ed9dd588d7cc535f1ff162fae9d18fd63f je uspostavio clean committed stanje i verifier inference za dokumentovani ancestor HEAD na 11 fajlova (126 insertions/115 deletions). Worktree je CLEAN, DIRTY_FILES=0, DOCS_SYNC=COMMITTED, documentation verifier je PASS pre i posle poslednjeg commita. Runtime/build truth ostaje na df80fd5. Nema push/tag/release/installer/Marketplace objave.
 - 1.85 | 2026-12-27T22:41:46Z: Master je usklađen sa najnovijim dokumentacijskim artefaktima. Ažurirani su Lekcije.txt na 272 lekcije i 42 critical provere, Add-Ins.txt na v3.6, Expert Export.txt, ExpertExport-Status.txt i handover prompt v2. Ispravljene su current evidence putanje sa ---, WORKTREE=DIRTY/11, DOCS_SYNC=PENDING_COMMIT i sledeći korak. V5 handover ostaje PASS/EVIDENCE_COMPLETE=True. Nema commita, push/tag/release ili objave.
-- 1.84 | 2026-12-27T22:32:51Z: Handover ZIP V5 je POTPUNO PASS. Kreiran je D:\www\ExpertExport-Handover-20261227_233222.zip, 8602676 bytes, 1028 fajlova, git bundle 5840120 bytes. Pronađena su sva 4 evidence root-a, uključujući lifecycle i CLI Phase 2 pod D:\www\---, evidence 55 fajlova, EVIDENCE_COMPLETE=True. Clipboard readback PASS. Nema commita, push/tag/release ili objave.
+- 1.84 | 2026-12-27T22:32:51Z: Handover ZIP V5 je POTPUNO PASS. Kreiran je D:\www\ExpertExport-Handover-20261227_233222.zip, 8602676 bytes, 1028 fajlova, git bundle 5840120 bytes. Pronađena su sva 4 evidence root-a, uključujući lifecycle i CLI Phase 2 pod D:\www, evidence 55 fajlova, EVIDENCE_COMPLETE=True. Clipboard readback PASS. Nema commita, push/tag/release ili objave.
 - 1.83 | 2026-12-27T22:32:09Z: Handover ZIP V4 je PASS sa evidence warnings. Kreiran je D:\www\ExpertExport-Handover-20261227_233110.zip, 9331517 bytes, 1425 fajlova, git bundle 5839053 bytes, evidence 454 fajlova. Lifecycle i CLI Phase 2 evidence direktorijumi nisu nađeni. Pripremljen je V5 /workspace/downloads/ExpertExport-Handover-CreateV5_20261227_233200.ps1 (SHA256 8fbbebfc0df3338d43ef030d3a6afaa7c19012a581ec5a20bcc7d8f83e1cb849; parse PASS): discovery evidence direktorijuma, bez dupliranog worktree source, EVIDENCE-INDEX.md i EVIDENCE_COMPLETE izveštaj. V5 još nije pokrenut.
 - 1.82 | 2026-12-27T22:30:53Z: Korisnik je pitao da li je 1.84 MB handover ZIP dovoljan za 100% samostalan nastavak. Zaključak: V3 je validan source snapshot, ali nije potpuno samostalan. Pripremljen je V4 /workspace/downloads/ExpertExport-Handover-CreateV4_20261227_233000.ps1 (SHA256 cbe17524055e16082b50202aad8b2fed11a28b118521f2b09a02b0d74b2214e4; parse PASS): puni git bundle uz secret scan, kurirani build/lifecycle/runtime/V1 evidence, continuation scripts iz D:\www, HANDOVER-PROMPT.md, ENVIRONMENT.md, DEPENDENCIES.md i RESTORE-AND-VERIFY.md. V4 još nije pokrenut.
 - 1.81 | 2026-12-27T22:28:42Z: Handover ZIP V3 je POTPUNO PASS. Kreiran je D:\www\ExpertExport-Handover-20261227_232833.zip, 1837187 bytes, 960 fajlova. Source copy, git metadata, handover dokumenti, external references, security scan, manifest i ZIP verifikacija su PASS. Obrisan je jedan stari handover ZIP. Clipboard readback PASS. Upozorenja su samo redakcije identifikatora/osetljivih literala. Nema commita, push/tag/release ili objave.
@@ -1434,7 +1610,7 @@ REVIZIJE
 - 1.78 | 2026-12-27T22:25:43Z: Pripremljen je handover ZIP generator /workspace/downloads/ExpertExport-Handover-Create_20261227_222400.ps1 (SHA256 d2aa6e91b71d96662e9f53d126643629ed4b471541c9954b36e42919fea40cf8; PowerShell parse PASS). Uključuje source bez forbidden artefacts, git metadata, current docs/scripts, tri handover dokumenta, MANIFEST.json, security scan i clipboard report. Stari handover ZIP-ovi se brišu tek nakon verifikacije novog. Skripta još nije pokrenuta. Nema commita, push/tag/release ili objave.
 - 1.77 | 2026-12-27T22:23:07Z: Read-only diff review je prikazao 11 izmenjenih fajlova (280 insertions/158 deletions) i git diff --check=PASS, ali je pao na nedostajućem UNSIGNED_PUBLIC markeru u CURRENT.md. Review je otkrio i stvarne netačnosti: stari V5 path bez ---, stari V1 evidence path, Current HEAD još na tagu i zastarelo manifest ime SHA256SUMS.txt. Pripremljena je kontrolisana korekcija /workspace/downloads/ExpertExport_DocsSyncCorrection_20261227_222400.ps1 (SHA256 a27f9bd0adcc87baba0b951118210df6972137bf77b9e46073d27513f14b91a2; parse PASS). Nema commita, push/tag/release ili objave.
 - 1.76 | 2026-12-27T22:22:14Z: Master current-status cleanup: uklonjene su zastarele v1.1/failure status linije nakon POTPUNOG docs sync PASS; najnoviji checklist v1.2, compliance v2, ispravljeni evidence path i notice hash ostaju current. Nema novih izmena u repo-u, commita, push/tag/release ili objave.
-- 1.75 | 2026-12-27T22:21:59Z: Docs sync V3 je POTPUNO PASS. Pronađen je tačan evidence direktorijum D:\www\---\ExpertExport-UnsignedReleaseV5-20261227_225410; EXE/MSI hashovi se poklapaju. UNSIGNED-NOTICE.txt je ažuriran (SHA256 73A4FC7D60453299E94ADDA8E06607C365B65EFB7CA23C26C9E1A6788ABC0EEA) i sadrži unsigned, SmartScreen i SHA-256 upozorenje. Izmenjeno je 11 fajlova; static/licensing/security/strict build/V1/documentation verifier su PASS. V1 evidence D:\www\ExpertExport-V1Acceptance-20261227_232024: Engine 957/957, UI 173/173, 0 failed/skipped. Nema commita. Kreirani su zero-cost checklist v1.2 (SHA256 4dc1f7ea64907141cdeef2292cce49276c149bbe591e6f96adc46e9eb28c10a8) i critical compliance v2 (SHA256 ecfb58667192feb8d556cea0250ccc36bc53fbc17ad0a1111b1e30a6ad2ac999). Pripremljen je read-only diff review skript (SHA256 26b046680d3772591085612f22af66acd3ffef7d19cdbab6652fd04ef30c82d4; parse PASS). Push/tag/release i Marketplace objava su NONE.
+- 1.75 | 2026-12-27T22:21:59Z: Docs sync V3 je POTPUNO PASS. Pronađen je tačan evidence direktorijum D:\www\ExpertExport-UnsignedReleaseV5-20261227_225410; EXE/MSI hashovi se poklapaju. UNSIGNED-NOTICE.txt je ažuriran (SHA256 73A4FC7D60453299E94ADDA8E06607C365B65EFB7CA23C26C9E1A6788ABC0EEA) i sadrži unsigned, SmartScreen i SHA-256 upozorenje. Izmenjeno je 11 fajlova; static/licensing/security/strict build/V1/documentation verifier su PASS. V1 evidence D:\www\ExpertExport-V1Acceptance-20261227_232024: Engine 957/957, UI 173/173, 0 failed/skipped. Nema commita. Kreirani su zero-cost checklist v1.2 (SHA256 4dc1f7ea64907141cdeef2292cce49276c149bbe591e6f96adc46e9eb28c10a8) i critical compliance v2 (SHA256 ecfb58667192feb8d556cea0250ccc36bc53fbc17ad0a1111b1e30a6ad2ac999). Pripremljen je read-only diff review skript (SHA256 26b046680d3772591085612f22af66acd3ffef7d19cdbab6652fd04ef30c82d4; parse PASS). Push/tag/release i Marketplace objava su NONE.
 - 1.74 | 2026-12-27T22:19:02Z: Resume V2 je prošao git/allowlist proveru, ali pao jer očekivani V5 evidence direktorijum D:\www\ExpertExport-UnsignedReleaseV5-20261227_225410 ne postoji. Napravljen je samo backup D:\projects\Autodesk\Add-in\ExpertExport\.local-backups\ExpertExport-DocsSyncDF80FD5Resume-20261227_231830; originalni 10-dokument sync je netaknut. Pripremljen je V3 /workspace/downloads/ExpertExport_DocsSyncDF80FD5ResumeV3_20261227_232000.ps1 (SHA256 fbb10cd6332a34fceb85b0ddacd1c440bd87330f15f981e42c174e3213f58071; parse PASS), koji pretrazuje D:\www, pronalazi evidence direktorijum po poznatim EXE/MSI hash-evima i tek onda rekonstruiše notice. Nema commita, push/tag/release ili objave.
 - 1.73 | 2026-12-27T22:18:15Z: Resume V1 je pao pre izmena jer je allowlist koristio /, dok je git status normalizovan na \. Napravljen je samo backup D:\projects\Autodesk\Add-in\ExpertExport\.local-backups\ExpertExport-DocsSyncDF80FD5Resume-20261227_231757; originalni 10-dokument sync je i dalje netaknut. Pripremljen je ExpertExport_DocsSyncDF80FD5ResumeV2_20261227_231900.ps1 (SHA256 1f744d9a0c3b0acac361460c142d85550be49a823fac892b8706796e54b54abf; parse PASS) sa svim allowlist putanjama normalizovanim na \. Nema commita, push/tag/release ili objave.
 - 1.72 | 2026-12-27T22:17:40Z: Prvi docs sync je izmenio 9 current dokumenata i release notes, ali pao na UNSIGNED-NOTICE.txt not found na očekivanoj V5 putanji. Backup je D:\projects\Autodesk\Add-in\ExpertExport\.local-backups\ExpertExport-DocsSyncDF80FD5-20261227_231630; nema commita, push/tag/release ili objave. Pripremljen je resume skript /workspace/downloads/ExpertExport_DocsSyncDF80FD5Resume_20261227_231700.ps1 (SHA256 101aa6b6619cbe31a8f43132449b80adeb360b7f86045216a7b6513af03424d9; parse PASS). On traži notice, a ako ga nema rekonstruiše ga tek nakon provere EXE/MSI/manifest hashova, pa nastavlja verifier i gateove. Postojece izmene se ne brišu.
@@ -1523,9 +1699,9 @@ AKTUELNO STANJE 2026-12-27
 - Full testovi su PASS: Engine 989/989; UI 183 passed, 7 ocekivanih runtime skips.
 - Static, licensing, security i format gateovi su PASS.
 - Documentation verifier je PASS pre i posle poslednjeg commita; verifier sam preuzima dokumentovani ancestor HEAD iz CURRENT.md.
-- Inventor 2027 CLI Phase 2 runtime je PASS za source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; evidence D:\www\---\ExpertExport-CLIPhase2-df80fd5-20261227-230502.
+- Inventor 2027 CLI Phase 2 runtime je PASS za source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; evidence D:\www\ExpertExport-CLIPhase2-df80fd5-20261227-230502.
 - Unsigned release build V5 je PASS; EXE/MSI su NotSigned; SHA256 manifest i UNSUIGNED-NOTICE su verifikovani.
-- Unsigned installer lifecycle je PASS; evidence D:\www\---\ExpertExport-UnsignedInstallerLifecycle-20261227-230040.
+- Unsigned installer lifecycle je PASS; evidence D:\www\ExpertExport-UnsignedInstallerLifecycle-20261227-230040.
 - Production signing readiness je BLOCKED: signtool/SDK i WiX su dostupni, ali nema javno poverljivog production sertifikata; artifacts su NotSigned.
 - Inventor 2022-2026, Windows 10 i Apprentice installed branch su NOT RUN.
 - VirusTotal, SmartScreen, Marketplace approval i legal approval su OPEN.
@@ -1548,7 +1724,7 @@ Audit trenutnog source-a 2026-12-27
 | Post-commit docs sync commit | PASS | 53eaa8ed9dd588d7cc535f1ff162fae9d18fd63f; 11 fajlova; 126 insertions/115 deletions |
 | Post-commit worktree | PASS | CLEAN; 0 dirty fajlova |
 | Inventor 2027 CLI Phase 2 runtime | PASS | source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; /?, single-file DXF, recursive mixed-folder STEP, --queue-directory; 3/3 jobs Succeeded; rollback PASS |
-| Runtime evidence | PASS | D:\www\---\ExpertExport-CLIPhase2-df80fd5-20261227-230502 |
+| Runtime evidence | PASS | D:\www\ExpertExport-CLIPhase2-df80fd5-20261227-230502 |
 | Unsigned release build V5 | PASS | EXE/MSI NotSigned; SHA256 manifest i UNSUIGNED-NOTICE PASS |
 | Unsigned installer lifecycle | PASS | Inno smoke i WiX MSI install/repair/reinstall/uninstall PASS |
 | Production signing readiness | BLOCKED | No public trusted production certificate; artifacts NotSigned |
@@ -1567,11 +1743,11 @@ Pro automation acceptance matrice
 | ZIP relative path + persistence runtime | PASS | D:\www\ExpertExport-ZipPersistence-Fresh-20261227_162921 |
 | Queue pause/resume runtime | PASS | D:\www\ExpertExport-QueuePause-20261227_164516 |
 | CLI contract Phase 1 | PASS | D:\www\ExpertExport-CliContract-Phase1-Resume-20261227_165031 |
-| CLI Phase 2 runtime | PASS | source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; D:\www\---\ExpertExport-CLIPhase2-df80fd5-20261227-230502 |
+| CLI Phase 2 runtime | PASS | source HEAD df80fd587c0cc18191d2f5113f4d668ec411d9cb; D:\www\ExpertExport-CLIPhase2-df80fd5-20261227-230502 |
 | Queue summary refresh while paused | PENDING_REVERIFY | Runtime evidence za trenutni HEAD jos nije rekonsolidovana |
 | v0.8.16 source audit build/test | PASS | Engine 989; UI 183 + 7 skips; required V1 957/173 |
 | Inventor 2027 runtime za df80fd5 | PASS | CLI Phase 2; rollback i clean worktree PASS |
-| Unsigned installer lifecycle | PASS | D:\www\---\ExpertExport-UnsignedInstallerLifecycle-20261227-230040 |
+| Unsigned installer lifecycle | PASS | D:\www\ExpertExport-UnsignedInstallerLifecycle-20261227-230040 |
 
 Azurirani detaljni izveštaj je ExpertExport-ProAutomation-Acceptance-Report-20261227.md, SHA256 B761E1913AD92872EF130A047A067EBE3E4257F0E8EC40281494B135D7C8B7F7.
 

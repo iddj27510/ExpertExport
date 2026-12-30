@@ -18,11 +18,11 @@ Open gates: production signing, VirusTotal, SmartScreen, remote asset re-verific
 
 EXPERT EXPORT - USER GUIDE
 Updated: 2026-12-24
-Current source version: v0.8.15 published prerelease
+Current source version: v0.8.16 main worktree, NOT_PUBLISHED
 Status: IMPLEMENTED; runtime claims remain version-specific
 
 1. PURPOSE
-Expert Export is a local Autodesk Inventor add-in for collecting sheet-metal candidates, exporting DXF, STEP AP214, PDF and STL files, verifying output structure, automating filenames, managing the Pro persistent queue and reporting session results. The v0.8.15 published prerelease is local-first and offline. FREE requires no cloud service, account, activation or licence key. Optional Paid features use a signed, machine-bound licence file without cloud licensing or network activation.
+Expert Export is a local Autodesk Inventor add-in for collecting sheet-metal candidates, exporting DXF, STEP AP214, PDF and STL files, verifying output structure, automating filenames, managing the Pro persistent queue and reporting session results. The current v0.8.16 source is local-first and offline. FREE requires no cloud service, account, activation or licence key. Optional Paid features use a signed, machine-bound licence file without cloud licensing or network activation.
 
 1A. EDITIONS AND LICENSING
 - FREE includes unlimited exports, no time limit, no account and no activation.
@@ -34,7 +34,7 @@ Expert Export is a local Autodesk Inventor add-in for collecting sheet-metal can
 
 2. REQUIREMENTS
 - Use the Expert Export package that matches the installed Inventor year.
-- Inventor 2027 / Windows 11 has recorded v0.8.14 release-line runtime verification; fresh v0.8.15 runtime verification is PENDING.
+- Inventor 2027 / Windows 11 full export runtime PASS for the current 0.8.16 rebuilt artifacts; Inventor 2022-2026 runtime is not verified.
 - Inventor 2022-2026 and Windows 10 are build targets only; runtime support is NOT VERIFIED.
 - Close unsaved work before installation or upgrade.
 
