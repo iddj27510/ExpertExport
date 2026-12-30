@@ -262,7 +262,9 @@ Expert Export uses a permanent FREE edition plus an optional one-time Paid premi
 - Licensing is local and offline. Paid activation uses a signed machine-bound licence file; there is no cloud licensing, account or network activation dependency.
 - Native C#, local-first and offline operation. No mandatory account, activation server, cloud backend, paid SDK or paid API.
 - Release-owner constraint for this track: **PAID_SERVICES=NONE**. No Azure Artifact Signing subscription, paid certificate or other paid service is required.
-- Basic redacted telemetry is limited to a legally approved allowlist. Advanced telemetry requires explicit opt-in. Network delivery remains disabled.
+- Basic redacted telemetry is limited to a legally approved allowlist of aggregate export, crash, feature-use and option-use counters. Raw clickstream, identifiers, paths, document data, per-event timestamps and option combinations are forbidden. Advanced telemetry requires explicit opt-in. Network delivery remains disabled for production clients.
+- A Cloudflare Worker/D1 receiver is deployed and smoke-tested on `workers.dev`; the planned custom domain is not active. Production client delivery remains disabled pending legal approval and final endpoint activation.
+- Legal self-assessment and official-source checklist: `documents/legal/Telemetry-Legal-Self-Assessment-20261230.md`.
 - Local diagnostic logging and local crash/error reports are separate from telemetry and have no network transport.
 - Inventor 2027 is the primary runtime target. Inventor 2022-2026 remain build targets only; runtime is `WAIVED_BY_USER_NOT_AVAILABLE`, not PASS.
 - Vault Client Basic is a supported detection target. It is not installed; `VAULT_RUNTIME=NOT_RUN_NOT_INSTALLED` and `VAULT_GATE=WAIVED_BY_USER_NOT_AVAILABLE`. This is an accepted evidence gap, not a runtime PASS. Core export does not require Vault and Vault integration remains Later premium scope.
@@ -341,7 +343,8 @@ Expert Export uses a permanent FREE edition plus an optional one-time Paid premi
 - Quick Export, cancellation, recovery and session summaries.
 - Local feedback, support bundle, diagnostics and privacy-safe image handling.
 - Local diagnostic logging and local crash/error reporting.
-- Basic redacted allowlisted telemetry subject to legal review; advanced telemetry is opt-in; network delivery disabled.
+- Basic redacted allowlisted aggregate telemetry, including anonymous feature-use and option-use counters, subject to legal review; advanced telemetry is opt-in; production client network delivery disabled.
+- Temporary Cloudflare Worker/D1 receiver deployed and smoke-tested on `workers.dev`; custom domain and production client activation pending.
 - Separate AnonymousUsageStats local aggregate counters with Privacy toggle/summary/copy/clear; network delivery disabled pending approved endpoint and legal/Autodesk gates.
 - Offline machine-bound Pro entitlement with one ProAutomation flag and FREE fallback.
 - WPF theme, font, language, DPI and High Contrast integration.

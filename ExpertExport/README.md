@@ -106,7 +106,7 @@ git branch --show-current
 - Inventor 2022-2026: IMPLEMENTED_NOT_RUNTIME_VERIFIED. Windows 10: OUT_OF_TARGET. Vault: PENDING.
 - Phase 15 ribbon verifier is already included in HEAD; Phase 15 ribbon runtime is PENDING.
 - Production signing: BLOCKED. VirusTotal, SmartScreen and Marketplace legal: OPEN.
-- Basic anonymous telemetry: legal review required. Advanced telemetry: opt-in. Network delivery: DISABLED.
+- Basic anonymous telemetry: aggregate export, crash, feature-use and option-use counters; legal review required. Advanced telemetry: opt-in. Production client network delivery: DISABLED; temporary receiver smoke-tested.
 
 ## 3. Active gates and exact status
 
@@ -161,7 +161,7 @@ git branch --show-current
 - No monthly or yearly subscription. The Paid licence is perpetual for the current major release.
 - Licensing is local and offline. Paid activation uses a signed machine-bound licence file.
 - There is no cloud licensing, account or network activation dependency.
-- Basic anonymous telemetry is limited to a legally approved allowlist. Advanced telemetry requires explicit opt-in. Network delivery remains disabled.
+- Basic anonymous telemetry is limited to a legally approved allowlist of aggregate export, crash, feature-use and option-use counters. Raw clickstream and identifiers are forbidden. Advanced telemetry requires explicit opt-in. Production client network delivery remains disabled.
 - Local diagnostic logging and local crash/error reports are separate from telemetry and have no network transport.
 - Tampered licences and licences issued for another machine are rejected and runtime falls back to FREE.
 
@@ -178,7 +178,7 @@ The active decision record is `documents/engineering/ARCHITECTURE-DECISIONS-2026
 - ADR-007: English source/fallback with `.resx` localization and Inventor language selection.
 - ADR-008: existing tags, releases and assets are immutable; no `--clobber`.
 - ADR-017: local-only crash reporting with a fixed allowlist and no network transport.
-- Telemetry: two anonymous in-memory levels; `NullTelemetryTransport` is the default; network delivery disabled.
+- Telemetry: two anonymous aggregate levels with durable offline state; `NullTelemetryTransport` is the default for production clients; a temporary Cloudflare Worker/D1 receiver is deployed and smoke-tested; production client network delivery disabled.
 - Scope: primary target Inventor Professional 2027 on Windows 11 Home x64; Inventor 2022+ build targets; Vault detection supported; runtime evidence tracked per version.
 - Licensing: FREE core export plus offline machine-bound Paid entitlement with FREE fallback.
 - Dependency safety: missing references fail closed; recursive traversal has a 10,000-document limit; Model State uses `Update2` with `Update` fallback.

@@ -37,5 +37,5 @@ Updated: 2026-12-28T21:32:55Z
 20. Commit, push, tag, release, deploy, installer, AppBundle, signing, private-key export and Marketplace submission are separate operations and require separate explicit approval.
 21. Do not commit, push, tag or publish a new release before fresh gates pass and the final Inventor 2027 clean HEAD gate is approved and PASS.
 22. Post-release documentation sync must not move an existing tag or replace release assets.
-23. Telemetry network delivery remains DISABLED until legal and receiver approvals are recorded.
+23. Telemetry network delivery remains DISABLED until legal and receiver approvals are recorded. Telemetry is aggregate-only; raw clickstream, identifiers, paths, document data, per-event timestamps and option combinations are forbidden.
 24. The Phase 15 ribbon verifier listed in `changed-files.json` is already included in HEAD; Phase 15 ribbon runtime is PENDING.

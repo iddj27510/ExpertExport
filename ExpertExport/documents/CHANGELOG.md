@@ -1,4 +1,16 @@
 # Expert Export - Changelog
+
+## Unreleased - 2026-12-30 - Aggregate feature and option usage telemetry
+
+- Added schema version 2 aggregate `usage.featureCounts` and `usage.optionCounts` with closed allowlists for user-facing features and discrete options.
+- Instrumented main workspace, export, summary, preset, batch-rename, queue, automation, history, insights, logging and language controls without collecting values, click sequences, identifiers, paths, document data or per-event timestamps.
+- Added durable persistence, restart recovery, partial-send subtraction, strict parser validation and summary output for usage counters.
+- Extended the Cloudflare Worker/D1 receiver with `telemetry_features` and `telemetry_options`, 90-day retention and legacy schema version 1 compatibility.
+- Updated privacy UI text to disclose aggregate feature/option use and retained OFF-by-default behavior.
+- Added `documents/legal/Telemetry-Legal-Self-Assessment-20261230.md` with official sources, risk assessment, draft notice and pre-production checklist.
+- Validation so far: focused .NET telemetry tests 76/76 PASS; receiver tests 17/17 PASS including C#/Worker allowlist parity; `netstandard2.1` Core build PASS with 0 warnings and 0 errors; WPF UI build PASS after nullable-command fix. Windows full verification and Inventor runtime remain PENDING.
+- Temporary receiver `https://expert-export-telemetry.iddj27510.workers.dev/v1/batches` returned HTTP 204 and D1 recorded `event_count = 10` before the schema-v2 extension. Schema-v2 receiver redeploy and smoke test remain PENDING; production client network delivery remains DISABLED. No push, tag, release, installer or publication performed.
+
 ## Unreleased - 2026-12-30T04:56:17Z - Local release-state commit and post-commit security audit
 
 - Local product source commit `aa0533c98c2e30085cd5d3f3dd046f36006479df` on branch `chore/release-state-20261230_045214`; 25 files; worktree clean at audit; no push, tag, release, signing, deploy or publish.

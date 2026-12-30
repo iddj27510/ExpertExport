@@ -1,10 +1,12 @@
 # Anonymous telemetry delivery design
 
-Status: implemented and locally tested, production network delivery disabled pending legal approval and receiver deployment.
+Status: schema version 2 feature/option usage counters implemented and locally tested. The temporary Cloudflare Workers/D1 receiver is deployed and schema version 1 smoke-tested on 2026-12-30; it must be redeployed from this directory to activate schema version 2 tables and validation. Production client network delivery remains disabled pending legal approval and final endpoint activation.
 
 ## Destination
 
-Production receiver: `https://telemetry.expert-export.com/v1/batches`.
+Temporary verified receiver: `https://expert-export-telemetry.iddj27510.workers.dev/v1/batches`.
+
+Planned production receiver: `https://telemetry.expert-export.com/v1/batches`.
 
 The receiver is a Cloudflare Worker backed by Cloudflare D1 on the free plan. It stores only daily aggregate counters. It does not store raw batches, IP addresses, cookies, user agents, headers, paths, identifiers, exception text or client timestamps.
 
@@ -14,7 +16,7 @@ No paid service, account in the add-in, API key, licence server or cloud depende
 
 ## When the client sends
 
-- Minimum aggregate size: 10 events.
+- Minimum aggregate size: 10 events, including aggregate feature and option use counters.
 - Automatic attempt: no more than once every 6 hours after the startup delay.
 - Startup delay: 30 seconds when a transport is configured.
 - Manual attempt: Settings, Privacy & telemetry, Send anonymous summary now.
@@ -38,8 +40,9 @@ No paid service, account in the add-in, API key, licence server or cloud depende
 - `Content-Type: application/json`.
 - Maximum body size: 16 KiB.
 - No cookies, authorization header, query string, fragment, redirect or credentials in the endpoint URI.
-- Fixed schema version 1.
+- Fixed schema version 2 for current clients. The receiver also accepts legacy schema version 1 without usage counters.
 - Closed enums and coarse buckets only.
+- Schema version 2 adds `usage.featureCounts` and `usage.optionCounts`; values are counts only, never selected option values or click sequences.
 - Receiver rejects unknown properties at every object level.
 - Receiver requires at least 10 events and consistent counters.
 
@@ -52,6 +55,8 @@ D1 tables:
 - `telemetry_document_buckets`
 - `telemetry_duration_buckets`
 - `telemetry_error_categories`
+- `telemetry_features`
+- `telemetry_options`
 
 Dimensions are limited to server UTC day, coarse application version, Inventor year and Windows family. A daily Cron Trigger deletes aggregate rows older than 90 days.
 
@@ -76,7 +81,7 @@ The .NET tests cover HTTPS request shape, payload privacy, status mapping, offli
 `TELEMETRY_NETWORK_DELIVERY=DISABLED` until all of the following are recorded:
 
 1. Legal approval of the final Level 1 model and receiver terms.
-2. Cloudflare account, D1 database and custom domain approved by the user.
-3. Receiver deployment and schema migration completed.
-4. Production endpoint smoke test passed without storing request metadata.
-5. Windows/Inventor offline/online runtime evidence passed.
+2. Cloudflare account and D1 database approved by the user; custom domain approval remains pending.
+3. Receiver deployment and schema migration completed for the temporary `workers.dev` endpoint; custom domain activation remains pending.
+4. Temporary endpoint smoke test passed with HTTP 204 and D1 `event_count = 10`; production endpoint smoke test remains pending.
+5. Windows/Inventor offline/online runtime evidence passed with stub/fake transports; evidence on the real receiver remains pending.

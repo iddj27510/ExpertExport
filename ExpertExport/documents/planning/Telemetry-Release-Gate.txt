@@ -4,6 +4,6 @@ Status: **SUPERSEDED / NOT CURRENT**
 
 The original document is preserved in `documents/history/planning/Telemetry-Release-Gate.txt`.
 
-It described superseded commercial, licensing, entitlement, telemetry or cloud behavior. Current product policy is Free 0 USD plus Pro 45 USD one-time. Pro V1 includes only the persistent queue, CLI submit/status/cancel and ZIP delivery; there is no subscription. The current runtime is local-first and offline. Telemetry is OFF by default, optional anonymous aggregate telemetry remains in memory only, and network delivery is disabled.
+It described superseded commercial, licensing, entitlement, telemetry or cloud behavior. Current product policy is Free 0 USD plus Pro 45 USD one-time. Pro V1 includes only the persistent queue, CLI submit/status/cancel and ZIP delivery; there is no subscription. The current runtime is local-first and offline. Telemetry is OFF by default, limited to anonymous aggregate export, crash, feature-use and option-use counters, and production client network delivery remains disabled pending legal approval and final endpoint activation.
 
 See `documents/CURRENT.md`, `documents/Release-Info.txt` and `documents/testing/Runtime-Test-Status.txt` for current truth.
