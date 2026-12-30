@@ -17,8 +17,8 @@ public sealed class TelemetryStateStore
     public TelemetryStateStore(string? filePath = null)
     {
         _filePath = string.IsNullOrWhiteSpace(filePath)
-            ? ApplicationPaths.TelemetryStateFilePath
-            : filePath;
+            ? ApplicationPaths.TelemetryStateFilePath!
+            : filePath!;
     }
 
     public string FilePath => _filePath;
