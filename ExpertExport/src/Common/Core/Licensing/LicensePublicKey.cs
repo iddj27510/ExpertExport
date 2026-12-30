@@ -11,8 +11,8 @@ public static class LicensePublicKey
     private const string PublicKeyY = "YhwkhhHpM+xGvga7xl72a27qFzgiVFDeM9pDifBtk4g=";
     private const string PublicKey2X = "qnALKl190tkyApalwLTNJUMR22ANT4z0qSZrUMRH6ZA=";
     private const string PublicKey2Y = "2aywHOoRokE680Dem2GDwbsYHuFYK3+3G3DY0f/tYu8=";
-    private const string PublicKey3X = "/EzJt09S11mlEwbCCC74cTW9Zr4v8CHA06RL4dTF1o4=";
-    private const string PublicKey3Y = "fi7izWoNHs818uLNRbWV4c0Ai/qtdapGh9FO51dQBYY=";
+    private const string PublicKey3X = "NMc7xKZVFsFu1gD/P2NprCHx6Hlvb4L7CVTYu1V90uY=";
+    private const string PublicKey3Y = "HxbqfTt/LNOPMwvqAhIVnn0LTUU9rwtjC0WPvEwvGUg=";
 
     public static ECDsa Create() => Create(PublicKeyX, PublicKeyY);
 
