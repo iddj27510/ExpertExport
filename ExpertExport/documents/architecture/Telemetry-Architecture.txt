@@ -6,4 +6,4 @@ The original document is preserved in `documents/history/architecture/Telemetry-
 
 It described superseded commercial, licensing, entitlement, telemetry or cloud behavior. Current product policy is Free 0 USD plus Pro 45 USD one-time. Pro V1 includes only the persistent queue, CLI submit/status/cancel and ZIP delivery; there is no subscription. The current runtime is local-first and offline, with optional anonymous aggregate telemetry, durable offline state and a tested temporary Cloudflare receiver. Production client network delivery remains disabled.
 
-See `documents/CURRENT.md`, `documents/Release-Info.txt` and `documents/testing/Runtime-Test-Status.txt` for current truth.
+Canonical current telemetry/Cloudflare handover: `documents/Telemetry-Cloudflare-Current-20261230.md`. See also `documents/CURRENT.md`, `documents/Release-Info.txt` and `documents/testing/Runtime-Test-Status.txt`.

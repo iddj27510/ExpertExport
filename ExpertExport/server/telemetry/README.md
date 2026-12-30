@@ -1,6 +1,8 @@
 # Anonymous telemetry delivery design
 
-Status: schema version 2 feature/option usage counters implemented and locally tested. The temporary Cloudflare Workers/D1 receiver is deployed and schema version 1 smoke-tested on 2026-12-30; it must be redeployed from this directory to activate schema version 2 tables and validation. Production client network delivery remains disabled pending legal approval and final endpoint activation.
+Status: schema version 2 feature/option usage counters implemented, tested and deployed to the temporary Cloudflare Workers/D1 receiver on 2026-12-30. Schema-v2 HTTP 204 and D1 feature/option writes are verified. Production client network delivery remains disabled pending legal approval and final endpoint activation.
+
+Canonical handover record: `documents/Telemetry-Cloudflare-Current-20261230.md`.
 
 ## Destination
 
@@ -66,7 +68,7 @@ Dimensions are limited to server UTC day, coarse application version, Inventor y
 - Cloudflare D1 free tier only.
 - No R2, paid analytics, log shipping or third-party webhook.
 - Cloudflare account and D1 database creation are developer operations, not user operations.
-- Deployment remains blocked until the user approves the receiver account, domain and legal position.
+- Cloudflare account and D1 database are approved and deployed; custom domain approval and activation remain pending.
 
 ## Local verification
 
@@ -83,5 +85,5 @@ The .NET tests cover HTTPS request shape, payload privacy, status mapping, offli
 1. Legal approval of the final Level 1 model and receiver terms.
 2. Cloudflare account and D1 database approved by the user; custom domain approval remains pending.
 3. Receiver deployment and schema migration completed for the temporary `workers.dev` endpoint; custom domain activation remains pending.
-4. Temporary endpoint smoke test passed with HTTP 204 and D1 `event_count = 10`; production endpoint smoke test remains pending.
+4. Temporary schema-v2 endpoint smoke test passed with HTTP 204; D1 verification recorded `event_count = 70`, `feature_count = 20` and `option_count = 10` from synthetic tests. Production endpoint smoke test remains pending.
 5. Windows/Inventor offline/online runtime evidence passed with stub/fake transports; evidence on the real receiver remains pending.

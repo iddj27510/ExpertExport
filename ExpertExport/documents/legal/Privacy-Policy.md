@@ -23,21 +23,23 @@ The active runtime does not send document contents, geometry, DXF, STEP or PDF c
 
 ## 3. Anonymous telemetry and account requirement
 
-Expert Export can collect anonymous aggregate telemetry in memory. Telemetry is **OFF by default**. Three choices are available:
+Expert Export can collect anonymous aggregate telemetry. Telemetry is **OFF by default**. Three choices are available:
 
-- **Off** collects nothing and clears existing in-memory aggregates.
-- **Essential anonymous** is optional and OFF by default. It records aggregate export counts, success/failure/cancellation counts, crash count only, export-format counts, total document count, total export duration, coarse timing and document-count buckets, application version, Inventor year and Windows major family. It is designed only for legally permitted anonymous aggregate data and contains no identifiers.
+- **Off** collects nothing and clears existing local and in-memory aggregates.
+- **Essential anonymous** is optional and OFF by default. It records aggregate export counts, success/failure/cancellation counts, crash count, export-format counts, total document count, total export duration, coarse timing and document-count buckets, application version, Inventor year, Windows major family, anonymous feature-use counts and discrete option-change/use counts. It is designed only for legally permitted anonymous aggregate data and contains no identifiers.
 - **Detailed opt-in** is OFF by default and requires explicit opt-in. If you explicitly enable it, Expert Export additionally records broad error-category counts.
+
+Feature and option data is stored as counts from closed allowlists. The selected option value is not transmitted. No raw clickstream, action sequence, per-user option combination or per-event timestamp is collected.
 
 The payload schema does not contain user, account, machine, installation or session identifiers; IP addresses; email addresses; licence data; file paths; file names; document names; project names; document contents; geometry; exported-file contents; raw exception messages; stack traces; precise timestamps; or free-form text.
 
-Telemetry is held only in memory, is not written to a telemetry file or database, and is cleared when the add-in closes or when you select Off or Clear in-memory data. You can disable both levels, including Essential anonymous.
+When a transport is configured, the fixed aggregate schema is saved locally at `%LOCALAPPDATA%\ExpertExport\telemetry\aggregate-state.json` so offline aggregates can survive restart and be retried. The file is cleared after successful delivery or permanent rejection, when you select Off, or when you use Clear local data. When no transport is configured, telemetry remains in memory only.
 
 Crash counts are recorded from the process-wide UI, background-task and fatal exception boundary. Only a closed broad category is added at Detailed opt-in, never exception text or a stack trace.
 
-**Network delivery is not configured in the current runtime.** No telemetry is uploaded automatically. No cloud backend, account registration, activation, API key or online account is required for export, validation, naming, queue, verification, history or support.
+**Network delivery is not configured in the current production runtime.** No telemetry is uploaded automatically by the production build. The implemented optional delivery path uses HTTPS and a Cloudflare Worker backed by Cloudflare D1. The temporary receiver is `https://expert-export-telemetry.iddj27510.workers.dev/v1/batches`; the planned custom domain `https://telemetry.expert-export.com/v1/batches` is not active. D1 stores daily aggregate rows for up to 90 days and does not store raw batches, IP addresses, cookies, headers, identifiers, paths, document data or client timestamps.
 
-A future delivery channel requires an updated Privacy Policy, publisher approval and legal review before activation.
+No cloud backend, account registration, activation, API key or online account is required for export, validation, naming, queue, verification, history or support. Production activation of telemetry delivery requires an updated Privacy Policy, publisher approval, legal review and release approval.
 
 ## 4. Local diagnostic logs
 
@@ -124,10 +126,12 @@ Nothing is uploaded automatically. You decide whether to keep, delete or email t
 
 ## 10. Storage and retention
 
-Expert Export data is stored locally on your device.
+Expert Export data is stored locally on your device. If optional telemetry delivery is enabled in a future approved build, aggregate telemetry may also be sent to the Cloudflare receiver described in section 3.
 
 - Local diagnostic logs are OFF by default. When enabled, daily files under `%LOCALAPPDATA%\ExpertExport\logs` are retained for seven days and can be deleted at any time.
 - Local crash/error reports and optional screenshots are stored under `%LOCALAPPDATA%\ExpertExport\crash-reports` and can be deleted at any time.
+- When a telemetry transport is configured, the aggregate state file under `%LOCALAPPDATA%\ExpertExport\telemetry` is retained until successful delivery, permanent rejection, Off or Clear local data.
+- Cloudflare D1 aggregate rows, if delivery is enabled, are retained for up to 90 days.
 - Local settings remain until you change or delete them.
 - Local history is retained according to the configured local retention policy and can be deleted at any time.
 - Local usage insights can be deleted at any time.
@@ -140,9 +144,9 @@ The Publisher does not sell personal information.
 
 You may choose to share diagnostic logs, a crash/error report or a feedback ZIP with support. Diagnostic logs and feedback ZIPs may contain local file paths, document names, screenshots, technical information or contact details that you approved. Crash/error reports do not contain paths or names, but may contain the optional screenshot you explicitly captured. Review the files before sharing.
 
-No third-party analytics or advertising SDK receives Expert Export data.
+No third-party analytics or advertising SDK receives Expert Export data. The only implemented third-party telemetry destination is the optional Cloudflare Worker/D1 receiver described in section 3, and production client delivery is currently disabled.
 
-Expert Export does not automatically transfer your data to the Publisher, Autodesk or another third party. If you choose to share a support package by email or another service, that transfer is initiated by you and is subject to the receiving service’s terms and privacy practices.
+Expert Export does not automatically transfer document data, settings, history or diagnostics to the Publisher, Autodesk or another third party. If optional telemetry delivery is enabled in an approved build, only the aggregate counters described in section 3 are sent to Cloudflare. If you choose to share a support package by email or another service, that transfer is initiated by you and is subject to the receiving service’s terms and privacy practices.
 
 ## 12. Your choices and rights
 
@@ -160,7 +164,7 @@ You can:
 - add or remove an optional crash-report screenshot;
 - delete local crash/error reports and screenshots;
 - choose Off, Essential anonymous or Detailed opt-in telemetry;
-- clear in-memory telemetry aggregates;
+- clear local telemetry aggregates;
 - copy the anonymous telemetry summary without sending it;
 - delete local settings, logs and evidence files;
 - create feedback without images or diagnostics;
@@ -198,8 +202,8 @@ The Publisher may update this Privacy Policy when product behaviour changes. Mat
 
 ## Approval record
 
-- Draft revision prepared on 2026-12-29.
-- This draft reflects FREE 0 USD plus Pro 45 USD one-time and optional anonymous in-memory telemetry that is OFF by default.
+- Draft revision prepared on 2026-12-29; telemetry/Cloudflare engineering update on 2026-12-30.
+- This draft reflects FREE 0 USD plus Pro 45 USD one-time and optional anonymous aggregate telemetry that is OFF by default, with durable local state and a verified temporary Cloudflare schema-v2 receiver. Production client network delivery remains disabled.
 - Machine-bound licence identifier fields and storage paths require final technical confirmation.
 - Publisher identity, jurisdiction and content require final publisher approval.
 - Qualified legal review has not been recorded for this revision.

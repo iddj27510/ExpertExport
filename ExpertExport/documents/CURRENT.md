@@ -199,6 +199,16 @@ LEGAL_REVIEW=OPEN
 MARKETPLACE_LEGAL=OPEN
 GITHUB_ACTIONS=BLOCKED | account billing/spending-limit blocker remains
 TELEMETRY_NETWORK_DELIVERY=DISABLED
+TELEMETRY_SCHEMA=2
+TELEMETRY_FEATURE_COUNTERS=60
+TELEMETRY_OPTION_COUNTERS=24
+TELEMETRY_RECEIVER=https://expert-export-telemetry.iddj27510.workers.dev/v1/batches
+TELEMETRY_D1_DATABASE_ID=41e3ecea-5969-4658-bc98-78b709359325
+TELEMETRY_RECEIVER_SCHEMA2=PASS | HTTP=204
+TELEMETRY_D1_SYNTHETIC_TOTALS=event_count:70 | feature_count:20 | option_count:10
+TELEMETRY_LEGAL_APPROVAL=PENDING
+TELEMETRY_PRODUCTION_ENDPOINT_DECISION=PENDING
+PRODUCTION_TELEMETRY_NETWORK=DISABLED
 EVIDENCE_COMPLETE=False
 RELEASE_READINESS=BLOCKED_OPEN_GATES
 OPEN_GATE_COUNT=8
@@ -263,7 +273,8 @@ Expert Export uses a permanent FREE edition plus an optional one-time Paid premi
 - Native C#, local-first and offline operation. No mandatory account, activation server, cloud backend, paid SDK or paid API.
 - Release-owner constraint for this track: **PAID_SERVICES=NONE**. No Azure Artifact Signing subscription, paid certificate or other paid service is required.
 - Basic redacted telemetry is limited to a legally approved allowlist of aggregate export, crash, feature-use and option-use counters. Raw clickstream, identifiers, paths, document data, per-event timestamps and option combinations are forbidden. Advanced telemetry requires explicit opt-in. Network delivery remains disabled for production clients.
-- A Cloudflare Worker/D1 receiver is deployed and smoke-tested on `workers.dev`; the planned custom domain is not active. Production client delivery remains disabled pending legal approval and final endpoint activation.
+- A Cloudflare Worker/D1 receiver is deployed and schema-v2 verified on `workers.dev`; HTTP 204 and D1 feature/option writes passed with synthetic totals. The planned custom domain is not active. Production client delivery remains disabled pending legal approval and final endpoint activation.
+- Canonical telemetry/Cloudflare handover: `documents/Telemetry-Cloudflare-Current-20261230.md`.
 - Legal self-assessment and official-source checklist: `documents/legal/Telemetry-Legal-Self-Assessment-20261230.md`.
 - Local diagnostic logging and local crash/error reports are separate from telemetry and have no network transport.
 - Inventor 2027 is the primary runtime target. Inventor 2022-2026 remain build targets only; runtime is `WAIVED_BY_USER_NOT_AVAILABLE`, not PASS.
@@ -344,7 +355,8 @@ Expert Export uses a permanent FREE edition plus an optional one-time Paid premi
 - Local feedback, support bundle, diagnostics and privacy-safe image handling.
 - Local diagnostic logging and local crash/error reporting.
 - Basic redacted allowlisted aggregate telemetry, including anonymous feature-use and option-use counters, subject to legal review; advanced telemetry is opt-in; production client network delivery disabled.
-- Temporary Cloudflare Worker/D1 receiver deployed and smoke-tested on `workers.dev`; custom domain and production client activation pending.
+- Temporary Cloudflare Worker/D1 receiver deployed and schema-v2 verified on `workers.dev`; custom domain and production client activation pending.
+- Canonical telemetry/Cloudflare handover: `documents/Telemetry-Cloudflare-Current-20261230.md`.
 - Separate AnonymousUsageStats local aggregate counters with Privacy toggle/summary/copy/clear; network delivery disabled pending approved endpoint and legal/Autodesk gates.
 - Offline machine-bound Pro entitlement with one ProAutomation flag and FREE fallback.
 - WPF theme, font, language, DPI and High Contrast integration.

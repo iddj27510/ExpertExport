@@ -1,5 +1,14 @@
 # Expert Export - Changelog
 
+## Unreleased - 2026-12-30 - Schema-v2 Cloudflare receiver verified and telemetry handover documented
+
+- Deployed the schema-v2 Worker/D1 receiver to the temporary `workers.dev` endpoint and verified HTTP 204 plus D1 writes for totals, features and options.
+- Synthetic D1 verification totals: `event_count = 70`, `feature_count = 20`, `option_count = 10`; these are test values, not production statistics.
+- Recorded Cloudflare account/database IDs, Worker version IDs, source hashes, retention, privacy boundaries, release gates and operational commands in `documents/Telemetry-Cloudflare-Current-20261230.md`.
+- Updated the privacy analysis, legal self-assessment, server README, current-state document and AI session memory.
+- Production client network delivery remains DISABLED; custom domain, legal approval, final endpoint decision and Inventor runtime on the real endpoint remain PENDING.
+- No push, tag, release, installer, signing or publication performed.
+
 ## Unreleased - 2026-12-30 - Aggregate feature and option usage telemetry
 
 - Added schema version 2 aggregate `usage.featureCounts` and `usage.optionCounts` with closed allowlists for user-facing features and discrete options.

@@ -1,7 +1,7 @@
 # Expert Export Telemetry — Legal Self-Assessment Pack
 
 **Date:** 2026-12-30
-**Status:** Draft for owner review
+**Status:** Implemented and verified on the temporary receiver; owner/legal decision pending
 **Scope:** Anonymous aggregate telemetry, feature/option usage counters, Cloudflare Worker + D1 receiver, Windows desktop add-in
 
 > This document is a technical and organizational self-assessment based on public official guidance. It is not legal advice and does not replace a qualified lawyer. Production activation requires a documented owner decision and, where possible, professional legal review.
@@ -10,7 +10,7 @@
 
 ## 1. Executive summary
 
-The current telemetry design is relatively low risk because it sends aggregate export counters rather than raw user events. The proposed extension — counters showing which features and options are used — can remain low risk only if it follows the same strict model:
+The current telemetry design is relatively low risk because it sends aggregate export counters rather than raw user events. The implemented extension — counters showing which features and options are used — follows the same strict model:
 
 - local aggregation before transmission;
 - no user, device, session or persistent identifiers;
@@ -287,3 +287,20 @@ This text must be reviewed against the final implementation before publication.
 The safest free path is to keep the current strict aggregate model, add only coarse feature/option counters, publish a clear privacy notice, keep an OFF control, and avoid raw clickstream data entirely.
 
 A no-“Accept” flow may be technically and legally defensible for truly anonymous aggregate statistics in some contexts, but it is not guaranteed across all jurisdictions. The owner should document the assessment and seek professional review before enabling collection for all users.
+
+---
+
+## 10. Engineering and deployment evidence — 2026-12-30
+
+- Schema version 2 implemented with 60 closed feature counters and 24 closed option counters.
+- Selected option values, raw clickstream, identifiers, paths, document data, exception text and per-event timestamps are not collected.
+- Durable local aggregate state, restart recovery, partial-send subtraction and OFF clear are implemented.
+- Windows solution build, Engine tests, UI tests and receiver tests passed.
+- Temporary Cloudflare Worker/D1 receiver deployed at `https://expert-export-telemetry.iddj27510.workers.dev/v1/batches`.
+- Schema-v2 smoke test returned HTTP 204.
+- D1 verification recorded synthetic totals: `event_count = 70`, `feature_count = 20`, `option_count = 10`.
+- Production client network delivery remains DISABLED.
+- Custom domain `telemetry.expert-export.com` is not configured.
+- Legal approval, final privacy notice publication, production endpoint decision and Inventor runtime on the real endpoint remain PENDING.
+
+Canonical engineering record: `documents/Telemetry-Cloudflare-Current-20261230.md`.

@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-30
 
-**Status:** Aggregate telemetry, durable offline state and Cloudflare Worker/D1 receiver implemented; temporary receiver smoke-tested; production client delivery and no-consent legal position remain PENDING
+**Status:** Aggregate telemetry, durable offline state and Cloudflare Worker/D1 receiver implemented; schema-v2 temporary receiver deployed and verified with HTTP 204 and D1 feature/option writes; production client delivery and no-consent legal position remain PENDING
 
 **Applies to:** Expert Export anonymous aggregate telemetry, including feature-use and option-use counters
 
@@ -168,10 +168,10 @@ Screenshots require an explicit Add Screenshot action. Crash reports may contain
 | Strict local parser and allowlist | PASS |
 | No identifiers, paths, content, exception text, click sequence or per-event timestamps | PASS |
 | User can disable and clear all collection | PASS |
-| Temporary Cloudflare Worker/D1 receiver (schema 1) | PASS |
-| Schema 2 receiver redeploy and smoke test | PENDING |
-| Temporary receiver HTTP 204 smoke test | PASS |
+| Temporary Cloudflare Worker/D1 receiver (schema 2) | PASS |
+| Schema-v2 HTTP 204 smoke test | PASS |
 | D1 aggregate write verification | PASS |
+| D1 synthetic verification totals | `event_count = 70`, `feature_count = 20`, `option_count = 10` |
 | Legacy schema version 1 compatibility | PASS |
 | Production custom domain | PENDING |
 | Publisher/legal approval of no-consent model | PENDING |
