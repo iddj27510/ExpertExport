@@ -148,75 +148,76 @@ public sealed partial class MainViewModel : ObservableObject
             await CollectAsync();
         };
 
-        ApplyCommand = new RelayCommand(Apply);
-        OpenExportScopeCommand = new RelayCommand(OpenExportScope);
-        ExportSettingsCommand = new RelayCommand(ExportSettings);
-        ImportSettingsCommand = new RelayCommand(ImportSettings);
-        CollectCommand = new AsyncRelayCommand(CollectAsync);
-        UseSelectedSmartDocumentCommand = new RelayCommand(UseSelectedSmartDocument);
-        ScanConfiguredFolderCommand = new RelayCommand(ScanConfiguredFolder);
+        ApplyCommand = CreateTrackedCommand(Apply, TelemetryFeature.ApplyWorkspace);
+        OpenExportScopeCommand = CreateTrackedCommand(OpenExportScope, TelemetryFeature.OpenExportScope);
+        ExportSettingsCommand = CreateTrackedCommand(ExportSettings, TelemetryFeature.ExportSettings);
+        ImportSettingsCommand = CreateTrackedCommand(ImportSettings, TelemetryFeature.ImportSettings);
+        CollectCommand = CreateTrackedAsyncCommand(CollectAsync, TelemetryFeature.CollectDocuments);
+        UseSelectedSmartDocumentCommand = CreateTrackedCommand(UseSelectedSmartDocument, TelemetryFeature.UseSmartDocument);
+        ScanConfiguredFolderCommand = CreateTrackedCommand(ScanConfiguredFolder, TelemetryFeature.ScanConfiguredFolder);
         // Public command names remain stable for XAML bindings; the handlers support every selected format.
-        ExportDxfCommand = new AsyncRelayCommand(ExportSelectedAsync);
-        RetryFailedCommand = new AsyncRelayCommand(RetryFailedAsync);
-        SkipFailedCommand = new RelayCommand(SkipFailed, () => !_isBusy);
-        OpenOutputFolderCommand = new RelayCommand(OpenOutputFolder, () => !_isBusy);
-        PauseExportCommand = new RelayCommand(PauseExport, () => _exportCts is not null && !_isExportPaused);
-        ResumeExportCommand = new RelayCommand(ResumeExport, () => _isExportPaused);
-        ExportBomCsvCommand = new RelayCommand(() => SaveBomReport(false));
-        ExportBomJsonCommand = new RelayCommand(() => SaveBomReport(true));
-        OpenExportManifestCommand = new RelayCommand(OpenExportManifest, () => !string.IsNullOrWhiteSpace(LastExportManifestPath) && File.Exists(LastExportManifestPath));
-        VerifyDxfCommand = new AsyncRelayCommand(VerifyExportsAsync);
-        SummaryCommand = new RelayCommand(GenerateSummary);
-        RefreshNamingPreviewCommand = new RelayCommand(() =>
+        ExportDxfCommand = CreateTrackedAsyncCommand(ExportSelectedAsync, TelemetryFeature.ExportSelected);
+        RetryFailedCommand = CreateTrackedAsyncCommand(RetryFailedAsync, TelemetryFeature.RetryFailed);
+        SkipFailedCommand = CreateTrackedCommand(SkipFailed, TelemetryFeature.SkipFailed, () => !_isBusy);
+        OpenOutputFolderCommand = CreateTrackedCommand(OpenOutputFolder, TelemetryFeature.OpenOutputFolder, () => !_isBusy);
+        PauseExportCommand = CreateTrackedCommand(PauseExport, TelemetryFeature.PauseExport, () => _exportCts is not null && !_isExportPaused);
+        ResumeExportCommand = CreateTrackedCommand(ResumeExport, TelemetryFeature.ResumeExport, () => _isExportPaused);
+        ExportBomCsvCommand = CreateTrackedCommand(() => SaveBomReport(false), TelemetryFeature.ExportBomCsv);
+        ExportBomJsonCommand = CreateTrackedCommand(() => SaveBomReport(true), TelemetryFeature.ExportBomJson);
+        OpenExportManifestCommand = CreateTrackedCommand(OpenExportManifest, TelemetryFeature.OpenExportManifest, () => !string.IsNullOrWhiteSpace(LastExportManifestPath) && File.Exists(LastExportManifestPath));
+        VerifyDxfCommand = CreateTrackedAsyncCommand(VerifyExportsAsync, TelemetryFeature.VerifyExports);
+        SummaryCommand = CreateTrackedCommand(GenerateSummary, TelemetryFeature.GenerateSummary);
+        RefreshNamingPreviewCommand = CreateTrackedCommand(() =>
         {
             RefreshNamingPreview();
             NotifyLayoutSettled();
-        });
-        SavePresetCommand = new RelayCommand(SavePreset, () => !string.IsNullOrWhiteSpace(PresetName));
-        DeletePresetCommand = new RelayCommand(DeletePreset, () => SelectedPreset is not null);
-        ApplyPresetCommand = new RelayCommand(ApplyPreset, () => SelectedPreset is not null);
-        ToggleBatchReplaceCommand = new RelayCommand(() => IsBatchReplaceExpanded = !IsBatchReplaceExpanded);
-        ApplyBatchRenameCommand = new RelayCommand(ApplyBatchRename);
-        UndoBatchRenameCommand = new RelayCommand(UndoBatchRename, () => _activeBatchRename is not null);
-        ResetBatchRenameCommand = new RelayCommand(ResetBatchRename);
-        CloseSummaryCommand = new RelayCommand(() => IsSummaryExpanded = false);
-        CopySummaryCommand = new RelayCommand(CopySummary, () => !string.IsNullOrWhiteSpace(_sessionSummary));
-        SaveSummaryCommand = new RelayCommand(SaveSummary, () => !string.IsNullOrWhiteSpace(_sessionSummary));
-        RefreshHistoryCommand = new RelayCommand(RefreshHistory);
-        BackupHistoryCommand = new RelayCommand(BackupHistory);
-        RestoreHistoryCommand = new RelayCommand(RestoreHistory);
-        SaveHistoryCommand = new RelayCommand(SaveCurrentSessionToHistory, () => HistoryEnabled && _historyService.IsRecordingAvailable && !string.IsNullOrWhiteSpace(_sessionSummary));
-        ExportHistoryCommand = new RelayCommand(ExportHistory, () => HistoryRecords.Count > 0);
-        DeleteHistoryCommand = new RelayCommand(DeleteSelectedHistory, () => SelectedHistoryRecord is not null);
-        DeleteAllHistoryCommand = new RelayCommand(DeleteAllHistory, () => HistoryRecords.Count > 0);
-        ApplyLocalSuggestionCommand = new RelayCommand(ApplyLocalSuggestion, () => LocalInsightsEnabled && !IsBusy && _localSuggestion?.HasSuggestion == true);
-        ClearLocalInsightsCommand = new RelayCommand(ClearLocalInsights, () => LocalInsightsEnabled && !IsBusy);
-        AcknowledgeLocalInsightsNoticeCommand = new RelayCommand(AcknowledgeLocalInsightsNotice, () => ShowLocalInsightsNotice);
-        DisableLocalInsightsFromNoticeCommand = new RelayCommand(DisableLocalInsightsFromNotice, () => ShowLocalInsightsNotice);
+        }, TelemetryFeature.RefreshNamingPreview);
+        SavePresetCommand = CreateTrackedCommand(SavePreset, TelemetryFeature.SavePreset, () => !string.IsNullOrWhiteSpace(PresetName));
+        DeletePresetCommand = CreateTrackedCommand(DeletePreset, TelemetryFeature.DeletePreset, () => SelectedPreset is not null);
+        ApplyPresetCommand = CreateTrackedCommand(ApplyPreset, TelemetryFeature.ApplyPreset, () => SelectedPreset is not null);
+        ToggleBatchReplaceCommand = CreateTrackedCommand(() => IsBatchReplaceExpanded = !IsBatchReplaceExpanded, TelemetryFeature.ToggleBatchReplace);
+        ApplyBatchRenameCommand = CreateTrackedCommand(ApplyBatchRename, TelemetryFeature.ApplyBatchRename);
+        UndoBatchRenameCommand = CreateTrackedCommand(UndoBatchRename, TelemetryFeature.UndoBatchRename, () => _activeBatchRename is not null);
+        ResetBatchRenameCommand = CreateTrackedCommand(ResetBatchRename, TelemetryFeature.ResetBatchRename);
+        CloseSummaryCommand = CreateTrackedCommand(() => IsSummaryExpanded = false, TelemetryFeature.CloseSummary);
+        CopySummaryCommand = CreateTrackedCommand(CopySummary, TelemetryFeature.CopySummary, () => !string.IsNullOrWhiteSpace(_sessionSummary));
+        SaveSummaryCommand = CreateTrackedCommand(SaveSummary, TelemetryFeature.SaveSummary, () => !string.IsNullOrWhiteSpace(_sessionSummary));
+        RefreshHistoryCommand = CreateTrackedCommand(RefreshHistory, TelemetryFeature.RefreshHistory);
+        BackupHistoryCommand = CreateTrackedCommand(BackupHistory, TelemetryFeature.BackupHistory);
+        RestoreHistoryCommand = CreateTrackedCommand(RestoreHistory, TelemetryFeature.RestoreHistory);
+        SaveHistoryCommand = CreateTrackedCommand(SaveCurrentSessionToHistory, TelemetryFeature.SaveHistory, () => HistoryEnabled && _historyService.IsRecordingAvailable && !string.IsNullOrWhiteSpace(_sessionSummary));
+        ExportHistoryCommand = CreateTrackedCommand(ExportHistory, TelemetryFeature.ExportHistory, () => HistoryRecords.Count > 0);
+        DeleteHistoryCommand = CreateTrackedCommand(DeleteSelectedHistory, TelemetryFeature.DeleteHistory, () => SelectedHistoryRecord is not null);
+        DeleteAllHistoryCommand = CreateTrackedCommand(DeleteAllHistory, TelemetryFeature.DeleteAllHistory, () => HistoryRecords.Count > 0);
+        ApplyLocalSuggestionCommand = CreateTrackedCommand(ApplyLocalSuggestion, TelemetryFeature.ApplyLocalSuggestion, () => LocalInsightsEnabled && !IsBusy && _localSuggestion?.HasSuggestion == true);
+        ClearLocalInsightsCommand = CreateTrackedCommand(ClearLocalInsights, TelemetryFeature.ClearLocalInsights, () => LocalInsightsEnabled && !IsBusy);
+        AcknowledgeLocalInsightsNoticeCommand = CreateTrackedCommand(AcknowledgeLocalInsightsNotice, TelemetryFeature.AcknowledgeLocalInsightsNotice, () => ShowLocalInsightsNotice);
+        DisableLocalInsightsFromNoticeCommand = CreateTrackedCommand(DisableLocalInsightsFromNotice, TelemetryFeature.DisableLocalInsights, () => ShowLocalInsightsNotice);
         CopyTelemetrySummaryCommand = new RelayCommand(CopyTelemetrySummary, () => _telemetry.EventCount > 0);
         ClearTelemetryDataCommand = new RelayCommand(ClearTelemetryData, () => _telemetry.EventCount > 0);
         SendTelemetryNowCommand = new AsyncRelayCommand(SendTelemetryNowAsync, () => _telemetry.EventCount >= TelemetryService.MinimumTransportEventCount);
-        OpenLogFolderCommand = new RelayCommand(OpenLogFolder);
-        CancelExportCommand = new RelayCommand(
+        OpenLogFolderCommand = CreateTrackedCommand(OpenLogFolder, TelemetryFeature.OpenLogFolder);
+        CancelExportCommand = CreateTrackedCommand(
             () => { _exportCts?.Cancel(); _verifyCts?.Cancel(); _automationWorker?.RequestCancelCurrent(); },
+            TelemetryFeature.CancelExport,
             () => _exportCts is not null || _verifyCts is not null || _automationWorkerIsProcessing);
-        SelectAllCommand = new RelayCommand(() => SetAllSelections(true));
-        SelectNoneCommand = new RelayCommand(() => SetAllSelections(false));
-        ValidateSelectionCommand = new RelayCommand(ValidateSelection);
-        CloseCommand = new RelayCommand(Close);
-        ResetToDefaultsCommand = new RelayCommand(ResetToDefaults, () => !IsBusy);
-        OpenQueueCommand = new RelayCommand(OpenQueue);
-        OpenAutomationCommand = new RelayCommand(OpenAutomation, () => CanUseAutomation);
-        EnqueueSelectedCommand = new RelayCommand(EnqueueSelected);
-        PackageQueueOutputsCommand = new RelayCommand(PackageQueueOutputs);
-        StartWatchCommand = new RelayCommand(StartWatch, () => CanUseWatchFolder && !IsWatchRunning && !string.IsNullOrWhiteSpace(WatchFolder));
-        StopWatchCommand = new RelayCommand(StopWatch, () => IsWatchRunning);
-        PauseQueueCommand = new RelayCommand(PauseQueue, () => !IsQueuePaused);
-        ResumeQueueCommand = new RelayCommand(ResumeQueue, () => IsQueuePaused);
-        CancelQueueCommand = new RelayCommand(() => _automationWorker?.RequestCancelCurrent(), () => _automationWorkerIsProcessing);
-        RetryQueueFailedCommand = new RelayCommand(RetryQueueFailed);
-        RemoveQueueItemCommand = new RelayCommand(RemoveSelectedQueueItem, () => SelectedQueueItem is not null && SelectedQueueItem.Status != "Processing");
-        ClearQueueCompletedCommand = new RelayCommand(ClearCompletedQueueItems);
+        SelectAllCommand = CreateTrackedCommand(() => SetAllSelections(true), TelemetryFeature.SelectAll);
+        SelectNoneCommand = CreateTrackedCommand(() => SetAllSelections(false), TelemetryFeature.SelectNone);
+        ValidateSelectionCommand = CreateTrackedCommand(ValidateSelection, TelemetryFeature.ValidateSelection);
+        CloseCommand = CreateTrackedCommand(Close, TelemetryFeature.CloseApplication);
+        ResetToDefaultsCommand = CreateTrackedCommand(ResetToDefaults, TelemetryFeature.ResetToDefaults, () => !IsBusy);
+        OpenQueueCommand = CreateTrackedCommand(OpenQueue, TelemetryFeature.OpenQueue);
+        OpenAutomationCommand = CreateTrackedCommand(OpenAutomation, TelemetryFeature.OpenAutomation, () => CanUseAutomation);
+        EnqueueSelectedCommand = CreateTrackedCommand(EnqueueSelected, TelemetryFeature.EnqueueSelected);
+        PackageQueueOutputsCommand = CreateTrackedCommand(PackageQueueOutputs, TelemetryFeature.PackageQueueOutputs);
+        StartWatchCommand = CreateTrackedCommand(StartWatch, TelemetryFeature.StartWatch, () => CanUseWatchFolder && !IsWatchRunning && !string.IsNullOrWhiteSpace(WatchFolder));
+        StopWatchCommand = CreateTrackedCommand(StopWatch, TelemetryFeature.StopWatch, () => IsWatchRunning);
+        PauseQueueCommand = CreateTrackedCommand(PauseQueue, TelemetryFeature.PauseQueue, () => !IsQueuePaused);
+        ResumeQueueCommand = CreateTrackedCommand(ResumeQueue, TelemetryFeature.ResumeQueue, () => IsQueuePaused);
+        CancelQueueCommand = CreateTrackedCommand(() => _automationWorker?.RequestCancelCurrent(), TelemetryFeature.CancelQueue, () => _automationWorkerIsProcessing);
+        RetryQueueFailedCommand = CreateTrackedCommand(RetryQueueFailed, TelemetryFeature.RetryQueueFailed);
+        RemoveQueueItemCommand = CreateTrackedCommand(RemoveSelectedQueueItem, TelemetryFeature.RemoveQueueItem, () => SelectedQueueItem is not null && SelectedQueueItem.Status != "Processing");
+        ClearQueueCompletedCommand = CreateTrackedCommand(ClearCompletedQueueItems, TelemetryFeature.ClearQueueCompleted);
         if (IsQueuePaused)
             QueueStatusText = LocalizationService.Translate("Queue paused.");
 
@@ -237,7 +238,7 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (value is null || !SetProperty(ref _selectedLanguage, value))
                 return;
-
+            RecordTelemetryOption(TelemetryOption.Language);
             LocalizationService.SetLanguage(value.Code);
             _settings.SetValue("User", "Language", value.Code);
             _settings.Save();

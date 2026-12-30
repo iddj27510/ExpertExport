@@ -7,6 +7,29 @@ const FORMAT_KEYS = new Set(["Unknown", "Dxf", "Step", "Pdf", "Stl"]);
 const DOCUMENT_BUCKET_KEYS = new Set(["0", "1", "2-5", "6-20", "21-100", "101+"]);
 const DURATION_BUCKET_KEYS = new Set(["<1s", "1-10s", "10-60s", "1-5m", ">5m"]);
 const ERROR_CATEGORY_KEYS = new Set(["Export", "Verification", "Cancelled", "Other"]);
+export const FEATURE_KEYS = new Set([
+  "Unknown", "ApplyWorkspace", "OpenExportScope", "ExportSettings", "ImportSettings",
+  "CollectDocuments", "UseSmartDocument", "ScanConfiguredFolder", "ExportSelected", "RetryFailed",
+  "SkipFailed", "OpenOutputFolder", "PauseExport", "ResumeExport", "CancelExport", "VerifyExports",
+  "ExportBomCsv", "ExportBomJson", "OpenExportManifest", "GenerateSummary", "CloseSummary", "CopySummary", "SaveSummary",
+  "RefreshNamingPreview", "SavePreset", "DeletePreset", "ApplyPreset", "ToggleBatchReplace",
+  "ApplyBatchRename", "UndoBatchRename", "ResetBatchRename", "SelectAll", "SelectNone",
+  "ValidateSelection", "CloseApplication", "ResetToDefaults", "OpenQueue", "EnqueueSelected", "PackageQueueOutputs",
+  "StartWatch", "StopWatch", "PauseQueue", "ResumeQueue", "CancelQueue", "RetryQueueFailed",
+  "RemoveQueueItem", "ClearQueueCompleted", "OpenAutomation", "RefreshHistory", "BackupHistory",
+  "RestoreHistory", "SaveHistory", "ExportHistory", "DeleteHistory", "DeleteAllHistory",
+  "ApplyLocalSuggestion", "ClearLocalInsights", "AcknowledgeLocalInsightsNotice",
+  "DisableLocalInsights", "OpenLogFolder"
+]);
+export const OPTION_KEYS = new Set([
+  "Unknown", "WorkspaceLevel", "SourceMode", "IncludeSubfolders", "IncludeAssemblies",
+  "AutoCollect", "OutputLayout", "CollisionMode", "DxfVersion", "ExportFormat",
+  "TargetLengthUnit", "ZipCompression", "KeepFlatPattern", "ShowCanonicalThickness",
+  "BatchApplyToCandidateNames", "BatchApplyToOutputTemplate", "BatchCaseSensitive",
+  "WatchIncludeSubfolders", "QueuePaused", "HistoryEnabled", "LocalInsightsEnabled",
+  "LoggingEnabled", "LogLevel", "Language"
+]);
+const USAGE_KEYS = new Set(["featureCounts", "optionCounts"]);
 const ROOT_REQUIRED = new Set([
   "schemaVersion",
   "level",
@@ -15,7 +38,7 @@ const ROOT_REQUIRED = new Set([
   "exports",
   "crashes"
 ]);
-const ROOT_OPTIONAL = new Set(["errorCategoryCounts"]);
+const ROOT_OPTIONAL = new Set(["errorCategoryCounts", "usage"]);
 const ENVIRONMENT_KEYS = new Set(["appVersion", "inventorVersion", "osVersion"]);
 const EXPORT_KEYS = new Set([
   "count",
@@ -77,7 +100,15 @@ export function validateBatch(batch) {
   if (!hasExactKeys(batch, ROOT_REQUIRED, ROOT_OPTIONAL)) {
     throw new ValidationError("Root schema is invalid.");
   }
-  if (batch.schemaVersion !== 1) throw new ValidationError("Unsupported schema version.");
+  if (batch.schemaVersion !== 1 && batch.schemaVersion !== 2) {
+    throw new ValidationError("Unsupported schema version.");
+  }
+  if (batch.schemaVersion === 1 && Object.prototype.hasOwnProperty.call(batch, "usage")) {
+    throw new ValidationError("Schema version 1 must not contain usage counters.");
+  }
+  if (batch.schemaVersion === 2 && !Object.prototype.hasOwnProperty.call(batch, "usage")) {
+    throw new ValidationError("Schema version 2 is missing usage counters.");
+  }
   if (batch.level !== "essential-anonymous" && batch.level !== "detailed-opt-in") {
     throw new ValidationError("Unsupported telemetry level.");
   }
@@ -125,8 +156,17 @@ export function validateBatch(batch) {
   if (!hasExactKeys(batch.crashes, new Set(["count"])) || !isCount(batch.crashes.count)) {
     throw new ValidationError("Crashes schema is invalid.");
   }
-  if (batch.eventCount !== exports.count + batch.crashes.count) {
-    throw new ValidationError("eventCount does not match exports and crashes.");
+  let usageTotal = 0;
+  if (batch.schemaVersion === 2) {
+    if (!hasExactKeys(batch.usage, USAGE_KEYS)) {
+      throw new ValidationError("Usage schema is invalid.");
+    }
+    usageTotal += validateCountMap(batch.usage.featureCounts, FEATURE_KEYS, "featureCounts");
+    usageTotal += validateCountMap(batch.usage.optionCounts, OPTION_KEYS, "optionCounts");
+  }
+
+  if (batch.eventCount !== exports.count + batch.crashes.count + usageTotal) {
+    throw new ValidationError("eventCount does not match exports, crashes and usage.");
   }
 
   if (batch.level === "essential-anonymous") {
@@ -134,7 +174,7 @@ export function validateBatch(batch) {
       throw new ValidationError("Essential telemetry must not contain error categories.");
     }
   } else {
-    if (!hasExactKeys(batch, ROOT_REQUIRED, new Set(["errorCategoryCounts"])) ||
+    if (!hasExactKeys(batch, ROOT_REQUIRED, new Set(["errorCategoryCounts", "usage"])) ||
         !Object.prototype.hasOwnProperty.call(batch, "errorCategoryCounts")) {
       throw new ValidationError("Detailed telemetry must contain errorCategoryCounts.");
     }
@@ -212,6 +252,22 @@ ON CONFLICT(day, app_version, inventor_version, os_version, category) DO UPDATE 
       ));
     }
   }
+  if (batch.schemaVersion === 2) {
+    for (const [feature, count] of Object.entries(batch.usage.featureCounts)) {
+      statements.push(env.DB.prepare(`INSERT INTO telemetry_features (day, app_version, inventor_version, os_version, feature, count)
+VALUES (?, ?, ?, ?, ?, ?)
+ON CONFLICT(day, app_version, inventor_version, os_version, feature) DO UPDATE SET count = count + excluded.count;`).bind(
+        day, appVersion, inventorVersion, osVersion, feature, count
+      ));
+    }
+    for (const [option, count] of Object.entries(batch.usage.optionCounts)) {
+      statements.push(env.DB.prepare(`INSERT INTO telemetry_options (day, app_version, inventor_version, os_version, option_name, count)
+VALUES (?, ?, ?, ?, ?, ?)
+ON CONFLICT(day, app_version, inventor_version, os_version, option_name) DO UPDATE SET count = count + excluded.count;`).bind(
+        day, appVersion, inventorVersion, osVersion, option, count
+      ));
+    }
+  }
 
   await env.DB.batch(statements);
 }
@@ -253,7 +309,9 @@ export default {
       env.DB.prepare("DELETE FROM telemetry_formats WHERE day < ?;").bind(cutoff),
       env.DB.prepare("DELETE FROM telemetry_document_buckets WHERE day < ?;").bind(cutoff),
       env.DB.prepare("DELETE FROM telemetry_duration_buckets WHERE day < ?;").bind(cutoff),
-      env.DB.prepare("DELETE FROM telemetry_error_categories WHERE day < ?;").bind(cutoff)
+      env.DB.prepare("DELETE FROM telemetry_error_categories WHERE day < ?;").bind(cutoff),
+      env.DB.prepare("DELETE FROM telemetry_features WHERE day < ?;").bind(cutoff),
+      env.DB.prepare("DELETE FROM telemetry_options WHERE day < ?;").bind(cutoff)
     ]);
   }
 };

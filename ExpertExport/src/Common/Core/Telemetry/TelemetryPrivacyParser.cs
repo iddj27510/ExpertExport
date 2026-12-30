@@ -16,7 +16,10 @@ public static class TelemetryPrivacyParser
     {
         "schemaVersion", "level", "eventCount", "environment", "exports", "crashes"
     };
-    private static readonly HashSet<string> RootOptional = new(StringComparer.Ordinal) { "errorCategoryCounts" };
+    private static readonly HashSet<string> RootOptional = new(StringComparer.Ordinal)
+    {
+        "errorCategoryCounts", "usage"
+    };
     private static readonly HashSet<string> EnvironmentRequired = new(StringComparer.Ordinal)
     {
         "appVersion", "inventorVersion", "osVersion"
@@ -34,6 +37,10 @@ public static class TelemetryPrivacyParser
         "durationBuckets"
     };
     private static readonly HashSet<string> CrashesRequired = new(StringComparer.Ordinal) { "count" };
+    private static readonly HashSet<string> UsageRequired = new(StringComparer.Ordinal)
+    {
+        "featureCounts", "optionCounts"
+    };
     private static readonly HashSet<string> FormatKeys = new(StringComparer.Ordinal)
     {
         nameof(TelemetryFormat.Unknown), nameof(TelemetryFormat.Dxf), nameof(TelemetryFormat.Step),
@@ -52,6 +59,10 @@ public static class TelemetryPrivacyParser
         nameof(TelemetryErrorCategory.Export), nameof(TelemetryErrorCategory.Verification),
         nameof(TelemetryErrorCategory.Cancelled), nameof(TelemetryErrorCategory.Other)
     };
+    private static readonly HashSet<string> FeatureKeys = new(
+        Enum.GetNames(typeof(TelemetryFeature)), StringComparer.Ordinal);
+    private static readonly HashSet<string> OptionKeys = new(
+        Enum.GetNames(typeof(TelemetryOption)), StringComparer.Ordinal);
 
     public static TelemetryBatch Parse(string json)
     {
@@ -63,8 +74,13 @@ public static class TelemetryPrivacyParser
             DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error
         });
         EnsureProperties(root, RootRequired, RootOptional);
-        if (ReadInteger(root, "schemaVersion") != TelemetryBatch.CurrentSchemaVersion)
+        var schemaVersion = ReadInteger(root, "schemaVersion");
+        if (schemaVersion is not (1 or 2))
             throw new FormatException("Unsupported telemetry schema version.");
+        if (schemaVersion == 1 && root["usage"] is not null)
+            throw new FormatException("Schema version 1 must not contain usage counters.");
+        if (schemaVersion == 2 && root["usage"] is null)
+            throw new FormatException("Schema version 2 is missing usage counters.");
 
         var level = ReadLevel(root);
         var eventCount = ReadInteger(root, "eventCount");
@@ -99,7 +115,19 @@ public static class TelemetryPrivacyParser
         var crashes = ReadObject(root["crashes"], "crashes");
         EnsureProperties(crashes, CrashesRequired);
         var crashCount = ReadInteger(crashes, "count");
-        if (eventCount != exportCount + crashCount)
+
+        Dictionary<TelemetryFeature, long> featureCounts = new();
+        Dictionary<TelemetryOption, long> optionCounts = new();
+        if (schemaVersion == 2)
+        {
+            var usage = ReadObject(root["usage"], "usage");
+            EnsureProperties(usage, UsageRequired);
+            featureCounts = ReadEnumCountMap<TelemetryFeature>(usage["featureCounts"], FeatureKeys, typeof(TelemetryFeature), "featureCounts");
+            optionCounts = ReadEnumCountMap<TelemetryOption>(usage["optionCounts"], OptionKeys, typeof(TelemetryOption), "optionCounts");
+        }
+
+        var usageEventCount = featureCounts.Values.Sum() + optionCounts.Values.Sum();
+        if (eventCount != exportCount + crashCount + usageEventCount)
             throw new FormatException("Telemetry event count is inconsistent.");
 
         Dictionary<TelemetryErrorCategory, long> errorCategoryCounts = new();
@@ -127,7 +155,9 @@ public static class TelemetryPrivacyParser
             formatCounts,
             documentCountBuckets,
             durationBuckets,
-            errorCategoryCounts);
+            errorCategoryCounts,
+            featureCounts,
+            optionCounts);
     }
 
     private static TelemetryLevel ReadLevel(JObject root)
@@ -197,8 +227,7 @@ public static class TelemetryPrivacyParser
                 !Enum.TryParse(property.Name, out TelemetryFormat format) ||
                 !Enum.IsDefined(typeof(TelemetryFormat), format))
                 throw new FormatException("Telemetry format is invalid.");
-            var count = ReadPositiveCount(property.Value, "formatCounts");
-            result[format] = count;
+            result[format] = ReadPositiveCount(property.Value, "formatCounts");
         }
         return result;
     }
@@ -212,6 +241,22 @@ public static class TelemetryPrivacyParser
             if (!allowedKeys.Contains(property.Name))
                 throw new FormatException($"Telemetry bucket is invalid: {name}");
             result[property.Name] = ReadPositiveCount(property.Value, name);
+        }
+        return result;
+    }
+
+    private static Dictionary<TEnum, long> ReadEnumCountMap<TEnum>(JToken? token, HashSet<string> allowedKeys, Type enumType, string name)
+        where TEnum : struct, Enum
+    {
+        var source = ReadObject(token, name);
+        var result = new Dictionary<TEnum, long>();
+        foreach (var property in source.Properties())
+        {
+            if (!allowedKeys.Contains(property.Name) ||
+                !Enum.TryParse(property.Name, out TEnum value) ||
+                !Enum.IsDefined(enumType, value))
+                throw new FormatException($"Telemetry usage key is invalid: {name}");
+            result[value] = ReadPositiveCount(property.Value, name);
         }
         return result;
     }

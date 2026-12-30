@@ -6,6 +6,7 @@ using System.Linq;
 using CommunityToolkit.Mvvm.Input;
 using InventorExport.Core;
 using InventorExport.Core.Diagnostics;
+using InventorExport.Core.Telemetry;
 using InventorExport.Engines.Diagnostics;
 
 namespace InventorExport.UI;
@@ -44,6 +45,7 @@ public sealed partial class MainViewModel
         {
             if (!SetProperty(ref _loggingEnabled, value))
                 return;
+            RecordTelemetryOption(TelemetryOption.LoggingEnabled);
             LocalLog.Configure(value, SelectedLogLevel.Level);
             _settings.SetValue("User", "EnableLogging", value);
             try
@@ -70,6 +72,7 @@ public sealed partial class MainViewModel
                 return;
             if (!SetProperty(ref _selectedLogLevel, value))
                 return;
+            RecordTelemetryOption(TelemetryOption.LogLevel);
             LocalLog.Configure(LoggingEnabled, value.Level);
             _settings.SetValue("User", "LogLevel", value.Level.ToString());
             try

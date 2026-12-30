@@ -35,7 +35,7 @@
                            Foreground="{DynamicResource EE.MutedForeground}"
                            Margin="0,8,0,0"
                            TextWrapping="Wrap" />
-                <TextBlock x:Name="TelemetryDeliveryNotice" Text="Telemetry is OFF by default. Network delivery is not configured. When an approved HTTPS receiver is enabled, offline aggregates are saved locally and retried; they are cleared after delivery or when telemetry is disabled. No cloud backend, account or unique identifier is used."
+                <TextBlock x:Name="TelemetryDeliveryNotice" Text="Telemetry is OFF by default. When enabled, only anonymous aggregate export, crash, feature-use and option-use counters are collected. No click sequence, identifiers, paths, document data, exception text or timestamps are collected. When an approved HTTPS receiver is enabled, offline aggregates are saved locally and retried; they are cleared after delivery or when telemetry is disabled."
                            AutomationProperties.AutomationId="ExpertExport_TelemetryDeliveryNotice"
                            Foreground="{DynamicResource EE.Warning}"
                            Margin="0,8,0,0"
@@ -53,10 +53,10 @@
                             Width="{StaticResource EE.SideButtonWidth}"
                             Height="{StaticResource EE.SideActionButtonHeight}"
                             Style="{StaticResource SecondaryButtonStyle}" />
-                    <Button x:Name="ClearTelemetryDataButton" Content="Clear in-memory data"
+                    <Button x:Name="ClearTelemetryDataButton" Content="Clear local data"
                             Command="{Binding ClearTelemetryDataCommand}"
                             AutomationProperties.AutomationId="ExpertExport_ClearTelemetryDataBtn"
-                            AutomationProperties.Name="Clear in-memory telemetry data"
+                            AutomationProperties.Name="Clear local telemetry data"
                             Width="{StaticResource EE.SideButtonWidth}"
                             Height="{StaticResource EE.SideActionButtonHeight}"
                             Margin="8,0,0,0"

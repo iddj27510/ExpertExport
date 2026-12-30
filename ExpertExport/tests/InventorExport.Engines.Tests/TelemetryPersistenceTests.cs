@@ -135,6 +135,54 @@ public sealed class TelemetryPersistenceTests
     }
 
     [Fact]
+    public async Task FeatureAndOptionUsageSurviveRestartAndPartialSend()
+    {
+        await WithTempStateAsync(async path =>
+        {
+            TelemetryService? service = null;
+            var transport = new CallbackTransport(() =>
+            {
+                service!.RecordFeatureUse(TelemetryFeature.GenerateSummary);
+                service.RecordOptionUse(TelemetryOption.OutputLayout);
+                return Task.FromResult(TelemetryTransportResult.Delivered);
+            });
+            service = new TelemetryService(
+                Environment(),
+                TelemetryLevel.EssentialAnonymous,
+                transport,
+                new TelemetryStateStore(path));
+            for (var index = 0; index < TelemetryService.MinimumTransportEventCount; index++)
+                service.RecordFeatureUse(TelemetryFeature.ExportSelected);
+
+            var result = await service.FlushAsync();
+
+            Assert.Equal(TelemetryTransportResult.Delivered, result);
+            Assert.Equal(2, service.EventCount);
+            Assert.True(File.Exists(path));
+            var restarted = new TelemetryService(
+                Environment(),
+                TelemetryLevel.EssentialAnonymous,
+                new SequenceTransport(TelemetryTransportResult.Delivered),
+                new TelemetryStateStore(path));
+            Assert.Equal(2, restarted.EventCount);
+            Assert.Equal(1, restarted.Snapshot().FeatureCounts[TelemetryFeature.GenerateSummary]);
+            Assert.Equal(1, restarted.Snapshot().OptionCounts[TelemetryOption.OutputLayout]);
+            Assert.DoesNotContain(TelemetryFeature.ExportSelected, restarted.Snapshot().FeatureCounts.Keys);
+        });
+    }
+
+    [Fact]
+    public void ParserRejectsUnknownUsageKeys()
+    {
+        var service = new TelemetryService(Environment(), TelemetryLevel.EssentialAnonymous);
+        service.RecordFeatureUse(TelemetryFeature.ExportSelected);
+        var json = JObject.Parse(TelemetryPrivacyFilter.Serialize(service.Snapshot()));
+        json["usage"]!["featureCounts"]!["SecretClick"] = 1;
+
+        Assert.Throws<FormatException>(() => TelemetryPrivacyParser.Parse(json.ToString()));
+    }
+
+    [Fact]
     public async Task SuccessfulPartialSendPersistsOnlyRemainingEvents()
     {
         await WithTempStateAsync(async path =>

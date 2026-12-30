@@ -43,6 +43,8 @@ public sealed class TelemetryService
     private readonly Dictionary<string, long> _documentCountBucketCounts = new(StringComparer.Ordinal);
     private readonly Dictionary<string, long> _durationBucketCounts = new(StringComparer.Ordinal);
     private readonly Dictionary<TelemetryErrorCategory, long> _errorCategoryCounts = new();
+    private readonly Dictionary<TelemetryFeature, long> _featureCounts = new();
+    private readonly Dictionary<TelemetryOption, long> _optionCounts = new();
 
     public TelemetryService(
         TelemetryEnvironment environment,
@@ -75,7 +77,7 @@ public sealed class TelemetryService
 
     public long EventCount
     {
-        get { lock (_sync) return _exportCount + _crashCount; }
+        get { lock (_sync) return _exportCount + _crashCount + _featureCounts.Values.Sum() + _optionCounts.Values.Sum(); }
     }
 
     public bool IsTransportConfigured => _transport is not NullTelemetryTransport;
@@ -159,6 +161,38 @@ public sealed class TelemetryService
         NotifyChanged();
     }
 
+    public void RecordFeatureUse(TelemetryFeature feature)
+    {
+        if (!Enum.IsDefined(typeof(TelemetryFeature), feature))
+            feature = TelemetryFeature.Unknown;
+
+        lock (_sync)
+        {
+            if (_level == TelemetryLevel.Disabled)
+                return;
+            Increment(_featureCounts, feature);
+            _revision++;
+            PersistCore();
+        }
+        NotifyChanged();
+    }
+
+    public void RecordOptionUse(TelemetryOption option)
+    {
+        if (!Enum.IsDefined(typeof(TelemetryOption), option))
+            option = TelemetryOption.Unknown;
+
+        lock (_sync)
+        {
+            if (_level == TelemetryLevel.Disabled)
+                return;
+            Increment(_optionCounts, option);
+            _revision++;
+            PersistCore();
+        }
+        NotifyChanged();
+    }
+
     public TelemetryBatch Snapshot()
     {
         lock (_sync)
@@ -176,7 +210,9 @@ public sealed class TelemetryService
                 _formatCounts,
                 _documentCountBucketCounts,
                 _durationBucketCounts,
-                _errorCategoryCounts);
+                _errorCategoryCounts,
+                _featureCounts,
+                _optionCounts);
         }
     }
 
@@ -259,11 +295,13 @@ public sealed class TelemetryService
             .Append(" | failed: ").Append(batch.FailureCount.ToString(CultureInfo.InvariantCulture))
             .Append(" | cancelled: ").AppendLine(batch.CancelledCount.ToString(CultureInfo.InvariantCulture));
         builder.AppendLine("Crashes: ").AppendLine(batch.CrashCount.ToString(CultureInfo.InvariantCulture));
+        builder.AppendLine("Feature uses: ").AppendLine(batch.FeatureUseCount.ToString(CultureInfo.InvariantCulture));
+        builder.AppendLine("Option changes/uses: ").AppendLine(batch.OptionUseCount.ToString(CultureInfo.InvariantCulture));
         builder.AppendLine("Documents represented: ").AppendLine(batch.DocumentCountTotal.ToString(CultureInfo.InvariantCulture));
         builder.AppendLine("Export duration total (ms): ").AppendLine(batch.DurationTotalMilliseconds.ToString(CultureInfo.InvariantCulture));
         builder.AppendLine("Network delivery: ").AppendLine(IsTransportConfigured ? "transport available" : "not configured");
         builder.AppendLine("Offline persistence: ").AppendLine(IsPersistenceEnabled ? "local aggregate state enabled" : "in-memory only");
-        builder.AppendLine("No user, machine, file, path, document, content, exception or event timestamp data is collected.");
+        builder.AppendLine("No user, machine, file, path, document, content, exception, click-sequence or event timestamp data is collected.");
         return builder.ToString();
     }
 
@@ -324,7 +362,9 @@ public sealed class TelemetryService
             _formatCounts,
             _documentCountBucketCounts,
             _durationBucketCounts,
-            _errorCategoryCounts);
+            _errorCategoryCounts,
+            _featureCounts,
+            _optionCounts);
     }
 
     private void ClearCore()
@@ -340,6 +380,8 @@ public sealed class TelemetryService
         _documentCountBucketCounts.Clear();
         _durationBucketCounts.Clear();
         _errorCategoryCounts.Clear();
+        _featureCounts.Clear();
+        _optionCounts.Clear();
         _batchEnvironment = _environment;
         _revision++;
         _stateStore?.Clear();
@@ -364,6 +406,8 @@ public sealed class TelemetryService
         AddDictionary(_durationBucketCounts, persisted.DurationBucketCounts);
         if (_level == TelemetryLevel.DetailedOptIn)
             AddDictionary(_errorCategoryCounts, persisted.ErrorCategoryCounts);
+        AddDictionary(_featureCounts, persisted.FeatureCounts);
+        AddDictionary(_optionCounts, persisted.OptionCounts);
         _revision++;
     }
 
@@ -373,7 +417,8 @@ public sealed class TelemetryService
             return;
         try
         {
-            if (_exportCount == 0 && _crashCount == 0)
+            if (_exportCount == 0 && _crashCount == 0 &&
+                _featureCounts.Count == 0 && _optionCounts.Count == 0)
                 _stateStore.Clear();
             else
                 _stateStore.Save(CreateBatchCore());
@@ -411,6 +456,8 @@ public sealed class TelemetryService
         SubtractDictionary(_documentCountBucketCounts, batch.DocumentCountBucketCounts);
         SubtractDictionary(_durationBucketCounts, batch.DurationBucketCounts);
         SubtractDictionary(_errorCategoryCounts, batch.ErrorCategoryCounts);
+        SubtractDictionary(_featureCounts, batch.FeatureCounts);
+        SubtractDictionary(_optionCounts, batch.OptionCounts);
         _revision++;
     }
 

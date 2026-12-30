@@ -6,6 +6,7 @@ using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using InventorExport.Core;
 using InventorExport.Core.History;
+using InventorExport.Core.Telemetry;
 using InventorExport.Engines;
 
 namespace InventorExport.UI;
@@ -30,6 +31,7 @@ public sealed partial class MainViewModel
         set
         {
             if (!SetProperty(ref _historyEnabled, value)) return;
+            RecordTelemetryOption(TelemetryOption.HistoryEnabled);
             _settings.SetValue("User", "SessionHistoryEnabled", value);
             try { _settings.Save(); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -56,6 +58,7 @@ public sealed partial class MainViewModel
         set
         {
             if (!SetProperty(ref _localInsightsEnabled, value)) return;
+            RecordTelemetryOption(TelemetryOption.LocalInsightsEnabled);
             _settings.SetValue("User", "LocalInsightsEnabled", value);
             try { _settings.Save(); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

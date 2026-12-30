@@ -5,6 +5,7 @@ using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using InventorExport.Core;
 using InventorExport.Core.History;
+using InventorExport.Core.Telemetry;
 using InventorExport.Engines;
 
 namespace InventorExport.UI;
@@ -33,7 +34,11 @@ public sealed partial class MainViewModel
     public bool IncludeWatchSubfolders
     {
         get => _watchIncludeSubfolders;
-        set => SetProperty(ref _watchIncludeSubfolders, value);
+        set
+        {
+            if (SetProperty(ref _watchIncludeSubfolders, value))
+                RecordTelemetryOption(TelemetryOption.WatchIncludeSubfolders);
+        }
     }
     public bool IsWatchRunning
     {
@@ -51,6 +56,7 @@ public sealed partial class MainViewModel
         private set
         {
             if (!SetProperty(ref _isQueuePaused, value)) return;
+            RecordTelemetryOption(TelemetryOption.QueuePaused);
             PauseQueueCommand.NotifyCanExecuteChanged();
             ResumeQueueCommand.NotifyCanExecuteChanged();
         }

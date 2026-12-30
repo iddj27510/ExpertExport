@@ -11,7 +11,7 @@ namespace InventorExport.Core.Telemetry;
 /// </summary>
 public sealed class TelemetryBatch
 {
-    public const int CurrentSchemaVersion = 1;
+    public const int CurrentSchemaVersion = 2;
 
     public TelemetryBatch(
         TelemetryLevel level,
@@ -26,7 +26,9 @@ public sealed class TelemetryBatch
         IReadOnlyDictionary<TelemetryFormat, long> formatCounts,
         IReadOnlyDictionary<string, long> documentCountBucketCounts,
         IReadOnlyDictionary<string, long> durationBucketCounts,
-        IReadOnlyDictionary<TelemetryErrorCategory, long> errorCategoryCounts)
+        IReadOnlyDictionary<TelemetryErrorCategory, long> errorCategoryCounts,
+        IReadOnlyDictionary<TelemetryFeature, long>? featureCounts = null,
+        IReadOnlyDictionary<TelemetryOption, long>? optionCounts = null)
     {
         Level = level;
         Environment = environment ?? throw new ArgumentNullException(nameof(environment));
@@ -41,6 +43,8 @@ public sealed class TelemetryBatch
         DocumentCountBucketCounts = Copy(documentCountBucketCounts);
         DurationBucketCounts = Copy(durationBucketCounts);
         ErrorCategoryCounts = Copy(errorCategoryCounts);
+        FeatureCounts = Copy(featureCounts ?? new Dictionary<TelemetryFeature, long>());
+        OptionCounts = Copy(optionCounts ?? new Dictionary<TelemetryOption, long>());
     }
 
     public int SchemaVersion => CurrentSchemaVersion;
@@ -71,7 +75,15 @@ public sealed class TelemetryBatch
 
     public IReadOnlyDictionary<TelemetryErrorCategory, long> ErrorCategoryCounts { get; }
 
-    public long EventCount => ExportCount + CrashCount;
+    public IReadOnlyDictionary<TelemetryFeature, long> FeatureCounts { get; }
+
+    public IReadOnlyDictionary<TelemetryOption, long> OptionCounts { get; }
+
+    public long FeatureUseCount => FeatureCounts.Values.Sum();
+
+    public long OptionUseCount => OptionCounts.Values.Sum();
+
+    public long EventCount => ExportCount + CrashCount + FeatureUseCount + OptionUseCount;
 
     private static IReadOnlyDictionary<TKey, TValue> Copy<TKey, TValue>(IReadOnlyDictionary<TKey, TValue> source)
         where TKey : notnull

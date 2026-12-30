@@ -37,15 +37,15 @@ public sealed partial class MainViewModel
         new TelemetryLevelOption(
             TelemetryLevel.Disabled,
             "Off",
-            "No telemetry is collected. Existing in-memory aggregates are cleared."),
+            "No telemetry is collected. Existing local aggregates are cleared."),
         new TelemetryLevelOption(
             TelemetryLevel.EssentialAnonymous,
             "Essential anonymous",
-            "Optional and OFF by default. Aggregate export and crash counts, formats, coarse timing/document-count buckets and coarse versions. When delivery is enabled, offline aggregates are saved locally and retried; they are cleared after delivery or when telemetry is disabled. No identifiers, paths, document data, exception text or timestamps."),
+            "Optional and OFF by default. Aggregate export and crash counts, formats, coarse timing/document-count buckets, coarse versions, plus anonymous counts of feature and option use. No click sequence, identifiers, paths, document data, exception text or timestamps. When delivery is enabled, offline aggregates are saved locally and retried; they are cleared after delivery or when telemetry is disabled."),
         new TelemetryLevelOption(
             TelemetryLevel.DetailedOptIn,
             "Detailed opt-in",
-            "Requires explicit opt-in. Essential anonymous aggregates plus broad error-category counts. When delivery is enabled, offline aggregates are saved locally and retried; they are cleared after delivery or when telemetry is disabled. Still no identifiers, paths, document data, exception text or timestamps.")
+            "Requires explicit opt-in. Essential anonymous aggregates plus broad error-category counts. When delivery is enabled, offline aggregates are saved locally and retried; they are cleared after delivery or when telemetry is disabled. Still no click sequence, identifiers, paths, document data, exception text or timestamps.")
     };
 
     public TelemetryLevelOption SelectedTelemetryLevelOption
@@ -81,6 +81,36 @@ public sealed partial class MainViewModel
     public RelayCommand ClearTelemetryDataCommand { get; }
 
     public AsyncRelayCommand SendTelemetryNowCommand { get; }
+
+    private void RecordTelemetryFeature(TelemetryFeature feature) => _telemetry.RecordFeatureUse(feature);
+
+    private void RecordTelemetryOption(TelemetryOption option) => _telemetry.RecordOptionUse(option);
+
+    private RelayCommand CreateTrackedCommand(Action execute, TelemetryFeature feature, Func<bool>? canExecute = null)
+        => canExecute is null
+            ? new RelayCommand(() =>
+            {
+                RecordTelemetryFeature(feature);
+                execute();
+            })
+            : new RelayCommand(() =>
+            {
+                RecordTelemetryFeature(feature);
+                execute();
+            }, canExecute);
+
+    private AsyncRelayCommand CreateTrackedAsyncCommand(Func<Task> execute, TelemetryFeature feature, Func<bool>? canExecute = null)
+        => canExecute is null
+            ? new AsyncRelayCommand(async () =>
+            {
+                RecordTelemetryFeature(feature);
+                await execute();
+            })
+            : new AsyncRelayCommand(async () =>
+            {
+                RecordTelemetryFeature(feature);
+                await execute();
+            }, canExecute);
 
     private void ApplyTelemetryLevel(TelemetryLevel level)
     {
@@ -165,17 +195,17 @@ public sealed partial class MainViewModel
     private static string GetDeliveryStatus(TelemetryTransportResult result) => result switch
     {
         TelemetryTransportResult.Delivered => "Anonymous aggregate delivered.",
-        TelemetryTransportResult.Offline => "Offline. Anonymous aggregates remain in memory and will be retried.",
-        TelemetryTransportResult.RetryLater => "Receiver busy. Anonymous aggregates remain in memory and will be retried.",
+        TelemetryTransportResult.Offline => "Offline. Anonymous aggregates remain saved locally and will be retried.",
+        TelemetryTransportResult.RetryLater => "Receiver busy. Anonymous aggregates remain saved locally and will be retried.",
         TelemetryTransportResult.Rejected => "Receiver rejected the batch. The batch was discarded.",
-        TelemetryTransportResult.Failed => "Telemetry delivery failed. Anonymous aggregates remain in memory.",
+        TelemetryTransportResult.Failed => "Telemetry delivery failed. Anonymous aggregates remain saved locally.",
         _ => "Network delivery is not configured or no batch is ready."
     };
 
     private void ClearTelemetryData()
     {
         _telemetry.Clear();
-        TelemetryStatus = "In-memory telemetry aggregates cleared.";
+        TelemetryStatus = "Local telemetry aggregates cleared.";
         RefreshTelemetrySummary();
     }
 

@@ -16,11 +16,15 @@ public sealed class TelemetryServiceTests
 
         service.RecordExport(TelemetryFormat.Dxf, true, 3, TimeSpan.FromSeconds(2));
         service.RecordCrash();
+        service.RecordFeatureUse(TelemetryFeature.ExportSelected);
+        service.RecordOptionUse(TelemetryOption.AutoCollect);
 
         Assert.Equal(TelemetryLevel.Disabled, service.Level);
         Assert.Equal(0, service.EventCount);
         Assert.Equal(0, service.Snapshot().ExportCount);
         Assert.Equal(0, service.Snapshot().CrashCount);
+        Assert.Empty(service.Snapshot().FeatureCounts);
+        Assert.Empty(service.Snapshot().OptionCounts);
     }
 
     [Fact]
@@ -43,6 +47,72 @@ public sealed class TelemetryServiceTests
         Assert.Equal(1, batch.FormatCounts[TelemetryFormat.Dxf]);
         Assert.Equal(1, batch.FormatCounts[TelemetryFormat.Step]);
         Assert.Empty(batch.ErrorCategoryCounts);
+    }
+
+    [Fact]
+    public void FeatureAndOptionUsageAreCollectedAsAggregates()
+    {
+        var service = CreateService(TelemetryLevel.EssentialAnonymous);
+
+        service.RecordFeatureUse(TelemetryFeature.ExportSelected);
+        service.RecordFeatureUse(TelemetryFeature.ExportSelected);
+        service.RecordFeatureUse(TelemetryFeature.GenerateSummary);
+        service.RecordOptionUse(TelemetryOption.AutoCollect);
+        service.RecordOptionUse(TelemetryOption.ExportFormat);
+
+        var batch = service.Snapshot();
+        Assert.Equal(5, batch.EventCount);
+        Assert.Equal(3, batch.FeatureUseCount);
+        Assert.Equal(2, batch.OptionUseCount);
+        Assert.Equal(2, batch.FeatureCounts[TelemetryFeature.ExportSelected]);
+        Assert.Equal(1, batch.FeatureCounts[TelemetryFeature.GenerateSummary]);
+        Assert.Equal(1, batch.OptionCounts[TelemetryOption.AutoCollect]);
+        Assert.Equal(1, batch.OptionCounts[TelemetryOption.ExportFormat]);
+    }
+
+    [Fact]
+    public void UsageCountsTowardMinimumTransportBatch()
+    {
+        var service = CreateService(TelemetryLevel.EssentialAnonymous);
+        for (var index = 0; index < TelemetryService.MinimumTransportEventCount - 1; index++)
+            service.RecordFeatureUse(TelemetryFeature.OpenQueue);
+
+        Assert.False(service.TryCreateTransportBatch(out _));
+
+        service.RecordOptionUse(TelemetryOption.OutputLayout);
+
+        Assert.True(service.TryCreateTransportBatch(out var batch));
+        Assert.Equal(TelemetryService.MinimumTransportEventCount, batch.EventCount);
+        Assert.Equal(0, batch.ExportCount);
+        Assert.Equal(TelemetryService.MinimumTransportEventCount - 1, batch.FeatureUseCount);
+        Assert.Equal(1, batch.OptionUseCount);
+    }
+
+    [Fact]
+    public void UndefinedFeatureAndOptionAreNormalizedToUnknown()
+    {
+        var service = CreateService(TelemetryLevel.EssentialAnonymous);
+
+        service.RecordFeatureUse((TelemetryFeature)999);
+        service.RecordOptionUse((TelemetryOption)999);
+
+        var batch = service.Snapshot();
+        Assert.Equal(1, batch.FeatureCounts[TelemetryFeature.Unknown]);
+        Assert.Equal(1, batch.OptionCounts[TelemetryOption.Unknown]);
+    }
+
+    [Fact]
+    public void ChangingLevelClearsUsageCounters()
+    {
+        var service = CreateService(TelemetryLevel.EssentialAnonymous);
+        service.RecordFeatureUse(TelemetryFeature.ExportSelected);
+        service.RecordOptionUse(TelemetryOption.AutoCollect);
+
+        service.SetLevel(TelemetryLevel.DetailedOptIn);
+
+        Assert.Equal(0, service.EventCount);
+        Assert.Empty(service.Snapshot().FeatureCounts);
+        Assert.Empty(service.Snapshot().OptionCounts);
     }
 
     [Fact]
@@ -273,6 +343,9 @@ public sealed class TelemetryServiceTests
         Assert.Contains("\"eventCount\"", json, StringComparison.Ordinal);
         Assert.Contains("\"formatCounts\"", json, StringComparison.Ordinal);
         Assert.Contains("\"errorCategoryCounts\"", json, StringComparison.Ordinal);
+        Assert.Contains("\"usage\"", json, StringComparison.Ordinal);
+        Assert.Contains("\"featureCounts\"", json, StringComparison.Ordinal);
+        Assert.Contains("\"optionCounts\"", json, StringComparison.Ordinal);
         Assert.DoesNotContain("\"path\"", json, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("\"documentName\"", json, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("\"exception\"", json, StringComparison.OrdinalIgnoreCase);

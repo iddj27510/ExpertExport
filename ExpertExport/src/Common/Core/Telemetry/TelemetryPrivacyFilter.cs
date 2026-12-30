@@ -52,6 +52,11 @@ public static class TelemetryPrivacyFilter
             ["crashes"] = new JObject
             {
                 ["count"] = batch.CrashCount
+            },
+            ["usage"] = new JObject
+            {
+                ["featureCounts"] = ToJson(batch.FeatureCounts, item => item.ToString()),
+                ["optionCounts"] = ToJson(batch.OptionCounts, item => item.ToString())
             }
         };
 

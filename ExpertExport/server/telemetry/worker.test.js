@@ -1,12 +1,13 @@
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { validateBatch, ValidationError } from "./worker.js";
+import worker, { validateBatch, ValidationError, FEATURE_KEYS, OPTION_KEYS } from "./worker.js";
 
 function validBatch(level = "essential-anonymous") {
   const batch = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     level,
-    eventCount: 10,
+    eventCount: 20,
     environment: {
       appVersion: "0.8.16",
       inventorVersion: "2027",
@@ -23,7 +24,11 @@ function validBatch(level = "essential-anonymous") {
       documentCountBuckets: { "1": 10 },
       durationBuckets: { "<1s": 10 }
     },
-    crashes: { count: 0 }
+    crashes: { count: 0 },
+    usage: {
+      featureCounts: { ExportSelected: 10 },
+      optionCounts: {}
+    }
   };
   if (level === "detailed-opt-in") batch.errorCategoryCounts = { Export: 1 };
   return batch;
@@ -59,6 +64,16 @@ function requestFor(body, options = {}) {
   });
 }
 
+test("worker allowlists match the C# telemetry enums", () => {
+  const readEnum = (relativePath) => {
+    const source = readFileSync(new URL(relativePath, import.meta.url), "utf8");
+    const body = source.match(/enum\s+\w+\s*\{([\s\S]*?)\}/)[1];
+    return body.split(",").map((item) => item.trim().split(/[\s=]/)[0]).filter(Boolean);
+  };
+  assert.deepEqual([...FEATURE_KEYS], readEnum("../../src/Common/Core/Telemetry/TelemetryFeature.cs"));
+  assert.deepEqual([...OPTION_KEYS], readEnum("../../src/Common/Core/Telemetry/TelemetryOption.cs"));
+});
+
 test("accepts a valid essential batch and stores aggregates", async () => {
   const env = { DB: new MockD1() };
   const response = await worker.fetch(requestFor(validBatch()), env);
@@ -68,6 +83,7 @@ test("accepts a valid essential batch and stores aggregates", async () => {
   assert.equal(env.DB.batches.length, 1);
   assert.ok(env.DB.batches[0].some((statement) => statement.sql.includes("telemetry_totals")));
   assert.ok(env.DB.batches[0].some((statement) => statement.sql.includes("telemetry_formats")));
+  assert.ok(env.DB.batches[0].some((statement) => statement.sql.includes("telemetry_features")));
 });
 
 test("accepts a valid detailed batch and stores error categories", async () => {
@@ -76,6 +92,31 @@ test("accepts a valid detailed batch and stores error categories", async () => {
 
   assert.equal(response.status, 204);
   assert.ok(env.DB.batches[0].some((statement) => statement.sql.includes("telemetry_error_categories")));
+});
+
+test("accepts a legacy schema version 1 batch without usage counters", async () => {
+  const batch = validBatch();
+  batch.schemaVersion = 1;
+  batch.eventCount = 10;
+  delete batch.usage;
+  const env = { DB: new MockD1() };
+  const response = await worker.fetch(requestFor(batch), env);
+  assert.equal(response.status, 204);
+});
+
+test("rejects unknown feature and option keys", () => {
+  const batch = validBatch();
+  batch.usage.featureCounts = { SecretClick: 10 };
+  assert.throws(() => validateBatch(batch), /unsupported key/);
+  batch.usage.featureCounts = { ExportSelected: 10 };
+  batch.usage.optionCounts = { SecretOption: 10 };
+  assert.throws(() => validateBatch(batch), /unsupported key/);
+});
+
+test("rejects inconsistent usage totals", () => {
+  const batch = validBatch();
+  batch.eventCount = 10;
+  assert.throws(() => validateBatch(batch), /does not match/);
 });
 
 test("rejects extra root properties", async () => {
@@ -158,6 +199,6 @@ test("scheduled retention deletes old aggregate rows", async () => {
   const env = { DB: new MockD1() };
   await worker.scheduled({}, env, {});
   assert.equal(env.DB.batches.length, 1);
-  assert.equal(env.DB.batches[0].length, 5);
+  assert.equal(env.DB.batches[0].length, 7);
   assert.ok(env.DB.batches[0].every((statement) => statement.sql.includes("DELETE")));
 });

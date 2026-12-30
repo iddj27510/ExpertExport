@@ -1,8 +1,9 @@
 namespace InventorExport.Core.Telemetry;
 
 /// <summary>
-/// User-selectable telemetry level. Essential anonymous telemetry contains aggregate counters only;
-/// detailed opt-in telemetry adds aggregate error categories. Disabled stops all collection.
+/// User-selectable telemetry level. Essential anonymous telemetry contains aggregate export, crash,
+/// feature-use and option-use counters only; detailed opt-in telemetry adds aggregate error categories.
+/// Disabled stops all collection.
 /// </summary>
 public enum TelemetryLevel
 {

@@ -54,8 +54,30 @@ CREATE TABLE IF NOT EXISTS telemetry_error_categories (
     PRIMARY KEY (day, app_version, inventor_version, os_version, category)
 );
 
+CREATE TABLE IF NOT EXISTS telemetry_features (
+    day TEXT NOT NULL,
+    app_version TEXT NOT NULL,
+    inventor_version TEXT NOT NULL,
+    os_version TEXT NOT NULL,
+    feature TEXT NOT NULL,
+    count INTEGER NOT NULL,
+    PRIMARY KEY (day, app_version, inventor_version, os_version, feature)
+);
+
+CREATE TABLE IF NOT EXISTS telemetry_options (
+    day TEXT NOT NULL,
+    app_version TEXT NOT NULL,
+    inventor_version TEXT NOT NULL,
+    os_version TEXT NOT NULL,
+    option_name TEXT NOT NULL,
+    count INTEGER NOT NULL,
+    PRIMARY KEY (day, app_version, inventor_version, os_version, option_name)
+);
+
 CREATE INDEX IF NOT EXISTS ix_telemetry_totals_day ON telemetry_totals(day);
 CREATE INDEX IF NOT EXISTS ix_telemetry_formats_day ON telemetry_formats(day);
 CREATE INDEX IF NOT EXISTS ix_telemetry_document_buckets_day ON telemetry_document_buckets(day);
 CREATE INDEX IF NOT EXISTS ix_telemetry_duration_buckets_day ON telemetry_duration_buckets(day);
 CREATE INDEX IF NOT EXISTS ix_telemetry_error_categories_day ON telemetry_error_categories(day);
+CREATE INDEX IF NOT EXISTS ix_telemetry_features_day ON telemetry_features(day);
+CREATE INDEX IF NOT EXISTS ix_telemetry_options_day ON telemetry_options(day);

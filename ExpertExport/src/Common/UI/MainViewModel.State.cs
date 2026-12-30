@@ -101,7 +101,7 @@ public sealed partial class MainViewModel
     private readonly TelemetryDeliveryCoordinator _telemetryDelivery;
     private readonly DispatcherTimer _telemetryDeliveryTimer;
     private TelemetryLevelOption? _selectedTelemetryLevelOption;
-    private string _telemetrySummary = "Anonymous telemetry is collected in memory only.";
+    private string _telemetrySummary = "Anonymous telemetry is local only until an approved receiver is configured.";
     private string _telemetryStatus = "Network delivery is not configured.";
     private bool _loggingEnabled;
     private LocalLogLevelOption? _selectedLogLevel;

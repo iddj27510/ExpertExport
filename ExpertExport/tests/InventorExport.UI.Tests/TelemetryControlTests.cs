@@ -19,6 +19,9 @@ public sealed class TelemetryControlTests
             Assert.IsType<ComboBox>(control.FindName("TelemetryLevelCombo"));
             Assert.IsType<TextBlock>(control.FindName("TelemetryDescription"));
             Assert.IsType<TextBlock>(control.FindName("TelemetryDeliveryNotice"));
+            var notice = (TextBlock)control.FindName("TelemetryDeliveryNotice")!;
+            Assert.Contains("feature-use and option-use", notice.Text, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("No click sequence", notice.Text, StringComparison.OrdinalIgnoreCase);
             Assert.IsType<TextBlock>(control.FindName("TelemetrySummary"));
             Assert.IsType<Button>(control.FindName("CopyTelemetrySummaryButton"));
             Assert.IsType<Button>(control.FindName("ClearTelemetryDataButton"));
