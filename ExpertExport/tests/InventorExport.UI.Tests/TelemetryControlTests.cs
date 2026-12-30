@@ -22,6 +22,7 @@ public sealed class TelemetryControlTests
             Assert.IsType<TextBlock>(control.FindName("TelemetrySummary"));
             Assert.IsType<Button>(control.FindName("CopyTelemetrySummaryButton"));
             Assert.IsType<Button>(control.FindName("ClearTelemetryDataButton"));
+            Assert.IsType<Button>(control.FindName("SendTelemetryNowButton"));
         });
     }
 

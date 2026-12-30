@@ -98,6 +98,8 @@ public sealed partial class MainViewModel
     private string _localInsightsSummary = "Local suggestions are off. Data stays on this PC.";
     private LocalUsageSuggestion? _localSuggestion;
     private readonly TelemetryService _telemetry;
+    private readonly TelemetryDeliveryCoordinator _telemetryDelivery;
+    private readonly DispatcherTimer _telemetryDeliveryTimer;
     private TelemetryLevelOption? _selectedTelemetryLevelOption;
     private string _telemetrySummary = "Anonymous telemetry is collected in memory only.";
     private string _telemetryStatus = "Network delivery is not configured.";

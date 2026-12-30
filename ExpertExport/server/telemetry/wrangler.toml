@@ -1,0 +1,16 @@
+name = "expert-export-telemetry"
+main = "worker.js"
+compatibility_date = "2026-12-30"
+# workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "expert-export-telemetry"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[triggers]
+crons = ["0 3 * * *"]
+
+# After the custom domain is verified in Cloudflare, enable the route and disable workers_dev.
+# routes = [{ pattern = "telemetry.expert-export.com/v1/batches", custom_domain = true }]
+# workers_dev = false

@@ -40,7 +40,7 @@ public sealed class TelemetryEnvironment
 
             var allowed = char.IsLetterOrDigit(character) ||
                           character is '.' or '-' or '_' or ' ' or '(' or ')';
-            builder.Append(allowed ? character : '?');
+            builder.Append(allowed ? character : '_');
         }
 
         var sanitized = builder.ToString().Trim();

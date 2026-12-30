@@ -102,6 +102,38 @@ public sealed class TelemetryServiceTests
     }
 
     [Fact]
+    public async Task SuccessfulTransportSubtractsDeliveredBatchWhenNewEventsArrive()
+    {
+        TelemetryService? service = null;
+        var transport = new FakeTransport(TelemetryTransportResult.Delivered, () =>
+        {
+            service!.RecordExport(TelemetryFormat.Step, true, 1, TimeSpan.FromSeconds(1));
+        });
+        service = CreateService(TelemetryLevel.EssentialAnonymous, transport);
+        RecordMinimumBatch(service);
+
+        var result = await service.FlushAsync();
+
+        Assert.Equal(TelemetryTransportResult.Delivered, result);
+        Assert.Equal(1, service.EventCount);
+        Assert.Equal(1, service.Snapshot().FormatCounts[TelemetryFormat.Step]);
+        Assert.DoesNotContain(TelemetryFormat.Dxf, service.Snapshot().FormatCounts.Keys);
+    }
+
+    [Fact]
+    public async Task RejectedTransportConsumesBatchWithoutRetainingIt()
+    {
+        var transport = new FakeTransport(TelemetryTransportResult.Rejected);
+        var service = CreateService(TelemetryLevel.EssentialAnonymous, transport);
+        RecordMinimumBatch(service);
+
+        var result = await service.FlushAsync();
+
+        Assert.Equal(TelemetryTransportResult.Rejected, result);
+        Assert.Equal(0, service.EventCount);
+    }
+
+    [Fact]
     public async Task FailedTransportRetainsAggregates()
     {
         var transport = new FakeTransport(TelemetryTransportResult.Failed);
@@ -261,6 +293,15 @@ public sealed class TelemetryServiceTests
     }
 
     [Fact]
+    public void VersionSanitizationUsesReceiverSafeCharacters()
+    {
+        var sanitized = TelemetryEnvironment.SanitizeVersion("0.8.16+secret");
+
+        Assert.Equal("0.8.16_secret", sanitized);
+        Assert.DoesNotContain("?", sanitized, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void WindowsCoarseningUsesPrivacySafeFamily()
     {
         var family = TelemetryEnvironment.CoarsenWindowsVersion(new Version(10, 0));
@@ -350,10 +391,12 @@ public sealed class TelemetryServiceTests
     private sealed class FakeTransport : ITelemetryTransport
     {
         private readonly TelemetryTransportResult _result;
+        private readonly Action? _onSend;
 
-        public FakeTransport(TelemetryTransportResult result)
+        public FakeTransport(TelemetryTransportResult result, Action? onSend = null)
         {
             _result = result;
+            _onSend = onSend;
         }
 
         public int Calls { get; private set; }
@@ -362,6 +405,7 @@ public sealed class TelemetryServiceTests
         {
             Calls++;
             cancellationToken.ThrowIfCancellationRequested();
+            _onSend?.Invoke();
             return Task.FromResult(_result);
         }
     }

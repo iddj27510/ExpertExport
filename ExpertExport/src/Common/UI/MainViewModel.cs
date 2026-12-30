@@ -32,7 +32,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly Action _editExportScope;
     private readonly Action<string> _openOutputFolder;
     private readonly IExportWorkflowService? _exportWorkflow;
-    public MainViewModel(UserSettings settings, IDocumentCollector collector, IExportEngine? exportEngine = null, string? inventorLanguage = null, AutomationWorkerService? automationWorker = null, EntitlementService? entitlements = null, TelemetryService? telemetry = null, Func<ExportPlanPreview, ExportPlanPreviewDecision>? confirmExportPlan = null, Action? editExportScope = null, IExportWorkflowService? exportWorkflow = null, Action<string>? openOutputFolder = null)
+    public MainViewModel(UserSettings settings, IDocumentCollector collector, IExportEngine? exportEngine = null, string? inventorLanguage = null, AutomationWorkerService? automationWorker = null, EntitlementService? entitlements = null, TelemetryService? telemetry = null, Func<ExportPlanPreview, ExportPlanPreviewDecision>? confirmExportPlan = null, Action? editExportScope = null, IExportWorkflowService? exportWorkflow = null, Action<string>? openOutputFolder = null, ITelemetryTransport? telemetryTransport = null)
     {
         _settings = settings ?? throw new ArgumentNullException(nameof(settings));
         _collector = collector ?? throw new ArgumentNullException(nameof(collector));
@@ -70,12 +70,20 @@ public sealed partial class MainViewModel : ObservableObject
         _historyEnabled = _settings.SessionHistoryEnabled;
         _localInsightsEnabled = _settings.LocalInsightsEnabled;
         var telemetryEnvironment = SystemDetectionService.Current;
+        var telemetryStateStore = telemetryTransport is null ? null : new TelemetryStateStore();
         _telemetry = telemetry ?? new TelemetryService(
             new TelemetryEnvironment(
                 typeof(MainViewModel).Assembly.GetName().Version?.ToString() ?? "Unknown",
                 telemetryEnvironment.InventorVersion.Year?.ToString() ?? "Unknown",
                 TelemetryEnvironment.CoarsenWindowsVersion(Environment.OSVersion.Version)),
-            _settings.TelemetryLevel);
+            _settings.TelemetryLevel,
+            telemetryTransport,
+            telemetryStateStore);
+        _telemetryDelivery = new TelemetryDeliveryCoordinator(_telemetry);
+        _telemetryDeliveryTimer = new DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
+        _telemetryDeliveryTimer.Tick += async (_, _) => await FlushTelemetryAutomaticAsync();
+        if (_telemetry.IsTransportConfigured)
+            _telemetryDeliveryTimer.Start();
         _selectedTelemetryLevelOption = TelemetryLevelOptions.FirstOrDefault(option => option.Level == _telemetry.Level)
                                        ?? TelemetryLevelOptions[0];
         _loggingEnabled = _settings.EnableLogging;
@@ -187,6 +195,7 @@ public sealed partial class MainViewModel : ObservableObject
         DisableLocalInsightsFromNoticeCommand = new RelayCommand(DisableLocalInsightsFromNotice, () => ShowLocalInsightsNotice);
         CopyTelemetrySummaryCommand = new RelayCommand(CopyTelemetrySummary, () => _telemetry.EventCount > 0);
         ClearTelemetryDataCommand = new RelayCommand(ClearTelemetryData, () => _telemetry.EventCount > 0);
+        SendTelemetryNowCommand = new AsyncRelayCommand(SendTelemetryNowAsync, () => _telemetry.EventCount >= TelemetryService.MinimumTransportEventCount);
         OpenLogFolderCommand = new RelayCommand(OpenLogFolder);
         CancelExportCommand = new RelayCommand(
             () => { _exportCts?.Cancel(); _verifyCts?.Cancel(); _automationWorker?.RequestCancelCurrent(); },

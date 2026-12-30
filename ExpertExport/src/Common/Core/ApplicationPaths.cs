@@ -16,6 +16,8 @@ public static class ApplicationPaths
     public const string HistoryDirectoryName = "history";
     public const string LogsDirectoryName = "logs";
     public const string CrashReportsDirectoryName = "crash-reports";
+    public const string TelemetryDirectoryName = "telemetry";
+    public const string TelemetryStateFileName = "aggregate-state.json";
     public const string HistoryDatabaseFileName = "sessions.db";
     public const string ThemeCacheFileName = "inventor-appearance.cache";
     public const string ThemeStateLogFileName = "theme-state.log";
@@ -36,6 +38,8 @@ public static class ApplicationPaths
     public static string HistoryDatabaseFilePath => Path.Combine(RoamingProductFolder, HistoryDirectoryName, HistoryDatabaseFileName);
     public static string LogDirectoryPath => Path.Combine(LocalProductFolder, LogsDirectoryName);
     public static string CrashReportsDirectoryPath => Path.Combine(LocalProductFolder, CrashReportsDirectoryName);
+    public static string TelemetryDirectoryPath => Path.Combine(LocalProductFolder, TelemetryDirectoryName);
+    public static string TelemetryStateFilePath => Path.Combine(TelemetryDirectoryPath, TelemetryStateFileName);
     public static string ThemeCacheFilePath => Path.Combine(RoamingProductFolder, ThemeCacheFileName);
     public static string ThemeStateLogFilePath => Path.Combine(LocalProductFolder, ThemeStateLogFileName);
     public static string AutomationJobsDatabaseFilePath => Path.Combine(LocalProductFolder, AutomationJobsDatabaseFileName);

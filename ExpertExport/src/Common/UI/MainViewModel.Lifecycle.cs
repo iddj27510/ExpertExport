@@ -99,7 +99,9 @@ public sealed partial class MainViewModel
     public void Shutdown()
     {
         if (_isShutdown) return;
+        _telemetryDeliveryTimer.Stop();
         _telemetry.Changed -= OnTelemetryChanged;
+        FlushTelemetryForShutdownAsync().GetAwaiter().GetResult();
         if (_automationWorker is not null)
         {
             _automationWorker.StatusChanged -= OnAutomationWorkerStatusChanged;
@@ -124,5 +126,6 @@ public sealed partial class MainViewModel
         IsExportPaused = false;
         if (_exportPauseGate.CurrentCount == 0)
             _exportPauseGate.Release();
+        _telemetryDelivery.Dispose();
     }
 }

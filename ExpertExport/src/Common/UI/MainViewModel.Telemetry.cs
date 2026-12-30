@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
@@ -39,11 +41,11 @@ public sealed partial class MainViewModel
         new TelemetryLevelOption(
             TelemetryLevel.EssentialAnonymous,
             "Essential anonymous",
-            "Optional and OFF by default. Aggregate export and crash counts, formats, coarse timing/document-count buckets and coarse versions. In-memory only. No identifiers, paths, document data, exception text or timestamps."),
+            "Optional and OFF by default. Aggregate export and crash counts, formats, coarse timing/document-count buckets and coarse versions. When delivery is enabled, offline aggregates are saved locally and retried; they are cleared after delivery or when telemetry is disabled. No identifiers, paths, document data, exception text or timestamps."),
         new TelemetryLevelOption(
             TelemetryLevel.DetailedOptIn,
             "Detailed opt-in",
-            "Requires explicit opt-in. Essential anonymous aggregates plus broad error-category counts. In-memory only. Still no identifiers, paths, document data, exception text or timestamps.")
+            "Requires explicit opt-in. Essential anonymous aggregates plus broad error-category counts. When delivery is enabled, offline aggregates are saved locally and retried; they are cleared after delivery or when telemetry is disabled. Still no identifiers, paths, document data, exception text or timestamps.")
     };
 
     public TelemetryLevelOption SelectedTelemetryLevelOption
@@ -78,9 +80,12 @@ public sealed partial class MainViewModel
 
     public RelayCommand ClearTelemetryDataCommand { get; }
 
+    public AsyncRelayCommand SendTelemetryNowCommand { get; }
+
     private void ApplyTelemetryLevel(TelemetryLevel level)
     {
         _telemetry.SetLevel(level);
+        _telemetryDelivery.Reset();
         _settings.SetValue("User", "TelemetryLevel", level.ToString());
         try
         {
@@ -107,6 +112,66 @@ public sealed partial class MainViewModel
         }
     }
 
+    private async Task SendTelemetryNowAsync()
+    {
+        try
+        {
+            var result = await _telemetryDelivery.FlushAsync(manual: true);
+            TelemetryStatus = GetDeliveryStatus(result);
+        }
+        catch (OperationCanceledException)
+        {
+            TelemetryStatus = "Telemetry send was cancelled.";
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or InvalidOperationException)
+        {
+            TelemetryStatus = "Telemetry send failed: " + ex.Message;
+        }
+        RefreshTelemetrySummary();
+    }
+
+    private async Task FlushTelemetryAutomaticAsync()
+    {
+        if (_isShutdown)
+            return;
+        try
+        {
+            var onlinePoll = _telemetry.IsPersistenceEnabled &&
+                             System.Net.NetworkInformation.NetworkInterface.GetIsNetworkAvailable();
+            var result = await _telemetryDelivery.FlushAsync(manual: onlinePoll);
+            if (result != TelemetryTransportResult.NotConfigured)
+                TelemetryStatus = GetDeliveryStatus(result);
+        }
+        catch (OperationCanceledException)
+        {
+            // Automatic delivery never interrupts the export workflow.
+        }
+        catch
+        {
+            // Automatic delivery failures are contained and retried by the coordinator.
+        }
+    }
+
+    internal async Task FlushTelemetryForShutdownAsync()
+    {
+        if (!_telemetry.IsTransportConfigured || _telemetry.EventCount < TelemetryService.MinimumTransportEventCount)
+            return;
+        using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+        try { await _telemetryDelivery.FlushAsync(manual: true, cancellation.Token); }
+        catch (OperationCanceledException) { }
+        catch { }
+    }
+
+    private static string GetDeliveryStatus(TelemetryTransportResult result) => result switch
+    {
+        TelemetryTransportResult.Delivered => "Anonymous aggregate delivered.",
+        TelemetryTransportResult.Offline => "Offline. Anonymous aggregates remain in memory and will be retried.",
+        TelemetryTransportResult.RetryLater => "Receiver busy. Anonymous aggregates remain in memory and will be retried.",
+        TelemetryTransportResult.Rejected => "Receiver rejected the batch. The batch was discarded.",
+        TelemetryTransportResult.Failed => "Telemetry delivery failed. Anonymous aggregates remain in memory.",
+        _ => "Network delivery is not configured or no batch is ready."
+    };
+
     private void ClearTelemetryData()
     {
         _telemetry.Clear();
@@ -127,10 +192,14 @@ public sealed partial class MainViewModel
 
     private void RefreshTelemetrySummary()
     {
-        TelemetrySummary = _telemetry.CreateSummary();
+        var nextAttempt = _telemetryDelivery.NextAttemptUtc;
+        var deliveryState = "Last delivery: " + _telemetryDelivery.LastResult +
+                            " | Next attempt: " + (nextAttempt?.ToString("u") ?? "none");
+        TelemetrySummary = _telemetry.CreateSummary() + deliveryState;
         OnPropertyChanged(nameof(SelectedTelemetryDescription));
         CopyTelemetrySummaryCommand.NotifyCanExecuteChanged();
         ClearTelemetryDataCommand.NotifyCanExecuteChanged();
+        SendTelemetryNowCommand.NotifyCanExecuteChanged();
     }
 
     private void RecordExportTelemetry(

@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace InventorExport.Core.Telemetry;
 
 /// <summary>
-/// Thread-safe, in-memory aggregate telemetry collector. It never writes to disk, never accepts
+/// Thread-safe aggregate telemetry collector with optional atomic local persistence. It never accepts
 /// free-form text and never creates a persistent or per-install identifier.
 /// </summary>
 public sealed class TelemetryService
@@ -28,6 +28,8 @@ public sealed class TelemetryService
     private readonly object _sync = new();
     private readonly TelemetryEnvironment _environment;
     private readonly ITelemetryTransport _transport;
+    private readonly TelemetryStateStore? _stateStore;
+    private TelemetryEnvironment _batchEnvironment;
     private TelemetryLevel _level;
     private long _revision;
     private long _exportCount;
@@ -45,13 +47,23 @@ public sealed class TelemetryService
     public TelemetryService(
         TelemetryEnvironment environment,
         TelemetryLevel level = TelemetryLevel.Disabled,
-        ITelemetryTransport? transport = null)
+        ITelemetryTransport? transport = null,
+        TelemetryStateStore? stateStore = null)
     {
         _environment = environment ?? throw new ArgumentNullException(nameof(environment));
         if (!Enum.IsDefined(typeof(TelemetryLevel), level))
             throw new ArgumentOutOfRangeException(nameof(level));
         _level = level;
         _transport = transport ?? new NullTelemetryTransport();
+        _stateStore = stateStore;
+        _batchEnvironment = _environment;
+        lock (_sync)
+        {
+            if (_level == TelemetryLevel.Disabled)
+                _stateStore?.Clear();
+            else
+                LoadPersistedCore();
+        }
     }
 
     public TelemetryLevel Level
@@ -67,6 +79,8 @@ public sealed class TelemetryService
     }
 
     public bool IsTransportConfigured => _transport is not NullTelemetryTransport;
+
+    public bool IsPersistenceEnabled => _stateStore is not null;
 
     public void SetLevel(TelemetryLevel level)
     {
@@ -122,6 +136,7 @@ public sealed class TelemetryService
             if (_level == TelemetryLevel.DetailedOptIn && errorCategory != TelemetryErrorCategory.None)
                 Increment(_errorCategoryCounts, errorCategory);
             _revision++;
+            PersistCore();
         }
         NotifyChanged();
     }
@@ -139,6 +154,7 @@ public sealed class TelemetryService
             if (_level == TelemetryLevel.DetailedOptIn)
                 Increment(_errorCategoryCounts, category);
             _revision++;
+            PersistCore();
         }
         NotifyChanged();
     }
@@ -149,7 +165,7 @@ public sealed class TelemetryService
         {
             return new TelemetryBatch(
                 _level,
-                _environment,
+                _batchEnvironment,
                 _exportCount,
                 _successCount,
                 _failureCount,
@@ -209,17 +225,17 @@ public sealed class TelemetryService
             return TelemetryTransportResult.Failed;
         }
 
-        if (result == TelemetryTransportResult.Delivered)
+        if (result is TelemetryTransportResult.Delivered or TelemetryTransportResult.Rejected)
         {
-            bool cleared;
             lock (_sync)
             {
-                cleared = _revision == revision;
-                if (cleared)
+                if (_revision == revision)
                     ClearCore();
+                else
+                    SubtractBatchCore(batch);
+                PersistCore();
             }
-            if (cleared)
-                NotifyChanged();
+            NotifyChanged();
         }
         return result;
     }
@@ -246,7 +262,8 @@ public sealed class TelemetryService
         builder.AppendLine("Documents represented: ").AppendLine(batch.DocumentCountTotal.ToString(CultureInfo.InvariantCulture));
         builder.AppendLine("Export duration total (ms): ").AppendLine(batch.DurationTotalMilliseconds.ToString(CultureInfo.InvariantCulture));
         builder.AppendLine("Network delivery: ").AppendLine(IsTransportConfigured ? "transport available" : "not configured");
-        builder.AppendLine("No user, machine, file, path, document, content, exception or timestamp data is stored.");
+        builder.AppendLine("Offline persistence: ").AppendLine(IsPersistenceEnabled ? "local aggregate state enabled" : "in-memory only");
+        builder.AppendLine("No user, machine, file, path, document, content, exception or event timestamp data is collected.");
         return builder.ToString();
     }
 
@@ -296,7 +313,7 @@ public sealed class TelemetryService
     {
         return new TelemetryBatch(
             _level,
-            _environment,
+            _batchEnvironment,
             _exportCount,
             _successCount,
             _failureCount,
@@ -323,7 +340,55 @@ public sealed class TelemetryService
         _documentCountBucketCounts.Clear();
         _durationBucketCounts.Clear();
         _errorCategoryCounts.Clear();
+        _batchEnvironment = _environment;
         _revision++;
+        _stateStore?.Clear();
+    }
+
+    private void LoadPersistedCore()
+    {
+        var persisted = _stateStore?.Load();
+        if (persisted is null || persisted.Level == TelemetryLevel.Disabled || persisted.EventCount <= 0)
+            return;
+
+        _exportCount = persisted.ExportCount;
+        _successCount = persisted.SuccessCount;
+        _failureCount = persisted.FailureCount;
+        _cancelledCount = persisted.CancelledCount;
+        _crashCount = persisted.CrashCount;
+        _documentCountTotal = persisted.DocumentCountTotal;
+        _durationTotalMilliseconds = persisted.DurationTotalMilliseconds;
+        _batchEnvironment = persisted.Environment;
+        AddDictionary(_formatCounts, persisted.FormatCounts);
+        AddDictionary(_documentCountBucketCounts, persisted.DocumentCountBucketCounts);
+        AddDictionary(_durationBucketCounts, persisted.DurationBucketCounts);
+        if (_level == TelemetryLevel.DetailedOptIn)
+            AddDictionary(_errorCategoryCounts, persisted.ErrorCategoryCounts);
+        _revision++;
+    }
+
+    private void PersistCore()
+    {
+        if (_stateStore is null)
+            return;
+        try
+        {
+            if (_exportCount == 0 && _crashCount == 0)
+                _stateStore.Clear();
+            else
+                _stateStore.Save(CreateBatchCore());
+        }
+        catch
+        {
+            // Telemetry persistence is best-effort and must never break export or crash handling.
+        }
+    }
+
+    private static void AddDictionary<TKey>(Dictionary<TKey, long> target, IReadOnlyDictionary<TKey, long> source)
+        where TKey : notnull
+    {
+        foreach (var pair in source)
+            target[pair.Key] = SaturatingAdd(target.TryGetValue(pair.Key, out var current) ? current : 0, pair.Value);
     }
 
     private static void Increment<TKey>(Dictionary<TKey, long> source, TKey key)
@@ -331,6 +396,43 @@ public sealed class TelemetryService
     {
         source.TryGetValue(key, out var current);
         source[key] = current + 1;
+    }
+
+    private void SubtractBatchCore(TelemetryBatch batch)
+    {
+        _exportCount = SaturatingSubtract(_exportCount, batch.ExportCount);
+        _successCount = SaturatingSubtract(_successCount, batch.SuccessCount);
+        _failureCount = SaturatingSubtract(_failureCount, batch.FailureCount);
+        _cancelledCount = SaturatingSubtract(_cancelledCount, batch.CancelledCount);
+        _crashCount = SaturatingSubtract(_crashCount, batch.CrashCount);
+        _documentCountTotal = SaturatingSubtract(_documentCountTotal, batch.DocumentCountTotal);
+        _durationTotalMilliseconds = SaturatingSubtract(_durationTotalMilliseconds, batch.DurationTotalMilliseconds);
+        SubtractDictionary(_formatCounts, batch.FormatCounts);
+        SubtractDictionary(_documentCountBucketCounts, batch.DocumentCountBucketCounts);
+        SubtractDictionary(_durationBucketCounts, batch.DurationBucketCounts);
+        SubtractDictionary(_errorCategoryCounts, batch.ErrorCategoryCounts);
+        _revision++;
+    }
+
+    private static void SubtractDictionary<TKey>(Dictionary<TKey, long> target, IReadOnlyDictionary<TKey, long> source)
+        where TKey : notnull
+    {
+        foreach (var pair in source)
+        {
+            target.TryGetValue(pair.Key, out var current);
+            var remaining = SaturatingSubtract(current, pair.Value);
+            if (remaining > 0)
+                target[pair.Key] = remaining;
+            else
+                target.Remove(pair.Key);
+        }
+    }
+
+    private static long SaturatingSubtract(long left, long right)
+    {
+        if (left <= right)
+            return 0;
+        return left - right;
     }
 
     private static long SaturatingAdd(long left, long right)
