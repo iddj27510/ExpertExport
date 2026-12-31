@@ -1,5 +1,5 @@
 #define MyAppName "Expert Export"
-#define MyAppVersion "0.8.16"
+#define MyAppVersion "0.10.1"
 #define MyAppPublisher "Jugoslav Ilic"
 #define MyAppURL "https://github.com/iddj27510/Expert-Export"
 #define PublishDir "..\artifacts\publish"

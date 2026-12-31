@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Product Id="*" Name="Expert Export 0.8.16" Language="1033" Version="0.8.16.0" Manufacturer="Jugoslav Ilic" UpgradeCode="{2B7A6F4C-7E2D-4E4F-9D8A-8F0C6D5E7A91}">
+  <Product Id="*" Name="Expert Export 0.8.16" Language="1033" Version="0.10.1.0" Manufacturer="Jugoslav Ilic" UpgradeCode="{2B7A6F4C-7E2D-4E4F-9D8A-8F0C6D5E7A91}">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" Platform="x64" />
 
     <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of Expert Export is already installed." />
