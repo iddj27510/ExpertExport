@@ -32,11 +32,13 @@ public sealed class TelemetryService
     private TelemetryEnvironment _batchEnvironment;
     private TelemetryLevel _level;
     private long _revision;
+    private Guid? _pendingIdempotencyKey;
     private long _exportCount;
     private long _successCount;
     private long _failureCount;
     private long _cancelledCount;
     private long _crashCount;
+    private long _startCount;
     private long _documentCountTotal;
     private long _durationTotalMilliseconds;
     private readonly Dictionary<TelemetryFormat, long> _formatCounts = new();
@@ -45,6 +47,7 @@ public sealed class TelemetryService
     private readonly Dictionary<TelemetryErrorCategory, long> _errorCategoryCounts = new();
     private readonly Dictionary<TelemetryFeature, long> _featureCounts = new();
     private readonly Dictionary<TelemetryOption, long> _optionCounts = new();
+    private readonly Dictionary<TelemetryOptionValue, long> _optionValueCounts = new();
 
     public TelemetryService(
         TelemetryEnvironment environment,
@@ -77,7 +80,7 @@ public sealed class TelemetryService
 
     public long EventCount
     {
-        get { lock (_sync) return _exportCount + _crashCount + _featureCounts.Values.Sum() + _optionCounts.Values.Sum(); }
+        get { lock (_sync) return EventCountCore; }
     }
 
     public bool IsTransportConfigured => _transport is not NullTelemetryTransport;
@@ -161,6 +164,19 @@ public sealed class TelemetryService
         NotifyChanged();
     }
 
+    public void RecordStartup()
+    {
+        lock (_sync)
+        {
+            if (_level == TelemetryLevel.Disabled)
+                return;
+            _startCount++;
+            _revision++;
+            PersistCore();
+        }
+        NotifyChanged();
+    }
+
     public void RecordFeatureUse(TelemetryFeature feature)
     {
         if (!Enum.IsDefined(typeof(TelemetryFeature), feature))
@@ -193,6 +209,22 @@ public sealed class TelemetryService
         NotifyChanged();
     }
 
+    public void RecordOptionValue(TelemetryOption option, string? value)
+    {
+        if (!TelemetryOptionValueCatalog.TryNormalize(option, value, out var normalized))
+            return;
+
+        lock (_sync)
+        {
+            if (_level == TelemetryLevel.Disabled)
+                return;
+            Increment(_optionValueCounts, normalized);
+            _revision++;
+            PersistCore();
+        }
+        NotifyChanged();
+    }
+
     public TelemetryBatch Snapshot()
     {
         lock (_sync)
@@ -205,6 +237,7 @@ public sealed class TelemetryService
                 _failureCount,
                 _cancelledCount,
                 _crashCount,
+                _startCount,
                 _documentCountTotal,
                 _durationTotalMilliseconds,
                 _formatCounts,
@@ -212,7 +245,9 @@ public sealed class TelemetryService
                 _durationBucketCounts,
                 _errorCategoryCounts,
                 _featureCounts,
-                _optionCounts);
+                _optionCounts,
+                _optionValueCounts,
+                _pendingIdempotencyKey);
         }
     }
 
@@ -221,7 +256,7 @@ public sealed class TelemetryService
         lock (_sync)
         {
             var candidate = CreateBatchCore();
-            if (_level == TelemetryLevel.Disabled || candidate.EventCount < MinimumTransportEventCount)
+            if (_level == TelemetryLevel.Disabled || !CanTransportCore(candidate))
             {
                 batch = candidate;
                 return false;
@@ -241,9 +276,14 @@ public sealed class TelemetryService
             if (_level == TelemetryLevel.Disabled)
                 return TelemetryTransportResult.NotConfigured;
             var candidate = CreateBatchCore();
-            if (candidate.EventCount < MinimumTransportEventCount)
+            if (!CanTransportCore(candidate))
                 return TelemetryTransportResult.NotConfigured;
-            batch = candidate;
+            if (_pendingIdempotencyKey is null)
+            {
+                _pendingIdempotencyKey = Guid.NewGuid();
+                PersistCore();
+            }
+            batch = CreateBatchCore();
             revision = _revision;
         }
 
@@ -268,7 +308,10 @@ public sealed class TelemetryService
                 if (_revision == revision)
                     ClearCore();
                 else
+                {
                     SubtractBatchCore(batch);
+                    _pendingIdempotencyKey = EventCountCore > 0 ? Guid.NewGuid() : null;
+                }
                 PersistCore();
             }
             NotifyChanged();
@@ -295,8 +338,10 @@ public sealed class TelemetryService
             .Append(" | failed: ").Append(batch.FailureCount.ToString(CultureInfo.InvariantCulture))
             .Append(" | cancelled: ").AppendLine(batch.CancelledCount.ToString(CultureInfo.InvariantCulture));
         builder.AppendLine("Crashes: ").AppendLine(batch.CrashCount.ToString(CultureInfo.InvariantCulture));
+        builder.AppendLine("Starts: ").AppendLine(batch.StartCount.ToString(CultureInfo.InvariantCulture));
         builder.AppendLine("Feature uses: ").AppendLine(batch.FeatureUseCount.ToString(CultureInfo.InvariantCulture));
         builder.AppendLine("Option changes/uses: ").AppendLine(batch.OptionUseCount.ToString(CultureInfo.InvariantCulture));
+        builder.AppendLine("Allowlisted option values: ").AppendLine(batch.OptionValueUseCount.ToString(CultureInfo.InvariantCulture));
         builder.AppendLine("Documents represented: ").AppendLine(batch.DocumentCountTotal.ToString(CultureInfo.InvariantCulture));
         builder.AppendLine("Export duration total (ms): ").AppendLine(batch.DurationTotalMilliseconds.ToString(CultureInfo.InvariantCulture));
         builder.AppendLine("Network delivery: ").AppendLine(IsTransportConfigured ? "transport available" : "not configured");
@@ -357,6 +402,7 @@ public sealed class TelemetryService
             _failureCount,
             _cancelledCount,
             _crashCount,
+            _startCount,
             _documentCountTotal,
             _durationTotalMilliseconds,
             _formatCounts,
@@ -364,8 +410,13 @@ public sealed class TelemetryService
             _durationBucketCounts,
             _errorCategoryCounts,
             _featureCounts,
-            _optionCounts);
+            _optionCounts,
+            _optionValueCounts,
+            _pendingIdempotencyKey);
     }
+
+    private static bool CanTransportCore(TelemetryBatch batch) =>
+        batch.EventCount >= MinimumTransportEventCount || batch.IsStartupOnly;
 
     private void ClearCore()
     {
@@ -374,6 +425,7 @@ public sealed class TelemetryService
         _failureCount = 0;
         _cancelledCount = 0;
         _crashCount = 0;
+        _startCount = 0;
         _documentCountTotal = 0;
         _durationTotalMilliseconds = 0;
         _formatCounts.Clear();
@@ -382,7 +434,9 @@ public sealed class TelemetryService
         _errorCategoryCounts.Clear();
         _featureCounts.Clear();
         _optionCounts.Clear();
+        _optionValueCounts.Clear();
         _batchEnvironment = _environment;
+        _pendingIdempotencyKey = null;
         _revision++;
         _stateStore?.Clear();
     }
@@ -398,9 +452,11 @@ public sealed class TelemetryService
         _failureCount = persisted.FailureCount;
         _cancelledCount = persisted.CancelledCount;
         _crashCount = persisted.CrashCount;
+        _startCount = persisted.StartCount;
         _documentCountTotal = persisted.DocumentCountTotal;
         _durationTotalMilliseconds = persisted.DurationTotalMilliseconds;
         _batchEnvironment = persisted.Environment;
+        _pendingIdempotencyKey = persisted.IdempotencyKey;
         AddDictionary(_formatCounts, persisted.FormatCounts);
         AddDictionary(_documentCountBucketCounts, persisted.DocumentCountBucketCounts);
         AddDictionary(_durationBucketCounts, persisted.DurationBucketCounts);
@@ -408,8 +464,12 @@ public sealed class TelemetryService
             AddDictionary(_errorCategoryCounts, persisted.ErrorCategoryCounts);
         AddDictionary(_featureCounts, persisted.FeatureCounts);
         AddDictionary(_optionCounts, persisted.OptionCounts);
+        AddDictionary(_optionValueCounts, persisted.OptionValueCounts);
         _revision++;
     }
+
+    private long EventCountCore =>
+        _exportCount + _crashCount + _startCount + _featureCounts.Values.Sum() + _optionCounts.Values.Sum() + _optionValueCounts.Values.Sum();
 
     private void PersistCore()
     {
@@ -417,8 +477,8 @@ public sealed class TelemetryService
             return;
         try
         {
-            if (_exportCount == 0 && _crashCount == 0 &&
-                _featureCounts.Count == 0 && _optionCounts.Count == 0)
+            if (_exportCount == 0 && _crashCount == 0 && _startCount == 0 &&
+                _featureCounts.Count == 0 && _optionCounts.Count == 0 && _optionValueCounts.Count == 0)
                 _stateStore.Clear();
             else
                 _stateStore.Save(CreateBatchCore());
@@ -450,6 +510,7 @@ public sealed class TelemetryService
         _failureCount = SaturatingSubtract(_failureCount, batch.FailureCount);
         _cancelledCount = SaturatingSubtract(_cancelledCount, batch.CancelledCount);
         _crashCount = SaturatingSubtract(_crashCount, batch.CrashCount);
+        _startCount = SaturatingSubtract(_startCount, batch.StartCount);
         _documentCountTotal = SaturatingSubtract(_documentCountTotal, batch.DocumentCountTotal);
         _durationTotalMilliseconds = SaturatingSubtract(_durationTotalMilliseconds, batch.DurationTotalMilliseconds);
         SubtractDictionary(_formatCounts, batch.FormatCounts);
@@ -458,6 +519,7 @@ public sealed class TelemetryService
         SubtractDictionary(_errorCategoryCounts, batch.ErrorCategoryCounts);
         SubtractDictionary(_featureCounts, batch.FeatureCounts);
         SubtractDictionary(_optionCounts, batch.OptionCounts);
+        SubtractDictionary(_optionValueCounts, batch.OptionValueCounts);
         _revision++;
     }
 

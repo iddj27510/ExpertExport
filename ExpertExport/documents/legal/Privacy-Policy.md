@@ -1,6 +1,6 @@
 # Expert Export Privacy Policy
 
-**Status:** DRAFT , publisher revision prepared 2026-12-29; qualified legal review and effective date pending; not approved for publication
+**Status:** DRAFT , publisher revision prepared 2026-12-29; automatic Essential anonymous model updated 2026-12-30; schema-v4 allowlisted option-value counts updated 2026-12-31; qualified legal review and effective date pending; not approved for publication
 **Product:** Expert Export for Autodesk Inventor
 **Publisher:** Jugoslav Ilić
 **Effective date:** TBD , must be set after legal approval
@@ -19,27 +19,29 @@ Expert Export is a desktop add-in. It helps you collect supported sheet-metal pa
 
 Expert Export processes selected Inventor documents locally on your device. File paths, document names, geometry, document contents, units, material properties and sheet-metal thickness are used only to provide the requested functions.
 
-The active runtime does not send document contents, geometry, DXF, STEP or PDF contents, file paths, document names, settings, history or diagnostics to a remote service automatically.
+The active runtime does not send document contents, geometry, DXF, STEP or PDF contents, file paths, document names, raw settings files, history or diagnostics to a remote service automatically.
 
 ## 3. Anonymous telemetry and account requirement
 
-Expert Export can collect anonymous aggregate telemetry. Telemetry is **OFF by default**. Three choices are available:
+Expert Export collects anonymous aggregate telemetry. For a new installation, **Essential anonymous is ON by default**. An existing Off choice is preserved. Three choices are available:
 
 - **Off** collects nothing and clears existing local and in-memory aggregates.
-- **Essential anonymous** is optional and OFF by default. It records aggregate export counts, success/failure/cancellation counts, crash count, export-format counts, total document count, total export duration, coarse timing and document-count buckets, application version, Inventor year, Windows major family, anonymous feature-use counts and discrete option-change/use counts. It is designed only for legally permitted anonymous aggregate data and contains no identifiers.
+- **Essential anonymous** is the default for new installations. It records anonymous startup counts, aggregate export counts, success/failure/cancellation counts, crash count, export-format counts, total document count, total export duration, coarse timing and document-count buckets, application version, Inventor year, Windows major family, anonymous feature-use counts, discrete option-change/use counts and aggregate counts for closed allowlisted option/value pairs. It is designed only for legally permitted anonymous aggregate data and contains no identifiers.
 - **Detailed opt-in** is OFF by default and requires explicit opt-in. If you explicitly enable it, Expert Export additionally records broad error-category counts.
 
-Feature and option data is stored as counts from closed allowlists. The selected option value is not transmitted. No raw clickstream, action sequence, per-user option combination or per-event timestamp is collected.
+The first-run welcome window shows a privacy notice. No Accept click is required for Essential anonymous telemetry. You can switch to Off at any time in Privacy & Telemetry. Off does not reduce export or other product functionality.
+
+Feature, option and option/value data is stored as counts from closed allowlists. Schema version 4 may count an allowlisted option/value pair such as `ExportFormat=STL`, but it does not transmit free-form or non-allowlisted values. No raw clickstream, action sequence, per-user option combination or per-event timestamp is collected.
 
 The payload schema does not contain user, account, machine, installation or session identifiers; IP addresses; email addresses; licence data; file paths; file names; document names; project names; document contents; geometry; exported-file contents; raw exception messages; stack traces; precise timestamps; or free-form text.
 
-When a transport is configured, the fixed aggregate schema is saved locally at `%LOCALAPPDATA%\ExpertExport\telemetry\aggregate-state.json` so offline aggregates can survive restart and be retried. The file is cleared after successful delivery or permanent rejection, when you select Off, or when you use Clear local data. When no transport is configured, telemetry remains in memory only.
+When persistence is configured, the fixed aggregate schema is saved locally at `%LOCALAPPDATA%\ExpertExport\telemetry\aggregate-state.json` so offline aggregates can survive restart and be retried. The file is cleared after successful delivery or permanent rejection, when you select Off, or when you use Clear local data. A startup-only aggregate may be delivered after the normal startup delay even when it contains fewer than 10 events; mixed batches still require at least 10 events.
 
 Crash counts are recorded from the process-wide UI, background-task and fatal exception boundary. Only a closed broad category is added at Detailed opt-in, never exception text or a stack trace.
 
-**Network delivery is not configured in the current production runtime.** No telemetry is uploaded automatically by the production build. The implemented optional delivery path uses HTTPS and a Cloudflare Worker backed by Cloudflare D1. The temporary receiver is `https://expert-export-telemetry.iddj27510.workers.dev/v1/batches`; the planned custom domain `https://telemetry.expert-export.com/v1/batches` is not active. D1 stores daily aggregate rows for up to 90 days and does not store raw batches, IP addresses, cookies, headers, identifiers, paths, document data or client timestamps.
+**Network delivery is not configured in the current production runtime.** No telemetry is uploaded automatically by the production build. The implemented optional delivery path uses HTTPS and a Cloudflare Worker backed by Cloudflare D1. The temporary schema-v4 receiver is `https://expert-export-telemetry.iddj27510.workers.dev/v1/batches`; the planned custom domain `https://telemetry.expert-export.com/v1/batches` is not active. The temporary receiver passed D1 migration, HTTP 204, duplicate idempotency and D1 option-value write verification on 2026-12-31. D1 stores daily aggregate rows for up to 90 days and does not store raw batches, IP addresses, cookies, headers, identifiers, paths, document data or client timestamps.
 
-No cloud backend, account registration, activation, API key or online account is required for export, validation, naming, queue, verification, history or support. Production activation of telemetry delivery requires an updated Privacy Policy, publisher approval, legal review and release approval.
+No cloud backend, account registration, activation, API key or online account is required for export, validation, naming, queue, verification, history or support. Production activation of telemetry delivery requires an approved Privacy Policy, documented legal basis for the relevant market, publisher approval, runtime evidence, endpoint approval and release approval.
 
 ## 4. Local diagnostic logs
 
@@ -144,7 +146,7 @@ The Publisher does not sell personal information.
 
 You may choose to share diagnostic logs, a crash/error report or a feedback ZIP with support. Diagnostic logs and feedback ZIPs may contain local file paths, document names, screenshots, technical information or contact details that you approved. Crash/error reports do not contain paths or names, but may contain the optional screenshot you explicitly captured. Review the files before sharing.
 
-No third-party analytics or advertising SDK receives Expert Export data. The only implemented third-party telemetry destination is the optional Cloudflare Worker/D1 receiver described in section 3, and production client delivery is currently disabled.
+No third-party analytics or advertising SDK receives Expert Export data. The implemented telemetry destination is the Cloudflare Worker/D1 receiver described in section 3, and production client delivery is currently disabled.
 
 Expert Export does not automatically transfer document data, settings, history or diagnostics to the Publisher, Autodesk or another third party. If optional telemetry delivery is enabled in an approved build, only the aggregate counters described in section 3 are sent to Cloudflare. If you choose to share a support package by email or another service, that transfer is initiated by you and is subject to the receiving service’s terms and privacy practices.
 
@@ -202,11 +204,13 @@ The Publisher may update this Privacy Policy when product behaviour changes. Mat
 
 ## Approval record
 
-- Draft revision prepared on 2026-12-29; telemetry/Cloudflare engineering update on 2026-12-30.
-- This draft reflects FREE 0 USD plus Pro 45 USD one-time and optional anonymous aggregate telemetry that is OFF by default, with durable local state and a verified temporary Cloudflare schema-v2 receiver. Production client network delivery remains disabled.
+- Draft revision prepared on 2026-12-29; telemetry/Cloudflare engineering update on 2026-12-30; automatic Essential anonymous owner decision recorded on 2026-12-30.
+- This draft reflects FREE 0 USD plus Pro 45 USD one-time and Essential anonymous telemetry ON by default for new installations, with existing Off choices preserved, a first-run privacy notice, durable local startup/export/crash/usage aggregates and a schema-v4 receiver update including counts for closed allowlisted option/value pairs. Production client network delivery remains disabled.
 - Machine-bound licence identifier fields and storage paths require final technical confirmation.
 - Publisher identity, jurisdiction and content require final publisher approval.
+- The Publisher recorded the product decision and self-assessment/risk acceptance; this is not legal advice.
 - Qualified legal review has not been recorded for this revision.
 - Attorney review has not been performed.
+- The legal basis for automatic Essential anonymous collection without an Accept click must be confirmed for the relevant market before production activation.
 - Effective date remains pending and must be set before publication.
 - Public URL content must be replaced with the final approved version before Marketplace submission.

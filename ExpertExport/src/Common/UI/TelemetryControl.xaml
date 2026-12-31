@@ -35,7 +35,7 @@
                            Foreground="{DynamicResource EE.MutedForeground}"
                            Margin="0,8,0,0"
                            TextWrapping="Wrap" />
-                <TextBlock x:Name="TelemetryDeliveryNotice" Text="Telemetry is OFF by default. When enabled, only anonymous aggregate export, crash, feature-use and option-use counters are collected. No click sequence, identifiers, paths, document data, exception text or timestamps are collected. When an approved HTTPS receiver is enabled, offline aggregates are saved locally and retried; they are cleared after delivery or when telemetry is disabled."
+                <TextBlock x:Name="TelemetryDeliveryNotice" Text="Essential anonymous telemetry is ON by default for new installations; existing Off choices are preserved. It collects anonymous startup, export, crash and feature-use counters, plus counts of changes to allowlisted option values. Selected values are never sent as free text. No click sequence, identifiers, paths, document data, exception text or event timestamps are collected. You can switch to Off at any time and clear local aggregates. When an approved HTTPS receiver is enabled, offline aggregates are saved locally and retried."
                            AutomationProperties.AutomationId="ExpertExport_TelemetryDeliveryNotice"
                            Foreground="{DynamicResource EE.Warning}"
                            Margin="0,8,0,0"

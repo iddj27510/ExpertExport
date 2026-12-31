@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Net.Http;
@@ -44,6 +45,30 @@ public sealed class HttpTelemetryTransportTests
         Assert.NotNull(body);
         Assert.Contains("\"schemaVersion\"", body, StringComparison.Ordinal);
         Assert.False(TelemetryPrivacyFilter.ContainsForbiddenPropertyNames(body));
+    }
+
+    [Fact]
+    public async Task PostsIdempotencyKeyHeaderWithoutAddingItToJson()
+    {
+        string? idempotencyHeader = null;
+        string? body = null;
+        var handler = new StubHandler(async (request, _) =>
+        {
+            idempotencyHeader = request.Headers.TryGetValues("Idempotency-Key", out var values)
+                ? string.Join(",", values)
+                : null;
+            body = await request.Content!.ReadAsStringAsync();
+            return new HttpResponseMessage(HttpStatusCode.NoContent);
+        });
+        using var transport = new HttpTelemetryTransport(new Uri("https://telemetry.test/v1/batches"), handler);
+        var key = Guid.NewGuid();
+
+        var result = await transport.SendAsync(CreateBatch(key), CancellationToken.None);
+
+        Assert.Equal(TelemetryTransportResult.Delivered, result);
+        Assert.Equal(key.ToString("D"), idempotencyHeader);
+        Assert.NotNull(body);
+        Assert.DoesNotContain("idempotencyKey", body, StringComparison.OrdinalIgnoreCase);
     }
 
     [Theory]
@@ -122,14 +147,27 @@ public sealed class HttpTelemetryTransportTests
             new HttpTelemetryTransport(new Uri(endpoint), new StubHandler((_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.NoContent)))));
     }
 
-    private static TelemetryBatch CreateBatch()
+    private static TelemetryBatch CreateBatch(Guid? idempotencyKey = null)
     {
-        var service = new TelemetryService(
+        var count = TelemetryService.MinimumTransportEventCount;
+        return new TelemetryBatch(
+            TelemetryLevel.EssentialAnonymous,
             new TelemetryEnvironment("0.8.16", "2027", "Windows 10-11"),
-            TelemetryLevel.EssentialAnonymous);
-        for (var index = 0; index < TelemetryService.MinimumTransportEventCount; index++)
-            service.RecordExport(TelemetryFormat.Dxf, true, 1, TimeSpan.FromSeconds(1));
-        return service.Snapshot();
+            exportCount: count,
+            successCount: count,
+            failureCount: 0,
+            cancelledCount: 0,
+            crashCount: 0,
+            startCount: 0,
+            documentCountTotal: count,
+            durationTotalMilliseconds: count * 1000,
+            formatCounts: new Dictionary<TelemetryFormat, long> { [TelemetryFormat.Dxf] = count },
+            documentCountBucketCounts: new Dictionary<string, long> { ["1"] = count },
+            durationBucketCounts: new Dictionary<string, long> { ["<1s"] = count },
+            errorCategoryCounts: new Dictionary<TelemetryErrorCategory, long>(),
+            featureCounts: null,
+            optionCounts: null,
+            idempotencyKey: idempotencyKey);
     }
 
     private sealed class StubHandler : HttpMessageHandler

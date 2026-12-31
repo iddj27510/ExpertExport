@@ -37,7 +37,7 @@ public sealed partial class MainViewModel
         set
         {
             if (SetProperty(ref _watchIncludeSubfolders, value))
-                RecordTelemetryOption(TelemetryOption.WatchIncludeSubfolders);
+                RecordTelemetryOption(TelemetryOption.WatchIncludeSubfolders, value.ToString());
         }
     }
     public bool IsWatchRunning
@@ -56,7 +56,7 @@ public sealed partial class MainViewModel
         private set
         {
             if (!SetProperty(ref _isQueuePaused, value)) return;
-            RecordTelemetryOption(TelemetryOption.QueuePaused);
+            RecordTelemetryOption(TelemetryOption.QueuePaused, value.ToString());
             PauseQueueCommand.NotifyCanExecuteChanged();
             ResumeQueueCommand.NotifyCanExecuteChanged();
         }

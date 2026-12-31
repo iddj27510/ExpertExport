@@ -53,10 +53,15 @@ public static class TelemetryPrivacyFilter
             {
                 ["count"] = batch.CrashCount
             },
+            ["starts"] = new JObject
+            {
+                ["count"] = batch.StartCount
+            },
             ["usage"] = new JObject
             {
                 ["featureCounts"] = ToJson(batch.FeatureCounts, item => item.ToString()),
-                ["optionCounts"] = ToJson(batch.OptionCounts, item => item.ToString())
+                ["optionCounts"] = ToJson(batch.OptionCounts, item => item.ToString()),
+                ["optionValueCounts"] = ToJson(batch.OptionValueCounts, item => item.Key)
             }
         };
 
@@ -68,6 +73,18 @@ public static class TelemetryPrivacyFilter
         var json = root.ToString(Formatting.None);
         AssertNoForbiddenProperties(root);
         return json;
+    }
+
+    /// <summary>
+    /// Serializes local durable state. Unlike the network payload, local state may contain the random
+    /// one-time idempotency key so retries and restarts reuse the same key.
+    /// </summary>
+    public static string SerializeLocalState(TelemetryBatch batch)
+    {
+        var root = JObject.Parse(Serialize(batch));
+        if (batch.IdempotencyKey is Guid key)
+            root["idempotencyKey"] = key.ToString("D");
+        return root.ToString(Formatting.None);
     }
 
     public static bool ContainsForbiddenPropertyNames(string json)

@@ -121,13 +121,13 @@ public sealed class MainWindowUiAutomationTests
     }
 
     [Fact]
-    public void TelemetryDefaultsToDisabledAndCanBeChanged()
+    public void TelemetryDefaultsToEssentialAnonymousAndCanBeChanged()
     {
         RunSta(() =>
         {
             using var fixture = new MainWindowFixture();
 
-            Assert.Equal(TelemetryLevel.Disabled, fixture.ViewModel.SelectedTelemetryLevelOption.Level);
+            Assert.Equal(TelemetryLevel.EssentialAnonymous, fixture.ViewModel.SelectedTelemetryLevelOption.Level);
             fixture.ViewModel.SelectedTelemetryLevelOption = fixture.ViewModel.TelemetryLevelOptions
                 .FirstOrDefault(option => option.Level == TelemetryLevel.Disabled)!;
 

@@ -238,7 +238,7 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (value is null || !SetProperty(ref _selectedLanguage, value))
                 return;
-            RecordTelemetryOption(TelemetryOption.Language);
+            RecordTelemetryOption(TelemetryOption.Language, value.Code);
             LocalizationService.SetLanguage(value.Code);
             _settings.SetValue("User", "Language", value.Code);
             _settings.Save();

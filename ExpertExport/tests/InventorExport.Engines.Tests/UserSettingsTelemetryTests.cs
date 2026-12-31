@@ -16,11 +16,24 @@ public sealed class UserSettingsTelemetryTests : IDisposable
     }
 
     [Fact]
-    public void TelemetryDefaultsToDisabled()
+    public void TelemetryDefaultsToEssentialAnonymousForNewInstallations()
     {
         var settings = new UserSettings(Path.Combine(_root, "settings.json"));
 
-        Assert.Equal(TelemetryLevel.Disabled, settings.TelemetryLevel);
+        Assert.Equal(TelemetryLevel.EssentialAnonymous, settings.TelemetryLevel);
+    }
+
+    [Fact]
+    public void ExistingOffChoiceIsPreserved()
+    {
+        var path = Path.Combine(_root, "settings.json");
+        var settings = new UserSettings(path);
+        settings.SetValue("User", "TelemetryLevel", TelemetryLevel.Disabled.ToString());
+        settings.Save();
+
+        var reloaded = new UserSettings(path);
+
+        Assert.Equal(TelemetryLevel.Disabled, reloaded.TelemetryLevel);
     }
 
     [Fact]
@@ -37,7 +50,7 @@ public sealed class UserSettingsTelemetryTests : IDisposable
     }
 
     [Fact]
-    public void InvalidTelemetryLevelFallsBackToDisabled()
+    public void InvalidTelemetryLevelFallsBackToEssentialAnonymous()
     {
         var path = Path.Combine(_root, "settings.json");
         var settings = new UserSettings(path);
@@ -46,7 +59,7 @@ public sealed class UserSettingsTelemetryTests : IDisposable
 
         var reloaded = new UserSettings(path);
 
-        Assert.Equal(TelemetryLevel.Disabled, reloaded.TelemetryLevel);
+        Assert.Equal(TelemetryLevel.EssentialAnonymous, reloaded.TelemetryLevel);
     }
 
     public void Dispose()

@@ -6,12 +6,13 @@ using System.Linq;
 namespace InventorExport.Core.Telemetry;
 
 /// <summary>
-/// Immutable aggregate telemetry payload. It intentionally has no timestamp, batch identifier,
-/// machine identifier, user identifier, path, document name, exception text or free-form field.
+/// Immutable aggregate telemetry payload. The optional idempotency key is local-only and is never
+/// serialized into the network payload. The payload has no timestamp, machine identifier, user
+/// identifier, path, document name, exception text or free-form field.
 /// </summary>
 public sealed class TelemetryBatch
 {
-    public const int CurrentSchemaVersion = 2;
+    public const int CurrentSchemaVersion = 4;
 
     public TelemetryBatch(
         TelemetryLevel level,
@@ -21,6 +22,7 @@ public sealed class TelemetryBatch
         long failureCount,
         long cancelledCount,
         long crashCount,
+        long startCount,
         long documentCountTotal,
         long durationTotalMilliseconds,
         IReadOnlyDictionary<TelemetryFormat, long> formatCounts,
@@ -28,7 +30,9 @@ public sealed class TelemetryBatch
         IReadOnlyDictionary<string, long> durationBucketCounts,
         IReadOnlyDictionary<TelemetryErrorCategory, long> errorCategoryCounts,
         IReadOnlyDictionary<TelemetryFeature, long>? featureCounts = null,
-        IReadOnlyDictionary<TelemetryOption, long>? optionCounts = null)
+        IReadOnlyDictionary<TelemetryOption, long>? optionCounts = null,
+        IReadOnlyDictionary<TelemetryOptionValue, long>? optionValueCounts = null,
+        Guid? idempotencyKey = null)
     {
         Level = level;
         Environment = environment ?? throw new ArgumentNullException(nameof(environment));
@@ -37,6 +41,7 @@ public sealed class TelemetryBatch
         FailureCount = Math.Max(0, failureCount);
         CancelledCount = Math.Max(0, cancelledCount);
         CrashCount = Math.Max(0, crashCount);
+        StartCount = Math.Max(0, startCount);
         DocumentCountTotal = Math.Max(0, documentCountTotal);
         DurationTotalMilliseconds = Math.Max(0, durationTotalMilliseconds);
         FormatCounts = Copy(formatCounts);
@@ -45,6 +50,8 @@ public sealed class TelemetryBatch
         ErrorCategoryCounts = Copy(errorCategoryCounts);
         FeatureCounts = Copy(featureCounts ?? new Dictionary<TelemetryFeature, long>());
         OptionCounts = Copy(optionCounts ?? new Dictionary<TelemetryOption, long>());
+        OptionValueCounts = Copy(optionValueCounts ?? new Dictionary<TelemetryOptionValue, long>());
+        IdempotencyKey = idempotencyKey;
     }
 
     public int SchemaVersion => CurrentSchemaVersion;
@@ -63,6 +70,8 @@ public sealed class TelemetryBatch
 
     public long CrashCount { get; }
 
+    public long StartCount { get; }
+
     public long DocumentCountTotal { get; }
 
     public long DurationTotalMilliseconds { get; }
@@ -79,11 +88,20 @@ public sealed class TelemetryBatch
 
     public IReadOnlyDictionary<TelemetryOption, long> OptionCounts { get; }
 
+    public IReadOnlyDictionary<TelemetryOptionValue, long> OptionValueCounts { get; }
+
+    /// <summary>Random one-time key used only for retry deduplication. Never sent in the JSON payload.</summary>
+    public Guid? IdempotencyKey { get; }
+
     public long FeatureUseCount => FeatureCounts.Values.Sum();
 
     public long OptionUseCount => OptionCounts.Values.Sum();
 
-    public long EventCount => ExportCount + CrashCount + FeatureUseCount + OptionUseCount;
+    public long OptionValueUseCount => OptionValueCounts.Values.Sum();
+
+    public long EventCount => ExportCount + CrashCount + StartCount + FeatureUseCount + OptionUseCount + OptionValueUseCount;
+
+    public bool IsStartupOnly => StartCount > 0 && EventCount == StartCount;
 
     private static IReadOnlyDictionary<TKey, TValue> Copy<TKey, TValue>(IReadOnlyDictionary<TKey, TValue> source)
         where TKey : notnull

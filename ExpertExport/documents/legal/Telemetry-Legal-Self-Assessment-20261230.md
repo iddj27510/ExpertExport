@@ -1,8 +1,8 @@
 # Expert Export Telemetry — Legal Self-Assessment Pack
 
-**Date:** 2026-12-30
-**Status:** Implemented and verified on the temporary receiver; owner/legal decision pending
-**Scope:** Anonymous aggregate telemetry, feature/option usage counters, Cloudflare Worker + D1 receiver, Windows desktop add-in
+**Date:** 2026-12-30; schema-v4 evidence revision 2026-12-31
+**Status:** Temporary schema-v4 receiver verified; Windows build/tests and Inventor 2027 runtime PASS; automatic Essential anonymous owner decision and self-assessment/risk acceptance recorded; qualified legal review and production approval pending
+**Scope:** Anonymous aggregate telemetry including startup, feature/option usage, allowlisted option/value counters, Cloudflare Worker + D1 receiver, Windows desktop add-in
 
 > This document is a technical and organizational self-assessment based on public official guidance. It is not legal advice and does not replace a qualified lawyer. Production activation requires a documented owner decision and, where possible, professional legal review.
 
@@ -10,7 +10,7 @@
 
 ## 1. Executive summary
 
-The current telemetry design is relatively low risk because it sends aggregate export counters rather than raw user events. The implemented extension — counters showing which features and options are used — follows the same strict model:
+The current telemetry design is relatively low risk because it sends aggregate export counters rather than raw user events. The implemented extension, counters showing which features, options and closed allowlisted option/value pairs are used, follows the same strict model:
 
 - local aggregation before transmission;
 - no user, device, session or persistent identifiers;
@@ -19,13 +19,21 @@ The current telemetry design is relatively low risk because it sends aggregate e
 - no per-click or per-event timestamps;
 - no raw clickstream or event sequence;
 - no rare option combinations;
-- minimum aggregation threshold before sending;
+- minimum aggregation threshold before sending, except for startup-only batches;
 - short, documented retention;
 - clear privacy notice and an easy OFF control.
 
 A hidden, always-on clickstream is **not** recommended. Truly anonymous data may fall outside GDPR, but anonymisation is a high bar and must be assessed against reasonably likely identification means. Pseudonymised data remains personal data.
 
 An “Accept” dialog is not the only possible compliance mechanism. However, removing consent does not remove the need for transparency, data minimisation, purpose limitation and user control. The owner should not assume that “anonymous” automatically makes always-on collection lawful in every jurisdiction.
+
+## 1A. Owner decision recorded 2026-12-30
+
+The Publisher instructed that Essential anonymous telemetry must be ON by default for new installations, while an existing Off choice remains Off. The first-run window must show a privacy notice, Off must remain easy to reach, and Detailed opt-in must remain explicit. The purpose is to collect anonymous startup and aggregate product-usage counters without requiring a click.
+
+The Publisher accepts the technical/organizational risk assessment in this document. This is not legal advice and is not a qualified legal opinion. The legal basis for the relevant markets, the final privacy notice and production release approval remain pending.
+
+See `documents/legal/Telemetry-EssentialAnonymous-Decision-20261230.md`.
 
 ---
 
@@ -290,17 +298,22 @@ A no-“Accept” flow may be technically and legally defensible for truly anony
 
 ---
 
-## 10. Engineering and deployment evidence — 2026-12-30
+## 10. Engineering and deployment evidence — 2026-12-31
 
-- Schema version 2 implemented with 60 closed feature counters and 24 closed option counters.
-- Selected option values, raw clickstream, identifiers, paths, document data, exception text and per-event timestamps are not collected.
+- Schema version 4 implemented as a `REBUILT_CANDIDATE` because the original artifacts were not found.
+- Schema version 4 adds 23 closed option/value allowlists and aggregate `usage.optionValueCounts`; 60 feature counters and 24 option counters remain.
+- Free-form option values, raw clickstream, identifiers, paths, document data, exception text and per-event timestamps are not collected.
 - Durable local aggregate state, restart recovery, partial-send subtraction and OFF clear are implemented.
-- Windows solution build, Engine tests, UI tests and receiver tests passed.
-- Temporary Cloudflare Worker/D1 receiver deployed at `https://expert-export-telemetry.iddj27510.workers.dev/v1/batches`.
-- Schema-v2 smoke test returned HTTP 204.
-- D1 verification recorded synthetic totals: `event_count = 70`, `feature_count = 20`, `option_count = 10`.
+- Windows build and automated tests passed at `2026-12-31T03:46:07Z`; Engine `1089/1089`; UI `195 passed / 7 skipped / 0 failed`; Worker test command PASS. Full-solution format remains pre-existing debt accepted by the user.
+- Inventor 2027 schema-v4 runtime passed at `2026-12-31T03:47:51Z`; six allowlisted option values persisted across restart; privacy, allowlist and restoration checks passed; transport was `NullTelemetryTransport`.
+- Temporary Cloudflare Worker/D1 schema-v4 receiver deployed and verified at `2026-12-31T03:55:18Z`.
+- D1 migration and `telemetry_option_values` table: PASS.
+- First and duplicate schema-v4 writes: HTTP `204 / 204`.
+- D1 synthetic totals: `event_count = 10`, `option_value_count = 2`, `start_count = 1`.
+- Idempotency and synthetic data cleanup: PASS.
 - Production client network delivery remains DISABLED.
 - Custom domain `telemetry.expert-export.com` is not configured.
-- Legal approval, final privacy notice publication, production endpoint decision and Inventor runtime on the real endpoint remain PENDING.
+- Inventor 2022-2026 and Vault Client Basic runtime remain PENDING_NOT_RUN.
+- Qualified legal approval for the relevant markets, final privacy notice publication, production endpoint decision and release approval remain PENDING.
 
-Canonical engineering record: `documents/Telemetry-Cloudflare-Current-20261230.md`.
+Canonical engineering record: `documents/Telemetry-SchemaV4-Current-20261231.md`.

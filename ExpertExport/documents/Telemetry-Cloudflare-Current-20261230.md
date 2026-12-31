@@ -1,69 +1,112 @@
-# Expert Export Telemetry and Cloudflare — Current Engineering Record
+# Expert Export Telemetry and Cloudflare: Historical Engineering Record
 
-**Last updated:** 2026-12-30
-**Status:** IMPLEMENTED_AND_VERIFIED_LOCALLY_AND_ON_TEMPORARY_RECEIVER
+> **Superseded for current schema-v4 state by `documents/Telemetry-SchemaV4-Current-20261231.md`.** This document remains the historical schema-v2/schema-v3 engineering record and is not current authority for schema, runtime or receiver status.
+
+**Last updated:** 2026-12-30T23:29:53Z
+**Status:** SOURCE_UPDATE_IMPLEMENTED | WINDOWS_BUILD_AND_TESTS_PASS | WORKER_SCHEMA3_TESTS_PASS | INVENTOR_RUNTIME_V3_PASS | PRODUCTION_NETWORK_DISABLED
 **Production client network delivery:** DISABLED
-**Legal approval for no-consent aggregate model:** PENDING
+**Worker route deployment:** NONE
 **Release state:** NOT_PUBLISHED
+**Legal status:** PUBLISHER_SELF_ASSESSMENT_ACCEPTED_RISK | EXTERNAL_ATTORNEY_REVIEW=NOT_PERFORMED | FINAL_PRIVACY_NOTICE=PENDING | RELEVANT_MARKET_LEGAL_BASIS=PENDING
 
-This is the canonical handover record for Expert Export telemetry and its Cloudflare Worker/D1 receiver. It supersedes the historical telemetry architecture stubs for current engineering state.
+This is the canonical current engineering record for Expert Export telemetry and its Cloudflare Worker/D1 receiver. It supersedes the previous schema-v2 OFF-by-default and Inventor-runtime-blocker records.
 
-## 1. Product and privacy decision
+## 1. Product decision
 
-Expert Export uses optional, aggregate-only telemetry. It does not use a raw clickstream.
+The Publisher explicitly instructed that Expert Export must collect the minimum anonymous aggregate telemetry that can be collected without an explicit user click, including after a new installation when the user does not open Settings.
 
-The accepted model is:
+The implemented source decision is:
 
-- telemetry is OFF by default;
-- the user can select Essential anonymous or Detailed opt-in;
-- OFF stops collection and clears local aggregates;
-- no “Accept” dialog is currently implemented;
-- production activation without an Accept dialog remains blocked until the legal/self-assessment decision is recorded;
-- only closed-allowlist aggregate counters are collected;
-- no user, machine, installation, device, licence or session identifiers;
-- no IP address in the application payload;
-- no paths, file names, document names, project names or document content;
-- no exception text or stack traces in telemetry;
-- no precise per-event timestamps;
-- no raw click sequence or action order;
-- no selected option values;
-- no per-user or per-session option combinations;
-- minimum transport batch is 10 aggregate events;
-- local aggregation happens before transmission;
-- Cloudflare D1 retention is 90 days.
+- new installations default to `EssentialAnonymous`;
+- an existing stored `Disabled` value remains `Disabled`;
+- `DetailedOptIn` remains explicit opt-in;
+- the first-run onboarding window shows a privacy notice and does not require an Accept click;
+- the Privacy & Telemetry panel states the default and provides an immediate Off choice;
+- Off stops collection and clears local and in-memory aggregates;
+- no export, verification, naming, queue, history, support or licensing function depends on telemetry.
 
-“Anonymous” is an engineering design goal, not a legal guarantee. Pseudonymised or linkable data remains personal data. Professional legal review is still recommended before production activation.
+Decision record: `documents/legal/Telemetry-EssentialAnonymous-Decision-20261230.md`.
 
-## 2. Current source and commits
+This is a product and engineering decision, not legal advice. Runtime evidence is now PASS. Production activation remains blocked until the relevant-market legal basis, final privacy notice, endpoint decision and release approval are recorded.
 
-Windows operational branch:
+## 2. Current source update
 
-`feat/telemetry-delivery-20261230_084900`
+The implemented source update contains:
 
-Windows commits applied during this work:
+- `TelemetryBatch` schema version 3 and `StartCount`;
+- `starts.count` in the fixed network and local-state schema;
+- `TelemetryService.RecordStartup()`;
+- startup count included in `EventCount`, persistence, restart recovery, summary, partial-send subtraction and Clear;
+- startup-only batches allowed below the normal minimum of 10 events;
+- mixed batches still require at least 10 events;
+- `TelemetryDeliveryCoordinator` and shutdown flush use `TryCreateTransportBatch` so startup-only delivery is not blocked;
+- `AddInRuntime` records one startup after telemetry service creation;
+- `UserSettings` defaults to `EssentialAnonymous` for new installations while preserving stored Off;
+- first-run privacy notice and updated Settings text;
+- C# regression tests for default, startup, persistence, batching, Off and UI notice;
+- Worker schema-v3 validation, startup-only acceptance, `telemetry_starts` storage and retention;
+- Worker tests for schema 1/2 compatibility, schema 3, startup-only batches and inconsistent totals;
+- privacy policy, privacy analysis, legal self-assessment, Marketplace listing and release-gate updates.
 
-- `c51cba6db085112960826dea43b201db54eb76c1` — `feat: add aggregate feature and option usage telemetry`
-- `d0223dfb1b3efe56e0fd9e1846e1c643fd847572` — `docs: record aggregate usage telemetry and legal gates`
+The production client still passes `transport: null`. No production network delivery is enabled by this update.
 
-Linux reference commits used to prepare the patches:
+## 3. Runtime evidence and current PASS
 
-- `c3b50f2` — code implementation
-- `5c42952` — documentation
+### 3.1 Compile fixes
 
-No push, tag, release, installer, signing or publication was performed.
+The Inventor persistence compile fixes were applied on Windows:
 
-The Windows worktree also contained 21 pre-existing dirty items. They were preserved. The two overlapping documents, `ExpertExport/documents/CHANGELOG.md` and `ExpertExport/documents/CURRENT.md`, were handled with an index/worktree split so that only Expert Export telemetry documentation changes were committed and the user's existing changes remained dirty.
+- `telemetryTransport: null` corrected to `transport: null`;
+- `telemetryStateStore: telemetryStateStore` corrected to `stateStore: telemetryStateStore`.
 
-## 3. Telemetry layers — do not confuse them
+The follow-up runtime V2 publish at `2026-12-30T21:41:00Z` reached `R8_ISOLATED=PASS`, `COMPILE_FIX_SOURCE=PASS`, `PUBLISH=PASS`, `STA_COM_START=OK`, `WIN32_WINDOW=PASS` and product window title `Expert Export 0.8.16`. The product activated, but the V2 harness then failed because PowerShell interpreted `$Scenario_PRIVACY` as an unset variable instead of the literal marker `${Scenario}_PRIVACY`. That V2 result is historical and is not a product runtime PASS.
 
-### 3.1 `TelemetryService` — current network-capable aggregate layer
+### 3.2 Inventor runtime V3 PASS
 
-Namespace: `InventorExport.Core.Telemetry`
+The corrected V3 harness completed with `RESULT=PASS` at `2026-12-30T22:41:22Z` on `net10.0-windows`.
 
-Current schema version: **2**
+Passed markers:
+
+- `NEW_INSTALL_DEFAULT=PASS`
+- `AUTO_STARTUP_COLLECTION=PASS`
+- `STARTUP_PERSISTENCE_RESTART=PASS`
+- `EXISTING_OFF_PRESERVED=PASS`
+- `ESSENTIAL_ANONYMOUS=PASS`
+- `DURABLE_OFFLINE_STATE=PASS`
+- `RESTART_RECOVERY=PASS`
+- `DETAILED_OPT_IN=PASS`
+- `OFF_CLEARS_STATE=PASS`
+- `PRIVACY_NOTICE=PASS`
+- `ANONYMOUS_PAYLOAD=PASS`
+- `RUNTIME_MATRIX=PASS`
+- `RESTORATION=PASS`
+- `INVENTOR_CLOSED=PASS`
+
+Evidence: `documents/Telemetry-InventorRuntimeV3-Evidence-20261230.md`.
+
+- Runtime source SHA256: `BA037F69C972C6B0217BACAED906BF4B4E37580D1D5B9C0FE7B5155FCFC23F3A`
+- Runtime script SHA256: `522AA157A259932349D97B859C2B90DEF7FE73E6437D2D12A8B30FC5ABAB4988`
+- Deployed test MainAddIn SHA256: `CAA99F8368871682ADDCB2735A3C4F1E765CF43D40986B622BC4B084DD3BB6C3`
+- Evidence directory: `D:\projects\Autodesk\Add-in\ExpertExport\artifacts\telemetry-runtime\20261230_234122`
+- Backup directory: `D:\projects\Autodesk\Add-in\ExpertExport\artifacts\telemetry-runtime-backups\ExpertExport-TelemetryRuntimeV3-Backup-20261230_234122`
+
+Network delivery remained `DISABLED`; Worker route remained `NONE`; release remained `NOT_PUBLISHED`.
+
+### 3.3 Worktree and release boundary
+
+Telemetry code remains on dirty worktree branch `feat/telemetry-essential-anonymous-20261230_230832` with base HEAD `34b68df7917b28ab9851631cde798dc835ea8f1e`. It is not included in UI-only commit `60f3c229cc2667a4d5225799062c44620c3f4ea3`. The R8 UI commit/push and current-commit installer build are separate evidence tracks.
+
+## 4. Telemetry layers
+
+### 4.1 Network-capable aggregate layer
+
+Namespace: `InventorExport.Core.Telemetry`.
+
+Current schema version: 3.
 
 Collected aggregates:
 
+- startup count;
 - export count;
 - success, failure and cancellation counts;
 - crash count;
@@ -77,112 +120,70 @@ Collected aggregates:
 - discrete option-change/use counts;
 - coarse app version, Inventor year and Windows major family.
 
-### 3.2 `AnonymousUsageStats` — separate local-only privacy layer
+### 4.2 Separate local-only layers
 
-`AnonymousUsageStats` remains a separate local aggregate counter layer with its own Privacy toggle, summary, copy and clear controls. It is not the schema-v2 network payload and must not be described as the Cloudflare delivery layer.
+`AnonymousUsageStats`, local diagnostic logs, local crash reports, local history and local usage insights are separate features. They must not be described as the Cloudflare telemetry payload.
 
-### 3.3 Local diagnostic logging and crash reports
+Local diagnostic logging is opt-in and OFF by default. Crash reports and screenshots are local unless the user chooses to share them.
 
-These are separate troubleshooting features:
-
-- local diagnostic logging is opt-in, OFF by default, retained for seven days and has no network transport;
-- local crash/error reports are user-visible, may contain paths or exception text and are not anonymous telemetry;
-- screenshots require an explicit user action;
-- neither feature is uploaded automatically.
-
-## 4. Schema version 2
+## 5. Schema version 3
 
 Root fields:
 
-- `schemaVersion = 2`
+- `schemaVersion = 3`
 - `level`
 - `eventCount`
 - `environment`
 - `exports`
 - `crashes`
-- optional `errorCategoryCounts` for Detailed opt-in
+- `starts`
 - `usage`
+- optional `errorCategoryCounts` for Detailed opt-in
 
-Usage object:
+Startup object:
 
-- `usage.featureCounts`
-- `usage.optionCounts`
+- `starts.count`
 
 Event total:
 
-`eventCount = exports.count + crashes.count + SUM(featureCounts) + SUM(optionCounts)`
+`eventCount = exports.count + crashes.count + starts.count + SUM(featureCounts) + SUM(optionCounts)`
 
-The receiver also accepts legacy schema version 1 without `usage`.
+Legacy schema versions 1 and 2 remain readable and accepted. They load with `startCount = 0`.
 
-### 4.1 Feature allowlist
+### 5.1 Batching rule
 
-`TelemetryFeature` contains 60 closed values, including:
+The normal minimum transport batch is 10 aggregate events. This is an internal privacy threshold, not an Autodesk requirement.
 
-- workspace apply and export-scope controls;
-- settings import/export;
-- document collection and smart document selection;
-- folder scan;
-- export, retry, skip, cancel and verify;
-- output folder and manifest;
-- BOM CSV/JSON reports;
-- summary generate/copy/save/close;
-- naming preview;
-- preset save/delete/apply;
-- batch rename toggle/apply/undo/reset;
-- selection and validation;
-- application close and reset;
-- queue, watch folder and automation controls;
-- history backup/restore/save/export/delete;
-- local insights;
-- log folder.
+A schema-v3 batch is allowed below 10 only when it contains startup counts and no other event type:
 
-The exact closed list is in:
+`startCount > 0 && eventCount == startCount`
 
-`src/Common/Core/Telemetry/TelemetryFeature.cs`
+A mixed batch containing startup plus export, crash, feature or option events still requires at least 10 events.
 
-### 4.2 Option allowlist
+### 5.2 Feature and option allowlists
 
-`TelemetryOption` contains 24 closed values, including:
+The closed allowlists remain unchanged:
 
-- workspace level and source mode;
-- subfolders and assemblies;
-- auto-collect;
-- output layout and collision mode;
-- DXF version and export format;
-- target length unit;
-- ZIP compression;
-- flat-pattern retention;
-- canonical thickness;
-- batch rename flags;
-- watch-folder subfolders;
-- queue paused;
-- history and local insights;
-- logging enabled and log level;
-- language.
+- 60 feature counters;
+- 24 option counters.
 
-Only the number of changes/uses is counted. The selected value is not transmitted.
+Only counts are transmitted. Selected option values, raw clickstreams and action order are not transmitted.
 
-The exact closed list is in:
+Client/Worker allowlist parity remains covered by `server/telemetry/worker.test.js`.
 
-`src/Common/Core/Telemetry/TelemetryOption.cs`
+## 6. Client persistence and delivery
 
-### 4.3 Client/Worker allowlist parity
-
-`server/telemetry/worker.test.js` reads the C# enums and compares them with `FEATURE_KEYS` and `OPTION_KEYS`. This prevents silent drift between client and receiver.
-
-## 5. Client persistence and delivery behavior
-
-### 5.1 Levels
+### 6.1 Levels
 
 - `Disabled`: no collection; existing local and in-memory aggregates are cleared.
-- `EssentialAnonymous`: optional, OFF by default; aggregate export/crash/feature/option data.
+- `EssentialAnonymous`: default for new installations; startup/export/crash/feature/option aggregates.
 - `DetailedOptIn`: explicit opt-in; Essential plus broad error-category counts.
 
-Changing level clears the current aggregate, matching the existing privacy behavior.
+Changing level clears the current aggregate.
 
-### 5.2 Durable local state
+### 6.2 Durable local state
 
-When a transport is configured, the fixed aggregate schema is persisted to:
+When persistence is configured, the fixed aggregate schema is persisted to:
 
 `%LOCALAPPDATA%\ExpertExport\telemetry\aggregate-state.json`
 
@@ -190,22 +191,23 @@ Properties:
 
 - atomic write using temporary file plus replace/move;
 - maximum 64 KiB;
-- strict parser accepts schema 1 and 2;
+- strict parser accepts schema 1, 2 and 3;
 - unknown fields and unknown usage keys are rejected;
 - restart recovery is supported;
-- below-minimum aggregates accumulate;
+- startup-only aggregates persist and remain sendable below the normal minimum;
 - successful delivery subtracts only the sent snapshot;
 - newer events arriving during a send are retained;
 - permanent rejection discards the rejected snapshot;
 - disabled state clears the file.
 
-When no transport is configured, the default UI composition keeps telemetry in memory only and does not create the durable state file.
+The Inventor runtime composition creates `TelemetryStateStore` even with a null transport, so local collection and restart recovery do not require network delivery.
 
-### 5.3 Delivery coordinator
+### 6.3 Delivery coordinator
 
-- HTTPS only;
-- minimum 10 aggregate events;
-- startup delay: 30 seconds when transport is configured;
+- HTTPS only when a transport is configured;
+- normal minimum 10 aggregate events;
+- startup-only exception as defined above;
+- startup delay: 30 seconds;
 - automatic interval: 6 hours;
 - retry backoff: 1 minute to 24 hours;
 - offline, timeout, HTTP 408, HTTP 429 and HTTP 5xx retain aggregates;
@@ -214,183 +216,131 @@ When no transport is configured, the default UI composition keeps telemetry in m
 - graceful shutdown attempt uses a 2-second cancellation budget;
 - telemetry failure never changes export success or interrupts the UI.
 
-### 5.4 Production client state
+### 6.4 Production client state
 
-The production UI still uses `NullTelemetryTransport`. No `HttpTelemetryTransport` is constructed in `MainViewModel`.
+The production UI composition still does not construct `HttpTelemetryTransport`.
 
 Therefore:
 
 `PRODUCTION_TELEMETRY_NETWORK=DISABLED`
 
-The temporary receiver is deployed and verified, but the client does not send to it in production builds.
+`TELEMETRY_WORKER_ROUTE_DEPLOYMENT=NONE`
 
-## 6. Cloudflare deployment
+The temporary receiver is deployed and verified for schema 2. Schema-v3 Worker tests pass in source, but the production Worker route/custom domain is not deployed.
 
-### 6.1 Account and resources
+## 7. Cloudflare receiver
 
-- Cloudflare account ID: `b114f1df2b7877aefb04149f2ef4683f`
+### 7.1 Resources
+
 - Worker name: `expert-export-telemetry`
 - D1 database name: `expert-export-telemetry`
-- D1 database ID: `41e3ecea-5969-4658-bc98-78b709359325`
 - Temporary Worker URL: `https://expert-export-telemetry.iddj27510.workers.dev`
 - Batch path: `/v1/batches`
 - Planned production hostname: `telemetry.expert-export.com`
 - Planned production endpoint: `https://telemetry.expert-export.com/v1/batches`
 - Custom domain/DNS: NOT_CONFIGURED
-- Plan: Cloudflare free plan
 - Source directory: `ExpertExport/server/telemetry`
-- Windows deploy root: `D:\www\ExpertExport-TelemetryReceiver-20261230_091500`
 
 Do not put Cloudflare API tokens in source, scripts, chat or documentation.
 
-### 6.2 Worker behavior
+### 7.2 Worker behavior
 
 - accepts `POST /v1/batches`;
 - JSON only;
 - maximum body 16 KiB;
 - rejects cookies, authorization headers, query strings and fragments;
-- rejects redirects and credentials in the endpoint URI;
-- validates schema 1 and 2;
+- validates schema 1, 2 and 3;
 - validates closed allowlists and count consistency;
+- accepts startup-only schema-v3 batches below 10;
+- stores startup counts in `telemetry_starts`;
+- accepts an optional `Idempotency-Key` header and validates its format;
+- stores only SHA-256(key) in `telemetry_idempotency`;
+- returns HTTP 204 for a duplicate key without incrementing counters;
 - stores daily aggregate rows only;
 - does not store raw batches, IP addresses, cookies, user agents, headers, paths, identifiers, exception text or client timestamps;
 - returns HTTP 204 on success;
 - returns HTTP 400 for invalid payloads;
 - returns HTTP 503 for storage failures so clients retry;
-- scheduled retention deletes rows older than 90 days.
+- scheduled retention deletes aggregate and idempotency rows older than 90 days.
 
-### 6.3 D1 tables
+### 7.3 Verification
 
-- `telemetry_totals`
-- `telemetry_formats`
-- `telemetry_document_buckets`
-- `telemetry_duration_buckets`
-- `telemetry_error_categories`
-- `telemetry_features`
-- `telemetry_options`
+Previous schema-v2 evidence remains valid for the earlier schema:
 
-All tables are keyed by day and coarse versions. Feature and option tables store counts only.
+- .NET and Worker idempotency tests: PASS at `2026-12-30T21:31:17Z`.
+- Local receiver/dashboard/.NET harness E2E: PASS at `2026-12-30T21:22:57Z`.
+- Worker/D1 smoke: PASS at `2026-12-30T20:27:49Z`.
+- D1 synthetic totals: `event_count = 70`, `feature_count = 20`, `option_count = 10`.
+- Cloudflare telemetry data deletion: PASS at `2026-12-30T20:09:52Z`.
 
-### 6.4 Deployment evidence
+Current schema-v3 Worker tests: PASS, 24 tests, 0 failures. Windows .NET build/tests: PASS. Inventor runtime V3: PASS at `2026-12-30T22:41:22Z`.
 
-Schema-v1 deployment:
+## 8. Privacy and legal
 
-- Version ID: `1c4fcda9-a30d-4ee0-bdea-1749f3bf4643`
-- HTTP 204 smoke test PASS
-- D1 `event_count = 10`
+The payload and local state do not contain:
 
-Schema-v2 deployment:
+- user, account, machine, installation, device, licence or session identifiers;
+- IP addresses in the application payload;
+- email addresses;
+- file paths, file names, document names, project names or document content;
+- geometry or exported-file contents;
+- raw exception messages or stack traces;
+- precise per-event timestamps;
+- raw click sequences or action order;
+- selected option values;
+- per-user or per-session option combinations;
+- free-form text.
 
-- Version ID: `1757e35b-7ba7-4ce9-a9f2-783574739a00`
-- Deployed: `2026-12-30T09:18:37Z`
-- Worker source SHA256: `18a83fe1a59f2b87e6d4ca07f74d717ac51110608416515ccf1548e87e389fcc`
-- Worker source size: 14,504 bytes
-- Schema SQL SHA256: `fd1907883a283549d470cae6f66d62f74fd066b1505cdbee81c33a40430414a7`
-- Schema SQL size: 2,970 bytes
-- Schema-v2 smoke test: HTTP 204
-- D1 `event_count = 70`
-- D1 `feature_count = 20`
-- D1 `option_count = 10`
+The server technically sees the source IP address for an HTTP request, but the Worker does not store it.
 
-The D1 values above include synthetic smoke-test data. They are not production user statistics.
+The Publisher does not sell telemetry data, use it for advertising or build per-user profiles.
 
-A short propagation delay occurred after deploy: the first schema-v2 request returned HTTP 400, then the same valid payload returned HTTP 204 after the new version became active. A separate test-script error used `eventCount = 20` with 10 exports + 10 features + 10 options; the correct total was 30. The receiver validation was correct.
+The Publisher has recorded the product decision and self-assessment/risk acceptance. Qualified legal review has not been performed. The final privacy notice, effective date and relevant-market legal basis remain pending.
 
-## 7. Verification evidence
+Autodesk's Publisher Agreement and EULA place privacy and consent responsibility on the Publisher. Autodesk does not provide a general approval for no-consent telemetry, and the internal minimum of 10 is not an Autodesk rule.
 
-Windows full verification on `d0223dfb1b3efe56e0fd9e1846e1c643fd847572`:
+## 9. Release gates
 
-- `PRECHECK=PASS`
-- `PRODUCTION_TELEMETRY_NETWORK=DISABLED`
-- `SOLUTION_BUILD=PASS`
-- `ENGINE_TESTS=PASS`
-- `UI_TESTS=PASS`
-- `RECEIVER_SYNTAX=PASS`
-- `RECEIVER_TESTS=PASS`
-- `INVENTOR_RUNTIME=NOT_RUN_REQUIRES_EXPLICIT_APPROVAL`
-- `OVERALL=PASS`
+Production client network delivery requires all of the following:
 
-Focused Linux/reference verification:
+1. Windows build and automated tests PASS for schema 3 and automatic startup collection.
+2. Inventor runtime matrix PASS for new-installation default, existing Off preservation, startup without opening Settings, startup persistence/restart, Off clearing and Detailed opt-in.
+3. Final privacy notice approved, published and linked from the product and Marketplace listing.
+4. Relevant-market legal basis documented.
+5. Production endpoint/custom domain decision recorded.
+6. Worker/D1 schema-v3 migration and receiver tests PASS.
+7. Explicit Publisher release approval.
 
-- .NET telemetry tests: 76/76 PASS
-- Worker tests: 17/17 PASS
-- Core `netstandard2.1` build: 0 warnings, 0 errors
-- WPF UI `net8.0-windows` build: 0 warnings, 0 errors
-- Code and documentation patches applied cleanly
+Current state:
 
-Build/test PASS is not Inventor runtime proof.
+- Windows build: PASS.
+- .NET tests: PASS.
+- Schema-v3 Worker tests: PASS, 24/24.
+- Inventor runtime matrix: PASS_V3 at `2026-12-30T22:41:22Z`.
+- Production transport: DISABLED.
+- Worker route: NONE.
+- Release: NOT_PUBLISHED.
+- Telemetry commit/push/tag/signing/Marketplace: NOT_PERFORMED.
+- Final privacy notice, relevant-market legal basis and production endpoint decision: PENDING.
 
-## 8. Legal and release gates
+## 10. Next actions
 
-Legal self-assessment pack:
+1. Preserve the V3 runtime evidence and the separate dirty telemetry worktree; do not describe telemetry code as part of the UI-only commit.
+2. Confirm the relevant-market legal basis and publish the approved final privacy notice.
+3. Decide the production endpoint/custom domain and record the client endpoint change.
+4. Migrate/test the schema-v3 Worker/D1 receiver for the approved production route; keep the route undeployed until explicitly approved.
+5. Obtain explicit release approval before enabling any production transport.
+6. Keep installer smoke/MSI lifecycle and final release approval as separate release gates; runtime PASS does not close them.
 
-`documents/legal/Telemetry-Legal-Self-Assessment-20261230.md`
+## Inventor runtime V3 evidence (2026-12-30)
 
-Privacy analysis:
+The EssentialAnonymous Inventor runtime matrix completed with RESULT=PASS at 2026-12-30T22:41:22Z on net10.0-windows.
 
-`documents/legal/Telemetry-Privacy-Analysis.md`
+Passed: new-install EssentialAnonymous default, automatic startup collection, startup persistence and restart, existing Off preservation, EssentialAnonymous crash/durable state, restart recovery, DetailedOptIn, Off clears state, privacy checks and restoration.
 
-Current status:
+Evidence: documents/Telemetry-InventorRuntimeV3-Evidence-20261230.md
+Runtime source SHA256: BA037F69C972C6B0217BACAED906BF4B4E37580D1D5B9C0FE7B5155FCFC23F3A
+Runtime script SHA256: 522AA157A259932349D97B859C2B90DEF7FE73E6437D2D12A8B30FC5ABAB4988
+Deployed test MainAddIn SHA256: CAA99F8368871682ADDCB2735A3C4F1E765CF43D40986B622BC4B084DD3BB6C3
 
-- aggregate-only model implemented: PASS
-- OFF default and clear: PASS
-- strict allowlists and parser: PASS
-- durable offline state: PASS
-- temporary Cloudflare receiver: PASS
-- schema-v2 receiver and D1 write verification: PASS
-- custom domain: PENDING
-- legal approval of no-consent model: PENDING
-- final privacy notice publication: PENDING
-- production client endpoint activation: PENDING
-- Windows/Inventor offline/online runtime on the real endpoint: PENDING
-- release approval: PENDING
-
-Open release gates remain:
-
-`VIRUSTOTAL`, `SMARTSCREEN`, `LEGAL_MARKETPLACE`, `OLD_KEY_REVOCATION`, `REMOTE_HISTORY_REWRITE_APPROVAL`, `RELEASE_APPROVAL`
-
-## 9. Operational commands
-
-All PowerShell scripts must remain timestamped, UTF-8 BOM, non-interactive and wrapped in `try/catch/finally`.
-
-Deploy or redeploy the temporary receiver with the existing D1 database:
-
-```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File "D:\www\ExpertExport-DeployTelemetryReceiver-20261230_090400.ps1" -DatabaseId "41e3ecea-5969-4658-bc98-78b709359325"
-```
-
-Verify schema v2 and D1 tables:
-
-```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File "D:\www\ExpertExport-VerifyTelemetryReceiverV2-20261230_092300.ps1"
-```
-
-Useful D1 queries:
-
-```sql
-SELECT COALESCE(SUM(event_count), 0) AS event_count FROM telemetry_totals;
-SELECT COALESCE(SUM(count), 0) AS feature_count FROM telemetry_features;
-SELECT COALESCE(SUM(count), 0) AS option_count FROM telemetry_options;
-```
-
-## 10. Instructions for the next AI
-
-1. Read this file first, then `documents/CURRENT.md`, `documents/CHANGELOG.md`, `documents/legal/Telemetry-Privacy-Analysis.md` and `documents/legal/Telemetry-Legal-Self-Assessment-20261230.md`.
-2. Do not enable production client network delivery until legal approval, final endpoint decision, client endpoint change, real-endpoint Inventor runtime evidence and release approval are recorded.
-3. Do not describe the temporary `workers.dev` receiver as production approval.
-4. Do not store or request Cloudflare tokens in chat.
-5. Preserve existing dirty worktree changes. Do not reset, clean or stash them.
-6. Keep code and documentation patches separate when the worktree is dirty.
-7. Keep `TelemetryFeature` and `TelemetryOption` synchronized with Worker `FEATURE_KEYS` and `OPTION_KEYS`; the parity test must pass.
-8. Do not add identifiers, paths, document data, exception text, raw clickstream, selected option values, per-event timestamps or identifying option combinations.
-9. Do not claim Windows/Inventor runtime PASS without a concrete report.
-10. Do not push, tag, release, install, sign or publish without explicit approval.
-
-## 11. Immediate next decisions
-
-- Choose production endpoint: custom domain `telemetry.expert-export.com` is recommended; `workers.dev` remains the temporary test endpoint.
-- Complete and record the legal/self-assessment decision.
-- Publish the final privacy notice.
-- Prepare the client endpoint patch only after the endpoint is approved.
-- Run Inventor 2027 offline/online runtime only after explicit user approval.
-- Record release approval before any production activation.
+Production client network delivery remains DISABLED. Worker route remains NONE. Release remains NOT_PUBLISHED. Runtime PASS does not replace the pending final privacy notice, endpoint decision, legal approval or explicit release approval.

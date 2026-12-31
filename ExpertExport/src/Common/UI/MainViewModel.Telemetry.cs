@@ -41,7 +41,7 @@ public sealed partial class MainViewModel
         new TelemetryLevelOption(
             TelemetryLevel.EssentialAnonymous,
             "Essential anonymous",
-            "Optional and OFF by default. Aggregate export and crash counts, formats, coarse timing/document-count buckets, coarse versions, plus anonymous counts of feature and option use. No click sequence, identifiers, paths, document data, exception text or timestamps. When delivery is enabled, offline aggregates are saved locally and retried; they are cleared after delivery or when telemetry is disabled."),
+            "ON by default for new installations. Existing Off choices are preserved. Collects anonymous startup, export and crash counts, formats, coarse timing/document-count buckets, coarse versions, plus anonymous counts of feature use and allowlisted option values. No click sequence, identifiers, paths, document data, exception text or event timestamps. You can switch to Off at any time; existing local aggregates are then cleared. When delivery is enabled, offline aggregates are saved locally and retried."),
         new TelemetryLevelOption(
             TelemetryLevel.DetailedOptIn,
             "Detailed opt-in",
@@ -84,7 +84,7 @@ public sealed partial class MainViewModel
 
     private void RecordTelemetryFeature(TelemetryFeature feature) => _telemetry.RecordFeatureUse(feature);
 
-    private void RecordTelemetryOption(TelemetryOption option) => _telemetry.RecordOptionUse(option);
+    private void RecordTelemetryOption(TelemetryOption option, string? value) => _telemetry.RecordOptionValue(option, value);
 
     private RelayCommand CreateTrackedCommand(Action execute, TelemetryFeature feature, Func<bool>? canExecute = null)
         => canExecute is null
@@ -184,7 +184,7 @@ public sealed partial class MainViewModel
 
     internal async Task FlushTelemetryForShutdownAsync()
     {
-        if (!_telemetry.IsTransportConfigured || _telemetry.EventCount < TelemetryService.MinimumTransportEventCount)
+        if (!_telemetry.IsTransportConfigured || !_telemetry.TryCreateTransportBatch(out _))
             return;
         using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(2));
         try { await _telemetryDelivery.FlushAsync(manual: true, cancellation.Token); }

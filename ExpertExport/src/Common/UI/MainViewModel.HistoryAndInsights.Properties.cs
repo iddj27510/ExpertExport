@@ -31,7 +31,7 @@ public sealed partial class MainViewModel
         set
         {
             if (!SetProperty(ref _historyEnabled, value)) return;
-            RecordTelemetryOption(TelemetryOption.HistoryEnabled);
+            RecordTelemetryOption(TelemetryOption.HistoryEnabled, value.ToString());
             _settings.SetValue("User", "SessionHistoryEnabled", value);
             try { _settings.Save(); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -58,7 +58,7 @@ public sealed partial class MainViewModel
         set
         {
             if (!SetProperty(ref _localInsightsEnabled, value)) return;
-            RecordTelemetryOption(TelemetryOption.LocalInsightsEnabled);
+            RecordTelemetryOption(TelemetryOption.LocalInsightsEnabled, value.ToString());
             _settings.SetValue("User", "LocalInsightsEnabled", value);
             try { _settings.Save(); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

@@ -2,6 +2,7 @@ const MAX_BODY_BYTES = 16 * 1024;
 const MAX_COUNT = 1_000_000_000;
 const MAX_DURATION_PER_EXPORT_MS = 24 * 60 * 60 * 1000;
 const RETENTION_DAYS = 90;
+const IDEMPOTENCY_KEY_PATTERN = /^[A-Za-z0-9._:-]{16,128}$/;
 
 const FORMAT_KEYS = new Set(["Unknown", "Dxf", "Step", "Pdf", "Stl"]);
 const DOCUMENT_BUCKET_KEYS = new Set(["0", "1", "2-5", "6-20", "21-100", "101+"]);
@@ -30,6 +31,33 @@ export const OPTION_KEYS = new Set([
   "LoggingEnabled", "LogLevel", "Language"
 ]);
 const USAGE_KEYS = new Set(["featureCounts", "optionCounts"]);
+const USAGE_KEYS_V4 = new Set(["featureCounts", "optionCounts", "optionValueCounts"]);
+const OPTION_VALUE_ALLOWLIST = new Map([
+  ["WorkspaceLevel", new Set(["Basic", "Standard", "Advanced"])],
+  ["SourceMode", new Set(["Smart", "Active Document", "Folder Scan"])],
+  ["IncludeSubfolders", new Set(["True", "False"])],
+  ["IncludeAssemblies", new Set(["True", "False"])],
+  ["AutoCollect", new Set(["True", "False"])],
+  ["OutputLayout", new Set(["Flat", "Mirror source folders", "Per assembly folder"])],
+  ["CollisionMode", new Set(["Version", "Skip"])],
+  ["DxfVersion", new Set(["R12", "2000", "2004", "2007", "2010", "2013", "2018"])],
+  ["ExportFormat", new Set(["DXF", "STEP AP214", "PDF", "STL"])],
+  ["TargetLengthUnit", new Set(["Document units", "Millimeter", "Centimeter", "Meter", "Inch", "Foot"])],
+  ["ZipCompression", new Set(["Standard (Optimal)", "Fast", "No compression"])],
+  ["KeepFlatPattern", new Set(["True", "False"])],
+  ["ShowCanonicalThickness", new Set(["True", "False"])],
+  ["BatchApplyToCandidateNames", new Set(["True", "False"])],
+  ["BatchApplyToOutputTemplate", new Set(["True", "False"])],
+  ["BatchCaseSensitive", new Set(["True", "False"])],
+  ["WatchIncludeSubfolders", new Set(["True", "False"])],
+  ["QueuePaused", new Set(["True", "False"])],
+  ["HistoryEnabled", new Set(["True", "False"])],
+  ["LocalInsightsEnabled", new Set(["True", "False"])],
+  ["LoggingEnabled", new Set(["True", "False"])],
+  ["LogLevel", new Set(["DEBUG", "INFO", "WARN", "ERROR", "FATAL"])],
+  ["Language", new Set(["en", "cs", "fr", "de", "it", "ja", "ko", "pl", "pt-BR", "ru", "zh-CN", "zh-TW", "es"])]
+]);
+const STARTS_KEYS = new Set(["count"]);
 const ROOT_REQUIRED = new Set([
   "schemaVersion",
   "level",
@@ -96,24 +124,51 @@ function validateCountMap(value, allowedKeys, label) {
   return total;
 }
 
-export function validateBatch(batch) {
-  if (!hasExactKeys(batch, ROOT_REQUIRED, ROOT_OPTIONAL)) {
-    throw new ValidationError("Root schema is invalid.");
+function validateOptionValueCountMap(value) {
+  if (!isPlainObject(value)) throw new ValidationError("optionValueCounts must be an object.");
+  let total = 0;
+  for (const [key, count] of Object.entries(value)) {
+    const separator = key.indexOf("=");
+    if (separator <= 0 || separator !== key.lastIndexOf("=")) {
+      throw new ValidationError("optionValueCounts contains an invalid key.");
+    }
+    const option = key.slice(0, separator);
+    const optionValue = key.slice(separator + 1);
+    if (!OPTION_VALUE_ALLOWLIST.has(option) || !OPTION_VALUE_ALLOWLIST.get(option).has(optionValue) || !isPositiveCount(count)) {
+      throw new ValidationError("optionValueCounts contains an unsupported key or value.");
+    }
+    total += count;
   }
-  if (batch.schemaVersion !== 1 && batch.schemaVersion !== 2) {
+  return total;
+}
+
+export function validateBatch(batch) {
+  if (batch.schemaVersion !== 1 && batch.schemaVersion !== 2 && batch.schemaVersion !== 3 && batch.schemaVersion !== 4) {
     throw new ValidationError("Unsupported schema version.");
+  }
+  const rootRequired = batch.schemaVersion === 3 || batch.schemaVersion === 4 ? new Set([...ROOT_REQUIRED, "starts"]) : ROOT_REQUIRED;
+  if (!hasExactKeys(batch, rootRequired, ROOT_OPTIONAL)) {
+    throw new ValidationError("Root schema is invalid.");
   }
   if (batch.schemaVersion === 1 && Object.prototype.hasOwnProperty.call(batch, "usage")) {
     throw new ValidationError("Schema version 1 must not contain usage counters.");
   }
-  if (batch.schemaVersion === 2 && !Object.prototype.hasOwnProperty.call(batch, "usage")) {
-    throw new ValidationError("Schema version 2 is missing usage counters.");
+  if ((batch.schemaVersion === 2 || batch.schemaVersion === 3 || batch.schemaVersion === 4) && !Object.prototype.hasOwnProperty.call(batch, "usage")) {
+    throw new ValidationError(`Schema version ${batch.schemaVersion} is missing usage counters.`);
   }
   if (batch.level !== "essential-anonymous" && batch.level !== "detailed-opt-in") {
     throw new ValidationError("Unsupported telemetry level.");
   }
-  if (!isCount(batch.eventCount) || batch.eventCount < 10) {
-    throw new ValidationError("eventCount must be at least 10.");
+  let startCount = 0;
+  if (batch.schemaVersion === 3 || batch.schemaVersion === 4) {
+    if (!hasExactKeys(batch.starts, STARTS_KEYS) || !isCount(batch.starts.count)) {
+      throw new ValidationError("Starts schema is invalid.");
+    }
+    startCount = batch.starts.count;
+  }
+  const startupOnly = (batch.schemaVersion === 3 || batch.schemaVersion === 4) && startCount > 0 && batch.eventCount === startCount;
+  if (!isCount(batch.eventCount) || (!startupOnly && batch.eventCount < 10)) {
+    throw new ValidationError("eventCount must be at least 10 unless the batch contains only startup counts.");
   }
   if (!hasExactKeys(batch.environment, ENVIRONMENT_KEYS)) {
     throw new ValidationError("Environment schema is invalid.");
@@ -157,16 +212,19 @@ export function validateBatch(batch) {
     throw new ValidationError("Crashes schema is invalid.");
   }
   let usageTotal = 0;
-  if (batch.schemaVersion === 2) {
-    if (!hasExactKeys(batch.usage, USAGE_KEYS)) {
+  if (batch.schemaVersion === 2 || batch.schemaVersion === 3 || batch.schemaVersion === 4) {
+    if (!hasExactKeys(batch.usage, batch.schemaVersion === 4 ? USAGE_KEYS_V4 : USAGE_KEYS)) {
       throw new ValidationError("Usage schema is invalid.");
     }
     usageTotal += validateCountMap(batch.usage.featureCounts, FEATURE_KEYS, "featureCounts");
     usageTotal += validateCountMap(batch.usage.optionCounts, OPTION_KEYS, "optionCounts");
+    if (batch.schemaVersion === 4) {
+      usageTotal += validateOptionValueCountMap(batch.usage.optionValueCounts);
+    }
   }
 
-  if (batch.eventCount !== exports.count + batch.crashes.count + usageTotal) {
-    throw new ValidationError("eventCount does not match exports, crashes and usage.");
+  if (batch.eventCount !== exports.count + batch.crashes.count + startCount + usageTotal) {
+    throw new ValidationError("eventCount does not match exports, crashes, starts and usage.");
   }
 
   if (batch.level === "essential-anonymous") {
@@ -174,7 +232,7 @@ export function validateBatch(batch) {
       throw new ValidationError("Essential telemetry must not contain error categories.");
     }
   } else {
-    if (!hasExactKeys(batch, ROOT_REQUIRED, new Set(["errorCategoryCounts", "usage"])) ||
+    if (!hasExactKeys(batch, rootRequired, new Set(["errorCategoryCounts", "usage"])) ||
         !Object.prototype.hasOwnProperty.call(batch, "errorCategoryCounts")) {
       throw new ValidationError("Detailed telemetry must contain errorCategoryCounts.");
     }
@@ -194,7 +252,13 @@ function jsonResponse(status, body = null) {
   return new Response(body, { status, headers });
 }
 
-async function storeBatch(env, batch) {
+async function hashIdempotencyKey(value) {
+  const bytes = new TextEncoder().encode(value);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function storeBatch(env, batch, idempotencyHash = null) {
   const day = new Date().toISOString().slice(0, 10);
   const appVersion = batch.environment.appVersion;
   const inventorVersion = batch.environment.inventorVersion;
@@ -243,6 +307,15 @@ ON CONFLICT(day, app_version, inventor_version, os_version, bucket) DO UPDATE SE
       day, appVersion, inventorVersion, osVersion, bucket, count
     ));
   }
+  if (batch.schemaVersion === 3 || batch.schemaVersion === 4) {
+    if (batch.starts.count > 0) {
+      statements.push(env.DB.prepare(`INSERT INTO telemetry_starts (day, app_version, inventor_version, os_version, count)
+VALUES (?, ?, ?, ?, ?)
+ON CONFLICT(day, app_version, inventor_version, os_version) DO UPDATE SET count = count + excluded.count;`).bind(
+      day, appVersion, inventorVersion, osVersion, batch.starts.count
+    ));
+    }
+  }
   if (batch.level === "detailed-opt-in") {
     for (const [category, count] of Object.entries(batch.errorCategoryCounts)) {
       statements.push(env.DB.prepare(`INSERT INTO telemetry_error_categories (day, app_version, inventor_version, os_version, category, count)
@@ -252,7 +325,7 @@ ON CONFLICT(day, app_version, inventor_version, os_version, category) DO UPDATE 
       ));
     }
   }
-  if (batch.schemaVersion === 2) {
+  if (batch.schemaVersion === 2 || batch.schemaVersion === 3 || batch.schemaVersion === 4) {
     for (const [feature, count] of Object.entries(batch.usage.featureCounts)) {
       statements.push(env.DB.prepare(`INSERT INTO telemetry_features (day, app_version, inventor_version, os_version, feature, count)
 VALUES (?, ?, ?, ?, ?, ?)
@@ -267,6 +340,23 @@ ON CONFLICT(day, app_version, inventor_version, os_version, option_name) DO UPDA
         day, appVersion, inventorVersion, osVersion, option, count
       ));
     }
+    if (batch.schemaVersion === 4) {
+      for (const [key, count] of Object.entries(batch.usage.optionValueCounts)) {
+        const separator = key.indexOf("=");
+        const option = key.slice(0, separator);
+        const optionValue = key.slice(separator + 1);
+        statements.push(env.DB.prepare(`INSERT INTO telemetry_option_values (day, app_version, inventor_version, os_version, option_name, option_value, count)
+VALUES (?, ?, ?, ?, ?, ?, ?)
+ON CONFLICT(day, app_version, inventor_version, os_version, option_name, option_value) DO UPDATE SET count = count + excluded.count;`).bind(
+          day, appVersion, inventorVersion, osVersion, option, optionValue, count
+        ));
+      }
+    }
+  }
+
+  if (idempotencyHash) {
+    statements.push(env.DB.prepare(`INSERT INTO telemetry_idempotency (key_hash, created_day)
+VALUES (?, ?)`).bind(idempotencyHash, day));
   }
 
   await env.DB.batch(statements);
@@ -295,7 +385,18 @@ export default {
     }
 
     try {
-      await storeBatch(env, batch);
+      const rawIdempotencyKey = request.headers.get("idempotency-key");
+      let idempotencyHash = null;
+      if (rawIdempotencyKey) {
+        if (!IDEMPOTENCY_KEY_PATTERN.test(rawIdempotencyKey)) return jsonResponse(400);
+        idempotencyHash = await hashIdempotencyKey(rawIdempotencyKey);
+        const existing = await env.DB.prepare(
+          "SELECT key_hash FROM telemetry_idempotency WHERE key_hash = ? LIMIT 1;"
+        ).bind(idempotencyHash).first();
+        if (existing) return jsonResponse(204);
+      }
+
+      await storeBatch(env, batch, idempotencyHash);
       return jsonResponse(204);
     } catch {
       return jsonResponse(503);
@@ -311,7 +412,10 @@ export default {
       env.DB.prepare("DELETE FROM telemetry_duration_buckets WHERE day < ?;").bind(cutoff),
       env.DB.prepare("DELETE FROM telemetry_error_categories WHERE day < ?;").bind(cutoff),
       env.DB.prepare("DELETE FROM telemetry_features WHERE day < ?;").bind(cutoff),
-      env.DB.prepare("DELETE FROM telemetry_options WHERE day < ?;").bind(cutoff)
+      env.DB.prepare("DELETE FROM telemetry_options WHERE day < ?;").bind(cutoff),
+      env.DB.prepare("DELETE FROM telemetry_option_values WHERE day < ?;").bind(cutoff),
+      env.DB.prepare("DELETE FROM telemetry_starts WHERE day < ?;").bind(cutoff),
+      env.DB.prepare("DELETE FROM telemetry_idempotency WHERE created_day < ?;").bind(cutoff)
     ]);
   }
 };

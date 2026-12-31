@@ -160,7 +160,7 @@ public sealed partial class MainViewModel
         set
         {
             if (SetProperty(ref _showCanonicalThickness, value))
-                RecordTelemetryOption(TelemetryOption.ShowCanonicalThickness);
+                RecordTelemetryOption(TelemetryOption.ShowCanonicalThickness, value.ToString());
         }
     }
 
@@ -235,7 +235,7 @@ public sealed partial class MainViewModel
         {
             if (!SetProperty(ref _selectedLevel, value))
                 return;
-            RecordTelemetryOption(TelemetryOption.WorkspaceLevel);
+            RecordTelemetryOption(TelemetryOption.WorkspaceLevel, value.ToString());
             _settings.SetUserLevel(value.ToString().ToUpperInvariant());
             _settings.Save();
             NotifyLayoutSettled();
@@ -249,7 +249,7 @@ public sealed partial class MainViewModel
         {
             if (SetProperty(ref _selectedSourceMode, value))
             {
-                RecordTelemetryOption(TelemetryOption.SourceMode);
+                RecordTelemetryOption(TelemetryOption.SourceMode, value);
                 ScheduleAutoCollect();
             }
         }
@@ -272,7 +272,7 @@ public sealed partial class MainViewModel
         {
             if (!SetProperty(ref _selectedOutputLayout, value))
                 return;
-            RecordTelemetryOption(TelemetryOption.OutputLayout);
+            RecordTelemetryOption(TelemetryOption.OutputLayout, value);
             _settings.SetValue("User", "OutputLayoutMode", value);
             _settings.Save();
             RefreshNamingPreview();
@@ -332,7 +332,7 @@ public sealed partial class MainViewModel
         {
             if (SetProperty(ref _selectedCollisionMode, value))
             {
-                RecordTelemetryOption(TelemetryOption.CollisionMode);
+                RecordTelemetryOption(TelemetryOption.CollisionMode, value);
                 RefreshNamingPreview();
                 NotifyLayoutSettled();
             }
@@ -363,7 +363,7 @@ public sealed partial class MainViewModel
         set
         {
             if (SetProperty(ref _batchApplyToCandidateNames, value))
-                RecordTelemetryOption(TelemetryOption.BatchApplyToCandidateNames);
+                RecordTelemetryOption(TelemetryOption.BatchApplyToCandidateNames, value.ToString());
         }
     }
 
@@ -373,7 +373,7 @@ public sealed partial class MainViewModel
         set
         {
             if (SetProperty(ref _batchApplyToOutputTemplate, value))
-                RecordTelemetryOption(TelemetryOption.BatchApplyToOutputTemplate);
+                RecordTelemetryOption(TelemetryOption.BatchApplyToOutputTemplate, value.ToString());
         }
     }
 
@@ -383,7 +383,7 @@ public sealed partial class MainViewModel
         set
         {
             if (SetProperty(ref _batchCaseSensitive, value))
-                RecordTelemetryOption(TelemetryOption.BatchCaseSensitive);
+                RecordTelemetryOption(TelemetryOption.BatchCaseSensitive, value.ToString());
         }
     }
 
@@ -405,7 +405,7 @@ public sealed partial class MainViewModel
         set
         {
             if (SetProperty(ref _selectedDxfVersion, value))
-                RecordTelemetryOption(TelemetryOption.DxfVersion);
+                RecordTelemetryOption(TelemetryOption.DxfVersion, value);
         }
     }
     public string SelectedExportFormat
@@ -415,7 +415,7 @@ public sealed partial class MainViewModel
         {
             if (!SetProperty(ref _selectedExportFormat, value))
                 return;
-            RecordTelemetryOption(TelemetryOption.ExportFormat);
+            RecordTelemetryOption(TelemetryOption.ExportFormat, value);
             OnPropertyChanged(nameof(IsDxfSelected));
             OnPropertyChanged(nameof(ExportActionText));
             OnPropertyChanged(nameof(VerifyActionText));
@@ -432,7 +432,7 @@ public sealed partial class MainViewModel
         {
             if (SetProperty(ref _selectedTargetLengthUnit, value))
             {
-                RecordTelemetryOption(TelemetryOption.TargetLengthUnit);
+                RecordTelemetryOption(TelemetryOption.TargetLengthUnit, value);
                 OnPropertyChanged(nameof(UnitOverrideSummary));
             }
         }
@@ -469,7 +469,7 @@ public sealed partial class MainViewModel
         {
             if (SetProperty(ref _selectedZipCompression, value))
             {
-                RecordTelemetryOption(TelemetryOption.ZipCompression);
+                RecordTelemetryOption(TelemetryOption.ZipCompression, value);
                 NotifyLayoutSettled();
             }
         }
@@ -488,7 +488,7 @@ public sealed partial class MainViewModel
         set
         {
             if (SetProperty(ref _keepFlatPattern, value))
-                RecordTelemetryOption(TelemetryOption.KeepFlatPattern);
+                RecordTelemetryOption(TelemetryOption.KeepFlatPattern, value.ToString());
         }
     }
 
@@ -499,7 +499,7 @@ public sealed partial class MainViewModel
         {
             if (SetProperty(ref _includeSubfolders, value))
             {
-                RecordTelemetryOption(TelemetryOption.IncludeSubfolders);
+                RecordTelemetryOption(TelemetryOption.IncludeSubfolders, value.ToString());
                 ScheduleAutoCollect();
             }
         }
@@ -512,7 +512,7 @@ public sealed partial class MainViewModel
         {
             if (SetProperty(ref _includeAssemblies, value))
             {
-                RecordTelemetryOption(TelemetryOption.IncludeAssemblies);
+                RecordTelemetryOption(TelemetryOption.IncludeAssemblies, value.ToString());
                 ScheduleAutoCollect();
             }
         }
@@ -525,7 +525,7 @@ public sealed partial class MainViewModel
         {
             if (!SetProperty(ref _autoCollectEnabled, value))
                 return;
-            RecordTelemetryOption(TelemetryOption.AutoCollect);
+            RecordTelemetryOption(TelemetryOption.AutoCollect, value.ToString());
             _settings.SetValue("User", "AutoCollect", value);
             _settings.Save();
             if (value)

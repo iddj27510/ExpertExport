@@ -60,6 +60,8 @@ public sealed class HttpTelemetryTransport : ITelemetryTransport, IDisposable
         };
         request.Headers.CacheControl = new CacheControlHeaderValue { NoStore = true };
         request.Headers.Pragma.ParseAdd("no-cache");
+        if (batch.IdempotencyKey is Guid key)
+            request.Headers.Add("Idempotency-Key", key.ToString("D"));
 
         try
         {

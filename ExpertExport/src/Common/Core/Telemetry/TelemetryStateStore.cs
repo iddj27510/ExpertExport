@@ -55,7 +55,7 @@ public sealed class TelemetryStateStore
         var temporaryPath = _filePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
-            var json = TelemetryPrivacyFilter.Serialize(batch);
+            var json = TelemetryPrivacyFilter.SerializeLocalState(batch);
             using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
             {
                 using (var writer = new StreamWriter(stream, new UTF8Encoding(false)))

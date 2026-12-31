@@ -1,25 +1,25 @@
 # Expert Export Telemetry Privacy Analysis
 
-**Date:** 2026-12-30
+**Date:** 2026-12-30; schema-v4 revision 2026-12-31
 
-**Status:** Aggregate telemetry, durable offline state and Cloudflare Worker/D1 receiver implemented; schema-v2 temporary receiver deployed and verified with HTTP 204 and D1 feature/option writes; production client delivery and no-consent legal position remain PENDING
+**Status:** Aggregate telemetry, durable offline state and Cloudflare Worker/D1 receiver implemented; schema-v4 allowlisted option-value counts implemented; Windows build/tests and Inventor 2027 runtime PASS; temporary schema-v4 receiver verified; production client delivery and relevant-market legal basis remain PENDING
 
-**Applies to:** Expert Export anonymous aggregate telemetry, including feature-use and option-use counters
+**Applies to:** Expert Export anonymous aggregate telemetry, including feature-use, option-use and allowlisted option/value counters
 
 ## 1. Executive conclusion
 
-The lowest-risk design is to collect only irreversible anonymous aggregates, with telemetry OFF by default:
+The lowest-risk technical design is to collect only irreversible anonymous aggregates. The Publisher has decided that Essential anonymous is ON by default for new installations, with an existing Off choice preserved, a first-run notice and an immediate Off control:
 
 1. no persistent or per-install identifiers;
 2. no raw clickstream or action sequence;
 3. no paths, names, document content, exception text, precise timestamps or IP addresses in the application payload;
-4. no selected option values and no option combinations tied to a user or session;
+4. only counts for closed allowlisted option/value pairs, with no free-form values and no option combinations tied to a user or session;
 5. closed allowlists and coarse buckets only;
 6. local aggregation and a minimum transport threshold;
-7. durable local state only when an approved transport is configured;
+7. durable local state uses the fixed aggregate schema; the current Inventor composition persists locally even without a network transport;
 8. production network delivery disabled until legal and receiver approvals are recorded.
 
-Schema version 2 adds anonymous counts of feature use and discrete option changes. It does not add raw UI events, selected values, click order, timestamps or identifiers.
+Schema version 2 adds anonymous counts of feature use and discrete option changes. Schema version 3 adds startup counts. Schema version 4 adds aggregate counts for closed allowlisted option/value pairs. None of these versions add raw UI events, free-form values, click order, timestamps or identifiers.
 
 A no-“Accept” flow may be considered only for truly anonymous aggregate statistics with clear transparency and an OFF control. It is not automatically lawful in every jurisdiction. Professional legal review remains recommended before production activation.
 
@@ -49,7 +49,7 @@ The implementation therefore avoids:
 - precise event timestamps;
 - free-form text fields;
 - raw clickstream and action order;
-- selected option values and per-user option combinations.
+- free-form or non-allowlisted option values and per-user option combinations.
 
 Aggregate counters reduce risk but do not guarantee anonymity. The implementation uses:
 
@@ -67,16 +67,17 @@ Where consent is used, it must be freely given, specific, informed and unambiguo
 
 Legitimate interest is not a shortcut for behavioural tracking. It requires a documented balancing test and a right to object. Ordinary product analytics are not normally strictly necessary to perform an export.
 
-The current product therefore keeps telemetry OFF by default. The legal position for automatic no-consent aggregate statistics remains PENDING and must be assessed against the final implementation and target markets.
+The Publisher has recorded the product decision to enable Essential anonymous by default for new installations. This is not a legal conclusion. The legal basis for automatic no-consent aggregate statistics remains PENDING and must be assessed against the final implementation and target markets before production activation.
 
 ## 5. Implemented levels
 
 ### Level 1: Essential anonymous
 
-Default level for a new installation is Off. Essential anonymous is optional and remains OFF until the user explicitly selects it.
+Default level for a new installation is Essential anonymous. An existing stored Off choice remains Off. The first-run window shows a privacy notice and no Accept click is required. Detailed opt-in remains explicit.
 
 Collected as aggregate counters:
 
+- startup count;
 - export count;
 - success, failure and cancellation counts;
 - crash count;
@@ -85,7 +86,8 @@ Collected as aggregate counters:
 - coarse document-count and duration bucket counts;
 - application version, Inventor year and Windows major family;
 - feature-use counts from a closed allowlist;
-- discrete option-change/use counts from a closed allowlist.
+- discrete option-change/use counts from a closed allowlist;
+- aggregate counts for closed allowlisted option/value pairs.
 
 Feature examples include export, verify, summary, presets, batch rename, queue, automation, history, insights and logging controls. Option examples include workspace level, source mode, subfolders, assemblies, auto-collect, output layout, collision mode, DXF version, export format, unit override, ZIP compression, history, insights, logging and language.
 
@@ -95,7 +97,7 @@ Not collected:
 - paths, names, document data or content;
 - exception text or stack traces;
 - timestamps or IP addresses;
-- selected option values;
+- free-form or non-allowlisted option values;
 - option combinations tied to a user or session;
 - raw clickstream or action order;
 - error category counts.
@@ -116,9 +118,9 @@ No collection occurs. Existing local and in-memory aggregates are cleared when t
 
 ## 6. Storage, retention and delivery
 
-- When no transport is configured, telemetry remains in memory only.
+- When persistence is configured, telemetry is saved locally even if no network transport is configured. The current production client has no network transport.
 - When an approved transport is configured, the fixed aggregate schema is persisted atomically to `%LOCALAPPDATA%\ExpertExport\telemetry\aggregate-state.json`.
-- Offline aggregates survive restart and accumulate below the minimum batch size.
+- Offline aggregates survive restart and accumulate below the minimum batch size. A startup-only batch may be sent after the startup delay below the normal minimum; mixed batches still require 10 events.
 - Successful delivery or permanent rejection removes only the sent snapshot; newer events remain.
 - Offline, timeout, HTTP 408, HTTP 429 and HTTP 5xx retain the aggregate and use bounded backoff.
 - The temporary Cloudflare Worker/D1 receiver is deployed at `https://expert-export-telemetry.iddj27510.workers.dev/v1/batches`.
@@ -135,7 +137,7 @@ Settings shows:
 
 - the selected level;
 - a plain-language description of collected fields;
-- a notice that only aggregate export, crash, feature-use and option-use counters are collected;
+- a notice that Essential anonymous is ON by default for new installations and that only aggregate startup, export, crash, feature-use, option-use and allowlisted option/value counters are collected;
 - a notice that no click sequence, identifiers, paths, document data, exception text or timestamps are collected;
 - the current aggregate summary;
 - Copy anonymous summary;
@@ -161,21 +163,27 @@ Screenshots require an explicit Add Screenshot action. Crash reports may contain
 |---|---|
 | Aggregate Level 1 collector | PASS |
 | Feature-use and option-use aggregate counters | PASS |
-| Telemetry default OFF | PASS |
+| Allowlisted option/value aggregate counters | PASS |
+| Telemetry default Essential anonymous for new installations; existing Off preserved | PASS |
+| Startup-only collection, persistence and below-minimum delivery | PASS |
 | In-memory Level 2 opt-in collector | PASS |
 | Durable offline aggregate state | PASS |
 | Restart recovery and partial-send subtraction | PASS |
 | Strict local parser and allowlist | PASS |
 | No identifiers, paths, content, exception text, click sequence or per-event timestamps | PASS |
 | User can disable and clear all collection | PASS |
-| Temporary Cloudflare Worker/D1 receiver (schema 2) | PASS |
-| Schema-v2 HTTP 204 smoke test | PASS |
-| D1 aggregate write verification | PASS |
-| D1 synthetic verification totals | `event_count = 70`, `feature_count = 20`, `option_count = 10` |
-| Legacy schema version 1 compatibility | PASS |
+| Temporary Cloudflare Worker/D1 receiver (schema 4) | PASS |
+| Schema-v4 HTTP 204 and duplicate idempotency smoke test | PASS |
+| D1 option-value write verification | PASS |
+| D1 synthetic verification totals | `event_count = 10`, `option_value_count = 2`, `start_count = 1` |
+| Legacy schema versions 1, 2 and 3 compatibility | PASS |
+| Inventor 2027 schema-v4 runtime | PASS |
+| Inventor 2022-2026 runtime | PENDING_NOT_RUN |
+| Vault Client Basic runtime | PENDING_NOT_RUN |
 | Production custom domain | PENDING |
-| Publisher/legal approval of no-consent model | PENDING |
+| Publisher product decision and self-assessment/risk acceptance | RECORDED |
+| Qualified legal approval of no-consent model for relevant markets | PENDING |
 | Production client endpoint activation | PENDING |
 | Windows/Inventor offline/online evidence on real receiver | PENDING |
 
-**Next step:** complete the legal self-assessment, publish the privacy policy, decide the final production endpoint, run Windows/Inventor offline/online evidence on that endpoint and record release approval before enabling production client delivery.
+**Next step:** complete Inventor 2022-2026 and Vault Client Basic runtime evidence, confirm the relevant-market legal basis, publish the approved privacy policy, decide the final production endpoint and record release approval before enabling production client delivery.

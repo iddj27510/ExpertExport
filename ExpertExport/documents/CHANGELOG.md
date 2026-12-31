@@ -1,24 +1,93 @@
 # Expert Export - Changelog
 
+## Unreleased - 2026-12-31T03:57:50Z - Schema-v4 rebuilt candidate, Inventor 2027 runtime and Cloudflare D1 receiver PASS
+
+- Reconstructed and applied a schema-v4 candidate because the original artifacts were not found; artifact set is explicitly `REBUILT_CANDIDATE`, not an original recovery.
+- Added aggregate `usage.optionValueCounts` for 23 closed allowlisted option/value sets; 60 feature counters and 24 option counters remain; legacy schemas 1-3 remain accepted.
+- Applied net48 compatibility fix replacing the C# record with a sealed value class and removed `_telemetry.Clear()` from `AddInRuntime.Dispose()` so option-value counts survive restart.
+- Windows build/tests: **PASS** at `2026-12-31T03:46:07Z`; Engine `1089/1089`; UI `195 passed / 7 skipped / 0 failed`; Worker test command PASS. Full-solution format remains pre-existing debt accepted by the user.
+- Inventor 2027 schema-v4 runtime: **PASS** at `2026-12-31T03:47:51Z`; six allowlisted option values persisted across restart `6 -> 6`; privacy, allowlist and restoration checks PASS; transport `NullTelemetryTransport`.
+- Temporary Cloudflare D1/schema-v4 receiver: **PASS** at `2026-12-31T03:55:18Z`; migration and option-value table PASS; Worker deploy PASS; first and duplicate HTTP 204; D1 totals `event_count=10`, `option_value_count=2`, `start_count=1`; idempotency and synthetic cleanup PASS.
+- Canonical evidence recorded in `documents/Telemetry-SchemaV4-Current-20261231.md`; previous Cloudflare record retained as historical.
+- Custom domain remains `NOT_CONFIGURED`; production client network delivery remains `DISABLED`; release remains `NOT_PUBLISHED`.
+- Schema-v4 source remains in the dirty worktree; no commit, push, tag, release, production signing, custom-domain activation or Marketplace submission was performed.
+- Inventor 2022-2026 and Vault Client Basic runtime remain `PENDING_NOT_RUN`.
+
+## Unreleased - 2026-12-30T23:29:53Z - R8 UI refresh committed and pushed, EssentialAnonymous schema-v3 runtime PASS, current-commit installer build PASS
+
+- R8 main workspace UI refreshed to match `ExpertExport-UI-Refresh-Concept-20261229_002100.html`: header, Quick Settings, Quick Export, statistics cards, Candidates card and wrapped action toolbar are available in Home/zero-doc mode.
+- Final toolbar fix removed the inner horizontal `StackPanel` so individual buttons wrap without clipping; `MainWindow.xaml` SHA256 `BF7F7E6B5AC4F6EBA9AF3751C5859059CBC3B6638C3E07AE0459FD3679E76AE8`.
+- R8 UI source/build/tests: **PASS**; .NET restore/build 0 warnings and 0 errors; UI `195 passed / 7 skipped / 0 failed`; Engine `1081 passed / 0 failed`.
+- R8 UI local Inventor runtime deploy: **PASS** at `2026-12-30T23:05:17Z`; automatic screenshot capture and original-plugin restore: **PASS** at `2026-12-30T23:22:08Z`.
+- R8 visual review: **PASS**; screenshot `D:\www\ExpertExport-R8-Runtime-Auto-20261231_002208.png`; SHA256 `F8463E8E8A3E04CEC9C7C6106B469A278643D29B09AA86BBB32B2BB696237756`.
+- Original plugin restored: **PASS**; MainAddIn SHA256 `0BCA3F814F04B5C5185957A0F04487DE0EE8E83D159ED83B5A52FF8B20742A3D`; Inventor closed.
+- R8 UI committed and pushed on `feat/r8-ui-refresh-20261231_002414` at `60f3c229cc2667a4d5225799062c44620c3f4ea3`; commit contains only `MainWindow.xaml` and `MainWindowResources.xaml`; remote branch head independently verified.
+- Telemetry schema 3 implemented with `EssentialAnonymous` for new users, preserved `Off` for existing users and manual `DetailedOptIn`; first-run privacy notice, anonymous aggregates, local persistence, Clear/Off and restart recovery implemented.
+- Telemetry Windows build and automated tests: **PASS**. Schema-v3 Worker tests: **PASS**, 24 tests, 0 failures.
+- Inventor telemetry runtime V3: **PASS** at `2026-12-30T22:41:22Z`; `RESULT=PASS`, `RUNTIME_MATRIX=PASS`, `RESTORATION=PASS`, `INVENTOR_CLOSED=PASS`.
+- Telemetry V3 scenarios passed: new-install default, startup persistence, existing Off, privacy notice, anonymous payload, durable state, restart recovery and Detailed opt-in.
+- Telemetry code remains on dirty worktree branch `feat/telemetry-essential-anonymous-20261230_230832` with base HEAD `34b68df7917b28ab9851631cde798dc835ea8f1e`; it is not included in the UI-only commit.
+- Production telemetry network remains `DISABLED`; Worker route remains `NONE`; final privacy notice, legal approval and production endpoint decision remain `PENDING`.
+- Current-commit installer contracts: **PASS**, 67/67 at `2026-12-30T23:27:42Z`.
+- Current-commit Inno EXE and WiX MSI builds: **PASS**; EXE SHA256 `02BC9A35D712BD079C26B86B13AA0FDDBB164B301206DDCA9579CAD9AA73A231`; MSI SHA256 `1C00ECE10BB603D2F01AF1CFD84DE3269DAC059A212E7496570EBC7D7916618C`; MSI payload `267` files.
+- Current-commit signature state is build-reported development self-signed; independent Authenticode check was not run because of a PowerShell module/type-data conflict; production signing was not performed.
+- `INSTALLER_SMOKE=PENDING_EXPLICIT_APPROVAL`; `MSI_LIFECYCLE=PENDING_EXPLICIT_APPROVAL`; `TAG_STATE=PENDING_INSTALLER_SMOKE_AND_LIFECYCLE`; `RELEASE_STATE=NOT_PUBLISHED`.
+- No new tag, release, production signing, Marketplace publication, Worker route deployment or production telemetry activation was performed.
+
+## Unreleased - 2026-12-30T21:33:33Z - Telemetry idempotency, local E2E, Worker/D1 smoke and Inventor handoff
+
+- Implemented one random UUID per aggregate batch, persisted locally and reused across retries/restarts; the UUID is sent only as `Idempotency-Key` and excluded from network JSON.
+- Worker validates the header, stores only SHA-256(key), returns `204` for duplicates and `400` for malformed keys; deduplication rows are retained for 90 days.
+- Additive D1 idempotency migration PASS at `2026-12-30T20:24:05Z`; database `expert-export-telemetry`, ID `41e3ecea-5969-4658-bc98-78b709359325`.
+- .NET and Worker idempotency tests PASS at `2026-12-30T21:31:17Z` (`DOTNET_TEST_EXIT=0`, `NODE_TEST_EXIT=0`).
+- Local receiver/dashboard/.NET harness E2E PASS at `2026-12-30T21:22:57Z`; JSON and CSV dashboard exports PASS.
+- Worker/D1 smoke PASS at `2026-12-30T20:27:49Z` using local `workerd` with remote D1; HTTP statuses `204 / 204 / 204 / 400`; cleanup and zero-row verification PASS. Production Wrangler configuration was not changed.
+- Cloudflare telemetry data deletion PASS at `2026-12-30T20:09:52Z`; inserts changed from 6 to 0; Worker and D1 resources preserved.
+- Inventor persistence wiring fix applied so `AddInRuntime` always passes `TelemetryStateStore`, including with a null transport; network delivery remains disabled.
+- Inventor runtime matrix attempted at `2026-12-30T21:33:33Z` but blocked before deployment by `CS1739`: `telemetryTransport: null` must be `transport: null`. No plugin, settings or telemetry-state changes occurred.
+- Compile fix prepared as `ExpertExport-Telemetry-InventorPersistenceCompileFix.ps1`; not yet applied. Next action is to apply it and rerun the runtime matrix with Inventor closed.
+- `RELEASE_STATE=NOT_PUBLISHED`; no commit, push, tag publication, release, signing, Marketplace publication, Worker route deployment or production telemetry activation performed.
+- VirusTotal current EXE hash remains `VT_GATE=REVIEW_REQUIRED`; vendor review is open and no clean result is claimed.
+- Publisher accepted the telemetry legal self-assessment/risk waiver; external attorney review was not performed; final privacy notice publication remains PENDING.
+
+## Unreleased - 2026-12-30T09:30:29Z - Telemetry/Cloudflare handover verification completed
+
+- Recorded documentation commit `34b68df7917b28ab9851631cde798dc835ea8f1e` on `feat/telemetry-delivery-20261230_084900` after the schema-v2 code commit `c51cba6db085112960826dea43b201db54eb76c1` and earlier documentation commit `d0223dfb1b3efe56e0fd9e1846e1c643fd847572`.
+- Final read-only Windows documentation verification PASS: `HEAD_CHECK=PASS`, `REQUIRED_DOCS=PASS`, `CANONICAL_TELEMETRY_DOC=PASS`, `CURRENT_TELEMETRY_STATUS=PASS`, `PRODUCTION_TELEMETRY_NETWORK=DISABLED`, `DIRTY_TOTAL=21`, `STAGED_TOTAL=0`, `OVERALL=PASS`.
+- Preserved all 21 pre-existing dirty items; no reset, clean, stash, push, tag publication, release, installer, signing or production telemetry activation performed.
+- Production client network delivery remains DISABLED; custom domain, legal approval, final endpoint decision, client endpoint change, real-endpoint Inventor runtime and release approval remain pending.
+- Documentation refresh: `2026-12-30T09:34:27Z`; `Add-Ins.txt` refreshed to v3.19 and `Lekcije.txt` received the current schema-v2 telemetry/Cloudflare addendum.
+
 ## Unreleased - 2026-12-30 - Schema-v2 Cloudflare receiver verified and telemetry handover documented
 
 - Deployed the schema-v2 Worker/D1 receiver to the temporary `workers.dev` endpoint and verified HTTP 204 plus D1 writes for totals, features and options.
 - Synthetic D1 verification totals: `event_count = 70`, `feature_count = 20`, `option_count = 10`; these are test values, not production statistics.
 - Recorded Cloudflare account/database IDs, Worker version IDs, source hashes, retention, privacy boundaries, release gates and operational commands in `documents/Telemetry-Cloudflare-Current-20261230.md`.
-- Updated the privacy analysis, legal self-assessment, server README, current-state document and AI session memory.
+- `TELEMETRY_SCHEMA=2`; `TELEMETRY_WORKER_VERSION=1757e35b-7ba7-4ce9-a9f2-783574739a00`; `TELEMETRY_D1_DATABASE_ID=41e3ecea-5969-4658-bc98-78b709359325`.
 - Production client network delivery remains DISABLED; custom domain, legal approval, final endpoint decision and Inventor runtime on the real endpoint remain PENDING.
 - No push, tag, release, installer, signing or publication performed.
 
 ## Unreleased - 2026-12-30 - Aggregate feature and option usage telemetry
 
-- Added schema version 2 aggregate `usage.featureCounts` and `usage.optionCounts` with closed allowlists for user-facing features and discrete options.
-- Instrumented main workspace, export, summary, preset, batch-rename, queue, automation, history, insights, logging and language controls without collecting values, click sequences, identifiers, paths, document data or per-event timestamps.
+- Added schema version 2 aggregate `usage.featureCounts` and `usage.optionCounts` with closed allowlists for 60 user-facing features and 24 discrete options.
+- `TELEMETRY_STATUS=IMPLEMENTED_AND_VERIFIED_LOCALLY_AND_ON_TEMPORARY_RECEIVER`; `TELEMETRY_SCHEMA=2`; `TELEMETRY_FEATURE_COUNTERS=60`; `TELEMETRY_OPTION_COUNTERS=24`.
 - Added durable persistence, restart recovery, partial-send subtraction, strict parser validation and summary output for usage counters.
 - Extended the Cloudflare Worker/D1 receiver with `telemetry_features` and `telemetry_options`, 90-day retention and legacy schema version 1 compatibility.
-- Updated privacy UI text to disclose aggregate feature/option use and retained OFF-by-default behavior.
-- Added `documents/legal/Telemetry-Legal-Self-Assessment-20261230.md` with official sources, risk assessment, draft notice and pre-production checklist.
-- Validation so far: focused .NET telemetry tests 76/76 PASS; receiver tests 17/17 PASS including C#/Worker allowlist parity; `netstandard2.1` Core build PASS with 0 warnings and 0 errors; WPF UI build PASS after nullable-command fix. Windows full verification and Inventor runtime remain PENDING.
-- Temporary receiver `https://expert-export-telemetry.iddj27510.workers.dev/v1/batches` returned HTTP 204 and D1 recorded `event_count = 10` before the schema-v2 extension. Schema-v2 receiver redeploy and smoke test remain PENDING; production client network delivery remains DISABLED. No push, tag, release, installer or publication performed.
+- Validation: focused .NET telemetry tests 76/76 PASS; receiver tests 17/17 PASS including C#/Worker allowlist parity; Core and WPF UI builds PASS with 0 warnings and 0 errors.
+- Windows full verification subsequently PASS on `d0223dfb1b3efe56e0fd9e1846e1c643fd847572`; Inventor runtime remains `NOT_RUN_REQUIRES_EXPLICIT_APPROVAL`.
+- Production client network delivery remains DISABLED. No push, tag, release, installer or publication performed.
+
+## Unreleased - 2026-12-30T06:46:58Z - Final unsigned release audit PASS_WITH_OPEN_GATES and local v0.8.16 tag
+
+- Final read-only local release audit PASS_WITH_OPEN_GATES on documented HEAD `ba47d1908ecb81c848980ff7eb8514868c5dccf0`; product source HEAD `4b8dbce3649bfd119602c2977c0614eeecb5fb80`; worktree clean; exposed blob absent.
+- Final unsigned artifacts verified: ZIP SHA256 `859E460BB9825E3C54AABE3935D2D9890D4044D9CA3E63CAF5862DB49867B4E8`; EXE SHA256 `9D1BCDA807267B5F19C8F8014770C8C81689A419BACD0BEBA2DFD3D5335C3837`; MSI SHA256 `A60D3ED7DBCC805D374248A51C0855EF8BA7541B56AF53DC211537CBD47E9C5C`; SBOM SHA256 `323F7E971628B7D2A4CA32BF4D4426B7E8B12A818171B7DA74A0830F2712C21D`.
+- Local annotated tag `v0.8.16` created at `ba47d1908ecb81c848980ff7eb8514868c5dccf0`; not pushed.
+- VirusTotal scan BLOCKED_API_KEY_MISSING; no network requests and no scan result claimed.
+- Legal/Marketplace audit PASS_WITH_OPEN_GATES; required documents present; media and approvals open; only SVG icon verified.
+- Automated Marketplace screenshot capture blocked by Inventor UI automation; partial context screenshot moved to evidence; plugin/license rollback PASS; production deployment unchanged.
+- Refreshed `Add-Ins.txt` to v3.18 and `Lekcije.txt` to the final unsigned release, local tag and open external gates truth.
+- `OPEN_GATE_COUNT=6`; `OPEN_GATES=VIRUSTOTAL,SMARTSCREEN,LEGAL_MARKETPLACE,OLD_KEY_REVOCATION,REMOTE_HISTORY_REWRITE_APPROVAL,RELEASE_APPROVAL`.
+- No push, release, production deploy, signing or publish performed.
 
 ## Unreleased - 2026-12-30T04:56:17Z - Local release-state commit and post-commit security audit
 
@@ -30,10 +99,7 @@
 
 
 ## Unreleased - 2026-12-30T04:14:11Z - Final rebuilt artifacts, runtime/privacy, Vault waiver and security audit
-
 - Current source HEAD remains `f63d9c990d0ccf47ff2a50d3f25b8c34499985f8` on `main`; 20 tracked dirty items are preserved.
-- Refreshed `Add-Ins.txt` to v3.17 and `Lekcije.txt` to the same current truth: final rebuilt artifacts, full export runtime, installer upgrade lifecycles, AnonymousUsageStats runtime/privacy, Vault waiver and formal local security audit PASS_LOCAL; production signing and external release gates remain open.
-- Gate markers: `ANONYMOUS_USAGE_STATS_RUNTIME_GATE=PASS`; `VAULT_GATE=WAIVED_BY_USER_NOT_AVAILABLE`; `FORMAL_SECURITY_AUDIT=PASS_LOCAL`; `PRODUCTION_SIGNING=PENDING`; `ORIGINAL_ROTATED_ZIP=MISSING`; `OPEN_GATE_COUNT=8`.
 
 - Final rebuilt release artifacts verified: ZIP SHA256 `A2F6B5EECE123F5CFE8FF75C47CD2F0AA50CB81D0CCFBB492607C3F087F569F4`; EXE SHA256 `749D3CA39F7DAFF85833D6A897B5ED408B57A2529190C55737FB0314873AD2CF`; MSI SHA256 `CC5CA105702513303F81D43B0C2A60C0C404D110C56512B07458C5DDD702C515`; SBOM SHA256 `CF7714D75018705539FA70E7C2244EA34F52EFE8C70FA4ADF23301830F11E56F`.
 - Inventor 2027 full export runtime PASS for DXF, STEP and PDF; evidence `D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-Inventor2027FullExport-20261230_011525\Summary.txt`.
@@ -45,6 +111,8 @@
 - Production signing preflight prepared; EXE and MSI remain `NotSigned`; development PFX is forbidden for production use.
 - Original rotated ZIP remains missing and was not recreated; rebuilt ZIP is a new artifact.
 - `OPEN_GATE_COUNT=8`; `RELEASE_STATE=NOT_PUBLISHED`; no push, tag, release, production deploy or network-delivery change performed.
+- Refreshed `Add-Ins.txt` to v3.17 and `Lekcije.txt` to the same current truth: final rebuilt artifacts, full export runtime, installer upgrade lifecycles, AnonymousUsageStats runtime/privacy, Vault waiver and formal local security audit PASS_LOCAL; production signing and external release gates remain open.
+- Gate markers: `ANONYMOUS_USAGE_STATS_RUNTIME_GATE=PASS`; `VAULT_GATE=WAIVED_BY_USER_NOT_AVAILABLE`; `FORMAL_SECURITY_AUDIT=PASS_LOCAL`; `PRODUCTION_SIGNING=PENDING`; `ORIGINAL_ROTATED_ZIP=MISSING`; `OPEN_GATE_COUNT=8`.
 
 
 ## Unreleased - 2026-12-29T21:49:41Z - Issuer key rotation, local licence reissue and rotated release ZIP

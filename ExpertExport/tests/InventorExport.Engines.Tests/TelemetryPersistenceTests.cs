@@ -47,6 +47,163 @@ public sealed class TelemetryPersistenceTests
     }
 
     [Fact]
+    public async Task StartupOnlyAggregateSurvivesRestartAndIsDelivered()
+    {
+        await WithTempStateAsync(async path =>
+        {
+            var first = new TelemetryService(
+                Environment(),
+                TelemetryLevel.EssentialAnonymous,
+                new SequenceTransport(TelemetryTransportResult.Offline),
+                new TelemetryStateStore(path));
+            first.RecordStartup();
+
+            var firstResult = await first.FlushAsync();
+
+            Assert.Equal(TelemetryTransportResult.Offline, firstResult);
+            Assert.Equal(1, first.EventCount);
+            Assert.True(File.Exists(path));
+            var persisted = new TelemetryStateStore(path).Load();
+            Assert.NotNull(persisted);
+            Assert.Equal(1, persisted!.StartCount);
+            Assert.True(persisted.IsStartupOnly);
+
+            var second = new TelemetryService(
+                Environment(),
+                TelemetryLevel.EssentialAnonymous,
+                new SequenceTransport(TelemetryTransportResult.Delivered),
+                new TelemetryStateStore(path));
+            Assert.Equal(1, second.EventCount);
+            Assert.Equal(1, second.Snapshot().StartCount);
+
+            var secondResult = await second.FlushAsync();
+
+            Assert.Equal(TelemetryTransportResult.Delivered, secondResult);
+            Assert.Equal(0, second.EventCount);
+            Assert.False(File.Exists(path));
+        });
+    }
+
+    [Fact]
+    public void ParserRejectsInconsistentStartupTotals()
+    {
+        var service = new TelemetryService(Environment(), TelemetryLevel.EssentialAnonymous);
+        service.RecordStartup();
+        var json = JObject.Parse(TelemetryPrivacyFilter.Serialize(service.Snapshot()));
+        json["eventCount"] = 2;
+
+        Assert.Throws<FormatException>(() => TelemetryPrivacyParser.Parse(json.ToString()));
+    }
+
+    [Fact]
+    public void ParserLoadsLegacySchemaV2WithoutStartupCounters()
+    {
+        var service = new TelemetryService(Environment(), TelemetryLevel.EssentialAnonymous);
+        RecordMinimumBatch(service);
+        var json = JObject.Parse(TelemetryPrivacyFilter.Serialize(service.Snapshot()));
+        json["schemaVersion"] = 2;
+        json.Remove("starts");
+        json["usage"]!["optionValueCounts"]!.Parent!.Remove();
+
+        var parsed = TelemetryPrivacyParser.Parse(json.ToString());
+
+        Assert.Equal(0, parsed.StartCount);
+        Assert.Equal(TelemetryService.MinimumTransportEventCount, parsed.EventCount);
+    }
+
+    [Fact]
+    public async Task OfflineFlushPersistsAndReusesIdempotencyKeyAfterRestart()
+    {
+        await WithTempStateAsync(async path =>
+        {
+            var first = new TelemetryService(
+                Environment(),
+                TelemetryLevel.EssentialAnonymous,
+                new SequenceTransport(TelemetryTransportResult.Offline),
+                new TelemetryStateStore(path));
+            RecordMinimumBatch(first);
+
+            var firstResult = await first.FlushAsync();
+
+            Assert.Equal(TelemetryTransportResult.Offline, firstResult);
+            var persisted = new TelemetryStateStore(path).Load();
+            Assert.NotNull(persisted);
+            Assert.NotNull(persisted!.IdempotencyKey);
+            var persistedKey = persisted.IdempotencyKey;
+
+            Guid? sentKey = null;
+            var second = new TelemetryService(
+                Environment(),
+                TelemetryLevel.EssentialAnonymous,
+                new CallbackTransport(() =>
+                {
+                    sentKey = new TelemetryStateStore(path).Load()!.IdempotencyKey;
+                    return Task.FromResult(TelemetryTransportResult.Delivered);
+                }),
+                new TelemetryStateStore(path));
+
+            var secondResult = await second.FlushAsync();
+
+            Assert.Equal(TelemetryTransportResult.Delivered, secondResult);
+            Assert.Equal(persistedKey, sentKey);
+            Assert.False(File.Exists(path));
+        });
+    }
+
+    [Fact]
+    public async Task SuccessfulPartialSendPersistsANewIdempotencyKey()
+    {
+        await WithTempStateAsync(async path =>
+        {
+            Guid? firstKey = null;
+            TelemetryService? service = null;
+            var transport = new CallbackTransport(() =>
+            {
+                firstKey = new TelemetryStateStore(path).Load()!.IdempotencyKey;
+                service!.RecordExport(TelemetryFormat.Dxf, true, 1, TimeSpan.FromSeconds(1));
+                return Task.FromResult(TelemetryTransportResult.Delivered);
+            });
+            service = new TelemetryService(
+                Environment(),
+                TelemetryLevel.EssentialAnonymous,
+                transport,
+                new TelemetryStateStore(path));
+            RecordMinimumBatch(service);
+
+            var result = await service.FlushAsync();
+
+            Assert.Equal(TelemetryTransportResult.Delivered, result);
+            Assert.Equal(1, service.EventCount);
+            var remaining = new TelemetryStateStore(path).Load();
+            Assert.NotNull(remaining);
+            Assert.NotNull(remaining!.IdempotencyKey);
+            Assert.NotEqual(firstKey, remaining.IdempotencyKey);
+        });
+    }
+
+    [Fact]
+    public async Task IdempotencyKeyIsLocalOnlyAndNeverIncludedInNetworkJson()
+    {
+        await WithTempStateAsync(async path =>
+        {
+            var service = new TelemetryService(
+                Environment(),
+                TelemetryLevel.EssentialAnonymous,
+                new SequenceTransport(TelemetryTransportResult.Offline),
+                new TelemetryStateStore(path));
+            RecordMinimumBatch(service);
+            await service.FlushAsync();
+
+            var localJson = File.ReadAllText(path);
+            var batch = new TelemetryStateStore(path).Load()!;
+            var networkJson = TelemetryPrivacyFilter.Serialize(batch);
+
+            Assert.Contains("idempotencyKey", localJson, StringComparison.Ordinal);
+            Assert.DoesNotContain("idempotencyKey", networkJson, StringComparison.OrdinalIgnoreCase);
+        });
+    }
+
+    [Fact]
     public async Task PendingAggregateBelowMinimumSurvivesRestartAndAccumulates()
     {
         await WithTempStateAsync(async path =>
@@ -169,6 +326,77 @@ public sealed class TelemetryPersistenceTests
             Assert.Equal(1, restarted.Snapshot().OptionCounts[TelemetryOption.OutputLayout]);
             Assert.DoesNotContain(TelemetryFeature.ExportSelected, restarted.Snapshot().FeatureCounts.Keys);
         });
+    }
+
+    [Fact]
+    public async Task OptionValuesSurviveRestartAndPartialSend()
+    {
+        await WithTempStateAsync(async path =>
+        {
+            TelemetryService? service = null;
+            var transport = new CallbackTransport(() =>
+            {
+                service!.RecordOptionValue(TelemetryOption.WorkspaceLevel, "Advanced");
+                return Task.FromResult(TelemetryTransportResult.Delivered);
+            });
+            service = new TelemetryService(
+                Environment(),
+                TelemetryLevel.EssentialAnonymous,
+                transport,
+                new TelemetryStateStore(path));
+            for (var index = 0; index < TelemetryService.MinimumTransportEventCount; index++)
+                service.RecordOptionValue(TelemetryOption.ExportFormat, "DXF");
+
+            var result = await service.FlushAsync();
+
+            Assert.Equal(TelemetryTransportResult.Delivered, result);
+            Assert.Equal(1, service.EventCount);
+            Assert.True(File.Exists(path));
+            var restarted = new TelemetryService(
+                Environment(),
+                TelemetryLevel.EssentialAnonymous,
+                new SequenceTransport(TelemetryTransportResult.Delivered),
+                new TelemetryStateStore(path));
+            Assert.Equal(1, restarted.Snapshot().OptionValueCounts[new TelemetryOptionValue("WorkspaceLevel", "Advanced")]);
+            Assert.DoesNotContain(new TelemetryOptionValue("ExportFormat", "DXF"), restarted.Snapshot().OptionValueCounts.Keys);
+        });
+    }
+
+    [Fact]
+    public void ParserRejectsUnknownOptionValueKeys()
+    {
+        var service = new TelemetryService(Environment(), TelemetryLevel.EssentialAnonymous);
+        service.RecordOptionValue(TelemetryOption.ExportFormat, "DXF");
+        var json = JObject.Parse(TelemetryPrivacyFilter.Serialize(service.Snapshot()));
+        json["usage"]!["optionValueCounts"]!["ExportFormat=DOCX"] = 1;
+
+        Assert.Throws<FormatException>(() => TelemetryPrivacyParser.Parse(json.ToString()));
+    }
+
+    [Fact]
+    public void ParserLoadsLegacySchemaV3WithoutOptionValueCounters()
+    {
+        var service = new TelemetryService(Environment(), TelemetryLevel.EssentialAnonymous);
+        RecordMinimumBatch(service);
+        var json = JObject.Parse(TelemetryPrivacyFilter.Serialize(service.Snapshot()));
+        json["schemaVersion"] = 3;
+        json["usage"]!["optionValueCounts"]!.Parent!.Remove();
+
+        var parsed = TelemetryPrivacyParser.Parse(json.ToString());
+
+        Assert.Empty(parsed.OptionValueCounts);
+        Assert.Equal(TelemetryService.MinimumTransportEventCount, parsed.EventCount);
+    }
+
+    [Fact]
+    public void ParserRejectsMalformedIdempotencyKey()
+    {
+        var service = new TelemetryService(Environment(), TelemetryLevel.EssentialAnonymous);
+        RecordMinimumBatch(service);
+        var json = JObject.Parse(TelemetryPrivacyFilter.Serialize(service.Snapshot()));
+        json["idempotencyKey"] = "not-a-guid";
+
+        Assert.Throws<FormatException>(() => TelemetryPrivacyParser.Parse(json.ToString()));
     }
 
     [Fact]

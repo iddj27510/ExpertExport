@@ -34,6 +34,28 @@ public sealed class TelemetryDeliveryCoordinatorTests
     }
 
     [Fact]
+    public async Task AutomaticFlushSendsStartupOnlyBatchAfterDelayWithoutMinimum()
+    {
+        var now = new DateTimeOffset(2026, 12, 30, 8, 0, 0, TimeSpan.Zero);
+        var transport = new SequenceTransport(TelemetryTransportResult.Delivered);
+        var service = CreateService(transport);
+        service.RecordStartup();
+        using var coordinator = new TelemetryDeliveryCoordinator(service, () => now);
+
+        var early = await coordinator.FlushAsync();
+        Assert.Equal(TelemetryTransportResult.NotConfigured, early);
+        Assert.Equal(0, transport.Calls);
+
+        now = now.AddSeconds(31);
+        var result = await coordinator.FlushAsync();
+
+        Assert.Equal(TelemetryTransportResult.Delivered, result);
+        Assert.Equal(1, transport.Calls);
+        Assert.Equal(0, service.EventCount);
+        Assert.Equal(0, service.Snapshot().StartCount);
+    }
+
+    [Fact]
     public async Task OfflineResultRetainsAggregatesAndUsesBackoff()
     {
         var now = new DateTimeOffset(2026, 12, 30, 8, 0, 0, TimeSpan.Zero);

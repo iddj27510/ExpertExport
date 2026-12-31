@@ -78,10 +78,10 @@ public sealed class UserSettings
     {
         get
         {
-            var stored = GetValue<string>("TelemetryLevel", TelemetryLevel.Disabled.ToString()) ?? TelemetryLevel.Disabled.ToString();
+            var stored = GetValue<string>("TelemetryLevel", TelemetryLevel.EssentialAnonymous.ToString()) ?? TelemetryLevel.EssentialAnonymous.ToString();
             return Enum.TryParse(stored, true, out TelemetryLevel level) && Enum.IsDefined(typeof(TelemetryLevel), level)
                 ? level
-                : TelemetryLevel.Disabled;
+                : TelemetryLevel.EssentialAnonymous;
         }
     }
 
@@ -395,7 +395,7 @@ public sealed class UserSettings
                 ["KeepFlatPattern"] = false,
                 ["EnableLogging"] = false,
                 ["LogLevel"] = LocalLogLevel.Info.ToString(),
-                ["TelemetryLevel"] = TelemetryLevel.Disabled.ToString(),
+                ["TelemetryLevel"] = TelemetryLevel.EssentialAnonymous.ToString(),
                 ["OnboardingCompleted"] = false,
                 ["SourceMode"] = "SMART",
                 ["SourceFolder"] = string.Empty,

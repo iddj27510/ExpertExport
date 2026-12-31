@@ -31,6 +31,9 @@ public sealed class OnboardingWindowTests
 
                 Assert.IsType<CheckBox>(window.FindName("ShowOnStartupCheck"));
                 Assert.IsType<Button>(window.FindName("StartButton"));
+                var notice = Assert.IsType<TextBlock>(window.FindName("TelemetryPrivacyNotice"));
+                Assert.Contains("ON for new installations", notice.Text, StringComparison.OrdinalIgnoreCase);
+                Assert.Contains("turn it Off", notice.Text, StringComparison.OrdinalIgnoreCase);
                 window.Close();
                 window = null;
 

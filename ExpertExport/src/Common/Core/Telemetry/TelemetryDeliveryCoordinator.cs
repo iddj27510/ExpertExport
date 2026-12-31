@@ -5,8 +5,9 @@ using System.Threading.Tasks;
 namespace InventorExport.Core.Telemetry;
 
 /// <summary>
-/// Sends anonymous aggregates only when a batch is large enough and the retry window allows it.
-/// Offline and transient failures keep the aggregate and use bounded exponential backoff.
+/// Sends anonymous aggregates when the normal minimum is met, or when a batch contains only startup
+/// counts, and the retry window allows it. Offline and transient failures keep the aggregate and use
+/// bounded exponential backoff.
 /// </summary>
 public sealed class TelemetryDeliveryCoordinator : IDisposable
 {
@@ -62,7 +63,7 @@ public sealed class TelemetryDeliveryCoordinator : IDisposable
     {
         if (_disposed)
             return TelemetryTransportResult.NotConfigured;
-        if (_service.EventCount < TelemetryService.MinimumTransportEventCount)
+        if (!_service.TryCreateTransportBatch(out _))
             return TelemetryTransportResult.NotConfigured;
         if (!manual && !IsDue)
             return LastResult;

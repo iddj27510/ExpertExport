@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
@@ -14,6 +15,7 @@ public sealed class TelemetryServiceTests
     {
         var service = CreateService(TelemetryLevel.Disabled);
 
+        service.RecordStartup();
         service.RecordExport(TelemetryFormat.Dxf, true, 3, TimeSpan.FromSeconds(2));
         service.RecordCrash();
         service.RecordFeatureUse(TelemetryFeature.ExportSelected);
@@ -23,8 +25,82 @@ public sealed class TelemetryServiceTests
         Assert.Equal(0, service.EventCount);
         Assert.Equal(0, service.Snapshot().ExportCount);
         Assert.Equal(0, service.Snapshot().CrashCount);
+        Assert.Equal(0, service.Snapshot().StartCount);
         Assert.Empty(service.Snapshot().FeatureCounts);
         Assert.Empty(service.Snapshot().OptionCounts);
+    }
+
+    [Fact]
+    public void StartupIsCollectedAndCountsTowardEventTotal()
+    {
+        var service = CreateService(TelemetryLevel.EssentialAnonymous);
+
+        service.RecordStartup();
+        service.RecordStartup();
+
+        Assert.Equal(2, service.EventCount);
+        Assert.Equal(2, service.Snapshot().StartCount);
+        Assert.True(service.Snapshot().IsStartupOnly);
+    }
+
+    [Fact]
+    public void StartupOnlyBatchBypassesMinimumTransportSize()
+    {
+        var service = CreateService(TelemetryLevel.EssentialAnonymous);
+        service.RecordStartup();
+
+        Assert.True(service.TryCreateTransportBatch(out var batch));
+        Assert.Equal(1, batch.EventCount);
+        Assert.Equal(1, batch.StartCount);
+        Assert.True(batch.IsStartupOnly);
+    }
+
+    [Fact]
+    public void MixedSmallBatchDoesNotBypassMinimumTransportSize()
+    {
+        var service = CreateService(TelemetryLevel.EssentialAnonymous);
+        service.RecordStartup();
+        service.RecordFeatureUse(TelemetryFeature.ExportSelected);
+
+        Assert.False(service.TryCreateTransportBatch(out _));
+    }
+
+    [Fact]
+    public void DisabledServiceIgnoresStartup()
+    {
+        var service = CreateService(TelemetryLevel.Disabled);
+
+        service.RecordStartup();
+
+        Assert.Equal(0, service.EventCount);
+        Assert.Equal(0, service.Snapshot().StartCount);
+    }
+
+    [Fact]
+    public void ClearResetsStartupCount()
+    {
+        var service = CreateService(TelemetryLevel.EssentialAnonymous);
+        service.RecordStartup();
+
+        service.Clear();
+
+        Assert.Equal(0, service.EventCount);
+        Assert.Equal(0, service.Snapshot().StartCount);
+    }
+
+    [Fact]
+    public async Task SuccessfulStartupOnlyTransportClearsStartupCount()
+    {
+        var transport = new FakeTransport(TelemetryTransportResult.Delivered);
+        var service = CreateService(TelemetryLevel.EssentialAnonymous, transport);
+        service.RecordStartup();
+
+        var result = await service.FlushAsync();
+
+        Assert.Equal(TelemetryTransportResult.Delivered, result);
+        Assert.Equal(1, transport.Calls);
+        Assert.Equal(0, service.EventCount);
+        Assert.Equal(0, service.Snapshot().StartCount);
     }
 
     [Fact]
@@ -169,6 +245,48 @@ public sealed class TelemetryServiceTests
         Assert.Equal(TelemetryTransportResult.Delivered, result);
         Assert.Equal(1, transport.Calls);
         Assert.Equal(0, service.EventCount);
+    }
+
+    [Fact]
+    public async Task SuccessfulTransportClearsIdempotencyKey()
+    {
+        var transport = new FakeTransport(TelemetryTransportResult.Delivered);
+        var service = CreateService(TelemetryLevel.EssentialAnonymous, transport);
+        RecordMinimumBatch(service);
+
+        await service.FlushAsync();
+
+        Assert.NotNull(transport.Keys[0]);
+        Assert.Null(service.Snapshot().IdempotencyKey);
+    }
+
+    [Fact]
+    public async Task FailedTransportReusesIdempotencyKeyAcrossRetries()
+    {
+        var transport = new FakeTransport(TelemetryTransportResult.Failed);
+        var service = CreateService(TelemetryLevel.EssentialAnonymous, transport);
+        RecordMinimumBatch(service);
+
+        await service.FlushAsync();
+        await service.FlushAsync();
+
+        Assert.Equal(2, transport.Keys.Count);
+        Assert.NotNull(transport.Keys[0]);
+        Assert.Equal(transport.Keys[0], transport.Keys[1]);
+        Assert.NotNull(service.Snapshot().IdempotencyKey);
+    }
+
+    [Fact]
+    public async Task RejectedTransportClearsIdempotencyKey()
+    {
+        var transport = new FakeTransport(TelemetryTransportResult.Rejected);
+        var service = CreateService(TelemetryLevel.EssentialAnonymous, transport);
+        RecordMinimumBatch(service);
+
+        await service.FlushAsync();
+
+        Assert.NotNull(transport.Keys[0]);
+        Assert.Null(service.Snapshot().IdempotencyKey);
     }
 
     [Fact]
@@ -340,12 +458,14 @@ public sealed class TelemetryServiceTests
         var json = TelemetryPrivacyFilter.Serialize(service.Snapshot());
 
         Assert.Contains("\"schemaVersion\"", json, StringComparison.Ordinal);
+        Assert.Contains("\"starts\"", json, StringComparison.Ordinal);
         Assert.Contains("\"eventCount\"", json, StringComparison.Ordinal);
         Assert.Contains("\"formatCounts\"", json, StringComparison.Ordinal);
         Assert.Contains("\"errorCategoryCounts\"", json, StringComparison.Ordinal);
         Assert.Contains("\"usage\"", json, StringComparison.Ordinal);
         Assert.Contains("\"featureCounts\"", json, StringComparison.Ordinal);
         Assert.Contains("\"optionCounts\"", json, StringComparison.Ordinal);
+        Assert.Contains("\"optionValueCounts\"", json, StringComparison.Ordinal);
         Assert.DoesNotContain("\"path\"", json, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("\"documentName\"", json, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("\"exception\"", json, StringComparison.OrdinalIgnoreCase);
@@ -426,6 +546,87 @@ public sealed class TelemetryServiceTests
         Assert.Equal(TelemetryService.MinimumTransportEventCount, service.EventCount);
     }
 
+    [Fact]
+    public void AllowlistedOptionValuesAreCollectedAsAggregates()
+    {
+        var service = CreateService(TelemetryLevel.EssentialAnonymous);
+
+        service.RecordOptionValue(TelemetryOption.ExportFormat, "DXF");
+        service.RecordOptionValue(TelemetryOption.ExportFormat, "dxf");
+        service.RecordOptionValue(TelemetryOption.WorkspaceLevel, "Advanced");
+        service.RecordOptionValue(TelemetryOption.ZipCompression, "Standard (Optimal)");
+
+        var batch = service.Snapshot();
+        Assert.Equal(4, batch.EventCount);
+        Assert.Equal(4, batch.OptionValueUseCount);
+        Assert.Equal(2, batch.OptionValueCounts[new TelemetryOptionValue("ExportFormat", "DXF")]);
+        Assert.Equal(1, batch.OptionValueCounts[new TelemetryOptionValue("WorkspaceLevel", "Advanced")]);
+        Assert.Equal(1, batch.OptionValueCounts[new TelemetryOptionValue("ZipCompression", "Standard (Optimal)")]);
+        Assert.Empty(batch.OptionCounts);
+    }
+
+    [Fact]
+    public void FreeFormAndUnknownOptionValuesAreIgnored()
+    {
+        var service = CreateService(TelemetryLevel.EssentialAnonymous);
+
+        service.RecordOptionValue(TelemetryOption.ExportFormat, "C:\\secret\\file.dxf");
+        service.RecordOptionValue(TelemetryOption.SourceMode, "Custom source");
+        service.RecordOptionValue(TelemetryOption.Unknown, "DXF");
+        service.RecordOptionValue((TelemetryOption)999, "DXF");
+        service.RecordOptionValue(TelemetryOption.ExportFormat, null);
+
+        Assert.Equal(0, service.EventCount);
+        Assert.Empty(service.Snapshot().OptionValueCounts);
+    }
+
+    [Fact]
+    public void OptionValueCountsTowardMinimumTransportBatch()
+    {
+        var service = CreateService(TelemetryLevel.EssentialAnonymous);
+        for (var index = 0; index < TelemetryService.MinimumTransportEventCount - 1; index++)
+            service.RecordOptionValue(TelemetryOption.ExportFormat, "DXF");
+
+        Assert.False(service.TryCreateTransportBatch(out _));
+
+        service.RecordOptionValue(TelemetryOption.WorkspaceLevel, "Basic");
+
+        Assert.True(service.TryCreateTransportBatch(out var batch));
+        Assert.Equal(TelemetryService.MinimumTransportEventCount, batch.EventCount);
+        Assert.Equal(TelemetryService.MinimumTransportEventCount, batch.OptionValueUseCount);
+    }
+
+    [Fact]
+    public void OptionValueCatalogRejectsMalformedKeys()
+    {
+        Assert.False(TelemetryOptionValueCatalog.TryParseKey("ExportFormat", out _));
+        Assert.False(TelemetryOptionValueCatalog.TryParseKey("ExportFormat=DXF=extra", out _));
+        Assert.False(TelemetryOptionValueCatalog.TryParseKey("Unknown=DXF", out _));
+        Assert.False(TelemetryOptionValueCatalog.TryParseKey("ExportFormat=DOCX", out _));
+        Assert.True(TelemetryOptionValueCatalog.TryParseKey("ExportFormat=DXF", out var normalized));
+        Assert.Equal("ExportFormat=DXF", normalized.Key);
+    }
+
+    [Fact]
+    public async Task SuccessfulTransportSubtractsOptionValueBatchWhenNewEventsArrive()
+    {
+        TelemetryService? service = null;
+        var transport = new FakeTransport(TelemetryTransportResult.Delivered, () =>
+        {
+            service!.RecordOptionValue(TelemetryOption.WorkspaceLevel, "Advanced");
+        });
+        service = CreateService(TelemetryLevel.EssentialAnonymous, transport);
+        for (var index = 0; index < TelemetryService.MinimumTransportEventCount; index++)
+            service.RecordOptionValue(TelemetryOption.ExportFormat, "DXF");
+
+        var result = await service.FlushAsync();
+
+        Assert.Equal(TelemetryTransportResult.Delivered, result);
+        Assert.Equal(1, service.EventCount);
+        Assert.Equal(1, service.Snapshot().OptionValueCounts[new TelemetryOptionValue("WorkspaceLevel", "Advanced")]);
+        Assert.DoesNotContain(new TelemetryOptionValue("ExportFormat", "DXF"), service.Snapshot().OptionValueCounts.Keys);
+    }
+
     private static TelemetryService CreateService(TelemetryLevel level, ITelemetryTransport? transport = null)
     {
         return new TelemetryService(
@@ -473,10 +674,12 @@ public sealed class TelemetryServiceTests
         }
 
         public int Calls { get; private set; }
+        public List<Guid?> Keys { get; } = new();
 
         public Task<TelemetryTransportResult> SendAsync(TelemetryBatch batch, CancellationToken cancellationToken)
         {
             Calls++;
+            Keys.Add(batch.IdempotencyKey);
             cancellationToken.ThrowIfCancellationRequested();
             _onSend?.Invoke();
             return Task.FromResult(_result);

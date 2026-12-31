@@ -74,12 +74,16 @@ internal sealed class AddInRuntime : IDisposable
         }
         _settings = new UserSettings();
         AddInDiagnostics.Configure(_settings.EnableLogging, _settings.LogLevel);
+        var telemetryStateStore = new TelemetryStateStore();
         _telemetry = new TelemetryService(
             new TelemetryEnvironment(
                 typeof(AddInRuntime).Assembly.GetName().Version?.ToString() ?? "Unknown",
                 _environment.InventorVersion.Year?.ToString() ?? "Unknown",
                 TelemetryEnvironment.CoarsenWindowsVersion(Environment.OSVersion.Version)),
-            _settings.TelemetryLevel);
+            _settings.TelemetryLevel,
+            transport: null,
+            stateStore: telemetryStateStore);
+        _telemetry.RecordStartup();
         GlobalExceptionHandler.Install(
             AddInDiagnostics.Write,
             UiExceptionNotifier.Show,
@@ -374,6 +378,5 @@ internal sealed class AddInRuntime : IDisposable
         _supportWindow?.Close();
         _feedbackWindow?.Close();
         _automationWorker.Dispose();
-        _telemetry.Clear();
     }
 }

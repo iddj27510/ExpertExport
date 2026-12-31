@@ -1,9 +1,65 @@
-# Telemetry-Release-Gate — historical document
+# Telemetry Release Gate v4
 
-Status: **SUPERSEDED / NOT CURRENT**
+Status: CURRENT | PRODUCTION_TELEMETRY_NETWORK=DISABLED | CUSTOM_DOMAIN=NOT_CONFIGURED | RELEASE_STATE=NOT_PUBLISHED
+Updated: 2026-12-31T03:57:50Z
+Canonical evidence: `documents/Telemetry-SchemaV4-Current-20261231.md`
 
-The original document is preserved in `documents/history/planning/Telemetry-Release-Gate.txt`.
+This gate supersedes the schema-v3 release gate. The Publisher decided that Essential anonymous telemetry is ON by default for new installations, an existing Off choice is preserved, the first-run window shows a privacy notice, and Detailed opt-in remains explicit.
 
-It described superseded commercial, licensing, entitlement, telemetry or cloud behavior. Current product policy is Free 0 USD plus Pro 45 USD one-time. Pro V1 includes only the persistent queue, CLI submit/status/cancel and ZIP delivery; there is no subscription. The current runtime is local-first and offline. Telemetry is OFF by default, limited to anonymous aggregate export, crash, feature-use and option-use counters. The temporary Cloudflare schema-v2 receiver is deployed and verified; production client network delivery remains disabled pending legal approval and final endpoint activation.
+Schema version 4 adds aggregate counts for closed allowlisted option/value pairs. It does not add free-form values, raw clickstream data, identifiers, paths, document data or per-user option combinations.
 
-Canonical current telemetry/Cloudflare handover: `documents/Telemetry-Cloudflare-Current-20261230.md`. See also `documents/CURRENT.md`, `documents/Release-Info.txt` and `documents/testing/Runtime-Test-Status.txt`.
+## Required before production client network delivery
+
+1. Windows build and automated tests PASS for schema 4, option-value allowlists, startup-only collection, persistence, restart recovery, partial-send subtraction and Off clearing.
+2. Inventor runtime matrix PASS for:
+   - new installation default Essential anonymous;
+   - existing Off preserved;
+   - startup recorded without opening Settings;
+   - startup-only local persistence and restart recovery;
+   - allowlisted option-value counts and restart persistence;
+   - Off clears local state;
+   - Detailed opt-in remains explicit;
+   - no telemetry failure changes export or UI behavior.
+3. Final privacy notice approved, published and linked from the product and Marketplace listing.
+4. Relevant-market legal basis for automatic Essential anonymous collection documented. Publisher self-assessment/risk acceptance is recorded, but qualified legal review is still pending.
+5. Production endpoint and custom domain decision recorded.
+6. Worker/D1 schema-v4 migration and receiver tests PASS.
+7. Inventor 2022-2026 and Vault Client Basic runtime evidence completed or explicitly waived.
+8. Explicit Publisher release approval recorded.
+9. No commit, push, tag publication, signing, Marketplace submission or release is performed without separate approval.
+
+## Current implementation state
+
+- Client schema 4 source update: IMPLEMENTED_IN_DIRTY_WORKTREE.
+- Schema-v4 artifact set: REBUILT_CANDIDATE.
+- Startup counter and startup-only batching: IMPLEMENTED.
+- Allowlisted option-value counters: IMPLEMENTED.
+- New-installation Essential anonymous default: IMPLEMENTED.
+- Existing Off preservation: IMPLEMENTED.
+- First-run privacy notice and easy Off control: IMPLEMENTED.
+- Production transport: null.
+- Temporary Worker/D1 schema-v4 receiver: DEPLOYED_AND_VERIFIED.
+- Production custom domain: NOT_CONFIGURED.
+- Production network delivery: DISABLED.
+- Schema-v4 commit/push/tag/release: NOT_PERFORMED.
+
+## Evidence
+
+2026-12-31T03:46:07Z | WINDOWS_BUILD=PASS | ENGINE_TESTS=PASS_1089_1089 | UI_TESTS=PASS_195_PASSED_7_SKIPPED | WORKER_TESTS=PASS | FORMAT=FAIL_PREEXISTING_ACCEPTED_BY_USER
+
+2026-12-31T03:47:51Z | INVENTOR_2027_RUNTIME=PASS | SCHEMA_VERSION=4 | OPTION_VALUES=6 | RESTART=6_TO_6 | PRIVACY=PASS | ALLOWLIST=PASS | TRANSPORT=NullTelemetryTransport | NETWORK_DELIVERY=DISABLED | RESTORATION=PASS
+
+2026-12-31T03:55:18Z | CLOUDFLARE_D1_RECEIVER=PASS | D1_MIGRATION=PASS | OPTION_VALUE_TABLE=PASS | WORKER_DEPLOYMENT=PASS | FIRST_HTTP=204 | DUPLICATE_HTTP=204 | D1_EVENT_COUNT=10 | D1_OPTION_VALUE_COUNT=2 | D1_START_COUNT=1 | IDEMPOTENCY=PASS | SYNTHETIC_DATA_CLEANUP=PASS | CUSTOM_DOMAIN=NOT_CONFIGURED | CLIENT_NETWORK_DELIVERY=DISABLED
+
+## Open gates
+
+- INVENTOR_2022_2026_RUNTIME=PENDING_NOT_RUN
+- VAULT_CLIENT_BASIC_RUNTIME=PENDING_NOT_RUN
+- TELEMETRY_FINAL_PRIVACY_NOTICE=PENDING
+- TELEMETRY_LEGAL_APPROVAL=PENDING
+- TELEMETRY_PRODUCTION_ENDPOINT_DECISION=PENDING
+- RELEASE_APPROVAL=PENDING
+- INSTALLER_SMOKE=PENDING_EXPLICIT_APPROVAL
+- MSI_LIFECYCLE=PENDING_EXPLICIT_APPROVAL
+
+The internal minimum of 10 events is a privacy batching threshold, not an Autodesk requirement. A startup-only batch may be sent below that threshold after the startup delay when an approved transport is configured.

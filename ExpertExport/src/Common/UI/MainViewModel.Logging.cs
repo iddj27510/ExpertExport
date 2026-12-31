@@ -45,7 +45,7 @@ public sealed partial class MainViewModel
         {
             if (!SetProperty(ref _loggingEnabled, value))
                 return;
-            RecordTelemetryOption(TelemetryOption.LoggingEnabled);
+            RecordTelemetryOption(TelemetryOption.LoggingEnabled, value.ToString());
             LocalLog.Configure(value, SelectedLogLevel.Level);
             _settings.SetValue("User", "EnableLogging", value);
             try
@@ -72,7 +72,7 @@ public sealed partial class MainViewModel
                 return;
             if (!SetProperty(ref _selectedLogLevel, value))
                 return;
-            RecordTelemetryOption(TelemetryOption.LogLevel);
+            RecordTelemetryOption(TelemetryOption.LogLevel, value.Level.ToString());
             LocalLog.Configure(LoggingEnabled, value.Level);
             _settings.SetValue("User", "LogLevel", value.Level.ToString());
             try
