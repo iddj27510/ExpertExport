@@ -1,16 +1,28 @@
 # Expert Export Telemetry Schema v4: Current Engineering and Evidence Record
 
-**Last updated:** 2026-12-31T03:57:50Z
+**Last updated:** 2026-12-31
 **Latest product evidence:** 2026-12-31T03:55:18Z
-**Status:** REBUILT_CANDIDATE_APPLIED | WINDOWS_BUILD_AND_TESTS_PASS_WITH_ACCEPTED_FORMAT_DEBT | INVENTOR_2027_RUNTIME_PASS | CLOUDFLARE_D1_RECEIVER_PASS | PRODUCTION_NETWORK_DISABLED
+**Status:** PUBLISHED_IN_V0.10.0 | WINDOWS_BUILD_AND_TESTS_PASS_WITH_ACCEPTED_FORMAT_DEBT | INVENTOR_2027_RUNTIME_PASS | CLOUDFLARE_D1_RECEIVER_PASS | PRODUCTION_NETWORK_DISABLED
 **Production client network delivery:** DISABLED
 **Custom domain:** NOT_CONFIGURED
-**Release state:** NOT_PUBLISHED
+**Release state:** SCHEMA_V4_PUBLISHED_IN_V0.10.0 | V0.11.0_SUBSCRIPTION_CANDIDATE_NOT_PUBLISHED
 **Legal status:** PUBLISHER_SELF_ASSESSMENT_ACCEPTED_RISK | EXTERNAL_ATTORNEY_REVIEW=NOT_PERFORMED | FINAL_PRIVACY_NOTICE=PENDING | RELEVANT_MARKET_LEGAL_BASIS=PENDING
 
 This is the canonical current record for the schema-v4 telemetry worktree and the temporary Cloudflare Worker/D1 receiver. It supersedes the schema-v2/schema-v3 current-state claims in `documents/Telemetry-Cloudflare-Current-20261230.md`, which remains a historical engineering record.
 
-## 1. Scope and provenance
+## 0. Release reconciliation - 2026-12-31
+
+- Schema-v4 source was committed and published in the earlier source-only **v0.10.0** record at source commit `7f09c64c89094c6c93f24245f78d4c0f1ac228da` on `feat/r8-ui-refresh-20261231_002414`.
+- Final published latest: **v0.10.0** in `iddj27510/Expert-Export` at release commit `7f7be1b3a019054bf3c0a8e59497c9560f000975`; source commit `7f09c64c89094c6c93f24245f78d4c0f1ac228da`; branch `fix/v0.10.0-ui-quick-export`; tag `v0.10.0`.
+- Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0 ; release type: published MSI release.
+- Asset: `ExpertExport-Setup-0.10.0.msi`; `20890929` bytes; SHA256 `8A50ED08588B0AF7CD899B96B920CCE12C084363798076B594B542B11B67029E`; signature `NotSigned`; `RELEASE_READINESS=RELEASE_COMPLETE`; `INSTALL=NOT_PERFORMED`.
+- Inventor 2027 UI/PDF runtime for the published v0.10.0 payload: **PASS**.
+- The current product target is **v0.11.0 Pro subscription licensing**, supplied as `ExpertExport-Subscription-Implementation-20261231.zip`, SHA256 `c8d84ec8410565d781199f62b993a8fc7c482dbeb8007b0b0b0dc00725d38e01`; it is **NOT_PUBLISHED**.
+- v0.11.0 Linux verification: Core/UI builds PASS; licensing Engine 91/91 PASS; licensing Worker 7/7 PASS; full Engine 1096 passed + 7 known Linux path/culture failures.
+- Windows/WPF licensing tests, Inventor subscription runtime, Paddle sandbox E2E, production signing-key custody, production licensing deployment, legal/privacy/Marketplace review, installer smoke and MSI lifecycle remain open for v0.11.0.
+- Production telemetry network remains `DISABLED`; custom domain `NOT_CONFIGURED`; Worker route deployment `NONE`. The v0.10.0 telemetry PASS does not authorize production network delivery.
+
+## 1. Scope and provenance at the schema-v4 evidence snapshot
 
 The original schema-v4 artifacts were not found in the repository, handover bundle or local artifact search. A replacement candidate was reconstructed, reviewed, applied and tested. It is explicitly identified as:
 
@@ -18,15 +30,16 @@ The original schema-v4 artifacts were not found in the repository, handover bund
 
 The candidate is not an original recovered artifact. It is a new implementation with new hashes and must not be described as a byte-identical recovery.
 
-Current source boundary:
+Source boundary at the schema-v4 evidence snapshot:
 
 - Git root: `D:\projects\Autodesk\Add-in`
 - Project root: `D:\projects\Autodesk\Add-in\ExpertExport`
 - Branch: `feat/r8-ui-refresh-20261231_002414`
 - Base HEAD: `60f3c229cc2667a4d5225799062c44620c3f4ea3`
-- Schema-v4 source state: `APPLIED_DIRTY_WORKTREE_ONLY`
-- Schema-v4 commit: `NOT_PERFORMED`
-- Schema-v4 push: `NOT_PERFORMED`
+- Schema-v4 source state at that snapshot: `APPLIED_DIRTY_WORKTREE_ONLY`
+- Schema-v4 commit at that snapshot: `NOT_PERFORMED`
+- Schema-v4 push at that snapshot: `NOT_PERFORMED`
+- Subsequent final release state: included in published v0.10.0 MSI release at release commit `7f7be1b3a019054bf3c0a8e59497c9560f000975`; source commit `7f09c64c89094c6c93f24245f78d4c0f1ac228da`; branch `fix/v0.10.0-ui-quick-export`
 - Existing dirty worktree content: preserved
 
 The UI-only commit at `60f3c229cc2667a4d5225799062c44620c3f4ea3` does not contain the schema-v4 changes.
@@ -247,7 +260,7 @@ Qualified legal review has not been performed. The final privacy notice, effecti
 
 ## 8. Current release gates
 
-Production client network delivery still requires:
+Production client telemetry network delivery still requires:
 
 1. Final privacy notice approved, published and linked from the product and Marketplace listing.
 2. Relevant-market legal basis documented.
@@ -258,6 +271,13 @@ Production client network delivery still requires:
 
 Current state:
 
+- `SCHEMA_V4_RELEASE=PUBLISHED_IN_V0.10.0`
+- `SCHEMA_V4_RELEASE_COMMIT=7f7be1b3a019054bf3c0a8e59497c9560f000975`
+- `SCHEMA_V4_SOURCE_COMMIT=7f09c64c89094c6c93f24245f78d4c0f1ac228da`
+- `SCHEMA_V4_RELEASE_URL=https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0`
+- `SCHEMA_V4_RELEASE_ASSET=ExpertExport-Setup-0.10.0.msi`
+- `SCHEMA_V4_RELEASE_ASSET_SHA256=8A50ED08588B0AF7CD899B96B920CCE12C084363798076B594B542B11B67029E`
+- `V0.11.0_SUBSCRIPTION_RELEASE=NOT_PUBLISHED`
 - `INVENTOR_2027_RUNTIME=PASS`
 - `INVENTOR_2022_2026_RUNTIME=PENDING_NOT_RUN`
 - `VAULT_CLIENT_BASIC_RUNTIME=PENDING_NOT_RUN`
@@ -265,12 +285,11 @@ Current state:
 - `CUSTOM_DOMAIN=NOT_CONFIGURED`
 - `PRODUCTION_TELEMETRY_NETWORK=DISABLED`
 - `CLIENT_NETWORK_DELIVERY=DISABLED`
-- `RELEASE_STATE=NOT_PUBLISHED`
-- `SCHEMA_V4_COMMIT=NOT_PERFORMED`
-- `SCHEMA_V4_PUSH=NOT_PERFORMED`
-- `TAG=NOT_PERFORMED`
+- `TELEMETRY_WORKER_ROUTE_DEPLOYMENT=NONE`
 - `SIGNING=NOT_PERFORMED`
 - `MARKETPLACE=NOT_SUBMITTED`
+
+The separate v0.11.0 subscription release gates are listed in `documents/CURRENT.md` and `documents/Release-Info.txt`.
 
 ## 9. Evidence roots
 
@@ -285,9 +304,9 @@ Current state:
 
 ## 10. Next actions
 
-1. Review and approve this documentation update separately from any source commit.
+1. Preserve this schema-v4 record as the published v0.10.0 telemetry baseline.
 2. Run the Inventor 2022-2026 runtime matrix when the required Inventor versions are available.
 3. Run the Vault Client Basic runtime matrix when Vault Client Basic is available.
 4. Keep the temporary `workers.dev` receiver isolated from the production client.
 5. Keep custom domain activation and production client network delivery disabled until the legal, endpoint and release gates are explicitly approved.
-6. Do not commit, push, tag, release, sign, deploy a custom domain or submit to Marketplace without separate explicit approval.
+6. For v0.11.0, apply the subscription bundle on Windows and complete the licensing runtime, Paddle sandbox, signing, deployment, legal, installer and release gates before publication.

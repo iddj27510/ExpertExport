@@ -52,8 +52,10 @@ This release is **not digitally signed**. Windows may show an **Unknown publishe
 
 - Documents and exports are processed locally.
 - No account, cloud backend or network licence activation is required.
-- Telemetry is OFF by default.
-- Optional anonymous aggregate telemetry is held in memory only; network delivery is disabled.
+- Essential anonymous telemetry is ON by default for new installations; an existing Off choice is preserved.
+- It collects anonymous startup, export, crash, feature-use and option-use counters only. No identifiers, paths, document data, click sequences, exception text or event timestamps are collected.
+- Off is available in Privacy & Telemetry and clears local aggregates without reducing product functionality.
+- Aggregate state is saved locally for offline recovery. Network delivery is disabled in the current build.
 - Local diagnostic logs, crash reports, history and feedback packages are user-controlled and are not uploaded automatically.
 
 Privacy Policy: https://iddj27510.github.io/ExpertExport-Public/privacy.html

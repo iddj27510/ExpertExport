@@ -48,6 +48,7 @@ public sealed class StandardAddInServer : ApplicationAddInServer
 #endif
     private AddInRuntime? _runtime;
     private RibbonBuilder? _settingsRibbon;
+    private RibbonBuilder? _quickSettingsRibbon;
     private RibbonBuilder? _quickExportRibbon;
     private RibbonBuilder? _helpRibbon;
     private RibbonBuilder? _supportRibbon;
@@ -73,6 +74,10 @@ public sealed class StandardAddInServer : ApplicationAddInServer
                 site,
                 RibbonCommandCatalog.Settings,
                 ShowMainWindow,
+                _runtime.SystemEnvironment.Capabilities);            _quickSettingsRibbon = new RibbonBuilder(
+                site,
+                RibbonCommandCatalog.QuickSettings,
+                ShowMainWindow,
                 _runtime.SystemEnvironment.Capabilities);
             _helpRibbon = new RibbonBuilder(
                 site,
@@ -93,6 +98,7 @@ public sealed class StandardAddInServer : ApplicationAddInServer
             // Build order defines left-to-right command order inside each ribbon panel.
             _quickExportRibbon.Build();
             _settingsRibbon.Build();
+            _quickSettingsRibbon.Build();
             _helpRibbon.Build();
             _supportRibbon.Build();
             _feedbackRibbon.Build();
@@ -106,6 +112,7 @@ public sealed class StandardAddInServer : ApplicationAddInServer
                 "Activate: PASS v" + AddInDefinition.Version +
                 "; context=" + _runtime.CurrentRibbonContext +
                 "; SettingsCommandId=" + _settingsRibbon.CommandId +
+                "; QuickSettingsCommandId=" + _quickSettingsRibbon.CommandId +
                 "; QuickExportCommandId=" + _quickExportRibbon.CommandId +
                 "; HelpCommandId=" + _helpRibbon.CommandId +
                 "; SupportCommandId=" + _supportRibbon.CommandId +
@@ -127,6 +134,7 @@ public sealed class StandardAddInServer : ApplicationAddInServer
         _supportRibbon?.Dispose();
         _helpRibbon?.Dispose();
         _quickExportRibbon?.Dispose();
+        _quickSettingsRibbon?.Dispose();
         _settingsRibbon?.Dispose();
         _runtime?.Dispose();
         AddInDiagnostics.WriteSource("Deactivate: complete");
@@ -139,12 +147,14 @@ public sealed class StandardAddInServer : ApplicationAddInServer
             AddInDiagnostics.WriteSource(
                 "ExecuteCommand: received=" + commandId +
                 "; settings=" + _settingsRibbon?.CommandId +
+                "; quickSettings=" + _quickSettingsRibbon?.CommandId +
                 "; quickExport=" + _quickExportRibbon?.CommandId +
                 "; help=" + _helpRibbon?.CommandId +
                 "; support=" + _supportRibbon?.CommandId +
                 "; feedback=" + _feedbackRibbon?.CommandId);
             var handled = _settingsRibbon?.Execute(commandId) ?? false;
             handled |= _quickExportRibbon?.Execute(commandId) ?? false;
+            handled |= _quickSettingsRibbon?.Execute(commandId) ?? false;
             handled |= _helpRibbon?.Execute(commandId) ?? false;
             handled |= _supportRibbon?.Execute(commandId) ?? false;
             handled |= _feedbackRibbon?.Execute(commandId) ?? false;

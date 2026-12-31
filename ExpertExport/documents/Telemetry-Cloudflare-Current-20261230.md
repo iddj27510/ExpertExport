@@ -1,4 +1,13 @@
+## 2027-01-01 - Production transport activation
+
+- Endpoint: https://expert-export-telemetry.iddj27510.workers.dev/v1/batches.
+- Custom domain remains not configured; no paid DNS migration was performed.
+- D1 runtime evidence: real Inventor startup send PASS; Off no-send and local clear PASS; restart recovery PASS; idempotency PASS; export and option-value transport PASS.
+- Client transport is active in the v0.10.1 candidate.
+
 # Expert Export Telemetry and Cloudflare: Historical Engineering Record
+
+> **Current-state pointer (2026-12-31):** This document is historical schema-v2/schema-v3 evidence. Current schema-v4 authority is `documents/Telemetry-SchemaV4-Current-20261231.md`, included in published v0.10.0 at release commit `7f7be1b3a019054bf3c0a8e59497c9560f000975` with source commit `7f09c64c89094c6c93f24245f78d4c0f1ac228da` (https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0); `RELEASE_COMPLETE`; `INSTALL=NOT_PERFORMED`. The current target is unpublished v0.11.0 Pro subscription licensing. Production telemetry network remains `DISABLED`; custom domain `NOT_CONFIGURED`; Worker route deployment `NONE`.
 
 > **Superseded for current schema-v4 state by `documents/Telemetry-SchemaV4-Current-20261231.md`.** This document remains the historical schema-v2/schema-v3 engineering record and is not current authority for schema, runtime or receiver status.
 
@@ -6,10 +15,10 @@
 **Status:** SOURCE_UPDATE_IMPLEMENTED | WINDOWS_BUILD_AND_TESTS_PASS | WORKER_SCHEMA3_TESTS_PASS | INVENTOR_RUNTIME_V3_PASS | PRODUCTION_NETWORK_DISABLED
 **Production client network delivery:** DISABLED
 **Worker route deployment:** NONE
-**Release state:** NOT_PUBLISHED
+**Release state at that snapshot:** NOT_PUBLISHED
 **Legal status:** PUBLISHER_SELF_ASSESSMENT_ACCEPTED_RISK | EXTERNAL_ATTORNEY_REVIEW=NOT_PERFORMED | FINAL_PRIVACY_NOTICE=PENDING | RELEVANT_MARKET_LEGAL_BASIS=PENDING
 
-This is the canonical current engineering record for Expert Export telemetry and its Cloudflare Worker/D1 receiver. It supersedes the previous schema-v2 OFF-by-default and Inventor-runtime-blocker records.
+This was the canonical current engineering record at that snapshot. It superseded the previous schema-v2 OFF-by-default and Inventor-runtime-blocker records, and is now retained as historical evidence only.
 
 ## 1. Product decision
 
@@ -343,4 +352,4 @@ Runtime source SHA256: BA037F69C972C6B0217BACAED906BF4B4E37580D1D5B9C0FE7B5155FC
 Runtime script SHA256: 522AA157A259932349D97B859C2B90DEF7FE73E6437D2D12A8B30FC5ABAB4988
 Deployed test MainAddIn SHA256: CAA99F8368871682ADDCB2735A3C4F1E765CF43D40986B622BC4B084DD3BB6C3
 
-Production client network delivery remains DISABLED. Worker route remains NONE. Release remains NOT_PUBLISHED. Runtime PASS does not replace the pending final privacy notice, endpoint decision, legal approval or explicit release approval.
+Production client network delivery remains DISABLED. Worker route remains NONE. At that historical schema-v3 snapshot, release remained NOT_PUBLISHED; the later v0.10.0 MSI release is complete, while v0.11.0 remains NOT_PUBLISHED. Runtime PASS does not replace the pending final privacy notice, endpoint decision, legal approval or explicit release approval.

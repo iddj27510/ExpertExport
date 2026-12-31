@@ -115,12 +115,14 @@ public static class RibbonCommandCatalog
     public const string TabClientId = "8F3C1A24-6B7E-4D19-9C0A-2E5F7B1D4A11";
 
     public const string SettingsInternalName = "ExpertExport_RunBtn";
+    public const string QuickSettingsInternalName = "ExpertExport_QuickSettingsBtn";
     public const string QuickExportInternalName = "ExpertExport_QuickExportBtn";
     public const string HelpInternalName = "ExpertExport_HelpBtn";
     public const string SupportInternalName = "ExpertExport_SupportBtn";
     public const string FeedbackInternalName = "ExpertExport_FeedbackBtn";
 
     public const int SettingsCommandId = 28999;
+    public const int QuickSettingsCommandId = 29004;
     public const int QuickExportCommandId = 29000;
     public const int HelpCommandId = 29001;
     public const int SupportCommandId = 29002;
@@ -161,7 +163,7 @@ public static class RibbonCommandCatalog
             "Ctrl+Alt+Shift+E",
             "InventorExport.AddIn.Ribbon.QuickExport.png",
             true,
-            DocumentContexts),
+            AllContexts),
         new RibbonCommandDefinition(
             SettingsCommandId,
             SettingsInternalName,
@@ -171,6 +173,17 @@ public static class RibbonCommandCatalog
             "O",
             "Ctrl+Alt+Shift+O",
             "InventorExport.AddIn.Ribbon.Settings.png",
+            true,
+            AllContexts),
+        new RibbonCommandDefinition(
+            QuickSettingsCommandId,
+            QuickSettingsInternalName,
+            "Quick Settings",
+            "Open Quick Settings for the current Inventor session.",
+            ExpertExportRibbonPanel.Export,
+            "T",
+            "Ctrl+Alt+Shift+T",
+            "InventorExport.AddIn.Ribbon.QuickSettings.png",
             true,
             AllContexts),
         new RibbonCommandDefinition(
@@ -209,6 +222,7 @@ public static class RibbonCommandCatalog
     };
 
     public static RibbonCommandDefinition Settings => Get(SettingsInternalName);
+    public static RibbonCommandDefinition QuickSettings => Get(QuickSettingsInternalName);
 
     public static RibbonCommandDefinition QuickExport => Get(QuickExportInternalName);
 

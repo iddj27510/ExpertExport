@@ -30,22 +30,30 @@ public sealed class RibbonCommandCatalogTests
     }
 
     [Theory]
+    [InlineData(InventorRibbonContext.ZeroDoc)]
     [InlineData(InventorRibbonContext.Part)]
     [InlineData(InventorRibbonContext.Assembly)]
     [InlineData(InventorRibbonContext.Drawing)]
-    public void Quick_export_is_available_in_document_contexts(InventorRibbonContext context)
+    [InlineData(InventorRibbonContext.Presentation)]
+    public void Quick_export_is_available_in_every_standard_context(InventorRibbonContext context)
     {
         Assert.True(RibbonCommandCatalog.QuickExport.Supports(context));
-        Assert.Contains(context.ToString().ToLowerInvariant(), RibbonCommandCatalog.QuickExport.GetToolTip(context));
     }
 
     [Theory]
-    [InlineData(InventorRibbonContext.ZeroDoc)]
+    [InlineData(InventorRibbonContext.Part)]
+    [InlineData(InventorRibbonContext.Assembly)]
+    [InlineData(InventorRibbonContext.Drawing)]
     [InlineData(InventorRibbonContext.Presentation)]
-    [InlineData(InventorRibbonContext.Unknown)]
-    public void Quick_export_is_hidden_without_a_supported_document(InventorRibbonContext context)
+    public void Quick_export_tooltip_describes_the_active_context(InventorRibbonContext context)
     {
-        Assert.False(RibbonCommandCatalog.QuickExport.Supports(context));
+        Assert.Contains(context.ToString().ToLowerInvariant(), RibbonCommandCatalog.QuickExport.GetToolTip(context));
+    }
+
+    [Fact]
+    public void Quick_export_is_hidden_for_unknown_context()
+    {
+        Assert.False(RibbonCommandCatalog.QuickExport.Supports(InventorRibbonContext.Unknown));
     }
 
     [Fact]
@@ -92,5 +100,16 @@ public sealed class RibbonCommandCatalogTests
         var icons = RibbonCommandCatalog.Commands.Select(item => item.IconResourceName).ToArray();
         Assert.Equal(icons.Length, icons.Distinct().Count());
         Assert.All(icons, icon => Assert.StartsWith("InventorExport.AddIn.Ribbon.", icon));
+    }
+    [Fact]
+    public void Expert_Export_Quick_Export_and_Quick_Settings_are_distinct()
+    {
+        Assert.Equal("Expert Export", RibbonCommandCatalog.Settings.DisplayName);
+        Assert.Equal("Quick Export", RibbonCommandCatalog.QuickExport.DisplayName);
+        Assert.Equal("Quick Settings", RibbonCommandCatalog.QuickSettings.DisplayName);
+        Assert.NotEqual(RibbonCommandCatalog.Settings.Id, RibbonCommandCatalog.QuickSettings.Id);
+        Assert.NotEqual(RibbonCommandCatalog.Settings.InternalName, RibbonCommandCatalog.QuickSettings.InternalName);
+        Assert.NotEqual(RibbonCommandCatalog.Settings.IconResourceName, RibbonCommandCatalog.QuickSettings.IconResourceName);
+        Assert.All(new[] { RibbonCommandCatalog.Settings, RibbonCommandCatalog.QuickExport, RibbonCommandCatalog.QuickSettings }, command => Assert.True(command.Supports(InventorRibbonContext.ZeroDoc)));
     }
 }

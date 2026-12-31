@@ -1,6 +1,6 @@
 # Historical Documents and Scripts
 
-Updated: 2026-12-30T04:14:11Z
+Updated: 2026-12-31
 
 Timestamped documents and scripts are historical evidence, not current instructions.
 
@@ -11,16 +11,32 @@ Timestamped documents and scripts are historical evidence, not current instructi
 
 Current entry points are listed in `documents/INDEX.md` and `documents/CURRENT.md`.
 
-Current source and documented HEAD: `aa0533c98c2e30085cd5d3f3dd046f36006479df`; branch `chore/release-state-20261230_045214`; worktree clean at post-commit audit.
+## Current release and product state
 
-Current security status: `FORMAL_SECURITY_AUDIT=PASS_LOCAL`; evidence `D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-FinalSecurityAudit-20261230_051411\Summary.txt`. Historical `DRAFT_NOT_PASS` records do not override this result.
+- Latest published release: **v0.10.0** in `iddj27510/Expert-Export`; release commit `7f7be1b3a019054bf3c0a8e59497c9560f000975`; source commit `7f09c64c89094c6c93f24245f78d4c0f1ac228da`; branch `fix/v0.10.0-ui-quick-export`; tag `v0.10.0`.
+- Release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0
+- Published MSI: `ExpertExport-Setup-0.10.0.msi`; `20890929` bytes; SHA256 `8A50ED08588B0AF7CD899B96B920CCE12C084363798076B594B542B11B67029E`; signature `NotSigned`.
+- Release readiness: `RELEASE_COMPLETE`; `INSTALL=NOT_PERFORMED`; Inventor 2027 UI/PDF runtime **PASS**.
+- The earlier source-only v0.10.0 record in `iddj27510/ExpertExport` at source commit `7f09c64c89094c6c93f24245f78d4c0f1ac228da` remains historical evidence and is superseded for latest-release identity by the published MSI release.
+- Current target: **v0.11.0 Pro subscription licensing release candidate**, `NOT_PUBLISHED`.
+- Commercial model: **Free 0 USD**; **Pro 3 USD/month or 20 USD/year**; no lifetime Pro purchase; legacy V1 perpetual licences remain valid.
+- Licensing: `EE2` subscription entitlements with Paddle merchant-of-record billing and Cloudflare Worker/D1 backend; production deployment PENDING.
+- Verification: Linux Core/UI builds PASS; licensing Engine 91/91 PASS; licensing Worker 7/7 PASS; full Engine 1096 passed + 7 known Linux path/culture failures.
+- Open release gates: Windows/WPF licensing tests, Inventor subscription runtime, Paddle sandbox E2E, production signing-key custody, production licensing deployment, legal/privacy/Marketplace review, installer smoke, MSI lifecycle and release execution.
+- `PRODUCTION_READINESS=FAIL_OPEN_GATES`.
 
-Final rebuilt release artifacts are verified at `D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-FinalReleaseArtifacts-20261230_002706`. ZIP SHA256 `A2F6B5EECE123F5CFE8FF75C47CD2F0AA50CB81D0CCFBB492607C3F087F569F4`; EXE SHA256 `749D3CA39F7DAFF85833D6A897B5ED408B57A2529190C55737FB0314873AD2CF`; MSI SHA256 `CC5CA105702513303F81D43B0C2A60C0C404D110C56512B07458C5DDD702C515`; SBOM SHA256 `CF7714D75018705539FA70E7C2244EA34F52EFE8C70FA4ADF23301830F11E56F`.
+## Current telemetry state
 
-Inventor 2027 full export runtime, EXE upgrade lifecycle and MSI upgrade lifecycle are PASS. AnonymousUsageStats runtime/privacy is PASS as a separate R8 gate. Vault is `WAIVED_BY_USER_NOT_AVAILABLE`, not a runtime PASS.
+- Canonical record: `documents/Telemetry-SchemaV4-Current-20261231.md`.
+- Schema **4**; 60 feature counters; 24 option counters; 23 closed option/value allowlists.
+- Windows build/tests, Inventor 2027 runtime and temporary Cloudflare D1 receiver PASS; schema-v4 is included in published v0.10.0.
+- `PRODUCTION_TELEMETRY_NETWORK=DISABLED`; `TELEMETRY_CUSTOM_DOMAIN=NOT_CONFIGURED`; `TELEMETRY_WORKER_ROUTE_DEPLOYMENT=NONE`.
+- Final privacy notice, relevant-market legal basis and production endpoint decision remain PENDING.
 
-The original rotated ZIP remains missing and was not recreated. The rebuilt ZIP is a new artifact. Production signing, VirusTotal, SmartScreen, legal/Marketplace approval, old-key revocation, local `v0.8.16` tag and final release approval remain open. `RELEASE_STATE=NOT_PUBLISHED`; `OPEN_GATE_COUNT=8`.
+## Historical telemetry pointers
 
-The untracked development signing PFX was relocated to `C:\Users\iddj2\AppData\Local\ExpertExport\Signing\ExpertExport-Signing.pfx`; source absent; hash `587602C5D99FFFD8AE4CA639F7D35E5A925D39DEF099B3C621DB6A5BA1AC2A23`; ACL restricted to user and SYSTEM.
+- `documents/Telemetry-Cloudflare-Current-20261230.md` is a historical schema-v2/schema-v3 engineering record, superseded for current schema state by the schema-v4 record.
+- `documents/Telemetry-InventorRuntimeV3-Evidence-20261230.md` is historical V3 runtime evidence, not current schema-v4 authority.
+- Earlier R8 UI, v0.8.16 and pre-v0.10.0 release records remain immutable historical evidence.
 
-No push, tag, release, production deploy or network-delivery change has been performed.
+No archived or published-release evidence is rewritten by this pointer.

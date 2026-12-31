@@ -1,11 +1,63 @@
 EXPERT EXPORT — KANONSKE LEKCIJE I CRITICAL CHECKLIST
 
-Updated: 2026-12-31T04:09:41Z
-Source: Lekcije.txt + Lekcije-Critical.txt + Phase4 addendum + Phase15 ribbon hotfix evidence + v0.8.16 unsigned release and V5 handover evidence + 2026-12-28 Option A scope alignment evidence + 2026-12-28 security remediation evidence + 2026-12-29 clean HEAD baseline, R8 UI build/test/publish/deploy/runtime, issuer key rotation and rotated release ZIP/runtime evidence + 2026-12-30 final unsigned release, issuer-key runtime, local v0.8.16 tag, legal/Marketplace audit, final local release audit, schema-v2 telemetry/Cloudflare handover, idempotency, local E2E, Worker/D1 smoke, deletion and Inventor runtime-blocker evidence + 2026-12-30 EssentialAnonymous V3 runtime PASS + R8 UI commit/push/runtime/visual PASS + current-commit installer build evidence + 2026-12-31 schema-v4 rebuilt candidate, Windows build/tests, Inventor 2027 runtime and temporary Cloudflare D1 receiver evidence
+Updated: 2026-12-31
+Source: Lekcije.txt + Lekcije-Critical.txt + Phase4 addendum + Phase15 ribbon hotfix evidence + v0.8.16 unsigned release and V5 handover evidence + 2026-12-28 Option A scope alignment evidence + 2026-12-28 security remediation evidence + 2026-12-29 clean HEAD baseline, R8 UI build/test/publish/deploy/runtime, issuer key rotation and rotated release ZIP/runtime evidence + 2026-12-30 final unsigned release, issuer-key runtime, local v0.8.16 tag, legal/Marketplace audit, final local release audit, schema-v2 telemetry/Cloudflare handover, idempotency, local E2E, Worker/D1 smoke, deletion and Inventor runtime-blocker evidence + 2026-12-30 EssentialAnonymous V3 runtime PASS + R8 UI commit/push/runtime/visual PASS + current-commit installer build evidence + 2026-12-31 schema-v4 rebuilt candidate, Windows build/tests, Inventor 2027 runtime and temporary Cloudflare D1 receiver evidence + 2026-12-31 Pro subscription licensing, Paddle entitlement service and Linux verification evidence + 2026-12-31 v0.10.0 published release, MSI asset and Inventor UI/PDF runtime acceptance evidence
 Status: empirijski knowledge base za Expert Export
-Sadrži: 280 lekcija i 55 mandatory critical provera, uz aktuelni 2026-12-31T04:09:41Z schema-v4 telemetry addendum i istorijske release/handover addendum-e
+Sadrži: 280 kanonskih lekcija i 60 mandatory critical provera, uz aktuelni 2026-12-31 published release i subscription licensing addendum-e i istorijske release/handover addendum-e
 
-CURRENT SCHEMA-V4 TELEMETRY HANDOFF - 2026-12-31T04:09:41Z - REBUILT CANDIDATE / INVENTOR 2027 RUNTIME PASS / TEMPORARY D1 RECEIVER PASS
+CURRENT PUBLISHED RELEASE HANDOFF - 2026-12-31 - v0.10.0 RELEASE COMPLETE / EXPERT-EXPORT
+
+- LATEST_PUBLISHED_RELEASE=v0.10.0; REPO=iddj27510/Expert-Export; URL=https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0.
+- RELEASE_COMMIT=7f7be1b3a019054bf3c0a8e59497c9560f000975; SOURCE_COMMIT=7f09c64c89094c6c93f24245f78d4c0f1ac228da; BRANCH=fix/v0.10.0-ui-quick-export; TAG=v0.10.0.
+- ASSET=ExpertExport-Setup-0.10.0.msi; BYTES=20890929; SHA256=8A50ED08588B0AF7CD899B96B920CCE12C084363798076B594B542B11B67029E; SIGNATURE=NotSigned.
+- COMMIT=PASS; PUSH=PASS; TAG=PASS; RELEASE=PASS; RELEASE_READINESS=RELEASE_COMPLETE.
+- TARGET_MAIN_UNCHANGED=PASS | 175197deeeb58d994198b7a4ae93857f1941161e; MAIN_REPO_UNCHANGED=PASS; INSTALL=NOT_PERFORMED.
+- RUNTIME_ACCEPTANCE=PASS | INVENTOR_2027 | WINDOW=Expert Export 0.10.0 | QUICK_SETTINGS=PASS | QUICK_EXPORT=PASS | MODULES=0.10.0.0 | PDF=DimpleSimple_Metric.pdf | PDF_BYTES=37704 | PDF_HEADER_EOF=PASS.
+- SCOPE=UI i Quick Export ZeroDoc fix; Quick Export za ZeroDoc, Part, Assembly i Drawing; Presentation excluded; title/badge 0.10.0.
+- PRODUCTION_SIGNING=NOT_PERFORMED; MSI_SIGNATURE=NotSigned.
+- HISTORICAL_NOTE=source-only v0.10.0 zapis u iddj27510/ExpertExport na 7f09c64c89094c6c93f24245f78d4c0f1ac228da je historical/superseded za current release truth; objavljeni MSI release je u iddj27510/Expert-Export.
+- v0.11.0 ostaje sledeći target i NOT_PUBLISHED; njegovi open gateovi nisu zatvoreni ovim release-om.
+
+Lekcije iz v0.10.0 release ciklusa:
+  1. Release commit i source commit su različiti pojmovi; dokumentacija mora da beleži oba.
+  2. Isti version tag može da postoji u više repozitorijuma; uvek beležiti repo identitet uz URL.
+  3. MSI asset mora da ima proverenu veličinu, SHA256 i signature state pre objave.
+  4. UI/PDF runtime PASS ne znači da je MSI instaliran; INSTALL=NOT_PERFORMED ostaje eksplicitan.
+  5. Release finalizacija mora da proveri remote tag commit, asset digest i da je target main nepromenjen.
+  6. Objavljeni tag i release se ne pomeraju, ne recikliraju i ne prepisuju.
+  7. v0.10.0 release completion ne zatvara v0.11.0 subscription i production gateove.
+  8. Historical source-only zapis mora jasno da se označi kao superseded kada se objavi stvarni MSI release.
+
+CURRENT SUBSCRIPTION LICENSING HANDOFF - 2026-12-31 - TARGET v0.11.0 / LINUX BUILD I LICENSING TESTOVI PASS / WINDOWS RUNTIME PENDING / NOT_PUBLISHED
+
+- CILJNA_VERZIJA=v0.11.0; latest published baseline=v0.10.0 u iddj27510/Expert-Export; release commit=7f7be1b3a019054bf3c0a8e59497c9560f000975; source commit=7f09c64c89094c6c93f24245f78d4c0f1ac228da; URL=https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0. Stari source-only v0.10.0 zapis u ExpertExport je historical/superseded.
+- MODEL=Free 0 USD; Pro 3 USD mesečno ili 20 USD godišnje; nema doživotne Pro kupovine; postojeće V1 perpetual licence ostaju važeće.
+- PRO_SCOPE=ProAutomation persistent queue, CLI submit/status/cancel i ZIP delivery; Free zadržava svu implementiranu core export funkcionalnost.
+- BILLING=Paddle merchant of record; LICENSING_BACKEND=Cloudflare Worker/D1; production deployment=PENDING.
+- EE2 entitlement validira schema, signature, machine binding, plan, paid-through, expiry, grace, offline validity, revocation i clock rollback; EE1 perpetual licence ostaju podržane.
+- Startup i 6-satni entitlement refresh su implementirani; timer se zaustavlja u Dispose(); offline/grace i bezbedan FREE fallback ne brišu korisničke podatke.
+- Paddle Worker ima HMAC webhook verifikaciju, idempotency, activation, refresh, revocation i self-service transfer.
+- LINUX_BUILD=PASS | Core 0 warnings/0 errors; UI 0 warnings/0 errors; LICENSING_ENGINE_TESTS=91/91; LICENSING_WORKER_TESTS=7/7.
+- FULL_ENGINE_TESTS=FAIL_KNOWN_LINUX_BASELINE | 1096 passed | 7 failed | 1103 total; sedam je prethodno zabeleženih Linux path/culture grešaka.
+- WINDOWS_WPF_LICENSING_TESTS=NOT_RUN_LINUX; INVENTOR_SUBSCRIPTION_RUNTIME=NOT_RUN; PADDLE_SANDBOX_E2E=PENDING.
+- IMPLEMENTATION_BUNDLE=ExpertExport-Subscription-Implementation-20261231.zip; ZIP_ENTRIES=110; SHA256=c8d84ec8410565d781199f62b993a8fc7c482dbeb8007b0b0b0dc00725d38e01.
+- PRODUCTION_SIGNING_KEY=PENDING_SECURE_CUSTODY; privatni ključevi i Paddle/Cloudflare secrets ne smeju ući u source control.
+- PRODUCTION_TELEMETRY_NETWORK=DISABLED; TARGET_COMMIT=PENDING; TARGET_PUSH=PENDING; TARGET_TAG=PENDING; TARGET_RELEASE=PENDING; PRODUCTION_READINESS=FAIL_OPEN_GATES. Latest published v0.10.0 COMMIT/PUSH/TAG/RELEASE=PASS; RELEASE_READINESS=RELEASE_COMPLETE.
+- Ovaj addendum ima prioritet nad starijim current tvrdnjama; istorijski addendum-i ostaju istorijski dokaz.
+
+Lekcije iz subscription licensing ciklusa:
+  1. Doživotna V1 kupovina i nova pretplata moraju biti razdvojene: EE1 ostaje validan, dok novi Pro koristi EE2.
+  2. Subscription entitlement nije samo boolean; mora da validira plan, paid-through, expiry, grace, offline validity, revocation i machine binding.
+  3. Clock rollback mora biti otporan na namerno vraćanje sistemskog vremena.
+  4. Offline i grace stanja moraju biti jasno prikazani korisniku i testirani bez mreže.
+  5. FREE fallback ne sme da obriše settings, presete, istoriju ili queue.
+  6. Paddle webhook mora da validira HMAC, idempotency i redosled event-a pre promene entitlement-a.
+  7. Self-service transfer mora da bude machine-bound, auditiran i bez otvaranja viška licenci.
+  8. Privatni signing ključ i Paddle/Cloudflare secrets nikada ne idu u repozitorijum ili release bundle.
+  9. Build/test PASS nije Windows/WPF runtime PASS ni Paddle sandbox E2E PASS.
+ 10. Known Linux baseline failures ostaju vidljive; ne smeju se pretvarati u PASS da bi release izgledao čistim.
+
+PREVIOUS SCHEMA-V4 TELEMETRY HANDOFF - 2026-12-31T04:09:41Z - REBUILT CANDIDATE / INVENTOR 2027 RUNTIME PASS / TEMPORARY D1 RECEIVER PASS
 
 - `SCHEMA_V4_ARTIFACT_SET=REBUILT_CANDIDATE`; original schema-v4 artifacts were not found.
 - `TELEMETRY_SCHEMA=4`; 60 feature counters; 24 option counters; 23 closed option/value allowlists.
@@ -16,10 +68,10 @@ CURRENT SCHEMA-V4 TELEMETRY HANDOFF - 2026-12-31T04:09:41Z - REBUILT CANDIDATE /
 - `CUSTOM_DOMAIN=NOT_CONFIGURED`; `CLIENT_NETWORK_DELIVERY=DISABLED`; `PRODUCTION_TELEMETRY_NETWORK=DISABLED`.
 - `INVENTOR_2022_2026_RUNTIME=PENDING_NOT_RUN`; `VAULT_CLIENT_BASIC_RUNTIME=PENDING_NOT_RUN`.
 - Canonical evidence: `documents/Telemetry-SchemaV4-Current-20261231.md`.
-- This current handoff supersedes the previous schema-v2/schema-v3 current-state claims. Historical sections remain historical evidence.
+- This previous handoff records the schema-v4 telemetry state before the subscription licensing work. Historical sections remain historical evidence.
 
 PREVIOUS HANDOFF ADDENDUM - 2026-12-30T23:29:53Z - R8 UI COMMIT/PUSH PASS / ESSENTIALANONYMOUS V3 RUNTIME PASS / INSTALLER BUILD PASS / NOT_PUBLISHED
-NAPOMENA: ovaj addendum je PREVIOUS; superseded je sa CURRENT HANDOFF ADDENDUM 2026-12-31T04:09:41Z iznad.
+NAPOMENA: ovaj addendum je PREVIOUS; superseded je sa CURRENT SUBSCRIPTION LICENSING HANDOFF 2026-12-31 iznad; schema-v4 telemetry ostaje prethodni current u svom domenu.
 
 - Authority: documents/CURRENT.md; documents/Release-Info.txt; documents/CHANGELOG.md; R8 UI commit 60f3c229cc2667a4d5225799062c44620c3f4ea3; telemetry V3 runtime evidence 2026-12-30T22:41:22Z; current-commit installer build 2026-12-30T23:27:42Z.
 - RELEASE_STATE=NOT_PUBLISHED; TAG_STATE=PENDING_INSTALLER_SMOKE_AND_LIFECYCLE; RELEASE_APPROVAL=PENDING.
@@ -363,13 +415,13 @@ STATUS NOTES I KONFLIKTI
 
 12. Broj lekcija
 - Originalni izvor je imao 260 numerisanih lekcija i stariji footer od 250 lekcija.
-- Kanonski fajl sada čuva 280 lekcija i 55 mandatory critical provera.
+- Kanonski fajl sada čuva 280 kanonskih lekcija i 60 mandatory critical provera.
 - Istorijski footerovi i brojevi su artefakti; aktuelni count je u zaglavlju.
 
 13. Option A edition scope
 - Free ima svu implementiranu core export funkcionalnost u ovom release-u.
 - Free nema vremenske, export-count, format, account ili activation limite.
-- Paid V1 je 45 USD jednokratno i zadržava samo ProAutomation queue/CLI/ZIP.
+- Pro je pretplata od 3 USD mesečno ili 20 USD godišnje i zadržava ProAutomation queue/CLI/ZIP; postojeće V1 perpetual licence ostaju važeće.
 - Dodatni premium capabilities se ne dodaju bez eksplicitnog odobrenja.
 
 14. Telemetry policy
@@ -409,7 +461,7 @@ STATUS NOTES I KONFLIKTI
 - Build/test PASS nije zamena za runtime dokaz.
 
 ================================================================================
-MANDATORY CRITICAL CHECKLIST — 55 STAVKI
+MANDATORY CRITICAL CHECKLIST — 60 STAVKI
 ================================================================================
 
 01. [ ] Inventor COM runs on the host STA/UI thread; do not blindly move COM work to Task.Run.
@@ -456,7 +508,7 @@ MANDATORY CRITICAL CHECKLIST — 55 STAVKI
 42. [ ] No unsigned artifact may be labeled production-signed or production-ready.
 43. [ ] Scope policy must match approved Option A in documents/planning/Scope-Policy-20261228.json.
 44. [ ] Free includes all implemented core export capabilities without time, export-count, format, account or activation limits.
-45. [ ] Only ProAutomation persistent queue, CLI submit/status/cancel and ZIP delivery are paid V1 premium capabilities.
+45. [ ] Only ProAutomation persistent queue, CLI submit/status/cancel and ZIP delivery are paid Pro premium capabilities; new Pro licences are monthly/yearly subscriptions and legacy V1 perpetual licences remain valid.
 46. [ ] Schema-v4 basic anonymous telemetry uses closed allowlists with 60 feature counters, 24 option counters and 23 option/value allowlists; advanced telemetry is explicit opt-in; separate AnonymousUsageStats local aggregate counters contain no identifiers, paths, documents, timestamps, workflow sequences or AI training data; the temporary Cloudflare Worker/D1 receiver is verified, but production network delivery remains DISABLED until legal approval, final endpoint/custom domain, client endpoint change, real-endpoint Inventor runtime and release approval exist.
 47. [ ] Vault Client Basic detection is supported, core export is independent of Vault, and Vault integration remains Later premium.
 48. [ ] Runtime evidence is recorded per Inventor version; Inventor 2027 is primary, Inventor 2022+ is supported, and Windows 10 is OUT OF TARGET.
@@ -467,6 +519,11 @@ MANDATORY CRITICAL CHECKLIST — 55 STAVKI
 53. [ ] Auto Collect is always ON, its checkbox is removed, and manual Collect remains available.
 54. [ ] UI refresh preserves bindings, commands, automation IDs/names, event handlers and export behavior.
 55. [ ] WCAG AA contrast is verified and Inventor visual/runtime evidence is recorded separately from build/test/publish/deploy PASS; R8 baseline runtime PASS does not validate the AnonymousUsageStats layer.
+56. [ ] No private signing key, Paddle secret or Cloudflare secret is committed or included in a release bundle.
+57. [ ] EE2 entitlements validate schema, signature, machine binding, plan, paid-through, expiry, grace, offline validity, revocation and clock rollback.
+58. [ ] Paddle webhooks verify HMAC, idempotency and event ordering before activation, refresh, cancellation, revocation or transfer changes entitlement state.
+59. [ ] FREE fallback never deletes user settings, presets, history or queue data, and legacy EE1 perpetual licences remain valid.
+60. [ ] Windows/WPF licensing tests, Inventor subscription runtime and Paddle sandbox E2E are required before production release.
 
 ================================================================================
 KANONSKE LEKCIJE — 280 STAVKI
@@ -2367,7 +2424,7 @@ Zasto: build PASS nije runtime dokaz, a receiver PASS ne znači production appro
 Validacija: Windows Engine 1089/1089; UI 195 passed / 7 skipped; Worker test command PASS; INVENTOR_2027_RUNTIME=PASS; CLOUDFLARE_D1_RECEIVER=PASS; PRODUCTION_TELEMETRY_NETWORK=DISABLED; CUSTOM_DOMAIN=NOT_CONFIGURED.
 
 ================================================================================
-KRAJ — Expert Export Canonical Lessons — 280 lekcija + 55 critical provera
+KRAJ — Expert Export Canonical Lessons — 280 kanonskih lekcija + 60 critical provera
 ================================================================================
 
 PHASE 4 LESSONS - FINAL ADDENDUM - 2026-12-16

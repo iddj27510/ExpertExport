@@ -1,7 +1,7 @@
 MASTER PLAYBOOK ZA RAZVOJ AUTODESK INVENTOR ADD-IN-OVA
 
-Version: 3.22
-Updated: 2026-12-31T04:09:41Z
+Version: 3.23
+Updated: 2026-12-31
 Scope: opšta pravila za sve Autodesk Inventor add-in-ove, uz Expert Export product-specific appendix i aktuelni development status.
 Product-specific documents zadržavaju vlastite domene:
 - Release-Info.txt: trenutni release, assets i hash-evi
@@ -15,7 +15,40 @@ Product-specific documents zadržavaju vlastite domene:
 
 Ako se dokumenti razlikuju, aktuelni evidence u nadležnom domainu ima prioritet.
 
-CURRENT SCHEMA-V4 TELEMETRY HANDOFF - 2026-12-31T04:09:41Z - REBUILT CANDIDATE / INVENTOR 2027 RUNTIME PASS / TEMPORARY D1 RECEIVER PASS
+CURRENT PUBLISHED RELEASE HANDOFF - 2026-12-31 - v0.10.0 RELEASE COMPLETE / EXPERT-EXPORT
+
+- LATEST_PUBLISHED_RELEASE=v0.10.0; REPO=iddj27510/Expert-Export; URL=https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0.
+- RELEASE_COMMIT=7f7be1b3a019054bf3c0a8e59497c9560f000975; SOURCE_COMMIT=7f09c64c89094c6c93f24245f78d4c0f1ac228da; BRANCH=fix/v0.10.0-ui-quick-export; TAG=v0.10.0.
+- ASSET=ExpertExport-Setup-0.10.0.msi; BYTES=20890929; SHA256=8A50ED08588B0AF7CD899B96B920CCE12C084363798076B594B542B11B67029E; SIGNATURE=NotSigned.
+- COMMIT=PASS; PUSH=PASS; TAG=PASS; RELEASE=PASS; RELEASE_READINESS=RELEASE_COMPLETE.
+- TARGET_MAIN_UNCHANGED=PASS | 175197deeeb58d994198b7a4ae93857f1941161e; MAIN_REPO_UNCHANGED=PASS; INSTALL=NOT_PERFORMED.
+- RUNTIME_ACCEPTANCE=PASS | INVENTOR_2027 | WINDOW=Expert Export 0.10.0 | QUICK_SETTINGS=PASS | QUICK_EXPORT=PASS | MODULES=0.10.0.0 | PDF=DimpleSimple_Metric.pdf | PDF_BYTES=37704 | PDF_HEADER_EOF=PASS.
+- SCOPE=UI i Quick Export ZeroDoc fix; Quick Export za ZeroDoc, Part, Assembly i Drawing; Presentation excluded; title/badge 0.10.0.
+- PRODUCTION_SIGNING=NOT_PERFORMED; MSI_SIGNATURE=NotSigned.
+- HISTORICAL_NOTE=source-only v0.10.0 zapis u iddj27510/ExpertExport na 7f09c64c89094c6c93f24245f78d4c0f1ac228da je historical/superseded za current release truth; objavljeni MSI release je u iddj27510/Expert-Export.
+- v0.11.0 ostaje sledeći target i NOT_PUBLISHED; njegovi open gateovi nisu zatvoreni ovim release-om.
+
+CURRENT SUBSCRIPTION LICENSING HANDOFF - 2026-12-31 - TARGET v0.11.0 / LINUX BUILD I LICENSING TESTOVI PASS / WINDOWS RUNTIME PENDING / NOT_PUBLISHED
+
+- CILJNA_VERZIJA=v0.11.0; latest published baseline=v0.10.0 u iddj27510/Expert-Export; release commit=7f7be1b3a019054bf3c0a8e59497c9560f000975; source commit=7f09c64c89094c6c93f24245f78d4c0f1ac228da; URL=https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0. Stari source-only v0.10.0 zapis u ExpertExport je historical/superseded.
+- MODEL=Free 0 USD; Pro 3 USD mesečno ili 20 USD godišnje; nema doživotne Pro kupovine; postojeće V1 perpetual licence ostaju važeće za funkcije koje su otključale.
+- PRO_SCOPE=ProAutomation persistent queue, CLI submit/status/cancel i ZIP delivery; Free zadržava svu implementovanu core export funkcionalnost bez account, activation, export-count ili vremenskog limita.
+- BILLING=Paddle merchant of record; checkout, renewal, cancellation, refund i porez prate objavljene Paddle i pravne uslove.
+- LICENSING_BACKEND=Cloudflare Worker/D1; webhook HMAC verifikacija, idempotency, activation, refresh, revocation i self-service transfer su implementirani; production deployment=PENDING.
+- EE2 entitlement sadrži plan, paid-through, expiry, grace, offline validity, revocation i machine binding; EE1 V1 perpetual licence ostaju podržane.
+- Refresh se pokreće na startupu i svakih 6 sati kada je HTTPS client konfigurisan; offline validacija, grace, clock-rollback zaštita i bezbedan FREE fallback su implementirani.
+- FREE fallback ne briše korisničke settings, presete, istoriju ni queue podatke.
+- LINUX_BUILD=PASS | Core 0 warnings/0 errors; UI 0 warnings/0 errors.
+- LICENSING_ENGINE_TESTS=PASS | 91/91; LICENSING_WORKER_TESTS=PASS | 7/7.
+- FULL_ENGINE_TESTS=FAIL_KNOWN_LINUX_BASELINE | 1096 passed | 7 failed | 1103 total; sedam je prethodno zabeleženih Linux path/culture grešaka.
+- WINDOWS_WPF_LICENSING_TESTS=NOT_RUN_LINUX; INVENTOR_SUBSCRIPTION_RUNTIME=NOT_RUN; PADDLE_SANDBOX_E2E=PENDING.
+- PRODUCTION_SIGNING_KEY=PENDING_SECURE_CUSTODY; privatni ključevi, Paddle i Cloudflare secrets ne smeju ući u source control.
+- IMPLEMENTATION_BUNDLE=ExpertExport-Subscription-Implementation-20261231.zip; ZIP_ENTRIES=110; SHA256=c8d84ec8410565d781199f62b993a8fc7c482dbeb8007b0b0b0dc00725d38e01.
+- PRODUCTION_TELEMETRY_NETWORK=DISABLED; schema-v4 telemetry Windows build/tests i Inventor runtime PASS ostaju prethodni evidence u svom domenu.
+- TARGET_COMMIT=PENDING; TARGET_PUSH=PENDING; TARGET_TAG=PENDING; TARGET_RELEASE=PENDING; PRODUCTION_READINESS=FAIL_OPEN_GATES. Latest published v0.10.0 COMMIT/PUSH/TAG/RELEASE=PASS; RELEASE_READINESS=RELEASE_COMPLETE.
+- Ovaj status ima prioritet nad starijim current tvrdnjama. Istorijske sekcije ostaju istorijski dokaz; aktuelni evidence u nadležnom domainu je kanonski.
+
+PREVIOUS SCHEMA-V4 TELEMETRY HANDOFF - 2026-12-31T04:09:41Z - REBUILT CANDIDATE / INVENTOR 2027 RUNTIME PASS / TEMPORARY D1 RECEIVER PASS
 
 - `SCHEMA_V4_ARTIFACT_SET=REBUILT_CANDIDATE`; original schema-v4 artifacts were not found.
 - `TELEMETRY_SCHEMA=4`; 60 feature counters; 24 option counters; 23 closed option/value allowlists.
@@ -26,10 +59,10 @@ CURRENT SCHEMA-V4 TELEMETRY HANDOFF - 2026-12-31T04:09:41Z - REBUILT CANDIDATE /
 - `CUSTOM_DOMAIN=NOT_CONFIGURED`; `CLIENT_NETWORK_DELIVERY=DISABLED`; `PRODUCTION_TELEMETRY_NETWORK=DISABLED`.
 - `INVENTOR_2022_2026_RUNTIME=PENDING_NOT_RUN`; `VAULT_CLIENT_BASIC_RUNTIME=PENDING_NOT_RUN`.
 - Canonical evidence: `documents/Telemetry-SchemaV4-Current-20261231.md`.
-- This current handoff supersedes the previous schema-v2/schema-v3 current-state claims. Historical sections remain historical evidence.
+- This previous handoff records the schema-v4 telemetry state before the subscription licensing work. Historical sections remain historical evidence.
 
 PREVIOUS EXPERT EXPORT STATUS - 2026-12-30T23:29:53Z - R8 UI COMMIT/PUSH PASS / TELEMETRY V3 RUNTIME PASS / INSTALLER BUILD PASS / NOT_PUBLISHED
-NAPOMENA: ovaj status je PREVIOUS; superseded je sa CURRENT SCHEMA-V4 TELEMETRY HANDOFF 2026-12-31T04:09:41Z iznad.
+NAPOMENA: ovaj status je PREVIOUS; superseded je sa CURRENT SUBSCRIPTION LICENSING HANDOFF 2026-12-31 iznad; schema-v4 telemetry ostaje prethodni current u svom domenu.
 
 - RELEASE_STATE=R8_UI_REFRESH_COMMIT_PUSH_PASS / TELEMETRY_INVENTOR_RUNTIME_V3_PASS / CURRENT_COMMIT_INSTALLER_BUILD_PASS / INSTALLER_SMOKE_PENDING / MSI_LIFECYCLE_PENDING / UNSIGNED_POLICY_APPROVED / NOT_PUBLISHED.
 - CURRENT_SOURCE_HEAD=60f3c229cc2667a4d5225799062c44620c3f4ea3; CURRENT_BRANCH=feat/r8-ui-refresh-20261231_002414; CURRENT_COMMIT_SCOPE=MainWindow.xaml + MainWindowResources.xaml only.
@@ -122,7 +155,7 @@ HISTORICAL EXPERT EXPORT STATUS - 2026-12-28 - V1.93 SOURCE TRUTH AND OPEN GATES
 - WORKTREE=DIRTY; DIRTY_TOTAL=34; DIRTY_TRACKED=30; UNTRACKED_FILES=4; GIT_DIFF_CHECK=PASS.
 - Relevant commits: REMEDIATION_COMMIT=3c202e3faead80b82c5b159d736c709f2ad94311; FOLLOWUP_COMMIT=714c9612cabd0b035df3fd3c180bc98a45bef786; TEST_SUITE_IMPROVEMENT_COMMIT=ba5a7d6ed4ea6755774acb4020017c4f370a87d3; DOCS_COMMIT=bcc24b4dbb12cd35356d93a76a664740bd3ad946.
 - Odobrena je Option A: Free ima svu implementiranu core export funkcionalnost bez vremenskih, export-count, format, account ili activation limita.
-- Paid V1 je 45 USD jednokratno, bez subscriptiona, i zadržava samo ProAutomation: persistent queue, CLI submit/status/cancel i ZIP delivery.
+- Pro je pretplata od 3 USD mesečno ili 20 USD godišnje, bez doživotne kupovine, i zadržava ProAutomation: persistent queue, CLI submit/status/cancel i ZIP delivery; postojeće V1 perpetual licence ostaju važeće.
 - CORE_PLUS=PLANNED_UNAPPROVED; nema runtime FeatureCatalog ekspozicije ni shipping behaviour-a bez odluke vlasnika.
 - Inventor Professional 2027 je primarni target; Inventor 2022+ je podržani target range; runtime se dokazuje odvojeno po verziji.
 - Windows 11 Home x64 je primarni OS; Windows 10 je OUT OF TARGET.
@@ -552,7 +585,8 @@ Pravila:
 - Ne reciklirati tagove
 - Ne kupovati signing sertifikat bez potvrde obaveznosti
 
-EXPERT EXPORT PRODUCT APPENDIX - 2026-12-30T04:14:11Z - FINAL REBUILT ARTIFACTS, RUNTIME/PRIVACY AND SECURITY AUDIT v3.20
+HISTORICAL EXPERT EXPORT PRODUCT APPENDIX - 2026-12-30T04:14:11Z - FINAL REBUILT ARTIFACTS, RUNTIME/PRIVACY AND SECURITY AUDIT v3.20
+NAPOMENA: ovaj appendix je HISTORICAL; current authority su CURRENT PUBLISHED RELEASE HANDOFF i CURRENT SUBSCRIPTION LICENSING HANDOFF 2026-12-31 iznad.
 
 Domain documents:
 - documents/product/Add-Ins.txt: ovaj master playbook
@@ -579,10 +613,10 @@ Domain documents:
 - D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-TelemetryInventorPersistenceFix-20261230_203002: Inventor state-store wiring fix APPLIED
 - D:\projects\Autodesk\Add-in\ExpertExportReleaseArtifacts\ExpertExport-TelemetryInventorRuntime-20261230_213333: Inventor runtime matrix BLOCKED_BUILD_CS1739 before deployment
 
-Expert Export current product constraints:
+Expert Export historical product constraints:
 - Option A je odobrena: Free ima svu implementiranu core export funkcionalnost u ovom release-u.
 - Free nema vremenske, export-count, format, account ili activation limite.
-- Paid V1 je 45 USD jednokratno, bez subscriptiona, i zadržava samo ProAutomation: persistent queue, CLI submit/status/cancel i ZIP delivery.
+- Pro je pretplata od 3 USD mesečno ili 20 USD godišnje, bez doživotne kupovine, i zadržava ProAutomation: persistent queue, CLI submit/status/cancel i ZIP delivery; postojeće V1 perpetual licence ostaju važeće.
 - Dodatni premium capabilities ostaju prazne do eksplicitnog odobrenja. Core+ je PLANNED_UNAPPROVED.
 - Nema obaveznog account-a, activation servera, cloud backenda, paid SDK-a, paid API-ja ili dodatne Inventor licence.
 - Basic anonymous telemetry je schema-v4 agregatni model sa 60 feature, 24 option brojača i 23 zatvorene option/value allowliste; EssentialAnonymous je default za nove korisnike, postojeći Off se čuva, DetailedOptIn je ručni; Windows build/tests, Inventor 2027 runtime i privremeni Cloudflare D1 receiver su PASS; production client network delivery ostaje DISABLED; custom domain, legal approval i final endpoint decision su PENDING.
@@ -609,7 +643,7 @@ Expert Export current product constraints:
 - Postojeći tagovi, release-i i objavljeni assets su IMMUTABLE; lokalni sanitized v0.9.0 rewrite nije objavljen.
 - Push, force-push, tag/release objava, permanent production deploy, installer publication i Marketplace objava su DISABLED without new explicit approval.
 
-CURRENT RELEASE STATUS - v0.8.16 FINAL UNSIGNED RELEASE LOCAL PASS / NOT PUBLISHED
+HISTORICAL RELEASE STATUS - v0.8.16 FINAL UNSIGNED RELEASE LOCAL PASS / NOT PUBLISHED
 Status: EXISTING v0.8.16 TAG; CLEAN HEAD BASELINE VERIFIED; R8 UI BUILD/TEST/PUBLISH/DEPLOY/RUNTIME PASS; ANONYMOUSUSAGESTATS RUNTIME/PRIVACY PASS; ISSUER KEY SOURCE FIX AND RUNTIME PASS; V1 ACCEPTANCE PASS; INSTALLER CONTRACTS AND MSI LIFECYCLE PASS; FINAL UNSIGNED ARTIFACTS PASS; SBOM PASS; FORMAL SECURITY AUDIT PASS_LOCAL; VAULT WAIVED; LOCAL HISTORY REWRITE PASS; LOCAL v0.8.16 TAG PRESENT; NOT PUBLISHED
 Signing policy: WAIVED_BY_USER_UNSIGNED_POLICY | EXE/MSI NotSigned | PRODUCTION_SIGNING_PERFORMED=NO
 Paid services: NONE
@@ -731,10 +765,10 @@ Domain documents:
 - ExpertExport-R8-AnonymousUsageStats-Status-20261229.txt: AnonymousUsageStats build/test/runtime status
 - D:\www\ExpertExport-PluginBackup-20261229_065326: backup pre R8 deploy
 
-Expert Export current product constraints:
+Expert Export historical product constraints:
 - Option A je odobrena: Free ima svu implementiranu core export funkcionalnost u ovom release-u.
 - Free nema vremenske, export-count, format, account ili activation limite.
-- Paid V1 je 45 USD jednokratno, bez subscriptiona, i zadržava samo ProAutomation: persistent queue, CLI submit/status/cancel i ZIP delivery.
+- Pro je pretplata od 3 USD mesečno ili 20 USD godišnje, bez doživotne kupovine, i zadržava ProAutomation: persistent queue, CLI submit/status/cancel i ZIP delivery; postojeće V1 perpetual licence ostaju važeće.
 - Dodatni premium capabilities ostaju prazne do eksplicitnog odobrenja.
 - Core+ je PLANNED_UNAPPROVED; ne ulazi u FeatureCatalog, prodaju ni shipping behaviour bez odluke vlasnika.
 - Nema obaveznog account-a, activation servera, cloud backenda, paid SDK-a, paid API-ja ili dodatne Inventor licence.
@@ -753,7 +787,7 @@ Expert Export current product constraints:
 - Push, tag, release, permanent deploy, installer i Marketplace objava su DISABLED without new explicit approval.
 - Expert Export user-facing PowerShell skripte su ASCII-only.
 
-CURRENT RELEASE STATUS - v0.8.16 EXISTING TAG / CURRENT SOURCE NOT PUBLISHED
+HISTORICAL RELEASE STATUS - v0.8.16 EXISTING TAG / CURRENT SOURCE NOT PUBLISHED
 Status: EXISTING v0.8.16 TAG; CLEAN HEAD BASELINE VERIFIED; R8 UI BUILD/TEST/PUBLISH/DEPLOY/RUNTIME PASS; ANONYMOUSUSAGESTATS BUILD/TEST/ISOLATION PASS; ANONYMOUSUSAGESTATS RUNTIME FAIL; SOURCE DIRTY PRESERVED; NOT PUBLISHED
 Signing policy: UNSIGNED_PUBLIC
 Paid services: NONE
@@ -889,10 +923,10 @@ Domain documents:
 - documents/releases/v0.8.16/Release-Notes-v0.8.16.md: current release notes
 - D:\www\ExpertExport-Handover-20261227_233222.zip: verified V5 handover
 
-Expert Export current product constraints:
+Expert Export historical product constraints:
 - Option A je odobrena: Free ima svu implementiranu core export funkcionalnost u ovom release-u.
 - Free nema vremenske, export-count, format, account ili activation limite.
-- Paid V1 je 45 USD jednokratno, bez subscriptiona, i zadržava samo ProAutomation: persistent queue, CLI submit/status/cancel i ZIP delivery.
+- Pro je pretplata od 3 USD mesečno ili 20 USD godišnje, bez doživotne kupovine, i zadržava ProAutomation: persistent queue, CLI submit/status/cancel i ZIP delivery; postojeće V1 perpetual licence ostaju važeće.
 - Dodatni premium capabilities ostaju prazni do eksplicitnog odobrenja.
 - Core+ je PLANNED_UNAPPROVED; ne ulazi u FeatureCatalog, prodaju ni shipping behaviour bez odluke vlasnika.
 - Nema obaveznog account-a, activation servera, cloud backenda, paid SDK-a, paid API-ja ili dodatne Inventor licence.
@@ -910,7 +944,7 @@ Expert Export current product constraints:
 - Push, tag, release, deploy, installer i Marketplace objava su DISABLED without new explicit approval.
 - Expert Export user-facing PowerShell skripte su ASCII-only.
 
-CURRENT RELEASE STATUS - v0.8.16 EXISTING TAG / CURRENT SOURCE NOT PUBLISHED
+HISTORICAL RELEASE STATUS - v0.8.16 EXISTING TAG / CURRENT SOURCE NOT PUBLISHED
 Status: EXISTING v0.8.16 TAG; CURRENT REMEDIATION AND TEST-SUITE WORKTREE NOT PUBLISHED
 Signing policy: UNSIGNED_PUBLIC
 Docs sync: PASS_DIRTY_WORKTREE
@@ -1142,6 +1176,7 @@ Open work: Task #53 external gates, production signing, VirusTotal/SmartScreen, 
 Historical note: v0.8.5-v0.8.14 tagovi, release-i i assets su IMMUTABLE.
 
 REVISION HISTORY - CURRENT DOCUMENT
+- 3.23 | 2026-12-31: Added current published v0.10.0 release truth for Expert-Export (release commit 7f7be1b3a019054bf3c0a8e59497c9560f000975, source commit 7f09c64c89094c6c93f24245f78d4c0f1ac228da, MSI asset/hash and Inventor UI/PDF runtime acceptance); kept v0.11.0 subscription target NOT_PUBLISHED; marked older source-only v0.10.0 and v0.8.16 appendix statuses historical; aligned document version footer.
 - 3.22 | 2026-12-31T04:09:41Z: Added current schema-v4 telemetry handoff with rebuilt-candidate provenance, Windows build/tests, Inventor 2027 runtime 6 -> 6, temporary Cloudflare D1 receiver 204/204 and totals 10/2/1. Production network remains DISABLED; custom domain NOT_CONFIGURED; Inventor 2022-2026 and Vault Client Basic PENDING_NOT_RUN. Previous schema-v2/v3 current sections retained as history.
 - 3.20 | 2026-12-30T21:33:33Z: Added telemetry handoff truth for per-batch idempotency, D1 migration, .NET/Worker tests, local receiver/dashboard E2E, local Worker/remote D1 smoke, Cloudflare data deletion and Inventor state-store wiring. Inventor runtime matrix is BLOCKED_BUILD_CS1739 before deployment; compile fix prepared not applied; production telemetry network remains DISABLED and release remains NOT_PUBLISHED. Historical sections retained.
 - 3.17 | 2026-12-30T04:14:11Z: Updated current truth to final rebuilt artifacts, Inventor 2027 full export runtime, EXE/MSI upgrade lifecycles, SBOM, AnonymousUsageStats runtime/privacy, Vault waiver and formal local security audit PASS_LOCAL. Original rotated ZIP remains missing; production signing preflight ready; EXE/MSI NotSigned; development PFX relocated outside repository and forbidden for production; 8 open gates; release NOT_PUBLISHED. Historical sections retained.
@@ -1153,4 +1188,4 @@ REVISION HISTORY - CURRENT DOCUMENT
 - 3.11 | 2026-12-28T09:26:26Z: Updated current HEAD/worktree to f4048b7 / REMEDIATION_DIRTY 7; Inventor 2027 runtime PASS; SEC-01-SEC-03 REMEDIATED_VERIFIED_WORKING_TREE; SECURITY_AUDIT=DRAFT_NOT_PASS; POST_CHANGE_SECURITY_SCAN=NOT_RUN; 12 open security decisions; full rebuild/tests after remediation NOT_RUN. Historical sections retained.
 - 3.10 | 2026-12-28: Scope alignment current-status refresh.
 
-KRAJ - Inventor Add-Ins Master Playbook - Version 3.22 - 2026-12-31
+KRAJ - Inventor Add-Ins Master Playbook - Version 3.23 - 2026-12-31

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- CURRENT_TRUTH: TARGET_VERSION=v0.11.0; LATEST_PUBLISHED_RELEASE=v0.10.0; LATEST_RELEASE_COMMIT=7f7be1b3a019054bf3c0a8e59497c9560f000975; LATEST_RELEASE_SOURCE_COMMIT=7f09c64c89094c6c93f24245f78d4c0f1ac228da; LATEST_RELEASE_URL=https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0; LATEST_RELEASE_BRANCH=fix/v0.10.0-ui-quick-export; LATEST_RELEASE_ASSET=ExpertExport-Setup-0.10.0.msi; LATEST_RELEASE_ASSET_BYTES=20890929; LATEST_RELEASE_ASSET_SHA256=8A50ED08588B0AF7CD899B96B920CCE12C084363798076B594B542B11B67029E; LATEST_RELEASE_SIGNATURE=NotSigned; LATEST_RELEASE_READINESS=RELEASE_COMPLETE; INSTALL=NOT_PERFORMED; RELEASE_STATE=SUBSCRIPTION_IMPLEMENTATION_READY / LINUX_BUILD_AND_LICENSING_TESTS_PASS / WINDOWS_RUNTIME_PENDING / NOT_PUBLISHED; COMMERCIAL_MODEL=Free 0 USD; Pro 3 USD/month or 20 USD/year; no lifetime Pro purchase; legacy V1 perpetual licences remain valid; TELEMETRY_SCHEMA=4; TELEMETRY_FEATURE_COUNTERS=60; TELEMETRY_OPTION_COUNTERS=24; TELEMETRY_OPTION_VALUE_ALLOWLISTS=23; PRODUCTION_TELEMETRY_NETWORK=DISABLED; TELEMETRY_CUSTOM_DOMAIN=NOT_CONFIGURED; TELEMETRY_WORKER_ROUTE_DEPLOYMENT=NONE; IMPLEMENTATION_BUNDLE_SHA256=c8d84ec8410565d781199f62b993a8fc7c482dbeb8007b0b0b0dc00725d38e01 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="updated" content="2026-12-30T04:14:11Z">
-<title>Expert Export UI Refresh Concept R8</title>
+<meta name="updated" content="2026-12-31">
+<title>Expert Export UI Refresh Concept R8 - Implemented</title>
 <style>
   :root {
     --bg: #0b1016;
@@ -226,8 +227,8 @@
             <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.5"/><path d="m4.5 7.7 7.5 4.3 7.5-4.3M12 12v8.5" stroke="currentColor" stroke-width="1.5"/><path d="m8.4 5.3 7.7 4.4" stroke="currentColor" stroke-width="1.5" opacity=".55"/></svg>
           </div>
           <div>
-            <h1>EXPERT EXPORT <span class="version">0.8.16</span></h1>
-            <div class="subtitle">Smart sheet-metal discovery, pre-flight, export and verification</div>
+            <h1>EXPERT EXPORT <span class="version">0.10.0</span></h1>
+            <div class="subtitle">Smart sheet-metal discovery, pre-flight, export and verification | R8 implemented and runtime-verified</div>
           </div>
         </div>
         <div class="header-actions">
@@ -320,7 +321,9 @@
         <div class="status-left"><span class="pulse"></span><strong>Ready</strong><span>4 selected, 1 issue requires review</span></div>
         <div class="status-right"><span>Last scan 12:42:08</span><div class="progress"><span></span></div><span>68%</span></div>
       </footer>
-      <div class="concept-note">R8 visual direction concept. WPF build/test/publish/deploy and Inventor 2027 baseline visual/runtime PASS; final rebuilt release artifacts and Inventor 2027 full export runtime PASS; EXE/MSI upgrade lifecycles PASS; AnonymousUsageStats runtime/privacy PASS; Vault waived as not installed; formal local security audit PASS_LOCAL. Original rotated ZIP remains missing; production signing, reputation, legal and release approval gates remain open. Release is NOT_PUBLISHED. Bindings, automation IDs and export behavior remain unchanged in the implementation.</div>
+      <div class="concept-note"><strong>Published latest release (v0.10.0):</strong> R8 UI commit 60f3c229cc2667a4d5225799062c44620c3f4ea3 is included in the published MSI release at release commit 7f7be1b3a019054bf3c0a8e59497c9560f000975, source commit 7f09c64c89094c6c93f24245f78d4c0f1ac228da, branch fix/v0.10.0-ui-quick-export. Build/tests and Inventor 2027 UI/PDF runtime PASS; Home/zero-doc header, Quick Settings, Quick Export, statistics cards, Candidates card and wrapped toolbar are complete. Asset: ExpertExport-Setup-0.10.0.msi, 20890929 bytes, SHA256 8A50ED08588B0AF7CD899B96B920CCE12C084363798076B594B542B11B67029E, signature NotSigned. Release: https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0</div>
+      <div class="concept-note"><strong>Current target (v0.11.0, NOT_PUBLISHED):</strong> Pro subscription licensing candidate uses Free 0 USD and Pro 3 USD/month or 20 USD/year, with no lifetime Pro purchase; legacy V1 perpetual licences remain valid. Linux Core/UI builds and licensing tests PASS (Engine 91/91, Worker 7/7). Windows/WPF licensing tests, Inventor subscription runtime, Paddle sandbox E2E, production signing/deployment, legal review, installer smoke and MSI lifecycle remain PENDING.</div>
+      <div class="concept-note"><strong>Telemetry / Cloudflare (schema v4):</strong> 60 feature counters, 24 option counters and 23 closed option/value allowlists. Windows build/tests, Inventor 2027 runtime and temporary D1 receiver PASS. Production client network delivery remains DISABLED, custom domain NOT_CONFIGURED and Worker route deployment NONE. Final privacy notice, relevant-market legal basis and production endpoint decision remain pending. Canonical record: documents/Telemetry-SchemaV4-Current-20261231.md.</div>
     </div>
   </div>
 </body>

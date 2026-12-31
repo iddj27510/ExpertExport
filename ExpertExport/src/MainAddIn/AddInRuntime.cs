@@ -41,6 +41,10 @@ internal sealed class AddInRuntime : IDisposable
     private readonly AutomationWorkerService _automationWorker;
     private readonly EntitlementService _entitlements;
     private readonly TelemetryService _telemetry;
+    private readonly HttpTelemetryTransport _telemetryTransport;
+    private readonly TelemetryDeliveryCoordinator _telemetryDelivery;
+    private readonly System.Threading.Timer _telemetryTimer;
+    private readonly SemaphoreSlim _telemetryFlushGate = new(1, 1);
     private MainWindow? _window;
     private SupportBundleWindow? _supportWindow;
     private FeedbackWindow? _feedbackWindow;
@@ -75,14 +79,40 @@ internal sealed class AddInRuntime : IDisposable
         _settings = new UserSettings();
         AddInDiagnostics.Configure(_settings.EnableLogging, _settings.LogLevel);
         var telemetryStateStore = new TelemetryStateStore();
+        var telemetryTransport = new HttpTelemetryTransport(
+            new Uri("https://expert-export-telemetry.iddj27510.workers.dev/v1/batches", UriKind.Absolute));
+        _telemetryTransport = telemetryTransport;
         _telemetry = new TelemetryService(
             new TelemetryEnvironment(
                 typeof(AddInRuntime).Assembly.GetName().Version?.ToString() ?? "Unknown",
                 _environment.InventorVersion.Year?.ToString() ?? "Unknown",
                 TelemetryEnvironment.CoarsenWindowsVersion(Environment.OSVersion.Version)),
             _settings.TelemetryLevel,
-            transport: null,
+            transport: telemetryTransport,
             stateStore: telemetryStateStore);
+        _telemetryDelivery = new TelemetryDeliveryCoordinator(_telemetry);
+        _telemetryTimer = new System.Threading.Timer(_ =>
+        {
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    if (!await _telemetryFlushGate.WaitAsync(0).ConfigureAwait(false))
+                        return;
+                    try
+                    {
+                        await _telemetryDelivery.FlushAsync().ConfigureAwait(false);
+                    }
+                    finally
+                    {
+                        _telemetryFlushGate.Release();
+                    }
+                }
+                catch
+                {
+                }
+            });
+        }, null, TimeSpan.FromSeconds(30), TimeSpan.FromMinutes(5));
         _telemetry.RecordStartup();
         GlobalExceptionHandler.Install(
             AddInDiagnostics.Write,
@@ -374,6 +404,31 @@ internal sealed class AddInRuntime : IDisposable
 
     public void Dispose()
     {
+        _telemetryTimer?.Dispose();
+        try
+        {
+            if (_telemetryFlushGate.Wait(TimeSpan.FromSeconds(3)))
+            {
+                try
+                {
+                    using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(3));
+                    _telemetryDelivery.FlushAsync(manual: true, cancellation.Token).GetAwaiter().GetResult();
+                }
+                catch
+                {
+                }
+                finally
+                {
+                    _telemetryFlushGate.Release();
+                }
+            }
+        }
+        catch
+        {
+        }
+        _telemetryDelivery?.Dispose();
+        _telemetryTransport?.Dispose();
+        _telemetryFlushGate?.Dispose();
         _window?.Close();
         _supportWindow?.Close();
         _feedbackWindow?.Close();

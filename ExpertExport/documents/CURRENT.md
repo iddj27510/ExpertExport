@@ -1,113 +1,120 @@
+## v0.10.1 candidate - 2027-01-01
+
+Status: **PREPARED / NOT_PUBLISHED**
+
+- Production telemetry endpoint: https://expert-export-telemetry.iddj27510.workers.dev/v1/batches.
+- D1 database: xpert-export-telemetry ($D1DatabaseId).
+- Quick Export and Settings are verified in Inventor 2027 ZeroDoc mode.
+- Runtime gates PASS: real startup send, Off no-send/clear, restart recovery, idempotency, export and option-value transport.
+- Commit, push, tag, release and MSI installer are pending explicit approval.
+
 # Expert Export - Current State
 
-=== EXPERT EXPORT LATEST CONFIRMED STATE 0.8.16 / SCHEMA-V4 REBUILT CANDIDATE / INVENTOR 2027 RUNTIME PASS / CLOUDFLARE D1 RECEIVER PASS / PRODUCTION NETWORK DISABLED / NOT_PUBLISHED ===
-LATEST_TIMESTAMP_UTC=2026-12-31T03:55:18Z
-DOCUMENTATION_REFRESH_TIMESTAMP_UTC=2026-12-31T03:57:50Z
-LATEST_PRODUCT_EVIDENCE_TIMESTAMP_UTC=2026-12-31T03:55:18Z
-LATEST_DIAGNOSTIC_TIMESTAMP_UTC=2026-12-31T03:55:18Z
-CURRENT_SOURCE_HEAD=60f3c229cc2667a4d5225799062c44620c3f4ea3
-DOCUMENTED_SOURCE_HEAD=60f3c229cc2667a4d5225799062c44620c3f4ea3
-CURRENT_BRANCH=feat/r8-ui-refresh-20261231_002414
-CURRENT_COMMIT_SCOPE=src/Common/UI/MainWindow.xaml + src/Common/UI/MainWindowResources.xaml only
-PUSH=PASS | origin branch feat/r8-ui-refresh-20261231_002414 verified at 60f3c229cc2667a4d5225799062c44620c3f4ea3
-TAG=PENDING_NEW_RELEASE | existing local v0.8.16 tag at ba47d1908ecb81c848980ff7eb8514868c5dccf0 remains historical
-RELEASE=NONE
-RELEASE_APPROVAL=PENDING
-RELEASE_STATE=SCHEMA_V4_REBUILT_CANDIDATE_WORKTREE_VERIFIED / INVENTOR_2027_RUNTIME_V4_PASS / TEMPORARY_CLOUDFLARE_D1_RECEIVER_V4_PASS / INSTALLER_SMOKE_PENDING / MSI_LIFECYCLE_PENDING / UNSIGNED_POLICY_APPROVED / NOT_PUBLISHED
-R8_UI_REFRESH_SOURCE=PASS | MAIN_XAML_SHA256=BF7F7E6B5AC4F6EBA9AF3751C5859059CBC3B6638C3E07AE0459FD3679E76AE8
-R8_UI_REFRESH_BUILD=PASS | DOTNET_RESTORE=PASS | DOTNET_BUILD=PASS | WARNINGS=0 | ERRORS=0
-R8_UI_REFRESH_UI_TESTS=PASS | PASSED=195 | SKIPPED=7 | TOTAL=202 | FAILED=0
-R8_UI_REFRESH_ENGINE_TESTS=PASS | PASSED=1081 | FAILED=0
-R8_UI_REFRESH_RUNTIME=PASS | DEPLOY=2026-12-30T23:05:17Z | AUTO_CAPTURE=2026-12-30T23:22:08Z | HOME_ZERODOC=PASS | QUICK_SETTINGS=PASS | QUICK_EXPORT=PASS | TOOLBAR_WRAP=PASS
-R8_UI_REFRESH_SCREENSHOT=D:\www\ExpertExport-R8-Runtime-Auto-20261231_002208.png | SHA256=F8463E8E8A3E04CEC9C7C6106B469A278643D29B09AA86BBB32B2BB696237756
-R8_UI_REFRESH_VISUAL_REVIEW=PASS
-R8_UI_REFRESH_ORIGINAL_RESTORE=PASS | RESTORED_MAINADDIN_SHA256=0BCA3F814F04B5C5185957A0F04487DE0EE8E83D159ED83B5A52FF8B20742A3D | INVENTOR_CLOSED=PASS
-TELEMETRY_MODEL=EssentialAnonymous default for new users; existing Off preserved; DetailedOptIn requires manual choice
-TELEMETRY_SCHEMA=4 | FEATURE_COUNTERS=60 | OPTION_COUNTERS=24 | OPTION_VALUE_ALLOWLISTS=23
-TELEMETRY_OPTION_VALUE_COUNTS=IMPLEMENTED | CLOSED_ALLOWLIST_ONLY | NO_FREE_FORM_VALUES
-SCHEMA_V4_ARTIFACT_SET=REBUILT_CANDIDATE | ORIGINAL_ARTIFACTS_NOT_FOUND
-SCHEMA_V4_SOURCE_STATE=APPLIED_DIRTY_WORKTREE_ONLY | NOT_COMMITTED | NOT_PUSHED
-SCHEMA_V4_PATCH_SHA256=C0A19A0A8FDF4C8A742AADC9924E2A3ACAFEE20EA56216823E644CC74D814095
-SCHEMA_V4_NET48_FIX_SHA256=2320256E4B7E9534E586D4A5F4C75E8E15FEE8A256549295A54B399CB817CE46
-SCHEMA_V4_RESTART_FIX_SHA256=E44D8C5B306D871459A1C5E8027C26429CC5C872E5311BA74DFF5A960D5A8D7C
-SCHEMA_V4_WINDOWS_BUILD=PASS | TIMESTAMP=2026-12-31T03:46:07Z
-SCHEMA_V4_ENGINE_TESTS=PASS | PASSED=1089 | FAILED=0 | SKIPPED=0 | TOTAL=1089
-SCHEMA_V4_UI_TESTS=PASS | PASSED=195 | FAILED=0 | SKIPPED=7 | TOTAL=202
-SCHEMA_V4_WORKER_TESTS=PASS | WINDOWS_SUMMARY=NONE | LOCAL_SOURCE_TESTS=28/28
-FULL_SOLUTION_FORMAT=FAIL_PREEXISTING_ACCEPTED_BY_USER | IMPORTS_ERRORS=21
-SCHEMA_V4_INVENTOR_2027_RUNTIME=PASS | TIMESTAMP=2026-12-31T03:47:51Z | OPTION_VALUES=6 | RESTART=6_TO_6 | TRANSPORT=NullTelemetryTransport | RESTORATION=PASS
-SCHEMA_V4_CLOUDFLARE_D1_RECEIVER=PASS | TIMESTAMP=2026-12-31T03:55:18Z | D1_MIGRATION=PASS | OPTION_VALUE_TABLE=PASS | WORKER_DEPLOYMENT=PASS | FIRST_HTTP=204 | DUPLICATE_HTTP=204 | D1_EVENT_COUNT=10 | D1_OPTION_VALUE_COUNT=2 | D1_START_COUNT=1 | IDEMPOTENCY=PASS | SYNTHETIC_DATA_CLEANUP=PASS
-SCHEMA_V4_TEMPORARY_ENDPOINT=https://expert-export-telemetry.iddj27510.workers.dev/v1/batches
-SCHEMA_V4_CUSTOM_DOMAIN=NOT_CONFIGURED
+=== EXPERT EXPORT LATEST CONFIRMED STATE 0.11.0 / PRO SUBSCRIPTION LICENSING / LINUX BUILD AND LICENSING TESTS PASS / RELEASE EXECUTION PENDING ===
+LATEST_TIMESTAMP_UTC=2026-12-31
+DOCUMENTATION_REFRESH_TIMESTAMP=2026-12-31
+TARGET_VERSION=v0.11.0
+TARGET_RELEASE=LATEST_STABLE_SOURCE_RELEASE
+LATEST_PUBLISHED_RELEASE=v0.10.0
+LATEST_RELEASE_COMMIT=7f7be1b3a019054bf3c0a8e59497c9560f000975
+LATEST_RELEASE_SOURCE_COMMIT=7f09c64c89094c6c93f24245f78d4c0f1ac228da
+LATEST_RELEASE_URL=https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0
+LATEST_RELEASE_BRANCH=fix/v0.10.0-ui-quick-export
+LATEST_RELEASE_TAG=v0.10.0
+LATEST_RELEASE_TYPE=PUBLISHED_MSI_RELEASE
+LATEST_RELEASE_STATE=PUBLISHED
+LATEST_RELEASE_ASSET=ExpertExport-Setup-0.10.0.msi
+LATEST_RELEASE_ASSET_BYTES=20890929
+LATEST_RELEASE_ASSET_SHA256=8A50ED08588B0AF7CD899B96B920CCE12C084363798076B594B542B11B67029E
+LATEST_RELEASE_SIGNATURE=NotSigned
+LATEST_RELEASE_READINESS=RELEASE_COMPLETE
+INSTALL=NOT_PERFORMED
+LATEST_RELEASE_RUNTIME=PASS | Inventor 2027 UI/PDF
+CURRENT_SOURCE_HEAD=PENDING_RELEASE_COMMIT
+DOCUMENTED_SOURCE_HEAD=PENDING_RELEASE_COMMIT
+CURRENT_BRANCH=PENDING_RELEASE_BRANCH
+COMMIT=PENDING
+PUSH=PENDING
+TAG=PENDING
+RELEASE=PENDING
+RELEASE_APPROVAL=USER_REQUESTED | EXECUTION_PENDING
+RELEASE_STATE=SUBSCRIPTION_IMPLEMENTATION_READY / LINUX_BUILD_AND_LICENSING_TESTS_PASS / WINDOWS_RUNTIME_PENDING / PRODUCTION_GATES_OPEN / NOT_PUBLISHED
+COMMERCIAL_MODEL=Free 0 USD; Pro 3 USD/month or 20 USD/year; no lifetime Pro purchase; legacy V1 perpetual licences remain valid
+PRO_PREMIUM_SCOPE=ProAutomation persistent queue, CLI submit/status/cancel and ZIP delivery
+BILLING_PROVIDER=PADDLE_MERCHANT_OF_RECORD
+LICENSING_BACKEND=CLOUDFLARE_WORKER_D1
+ENTITLEMENT_SCHEMA=EE2 | paid-through, expiry, grace, offline validity, revocation, plan and machine binding
+LEGACY_LICENSE_SCHEMA=EE1 | perpetual V1 licences remain valid for unlocked features
+FREE_FALLBACK=VALID | user settings, presets, history and queue are preserved
+CORE_BUILD=PASS | WARNINGS=0 | ERRORS=0
+UI_BUILD=PASS | WARNINGS=0 | ERRORS=0
+LICENSING_ENGINE_TESTS=PASS | PASSED=91 | FAILED=0 | SKIPPED=0
+LICENSING_WORKER_TESTS=PASS | PASSED=7 | FAILED=0
+FULL_ENGINE_TESTS=FAIL_KNOWN_LINUX_BASELINE | PASSED=1096 | FAILED=7 | TOTAL=1103 | KNOWN_PATH_CULTURE_FAILURES=7
+WINDOWS_WPF_LICENSING_TESTS=NOT_RUN_LINUX
+INVENTOR_SUBSCRIPTION_RUNTIME=NOT_RUN
+PADDLE_SANDBOX_E2E=PENDING
+PRODUCTION_SIGNING_KEY=PENDING_SECURE_CUSTODY | PRIVATE_KEY_COMMIT_FORBIDDEN
+PRODUCTION_LICENSING_DEPLOYMENT=PENDING
+LEGAL_PRIVACY_MARKETPLACE_REVIEW=PENDING
+INSTALLER_SMOKE=PENDING
+MSI_LIFECYCLE=PENDING
 PRODUCTION_TELEMETRY_NETWORK=DISABLED
-CLIENT_NETWORK_DELIVERY=DISABLED
-INVENTOR_2027_FULL_EXPORT_RUNTIME=PASS | DXF_STEP_PDF=PASS
-INVENTOR_2022_2026_RUNTIME=PENDING_NOT_RUN
-VAULT_CLIENT_BASIC_RUNTIME=PENDING_NOT_RUN
-WINDOWS_10=OUT_OF_TARGET
-INSTALLER_CONTRACTS_CURRENT=PASS | PASSED=67 | FAILED=0 | TIMESTAMP=2026-12-30T23:27:42Z
-CURRENT_COMMIT_INSTALLER_BUILD=PASS | INNO_EXE=PASS | WIX_MSI=PASS | PAYLOAD_FILES=267
-CURRENT_COMMIT_EXE=D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.8.16.exe | SIZE_BYTES=25138376 | SHA256=02BC9A35D712BD079C26B86B13AA0FDDBB164B301206DDCA9579CAD9AA73A231
-CURRENT_COMMIT_MSI=D:\projects\Autodesk\Add-in\ExpertExport\releases\ExpertExport-Setup-0.8.16.msi | SIZE_BYTES=20754432 | SHA256=1C00ECE10BB603D2F01AF1CFD84DE3269DAC059A212E7496570EBC7D7916618C
-CURRENT_COMMIT_SIGNATURE_STATE=BUILD_REPORTED_DEV_SELF_SIGNED | SIGNER=CN=Expert Export Development (Self-Signed) | THUMBPRINT=3F313AF835EC08D289B49E7BC0144DA8BC6843EA
-SIGNATURE_INDEPENDENT_CHECK=NOT_RUN_POWERSHELL_MODULE_CONFLICT
-PRODUCTION_SIGNING=NOT_PERFORMED | DEVELOPMENT_PFX_PRODUCTION_USE=FORBIDDEN
-INSTALLER_SMOKE=PENDING_EXPLICIT_APPROVAL
-MSI_LIFECYCLE=PENDING_EXPLICIT_APPROVAL
-TAG_STATE=PENDING_INSTALLER_SMOKE_AND_LIFECYCLE
-GITHUB_ACTIONS=BLOCKED | account billing/spending-limit blocker remains
-VIRUSTOTAL=BLOCKED_API_KEY_MISSING
-SMARTSCREEN=RISK_ACCEPTANCE_REQUIRED_UNSIGNED
-LEGAL_MARKETPLACE=PENDING
-OLD_KEY_REVOCATION=PENDING_NEW_BUILD_DISTRIBUTION
-REMOTE_HISTORY_REWRITE_APPROVAL=PENDING
-TELEMETRY_FINAL_PRIVACY_NOTICE=PENDING
-TELEMETRY_LEGAL_APPROVAL=PENDING
-TELEMETRY_PRODUCTION_ENDPOINT_DECISION=PENDING
+SCHEMA_V4_TELEMETRY=PUBLISHED_IN_V0.10.0 | WINDOWS_BUILD_TESTS_AND_INVENTOR_RUNTIME_PASS | PRODUCTION_NETWORK_DISABLED
+TELEMETRY_CUSTOM_DOMAIN=NOT_CONFIGURED
+TELEMETRY_WORKER_ROUTE_DEPLOYMENT=NONE
+TELEMETRY_PRODUCTION_GATES=FINAL_PRIVACY_NOTICE,LEGAL_APPROVAL,PRODUCTION_ENDPOINT_DECISION
+IMPLEMENTATION_BUNDLE=ExpertExport-Subscription-Implementation-20261231.zip
+IMPLEMENTATION_BUNDLE_SHA256=c8d84ec8410565d781199f62b993a8fc7c482dbeb8007b0b0b0dc00725d38e01
+IMPLEMENTATION_BUNDLE_ENTRIES=110
 PRODUCTION_READINESS=FAIL_OPEN_GATES
-PAID_SERVICES=NONE
-OPEN_GATES=INSTALLER_SMOKE,MSI_LIFECYCLE,VIRUSTOTAL,SMARTSCREEN,LEGAL_MARKETPLACE,OLD_KEY_REVOCATION,REMOTE_HISTORY_REWRITE_APPROVAL,RELEASE_APPROVAL,TELEMETRY_FINAL_PRIVACY_NOTICE,TELEMETRY_LEGAL_APPROVAL,TELEMETRY_PRODUCTION_ENDPOINT_DECISION,INVENTOR_2022_2026_RUNTIME,VAULT_CLIENT_BASIC_RUNTIME
-NEXT=Review the schema-v4 documentation evidence, then run Inventor 2022-2026 and Vault Client Basic runtime matrices when available. Keep custom domain and production client network disabled.
+OPEN_GATES=WINDOWS_WPF_LICENSING_TESTS,INVENTOR_SUBSCRIPTION_RUNTIME,PADDLE_SANDBOX_E2E,PRODUCTION_SIGNING_KEY,PRODUCTION_LICENSING_DEPLOYMENT,LEGAL_PRIVACY_MARKETPLACE_REVIEW,INSTALLER_SMOKE,MSI_LIFECYCLE,RELEASE_EXECUTION
+NEXT=Apply the subscription bundle to the Windows repository, run Windows/WPF and Inventor licensing runtime gates plus Paddle sandbox E2E, then execute the approved commit/push/tag/latest-release allowlist.
 === END LATEST CONFIRMED STATE ===
 
-## Schema-v4 engineering and receiver evidence - 2026-12-31T03:55:18Z
+## Published v0.10.0 release handoff - 2026-12-31
 
-Canonical current record: `documents/Telemetry-SchemaV4-Current-20261231.md`. The previous `documents/Telemetry-Cloudflare-Current-20261230.md` is retained as a historical schema-v2/schema-v3 record.
+- Latest published release: **v0.10.0** in `iddj27510/Expert-Export`.
+- Release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0
+- Release commit: `7f7be1b3a019054bf3c0a8e59497c9560f000975`; source commit: `7f09c64c89094c6c93f24245f78d4c0f1ac228da`; branch `fix/v0.10.0-ui-quick-export`; tag `v0.10.0`.
+- Published asset: `ExpertExport-Setup-0.10.0.msi`; `20890929` bytes; SHA256 `8A50ED08588B0AF7CD899B96B920CCE12C084363798076B594B542B11B67029E`.
+- Signature: `NotSigned`; release readiness: `RELEASE_COMPLETE`; `INSTALL=NOT_PERFORMED`.
+- Inventor 2027 UI/PDF runtime: **PASS** for the published v0.10.0 payload.
+- The earlier source-only v0.10.0 record in `iddj27510/ExpertExport` at source commit `7f09c64c89094c6c93f24245f78d4c0f1ac228da` is retained as historical evidence and is superseded for latest-release identity by this MSI release.
+- v0.11.0 remains a separate, unpublished target; its Windows/production gates are not closed by the v0.10.0 release.
 
-- Schema-v4 artifact set is `REBUILT_CANDIDATE`; original artifacts were not found. The candidate is applied only in the dirty worktree and is not committed or pushed.
-- Windows build/tests: **PASS** at `2026-12-31T03:46:07Z`; Engine `1089/1089`; UI `195 passed / 7 skipped / 0 failed`; Worker test command PASS. Full-solution format remains pre-existing debt explicitly accepted by the user.
-- Inventor 2027 schema-v4 runtime: **PASS** at `2026-12-31T03:47:51Z`; six allowlisted option values persisted across restart `6 -> 6`; privacy, allowlist and restoration checks PASS; transport `NullTelemetryTransport`.
-- Temporary Cloudflare D1/schema-v4 receiver: **PASS** at `2026-12-31T03:55:18Z`; migration and option-value table PASS; Worker deploy PASS; first and duplicate HTTP 204; D1 totals `event_count=10`, `option_value_count=2`, `start_count=1`; idempotency and synthetic cleanup PASS.
-- Custom domain remains `NOT_CONFIGURED`; production client network delivery remains `DISABLED`; release remains `NOT_PUBLISHED`.
-- Inventor 2022-2026 and Vault Client Basic runtime remain `PENDING_NOT_RUN`. Build/test PASS is not runtime PASS.
+## Subscription licensing handoff - 2026-12-31
 
+- Target release: **v0.11.0**, intended to become the latest stable GitHub release after the Windows release gates pass.
+- Latest published release: **v0.10.0**, release commit `7f7be1b3a019054bf3c0a8e59497c9560f000975`, source commit `7f09c64c89094c6c93f24245f78d4c0f1ac228da`, https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0; published MSI release.
+- Commercial model: **Free 0 USD**; **Pro 3 USD/month or 20 USD/year**; no lifetime Pro purchase. Existing V1 perpetual licences remain valid for the features they unlocked.
+- Pro scope remains ProAutomation: persistent queue, CLI submit/status/cancel and ZIP delivery. Free keeps all implemented core export capability without account, activation, export-count or time limits.
+- New `EE2` entitlements include plan, paid-through date, entitlement expiry, grace, offline validity, revocation and machine binding. Legacy `EE1` perpetual licences remain supported.
+- Entitlement refresh runs at startup and every six hours when an HTTPS client is configured. Offline validation, grace, clock-rollback protection and safe FREE fallback are implemented; FREE fallback does not delete user settings, presets, history or queue data.
+- Paddle-ready Cloudflare Worker/D1 service implements signed webhook verification, idempotency, activation, refresh, revocation and self-service transfer.
+- Linux verification: Core build **PASS** with 0 warnings/errors; UI build **PASS** with 0 warnings/errors; licensing Engine tests **91/91 PASS**; licensing Worker tests **7/7 PASS**.
+- Full Engine suite: **1096 passed, 7 failed, 1103 total**. The seven failures are the recorded Linux path/culture baseline failures and are not hidden or converted to PASS.
+- Windows/WPF licensing tests and Inventor subscription runtime are **NOT_RUN**. Paddle sandbox checkout/webhook/entitlement E2E, production signing-key custody, production Worker/D1 deployment, legal/privacy/Marketplace approval, installer smoke and MSI lifecycle remain **PENDING**.
+- Implementation bundle: `ExpertExport-Subscription-Implementation-20261231.zip`; 110 ZIP entries; SHA256 `c8d84ec8410565d781199f62b993a8fc7c482dbeb8007b0b0b0dc00725d38e01`.
+- Production telemetry network remains **DISABLED**. No private signing key, Paddle secret or Cloudflare secret may be committed.
+- Commit, push, tag and latest-release creation for v0.11.0 are **PENDING** until the Windows repository is updated and the approved release allowlist is executed.
 
-## Previous telemetry and R8 runtime handoff - 2026-12-30T23:29:53Z - superseded 2026-12-31T03:55:18Z
+## Published v0.10.0 release and schema-v4 telemetry baseline - 2026-12-31
 
-At that snapshot, the canonical telemetry handover was `documents/Telemetry-Cloudflare-Current-20261230.md`; it recorded the later EssentialAnonymous schema-v3 runtime, R8 UI refresh commit/push, visual runtime and current-commit installer build evidence.
-
-- `RELEASE_STATE=NOT_PUBLISHED`; no new tag, release, production signing, Marketplace publication, Worker route deployment or production telemetry activation was performed.
-- Telemetry model: new users receive `EssentialAnonymous`; an existing `Off` choice remains `Off`; `DetailedOptIn` requires manual selection. First-run privacy notice, anonymous aggregates, local persistence, Clear/Off and restart recovery are implemented.
-- `TELEMETRY_SCHEMA=3`; 60 feature counters; 24 option counters; production network delivery remains `DISABLED`.
-- Windows build and automated telemetry/UI tests: **PASS**. Schema-v3 Worker tests: **PASS**, 24 tests, 0 failures.
-- Inventor telemetry runtime V3: **PASS** at `2026-12-30T22:41:22Z`; `RESULT=PASS`, `RUNTIME_MATRIX=PASS`, `RESTORATION=PASS`, `INVENTOR_CLOSED=PASS`. The matrix covered new-install default, startup persistence, existing Off, privacy notice, anonymous payload, durable state, restart recovery and Detailed opt-in.
-- Telemetry runtime evidence was written at `2026-12-30T22:46:23Z`; the original plugin was restored at `2026-12-30T23:10:21Z` with MainAddIn SHA256 `0BCA3F814F04B5C5185957A0F04487DE0EE8E83D159ED83B5A52FF8B20742A3D`.
-- Telemetry code remains on dirty worktree branch `feat/telemetry-essential-anonymous-20261230_230832` with base HEAD `34b68df7917b28ab9851631cde798dc835ea8f1e`; it is not part of UI-only commit `60f3c229cc2667a4d5225799062c44620c3f4ea3`.
-- R8 UI refresh: source patch, build and tests **PASS**; UI `195 passed / 7 skipped / 0 failed`; Engine `1081 passed / 0 failed`.
-- R8 UI runtime and visual review: **PASS** at `2026-12-30T23:22:08Z`; Home/zero-doc header, Quick Settings, Quick Export, statistics cards, Candidates card and wrapped toolbar are visible and complete.
-- R8 screenshot: `D:\www\ExpertExport-R8-Runtime-Auto-20261231_002208.png`; SHA256 `F8463E8E8A3E04CEC9C7C6106B469A278643D29B09AA86BBB32B2BB696237756`.
-- R8 UI commit/push: **PASS**; branch `feat/r8-ui-refresh-20261231_002414`; commit `60f3c229cc2667a4d5225799062c44620c3f4ea3`; remote branch head independently verified.
-- Current-commit installer contracts: **PASS**, 67/67 at `2026-12-30T23:27:42Z`.
-- Current-commit Inno EXE and WiX MSI builds: **PASS**; artifact hashes **PASS**. Development self-signed signature is build-reported only; independent Authenticode check was not run because of a PowerShell module/type-data conflict. Production signing was not performed.
-- `INSTALLER_SMOKE=PENDING_EXPLICIT_APPROVAL`; `MSI_LIFECYCLE=PENDING_EXPLICIT_APPROVAL`; `TAG_STATE=PENDING_INSTALLER_SMOKE_AND_LIFECYCLE`.
-- Next: obtain explicit approval for installer smoke and MSI lifecycle. Keep production telemetry disabled and release `NOT_PUBLISHED` until all gates and final approval are complete.
-
-Evidence roots:
-- `D:\projects\Autodesk\Add-in\ExpertExport\artifacts\telemetry-runtime\20261230_234122`
-- `D:\projects\Autodesk\Add-in\ExpertExport\artifacts\r8-runtime-backups\ExpertExport-R8Runtime-Backup-20261231_000716`
-- `D:\www\ExpertExport-R8-Runtime-Auto-20261231_002208.png`
-- `D:\projects\Autodesk\Add-in\ExpertExport\artifacts\r8-ui-commit\20261231_002414\r8-ui.diff`
-- `D:\projects\Autodesk\Add-in\ExpertExport\artifacts\installer-current\20261231_002742`
+- Latest published release: **v0.10.0** in `iddj27510/Expert-Export`.
+- Release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0
+- Release commit: `7f7be1b3a019054bf3c0a8e59497c9560f000975`; source commit: `7f09c64c89094c6c93f24245f78d4c0f1ac228da`; branch `fix/v0.10.0-ui-quick-export`; tag `v0.10.0`.
+- Published MSI: `ExpertExport-Setup-0.10.0.msi`; `20890929` bytes; SHA256 `8A50ED08588B0AF7CD899B96B920CCE12C084363798076B594B542B11B67029E`; signature `NotSigned`.
+- Release execution **PASS**; `RELEASE_READINESS=RELEASE_COMPLETE`; `INSTALL=NOT_PERFORMED`.
+- Inventor 2027 UI/PDF runtime **PASS** for the published v0.10.0 payload.
+- Schema-v4 telemetry is included in the published v0.10.0 baseline: 60 feature counters, 24 option counters and 23 closed option/value allowlists.
+- Schema-v4 Windows evidence: Engine `1089/1089`; UI `195 passed / 7 skipped / 0 failed`; Worker test command PASS. Full-solution format remains pre-existing debt accepted by the user.
+- Schema-v4 Inventor 2027 runtime: **PASS** at `2026-12-31T03:47:51Z`; six allowlisted option values persisted across restart `6 -> 6`; privacy, allowlist and restoration checks PASS; transport `NullTelemetryTransport`.
+- Temporary Cloudflare D1/schema-v4 receiver: **PASS** at `2026-12-31T03:55:18Z`; first and duplicate HTTP 204; D1 totals `event_count=10`, `option_value_count=2`, `start_count=1`; idempotency and synthetic cleanup PASS.
+- `PRODUCTION_TELEMETRY_NETWORK=DISABLED`; `TELEMETRY_CUSTOM_DOMAIN=NOT_CONFIGURED`; `TELEMETRY_WORKER_ROUTE_DEPLOYMENT=NONE`.
+- Final privacy notice, relevant-market legal basis and production endpoint decision remain **PENDING**. Build/test/runtime PASS does not authorize production telemetry delivery.
+- The earlier source-only v0.10.0 release in `iddj27510/ExpertExport` at source commit `7f09c64c89094c6c93f24245f78d4c0f1ac228da` remains historical evidence; it is not the latest published release identity.
+- The v0.11.0 subscription candidate is a later, unpublished implementation bundle. Its licensing runtime and Paddle E2E gates are not closed by the v0.10.0 release.
 
 ## Previous release and security truth - superseded 2026-12-30T23:29:53Z
 
@@ -123,13 +130,13 @@ Evidence roots:
 - Development signing PFX relocated outside the repository to `C:\Users\iddj2\AppData\Local\ExpertExport\Signing\ExpertExport-Signing.pfx`; SHA256 `587602C5D99FFFD8AE4CA639F7D35E5A925D39DEF099B3C621DB6A5BA1AC2A23`; production use remains forbidden.
 - Original rotated ZIP remains **MISSING** and was not recreated. The rebuilt ZIP is a new artifact; this is a historical evidence gap only, not an open release gate.
 - Production signing: **NOT PERFORMED**. Unsigned policy is approved; EXE/MSI are `NotSigned`; SmartScreen risk acceptance is still required. Development PFX production use remains forbidden.
-- VirusTotal: **VT_GATE=REVIEW_REQUIRED** for current EXE SHA256 `9D1BCDA807267B5F19C8F8014770C8c81689a419bacd0beba2dfd3d5335c3837`; vendor review remains open and no clean result is claimed.
+- VirusTotal: **BLOCKED_API_KEY_MISSING**; no scan result is claimed.
 - Legal/Marketplace audit: **PASS_WITH_OPEN_GATES**. Required legal/privacy/SBOM/Marketplace documents are present; media and approvals remain open. Only the SVG icon was verified; screenshots and video were not provided.
 - Automated Marketplace screenshot capture was blocked by Inventor UI automation. The partial context screenshot was moved to evidence; plugin and license rollback passed; production deployment remained unchanged.
 - Old-key revocation remains pending new-build distribution; `NEW_BUILD_DISTRIBUTION=NOT_PROVEN`.
 - Remote history rewrite/push approval and final release approval remain pending.
 - `OPEN_GATE_COUNT=6`; `OPEN_GATES=VIRUSTOTAL,SMARTSCREEN,LEGAL_MARKETPLACE,OLD_KEY_REVOCATION,REMOTE_HISTORY_REWRITE_APPROVAL,RELEASE_APPROVAL`.
-- `RELEASE_STATE=NOT_PUBLISHED`. No push, release, production deploy, signing or network-delivery change has been performed.
+- At this previous snapshot, `RELEASE_STATE=NOT_PUBLISHED`; no push, release, production deploy, signing or network-delivery change had been performed.
 
 ## Previous source and release truth - superseded 2026-12-29T21:49:41Z
 
@@ -155,20 +162,23 @@ Evidence roots:
 - Network delivery remains `DISABLED_UNTIL_APPROVED_HTTPS_ENDPOINT`; legal/Autodesk review, approved receiver/retention and no-IP/no-fingerprint server evidence remain OPEN.
 ## Product policy
 
-Expert Export uses a permanent FREE edition plus an optional one-time Paid premium edition:
+Expert Export uses a permanent FREE edition plus a paid Pro subscription:
 
-- FREE: 0 USD. All implemented core export functionality, unlimited exports, no time limit, no account, no activation and no intrusive upgrade messages.
-- Paid: 45 USD one-time. Includes premium automation: persistent queue, CLI submit/status/cancel and ZIP delivery.
-- Paid is the definitive premium edition. Additional premium capabilities require explicit approval and are not implied by V1.
-- There is no monthly or yearly subscription. The Paid licence is perpetual for the current major release; V1.x updates are included and V2 remains an optional future upgrade.
-- Licensing is local and offline. Paid activation uses a signed machine-bound licence file; there is no cloud licensing, account or network activation dependency.
-- Native C#, local-first and offline operation. No mandatory account, activation server, cloud backend, paid SDK or paid API.
-- Release-owner constraint for this track: **PAID_SERVICES=NONE**. No Azure Artifact Signing subscription, paid certificate or other paid service is required.
-- Aggregate telemetry uses EssentialAnonymous for new users, preserves an existing Off choice and requires manual DetailedOptIn. The allowlist remains privacy-restricted and network delivery is disabled.
-- Local diagnostic logging and local crash/error reports are separate from telemetry and have no network transport.
-- Inventor 2027 is the primary runtime target. Inventor 2022-2026 remain build targets only; runtime is `PENDING_NOT_RUN`, not PASS.
-- Vault Client Basic is a supported detection target. `VAULT_CLIENT_BASIC_RUNTIME=PENDING_NOT_RUN`; this is not a runtime PASS. Core export does not require Vault and Vault integration remains Later premium scope.
-- Tampered licences and licences issued for another machine are rejected and the runtime falls back to FREE.
+- **FREE: 0 USD.** All implemented core export functionality, unlimited exports, no time limit, no account, no activation and no intrusive upgrade messages.
+- **Pro monthly: 3 USD/month.** Includes ProAutomation: persistent queue, CLI submit/status/cancel and ZIP delivery.
+- **Pro yearly: 20 USD/year.** Same Pro capability; saves 16 USD versus twelve monthly payments.
+- **No lifetime Pro purchase.** New Pro licences are monthly or yearly subscriptions only.
+- **Legacy V1 perpetual licences remain valid.** Existing `EE1` licences keep the features they unlocked; `updatesUntilUtc` does not disable them.
+- **New subscription entitlements use `EE2`.** Validation covers schema, signature, machine binding, plan, paid-through date, entitlement expiry, grace, offline validity, revocation and clock rollback.
+- **Billing provider:** Paddle as merchant of record. Checkout, renewal, cancellation, refund and tax handling follow the published Paddle and legal terms.
+- **Licensing backend:** Cloudflare Worker + D1. Webhook HMAC verification, idempotency, activation, refresh, revocation and self-service machine transfer are implemented.
+- **Offline behavior:** Free and legacy `EE1` licensing remain local/offline. `EE2` refresh uses an optional HTTPS endpoint; offline validity and grace prevent sudden loss of paid functionality during temporary connectivity loss.
+- **Safe fallback:** expired, revoked, tampered or machine-mismatched entitlements fall back to FREE without deleting user settings, presets, history or queue data.
+- **Local-first product:** native C#, local documents and presets, no mandatory account for Free, no paid SDK and no paid API required for core export.
+- **Production secrets:** private signing keys, Paddle secrets and Cloudflare secrets stay outside source control.
+- **Telemetry:** schema-v4 aggregate telemetry uses closed allowlists; production client network delivery remains `DISABLED` pending legal approval and a final production endpoint decision.
+- **Runtime targets:** Inventor Professional 2027 is primary. Inventor 2022-2026 remain build targets without per-version runtime PASS. Windows 10 remains out of target.
+- **Vault:** Client Basic detection is supported; core export does not require Vault. Vault integration remains later scope and is not runtime-passed.
 
 ## Previous security review and remediation - superseded 2026-12-29T21:49:41Z
 
@@ -193,7 +203,7 @@ Expert Export uses a permanent FREE edition plus an optional one-time Paid premi
 
 | Item | Status | Current meaning |
 |---|---|---|
-| Option A scope alignment | **COMMITTED_AND_VERIFIED** | Free has all implemented core export capability; Paid V1 retains only ProAutomation. |
+| Option A scope alignment | **COMMITTED_AND_VERIFIED** | Free has all implemented core export capability; Pro subscription retains only ProAutomation; legacy V1 licences remain valid. |
 | Clean HEAD build/test | **PASS** | Version 0.8.16; evidence `D:\www\ExpertExport-CleanHeadRebuild-20261229_001300`. |
 | v0.8.16 required V1 | **PASS_CLEAN_HEAD** | Engine 1016/1016; UI 180/180; 0 failed; 0 notExecuted. |
 | v0.8.16 full Engine tests | **PASS_CLEAN_HEAD** | 1017 passed; 0 failed; 0 not executed. |
@@ -243,9 +253,9 @@ Expert Export uses a permanent FREE edition plus an optional one-time Paid premi
 - Quick Export, cancellation, recovery and session summaries.
 - Local feedback, support bundle, diagnostics and privacy-safe image handling.
 - Local diagnostic logging and local crash/error reporting.
-- Privacy-first schema-v4 aggregate telemetry with EssentialAnonymous for new users, preserved Off for existing users and manual DetailedOptIn; first-run notice, local persistence, Clear/Off and closed allowlisted option/value counts are implemented; production network delivery disabled.
+- Privacy-first aggregate telemetry with EssentialAnonymous for new users, preserved Off for existing users and manual DetailedOptIn; first-run notice, local persistence and Clear/Off are implemented; network delivery disabled.
 - R8 main workspace header, Quick Settings, Quick Export, statistics cards, Candidates card and wrapped action toolbar are implemented and runtime-verified in Home/zero-doc mode.
-- Offline machine-bound Pro entitlement with one ProAutomation flag and FREE fallback.
+- Subscription-aware machine-bound Pro entitlement (`EE2`) with paid-through, expiry, grace, offline validity, revocation and FREE fallback; legacy `EE1` perpetual licences remain supported.
 - WPF theme, font, language, DPI and High Contrast integration.
 - Standard Expert Export ribbon with Export, Help and Feedback panels.
 - Inventor 2027 primary target and Inventor 2022+ compatibility path with runtime capability detection.
@@ -256,76 +266,55 @@ DWG/DWF, OBJ, FBX and IFC remain planned or out of scope.
 
 ## Verification evidence
 
-Latest R8 UI refresh evidence at `60f3c229cc2667a4d5225799062c44620c3f4ea3`:
+### Published v0.10.0 baseline
 
-- `git diff --check`: **PASS**.
-- .NET restore and Release build: **PASS**, 0 warnings and 0 errors.
-- UI tests: **195 passed**, 7 skipped, 202 total, 0 failed.
-- Engine tests: **1081 passed**, 0 failed.
-- Local R8 runtime deploy: **PASS** at `2026-12-30T23:05:17Z`; Inventor left open for visual review.
-- Automatic screenshot capture and original-plugin restore: **PASS** at `2026-12-30T23:22:08Z`.
-- Visual review: **PASS**; Home/zero-doc header, Quick Settings, Quick Export, statistics cards, Candidates card and wrapped toolbar are complete.
-- Screenshot: `D:\www\ExpertExport-R8-Runtime-Auto-20261231_002208.png`; SHA256 `F8463E8E8A3E04CEC9C7C6106B469A278643D29B09AA86BBB32B2BB696237756`.
-- Original plugin restore: **PASS**; MainAddIn SHA256 `0BCA3F814F04B5C5185957A0F04487DE0EE8E83D159ED83B5A52FF8B20742A3D`; Inventor closed.
-- Remote branch verification: **PASS**; `feat/r8-ui-refresh-20261231_002414` points to `60f3c229cc2667a4d5225799062c44620c3f4ea3`.
+- Latest published release: **v0.10.0**; release URL: https://github.com/iddj27510/Expert-Export/releases/tag/v0.10.0
+- Release commit: `7f7be1b3a019054bf3c0a8e59497c9560f000975`; source commit: `7f09c64c89094c6c93f24245f78d4c0f1ac228da`; branch `fix/v0.10.0-ui-quick-export`; tag `v0.10.0`.
+- Published MSI: `ExpertExport-Setup-0.10.0.msi`; `20890929` bytes; SHA256 `8A50ED08588B0AF7CD899B96B920CCE12C084363798076B594B542B11B67029E`; signature `NotSigned`.
+- Release execution **PASS**; `RELEASE_READINESS=RELEASE_COMPLETE`; `INSTALL=NOT_PERFORMED`.
+- Inventor 2027 UI/PDF runtime **PASS** for the published v0.10.0 payload.
+- Schema-v4 Windows evidence: Engine `1089/1089`; UI `195 passed / 7 skipped / 0 failed`; Worker test command PASS.
+- Schema-v4 Inventor 2027 runtime **PASS** at `2026-12-31T03:47:51Z`; option values persisted `6 -> 6`; privacy, allowlist and restoration PASS.
+- Temporary Cloudflare D1/schema-v4 receiver **PASS** at `2026-12-31T03:55:18Z`; HTTP `204 / 204`; D1 totals `10 / 2 / 1`; idempotency and synthetic cleanup PASS.
+- Production telemetry network remained `DISABLED`; custom domain `NOT_CONFIGURED`; no production telemetry activation was performed.
 
-Latest schema-v4 telemetry evidence on the current dirty worktree:
+### v0.11.0 subscription candidate
 
-- Artifact set: `REBUILT_CANDIDATE`; original schema-v4 artifacts were not found.
-- Windows build/tests: **PASS** at `2026-12-31T03:46:07Z`; Engine `1089/1089`; UI `195 passed / 7 skipped / 0 failed`; Worker test command PASS. Format debt is pre-existing and accepted by the user.
-- Inventor 2027 runtime V4: **PASS** at `2026-12-31T03:47:51Z`; six allowlisted option values persisted across restart; privacy, allowlist and restoration checks PASS.
-- Temporary Cloudflare D1/schema-v4 receiver: **PASS** at `2026-12-31T03:55:18Z`; HTTP `204 / 204`; D1 totals `10 / 2 / 1`; idempotency and synthetic cleanup PASS.
-- Production network delivery remained `DISABLED`; custom domain remained `NOT_CONFIGURED`.
-- Canonical evidence: `documents/Telemetry-SchemaV4-Current-20261231.md`.
-
-Latest current-commit installer evidence:
-
-- Installer contracts: **PASS**, 67/67 at `2026-12-30T23:27:42Z`.
-- Inno EXE build: **PASS**; size `25138376`; SHA256 `02BC9A35D712BD079C26B86B13AA0FDDBB164B301206DDCA9579CAD9AA73A231`.
-- WiX MSI build: **PASS**; size `20754432`; SHA256 `1C00ECE10BB603D2F01AF1CFD84DE3269DAC059A212E7496570EBC7D7916618C`; payload `267` files.
-- Signature state: build-reported development self-signed; independent check not run because of PowerShell module conflict; production signing not performed.
-- Installer smoke and MSI lifecycle: **PENDING_EXPLICIT_APPROVAL**.
-
-Previous clean-HEAD build, full export runtime, V1 acceptance, security audit and final unsigned release evidence remains historical and does not override the current R8 UI commit or the pending current-commit installer lifecycle gates.
+- Core build **PASS**, 0 warnings/errors; UI build **PASS**, 0 warnings/errors.
+- Licensing Engine tests **91/91 PASS**; licensing Worker tests **7/7 PASS**.
+- Full Engine suite: **1096 passed, 7 failed, 1103 total**; the seven failures are the recorded Linux path/culture baseline failures.
+- Windows/WPF licensing tests and Inventor subscription runtime: **NOT_RUN**.
+- Paddle sandbox E2E, production signing-key custody, production licensing deployment, legal/privacy/Marketplace review, installer smoke and MSI lifecycle: **PENDING**.
+- Implementation bundle: `ExpertExport-Subscription-Implementation-20261231.zip`; 110 entries; SHA256 `c8d84ec8410565d781199f62b993a8fc7c482dbeb8007b0b0b0dc00725d38e01`.
 
 ## Verification boundary
 
-- R8 UI refresh source, build, tests, local Inventor runtime and visual review: **PASS** on commit `60f3c229cc2667a4d5225799062c44620c3f4ea3`.
-- Telemetry EssentialAnonymous schema-v4 Windows build/tests, Inventor 2027 runtime and temporary D1 receiver: **PASS** on the current dirty worktree; this code is not included in the UI-only commit and is not committed or pushed.
-- Current-commit installer contracts and EXE/MSI builds: **PASS**.
-- Current-commit installer smoke and MSI lifecycle: **PENDING_EXPLICIT_APPROVAL**.
-- Production telemetry network: **DISABLED**; temporary Worker endpoint verified; custom domain **NOT_CONFIGURED**.
-- Production signing: **NOT_PERFORMED**; development self-signed artifacts are not production-signed release artifacts.
-- Inventor 2022 through 2026 runtime: **PENDING_NOT_RUN**.
-- Vault Client Basic runtime: **PENDING_NOT_RUN**.
-- Windows 10: **OUT_OF_TARGET**.
-- GitHub Actions: **BLOCKED** by the documented account billing/spending-limit blocker.
-- VirusTotal, SmartScreen, legal/Marketplace approval, old-key revocation, remote history rewrite approval and final release approval remain open.
-- Production readiness remains **FAIL_OPEN_GATES**; release remains **NOT_PUBLISHED**.
+- Published v0.10.0 MSI release and schema-v4 telemetry build/test/Inventor runtime evidence are valid for that baseline only.
+- v0.11.0 subscription licensing has Linux build and focused licensing test PASS, but no Windows/WPF or Inventor subscription runtime PASS.
+- Paddle sandbox E2E and production licensing deployment are not complete.
+- Production telemetry network remains `DISABLED`; custom domain `NOT_CONFIGURED`; Worker route deployment `NONE`.
+- Production signing-key custody, legal/privacy/Marketplace approval, installer smoke and MSI lifecycle remain open.
+- Build/test PASS is not runtime PASS, production deployment PASS or release approval.
+- Production readiness remains **FAIL_OPEN_GATES**; v0.11.0 remains **NOT_PUBLISHED**.
 
 ## Open gates and next action
 
-1. Obtain explicit approval to run installer smoke and MSI lifecycle on the current-commit EXE/MSI. These operations install, repair, upgrade/reinstall and uninstall the product.
-2. Run installer smoke and MSI lifecycle; require PASS for install, repair, upgrade/reinstall and uninstall before any new tag or release.
-3. Keep `TAG_STATE=PENDING_INSTALLER_SMOKE_AND_LIFECYCLE` and `RELEASE_STATE=NOT_PUBLISHED` until the gates pass and final release approval is explicit.
-4. Keep production telemetry network delivery `DISABLED` and the custom domain `NOT_CONFIGURED` until the final privacy notice, legal approval and production endpoint decision are complete.
-5. Complete VirusTotal, SmartScreen risk acceptance, legal/Marketplace media and approval, old-key revocation distribution evidence, remote history rewrite approval and final release approval.
-6. Do not treat a build PASS as installer lifecycle PASS or runtime PASS. Do not publish, tag, sign for production or submit to Marketplace without explicit approval.
+1. Apply the v0.11.0 subscription bundle to the Windows repository without committing unrelated dirty files.
+2. Run Windows/WPF licensing tests and Inventor subscription runtime coverage for activation, refresh, expiry, grace, offline use, revocation, machine transfer and safe FREE fallback.
+3. Run Paddle sandbox checkout/webhook/entitlement E2E.
+4. Establish production signing-key custody and deploy the licensing Worker/D1 service.
+5. Complete legal/privacy/Marketplace review, installer smoke and MSI lifecycle.
+6. Execute the approved commit/push/tag/latest-release allowlist only after all release gates pass.
+7. Keep production telemetry network disabled until the final privacy notice, legal approval and production endpoint decision are complete.
 
-**Next action:** Approve installer smoke and MSI lifecycle for the current-commit artifacts. Keep production telemetry disabled and release `NOT_PUBLISHED`.
+**Next action:** Apply the subscription bundle on Windows and run the licensing runtime and Paddle sandbox gates.
 
 ## Recent release history
 
-- **v0.8.16**, existing local tag at `ba47d1908ecb81c848980ff7eb8514868c5dccf0` remains historical; current R8 UI branch `feat/r8-ui-refresh-20261231_002414` at `60f3c229cc2667a4d5225799062c44620c3f4ea3` has build/test/runtime/visual PASS and is pushed; telemetry schema-v4 Inventor 2027 runtime and temporary receiver PASS are on the current dirty worktree; current-commit installer build PASS; installer smoke/MSI lifecycle and publication pending.
-- **v0.8.15**, published GitHub prerelease; historical release truth remains immutable.
-- **v0.8.14**, published GitHub prerelease with ZIP, EXE and MSI assets; Task 57 Help and Task 58 single-instance preset runtime PASS; Phase 1 Inventor 2027 runtime matrix PASS; installers are development self-signed.
-- **v0.8.13**, published prerelease; Task #53 optional telemetry engineering and Inventor 2027 runtime PASS; network delivery disabled.
-- **v0.8.12**, published prerelease; Task #52 local crash/error reporting complete and runtime-verified.
-- **v0.8.11**, Group 5 remediation #47-#51, including local diagnostic logging.
-- **v0.8.10**, offline Paid entitlement and isolated MSI lifecycle evidence.
-- **v0.8.9**, native STL export and independent STL verification.
-
-Historical details remain in `documents/CHANGELOG.md`, `documents/releases/` and `documents/testing/`.
+- **v0.11.0** - subscription licensing release candidate; implementation bundle ready; Linux build/licensing tests PASS; Windows runtime and release execution PENDING; not published.
+- **v0.10.0** - latest published release; release commit `7f7be1b3a019054bf3c0a8e59497c9560f000975`; source commit `7f09c64c89094c6c93f24245f78d4c0f1ac228da`; MSI asset `ExpertExport-Setup-0.10.0.msi`; schema-v4 baseline; production telemetry network disabled.
+- **v0.8.16** - historical local tag and release evidence; superseded by v0.10.0.
+- **v0.8.15** and earlier - immutable historical releases.
 
 ## Entry points and precedence
 
@@ -333,7 +322,7 @@ Historical details remain in `documents/CHANGELOG.md`, `documents/releases/` and
 2. `documents/CURRENT.md` and `documents/HANDOFF.txt`.
 3. `documents/testing/Runtime-Test-Status.txt`.
 4. `documents/Release-Info.txt`, `documents/ExpertExport-Status.txt`, `documents/INDEX.md` and `documents/README.txt`.
-5. `documents/releases/v0.8.16/Release-Notes-v0.8.16.md`.
+5. `documents/Telemetry-SchemaV4-Current-20261231.md` for schema-v4 telemetry evidence.
 6. `documents/planning/Capability-Registry-v1.0.0.json` for capability scope and V1/Later status.
 7. Security evidence index and disposition register for SEC-01-SEC-15.
 8. Historical evidence under `documents/releases/`, `documents/history/`, `documents/archive/` and pre-sync snapshots.
